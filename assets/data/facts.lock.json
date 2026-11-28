@@ -7,7 +7,7 @@
     "bankShort": "018c411",
     "explorerSnapshot": "5c911bd3d5173223b1784e45dc717c77dfddda9ee8e766f773cf75c6d561fb53",
     "explorerSnapshotShort": "5c911bd3",
-    "capturedDate": "2026-11-27"
+    "capturedDate": "2026-11-28"
   },
   "capabilities": {
     "version": "2.0.0",
@@ -206,5 +206,5 @@
     "totalFiles": 197,
     "workshopBytes": 1135392
   },
-  "generatedAt": "2026-11-28T15:28:41.052Z"
+  "generatedAt": "2026-11-28T15:48:50.037Z"
 }
