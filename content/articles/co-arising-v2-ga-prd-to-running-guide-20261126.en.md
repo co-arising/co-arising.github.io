@@ -1,6 +1,6 @@
 # co-arising 2.0 GA Complete Guide: Core Features, End-to-End PRD-to-Production Scala/Play Flow, and Quick Start (CLI + MCP + Skills)
 
-**Published: 2026-11-26 (Synced 2026-11-28 to latest `main`)** · Release scope: `@madpolaris/truthsrc` `v2.0.0` (`main` @ `ab207e7`, incl. Waves 1–8 & Scala single-stack mode) · `bank-wealth-demo` `v2.0.0` (`b5cadc0`, original v1 baseline preserved as tag `v1.0.0-baseline`)
+**Published: 2026-11-26 (Synced 2026-11-28 to latest `main`)** · Release scope: `@madpolaris/truthsrc` `v2.0.0` (`main` @ `64ade76`, incl. Waves 1–8 & Scala single-stack mode) · `bank-wealth-demo` `v2.0.0` (`e0a33fa`, original v1 baseline preserved as tag `v1.0.0-baseline`)
 
 If you have an unstructured product requirements document (PRD) and want AI agents to turn it into a **mathematically unambiguous, drift-proof, architecturally sound, production-grade `--target scala-cqrs-play-service-v2` Scala / Play CQRS service** ready for `sbt` build and deployment, this guide walks you through the entire co-arising 2.0.0 loop.
 
@@ -54,7 +54,7 @@ For teams shipping production Scala / Play Framework services, co-arising 2.0 su
 
 Most spec-driven approaches govern only 30% of core logic while leaving 70% of glue code, adapters, and scripts in an ungoverned gray zone. v2 introduces a complete ledger separating **Problem Space (D1/D2 → E1)** from **Solution Space (S1/S2/S3 → E2/E3/E4)**:
 
-- **`audit-coverage-v2`** requires **100% of governed files** (**188 / 188** in the latest `bank-wealth-demo` pilot) to carry explicit governance ownership with zero unclassified files and zero architectural violations;
+- **`audit-coverage-v2`** requires **100% of governed files** (**190 / 190** in the latest `bank-wealth-demo` pilot) to carry explicit governance ownership with zero unclassified files and zero architectural violations;
 - **`audit-system-lineage-v2`** runs SQLite recursive cross-subdomain field lineage, PII taint, and cycle gates;
 - For S1 infrastructure adapters, the toolchain ships **4 chaos TCK suites** (`three-phase-reconcile`, `transactional-outbox`, `saga-compensation`, `idempotent-consumer`) with a **Scala/JVM runner** to test duplicate deliveries, reordering, and partial-failure crashes.
 
@@ -153,7 +153,7 @@ npm run validate
 npm run v2:compile
 npm run v2:verify
 
-# 3. 100% full-coverage governance audit (188 / 188 files, 0 gray zone, 0 arch violations)
+# 3. 100% full-coverage governance audit (190 / 190 files, 0 gray zone, 0 arch violations)
 npm run v2:audit-coverage
 
 # 4. S1 chaos TCK (8 / 8) and end-to-end mutation-kill suite (5 / 5)
@@ -446,14 +446,14 @@ Running `coarising-cloze-worker` (or AGY `run_workflow`):
 
 ### Step 5: Full-Coverage Audit, `sbt` Staging & Adversary Verification
 
-Finally, `audit-coverage-v2`, `run-tck-v2`, and `sbt -batch stage` confirm in the latest `bank-wealth-demo` pilot: **188 / 188** governed files (0 gray zone, 0 architecture or Onion DIP violations), zero-error `sbt -batch stage` across 8 `.proto` + 169 Scala + 2 Java files and live Play 2.8.18 HTTP roadshow checks (`/health` 200, unauth 401, wrong role 403, invalid payload 400, authorized purchase & ReadSide query 200), 8/8 S1 chaos TCK passes on the TA adapter, and mutation tests proving that any mutant attempting blind refund on `UNKNOWN` is immediately killed by the locked oracles.
+Finally, `audit-coverage-v2`, `run-tck-v2`, and `sbt -batch stage` confirm in the latest `bank-wealth-demo` pilot: **190 / 190** governed files (0 gray zone, 0 architecture or Onion DIP violations), zero-error `sbt -batch stage` across 8 `.proto` + 130 Scala files and live Play 2.8.18 HTTP roadshow checks (`/health` 200, unauth 401, wrong role 403, invalid payload 400, authorized purchase & ReadSide query 200), 8/8 S1 chaos TCK passes on the TA adapter, and mutation tests proving that any mutant attempting blind refund on `UNKNOWN` is immediately killed by the locked oracles.
 
 ---
 
 ## 6. Relationship with v1 and Honest Evidence Boundaries
 
 - **Coexistence without breaking changes**: The original v1 architecture and frozen 160-atom `bank-wealth-demo` truth tree remain intact and tagged as **`v1.0.0-baseline`**. Inside `metarch-truthsrc` `v2.0.0`, every v1 command (`validate`, `roundtrip`, `graph`, `generate-project`, `verify-project`) and all 26 v1 MCP tools continue to work unchanged, and `scala-cqrs-play-service-v2` is itself a strict superset of `scala-cqrs-play-service@1`.
-- **Explicit evidence scope**: The `bank-wealth-demo` v2 pilot ([Status F-33](/status/#F-33)) verifies orthogonal EARS compilation, strict Z3 proofs, `scala-cqrs-play-service:2` + TypeScript pilot suites, real `sbt -batch stage` & local Play 2.8.18 HTTP roadshow, 188/188 file-coverage auditing, S1 chaos TCK, and mutation kills. It **does not replace** the separate 2026-11-12 v1 full-service multi-JVM recovery run ([F-24](/status/#F-24)–[F-28](/status/#F-28)). All quantitative claims and reproduction commands remain tracked on the [Status & Ledger page](/status/#F-32).
+- **Explicit evidence scope**: The `bank-wealth-demo` v2 pilot ([Status F-33](/status/#F-33)) verifies orthogonal EARS compilation, strict Z3 proofs, `scala-cqrs-play-service:2` + TypeScript pilot suites, real `sbt -batch stage` & local Play 2.8.18 HTTP roadshow, 190/190 file-coverage auditing, S1 chaos TCK, and mutation kills. It **does not replace** the separate 2026-11-12 v1 full-service multi-JVM recovery run ([F-24](/status/#F-24)–[F-28](/status/#F-28)). All quantitative claims and reproduction commands remain tracked on the [Status & Ledger page](/status/#F-32).
 - **Further reading**:
   - [co-arising 2.0 Long-Term Architecture Blueprint (ADR)](/articles/co-arising-v2-ears-native-architecture-20261126/)
   - [Hands-on Guide (v1 Counter & v2 Quick Entry)](/guide/)

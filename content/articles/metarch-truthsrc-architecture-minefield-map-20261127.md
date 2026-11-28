@@ -1,12 +1,12 @@
 # metarch-truthsrc 战略架构地图与地下暗道排雷手册（v2.0.0 源码级全解）
 
-> **文档定位与源码基线**：本文对照 [`metarch-truthsrc`](https://github.com/co-arising/metarch-truthsrc) **v2.0.0**（锁定提交 [`ab207e7`](https://github.com/co-arising/metarch-truthsrc/commit/ab207e7d2fae55feffafd9c9a13d61ccd6b9d829)，`bank-wealth-demo` @ `b5cadc0`）全部核心源码撰写，是一份**从粗到细、从宏观主干到源码接缝**的工程作战地图。与介绍设计理念的 [co-arising 2.0 长期架构蓝图](https://co-arising.github.io/zh/articles/co-arising-v2-ears-native-architecture-20261126/) 以及面向用户的 [GA 完整指南](https://co-arising.github.io/zh/articles/co-arising-v2-ga-prd-to-running-guide-20261126/) 不同，本文把整个编译器切开，标注**模块边界、数据流向、14 条跨文件隐蔽耦合（地下暗道）**，以及一套已被八波实证的**探针排雷法、36 项已清零缺陷（含 Wave-1..8 实锤与连带修复，锁入 `SPEC-S13..S31`）与下一波 Wave-9 诚实靶点**，并通过 `artifact-maps.lock.json` 与仓库提交哈希机读绑定。
+> **文档定位与源码基线**：本文对照 [`metarch-truthsrc`](https://github.com/co-arising/metarch-truthsrc) **v2.0.0**（锁定提交 [`64ade76`](https://github.com/co-arising/metarch-truthsrc/commit/64ade76ff86207e28e65fd7e95fc9decff9c2042)，`bank-wealth-demo` @ `018c411`）全部核心源码撰写，是一份**从粗到细、从宏观主干到源码接缝**的工程作战地图。与介绍设计理念的 [co-arising 2.0 长期架构蓝图](https://co-arising.github.io/zh/articles/co-arising-v2-ears-native-architecture-20261126/) 以及面向用户的 [GA 完整指南](https://co-arising.github.io/zh/articles/co-arising-v2-ga-prd-to-running-guide-20261126/) 不同，本文把整个编译器切开，标注**模块边界、数据流向、14 条跨文件隐蔽耦合（地下暗道）**，以及一套已被九波实证的**探针排雷法、86 项已清零缺陷（Wave-1..8 共 36 项锁入 `SPEC-S13..S31`；Wave-9 共 50 项锁入 `test:wave9` 回归套件与 Play 黑盒 E2E）与剩余诚实靶点（M32 / M34 / M35）**，并通过 `artifact-maps.lock.json` 与仓库提交哈希机读绑定。
 
 <div class="co-kpi-strip" role="region" aria-label="metarch-truthsrc v2.0.0 源码规模与排雷基线">
 <div><div class="kpi-num">34.5k + 14.1k</div><div class="kpi-label">v2 主干与 EARS/Play 生成器 34.5k+ LOC + 1.0 精选 24 家族发射器 14,125 LOC</div></div>
 <div><div class="kpi-num">44 / 32 / 159</div><div class="kpi-label">surface-registry 锁定的 44 个 CLI 命令、32 个 MCP 工具与 159 个诊断错误码</div></div>
 <div><div class="kpi-num red">14 条暗道</div><div class="kpi-label">横跨类型系统、1.0/2.0 桥接、测试预言机与门禁断层的隐蔽耦合拓扑</div></div>
-<div><div class="kpi-num">八波 36 雷清零</div><div class="kpi-label">Waves 1–6(29 @ 8950ba3) + Wave-7(5 @ cf4545a) + Wave-8(2 @ ab207e7)，锁定 SPEC-S13..S31</div></div>
+<div><div class="kpi-num">九波 86 雷清零</div><div class="kpi-label">Waves 1–8（36 @ 2f4d33d..ab207e7，SPEC-S13..S31）+ Wave-9（50 @ 114cd92..64ade76，test:wave9 + Play E2E）</div></div>
 </div>
 
 ## 一、战略俯瞰（Level 0）：整座城池的宏观地形图
@@ -371,9 +371,9 @@
 
 ---
 
-## 五、实战复盘（Level 4A）：八波「按图排雷」战报（`SPEC-S13..S31`）
+## 五、实战复盘（Level 4A）：九波「按图排雷」战报（`SPEC-S13..S31` + Wave-9 回归套件）
 
-在 6 子域考试平台首轮反馈（[Issue #2](https://github.com/co-arising/metarch-truthsrc/issues/2)、[#3](https://github.com/co-arising/metarch-truthsrc/issues/3)、[#4](https://github.com/co-arising/metarch-truthsrc/issues/4)）落地修复后，我们顺着上述暗道图持续推进八波对抗探针排雷（均走真实 `compileCanonicalV2` + `node --test` + 离线 `scalac`/ScalaTest/Mutation Gate + 真实 `sbt -batch compile`）。**Wave-1（7/7）** 率先验证了按图推演法的命中率：
+在 6 子域考试平台首轮反馈（[Issue #2](https://github.com/co-arising/metarch-truthsrc/issues/2)、[#3](https://github.com/co-arising/metarch-truthsrc/issues/3)、[#4](https://github.com/co-arising/metarch-truthsrc/issues/4)）落地修复后，我们顺着上述暗道图持续推进九波对抗探针排雷（均走真实 `compileCanonicalV2` + `node --test` + 离线 `scalac`/ScalaTest/Mutation Gate + 真实 `sbt -batch compile`）。**Wave-1（7/7）** 率先验证了按图推演法的命中率：
 
 | 序号 | 实锤 Bug 症状 | 命中的暗道 | 最小对抗探针特征 | 最终修复与锁定验收 |
 |---|---|---|---|---|
@@ -463,7 +463,27 @@ Wave-8 把真实 **`sbt -batch compile`** 压向多子域 BC 打包（`Saga` + `
 
 ---
 
-## 六、下一波排雷手册（Level 4B）：四步探针法与 Wave-9 诚实边界雷达
+### 第九波按图排雷战绩（提交 `114cd92`..`64ade76` · Play 生产化拦截 + 九批次 48 项编号缺陷清零）
+
+Wave-9 是首次由**真实 Play 生产交付诉求**驱动的排雷波次：外部贡献者以 `scala-cqrs-play-service:2` 的真实 `sbt stage` + Play 启动为验收目标，连续提交九个批次，全部经全链路复验（628 文件 `lint:arch` 0 违规、`check:contracts`、`test:ears` 15/15、`test:acceptance-v2` 31/31 含全部 scalac/scalatest 阶段、真实 `sbt -batch stage` + Play HTTP 黑盒 E2E）后合入：
+
+| 批次（提交） | 清零缺陷 | 杀伤面 |
+|---|---|---|
+| **P0**（`114cd92`） | A01 真实 `JdbcProjection.atLeastOnceAsync` + `ProjectionBehavior` 装配（原为丢弃 handler 返回 `Behaviors.empty` 的空壳启动）、A02 fail-closed `AuthorizationPortImpl` + Guice 绑定 + `403 FORBIDDEN_PDP`、A04 Guice `play.modules.enabled` 启动（原 loader 强转）、F1 ReadSide 投影 handler 真实事件列填充、A03-wildcard 移除 `RoleGate` `"*"` 越权旁路、A07 缺失 principal 绑定 `403 PRINCIPAL_BINDING_MISSING` fail-closed | ReadSide/Policy 空转启动、鉴权旁路、服务引导 |
+| **P1**（`90b5321`） | A4-01/02 多子域 BC 合并冲突检测与 testing/readside/lineage 保留、A06、F2/F5–F9 ReadSide 标识符与 SQL、A10 DLQ 死信 | BC 合并、ReadSide SQL、死信 |
+| **P2**（`18f0547`） | A4-05/07、A13/15/16/17 guard/HTTP/Policy 运行时、E2-08/12/13 SMT 加固 | 防越界 guard、HTTP 运行时、SMT |
+| **Batch4**（`f23cf14`） | A4-10/17、A09 路由冲突、E2-01/02/05/06/07 SMT 量词与门禁健全性 | 路由冲突、SMT 量词 |
+| **Batch5**（`64db480`） | A14、A19、E2-09/17/18/20b authz/见证物化/求解器健壮性 | authz、witness、solver |
+| **Batch6**（`85d55d6`） | A08 CSRF 过滤器、A12 多值查询参数、E2-10 嵌套 `Optional` post、E2-14 聚合 arity | **雷达 M33 主体清零** |
+| **Batch7**（`c070fb5`） | A4-11、A11、F13、E2-04 收尾项 | ReadSide/check-v2 门禁 |
+| **Batch8**（`3589163`） | 测试基建：47 项 Wave-9 回归套件（`test:wave9` 26/26）、fail-fast lint 守卫、**Play 黑盒 E2E**（`test:e2e-play`：`sbt stage` → 启动真实 Play 进程 → `/health` 200 / 未认证 401 / 鉴权 200 / 聚合查询 200） | 排雷锁定机制升级 |
+| **Batch9**（`64ade76`） | `AuthorizationPortImpl` 孤儿 `app/` 落盘路径修复（写入 sbt 不编译的 v1 目录致 `sbt stage` 失败，e2e 首跑即捕获）+ `arch/no-orphan-handwritten-app-path` lint 守卫 + 回归断言从宽松 fallback 收紧为强制路径；mutation gate 并行化（验收墙钟 1104s → 627s，**-43%**） | 生成物落盘路径、验证性能 |
+
+本机全链路复验另捕获并修复 2 项连带缺陷：`PolicyMachine` bury 路径 `$aggType·` 插值被 scalac 2.12 解析为单一未定义标识符（存量 bug，SPEC-S28 scalac 阶段首次被真实编译即暴露，已修复并使 SPEC-S28 转绿）；Batch7 改变 ReadSide reader 生成形态后 SPEC-S10 golden 断言同步适配。
+
+**锁定机制升级**：Wave-9 回归不再新增 `SPEC-S*` 编号，而是固化到 `test/v2-wave9-regressions.test.mjs`（47 项断言）+ fail-fast lint 守卫 + 真实 Play E2E；验收从「18 项非 scalac 子集」升级为 **31/31 全量（必跑 scalac/scalatest/sbt）**。
+
+## 六、下一波排雷手册（Level 4B）：四步探针法与剩余诚实边界雷达
 
 ### 四步对抗探针排雷法
 
@@ -476,14 +496,13 @@ Wave-8 把真实 **`sbt -batch compile`** 压向多子域 BC 打包（`Saga` + `
    - `node --test` + 离线 `scalac` + **真实 `sbt -batch stage` + 启动 Play 进程发真实 HTTP 请求**
 4. **实锤即上锁**：确认 Bug 后先修通用推导（守 `npm run lint:arch` 0 违规 + `emitter/parity.mjs` 24/24 全绿），再把对抗样例固化为 `SPEC-S32+`，绝不靠人眼审查结案。
 
-### Wave-9 高危潜在地雷雷达（基于 `ab207e7` 诚实盘点）
+### 剩余高危潜在地雷雷达（截至 `64ade76` 诚实盘点）
 
-M01–M31（含 8 波 36 处确认缺陷与 5 处深水接缝实测验真）已于 `2f4d33d` / `57e6440` / `1e87c6a` / `93a6350` / `8950ba3` / `cf4545a` / `ab207e7` 全部闭环并锁入 `SPEC-S13..S31`；下表诚实盘点截至 `ab207e7` 仍待 Wave-9 继续推进的 **4 个真实工程边界（M32–M35）**：
+M01–M31（8 波 36 处确认缺陷与 5 处深水接缝实测验真）已于 `2f4d33d`..`ab207e7` 闭环并锁入 `SPEC-S13..S31`；Wave-9（`114cd92`..`64ade76`）再清零 50 项（48 项编号缺陷 + 2 项全链路复验连带捕获）并锁入 `test:wave9` 回归套件与 Play 黑盒 E2E，其中**雷达 M33（畸形查询参数与嵌套 `Optional` JSON 的真实 Play 响应）已由 Batch6（A08/A12/E2-10/E2-14）修复 + Batch8 真实 Play E2E 实机验证而主体清零**。下表为剩余 **3 个真实工程边界（M32 / M34 / M35）**：
 
 | 雷达编号 | 疑似地雷点 / 已知边界 | 关联暗道 | 建议对抗探针设计 | 预期杀伤面 |
 |---|---|---|---|---|
 | **M32** | **`Seq[VO]` 字段级聚合（`sum(items.amount)`）与 `post:` 序列增删折叠**：目前标量 `sum(scores)` 与整序列替换 `state.items' = items` 已全链路贯通，但对值对象集合单字段求和及增量 append/remove 折叠尚未覆盖 | **T08 + T09** | 构造 `sum(items.amount) <= limit` 与 `state.items'` 增量更新的 `.ears` 探针，验证 SMT、TS/Scala 与变异门禁 | 复杂明细行聚合与增删状态折叠表达力边界 |
-| **M33** | **Play 2.8.18 真实 HTTP 路演下的畸形查询参数与嵌套 `Optional[VO]` JSON 反序列化**：Wave-7 已完成正常类型 `GET` 查询强转，但异常输入（如 `?page=abc` / `?onlyActive=maybe`）及深层 `Optional[VO]` POST JSON 在真实 Play 路由中的 400 vs 500 响应尚待实机压测 | **T10** | `sbt -batch stage` 拉起真实 Play 进程，发送畸形类型查询串与缺省可选嵌套 JSON 请求核验状态码与错误体 | 边缘异常输入返回非预期状态码 |
 | **M34** | **人工已改手写区的半自动迁移向导（`migrate-handwritten-v2`）**：Wave-7 已通过 `check-v2 --sync` 精确透出 `staleHandwrittenFiles` 与 `handwrittenDrift`，但大规模改包名后的手工搬迁仍需配套迁移命令 | **T14** | 补齐 dry-run / interactive 迁移脚手架，校验迁移前后 `verify-v2 --strict` 零回归 | 存量仓库大改包名后的手工搬迁成本 |
 | **M35** | **ReadSide `#26 projection-apply-event` 高级形态（`updateOnly` / `delete` / `persistenceIdCreate`）与跨子域 ReadModel 联表投影**：目前 v2 桥接统一走 `create` 形态（已在 M30 修复 `Option` 包装），面向删除事件与多聚合联合投影的高级形态尚待打通 | **T01 + T05** | 构造含删除事件与多聚合写入同一 ReadModel 的探针，过真 `sbt -batch compile` 并守 1.0 parity 24/24 | 复杂 CQRS 读模型删除与跨聚合合并投影能力边界 |
 
@@ -497,4 +516,4 @@ M01–M31（含 8 波 36 处确认缺陷与 5 处深水接缝实测验真）已�
 | `generated-tests/` 锁定用例期望与真源一致，仅 `@cloze` 槽位行为不达标，或 `ServerSnapshotProviderImpl` 返回空快照 | **手写隔离区（Handwritten）** | 仅在 `@cloze:start..end` 或手写 provider 内修复业务实现 |
 | 生成代码自身 `sbt stage` 报类型/语法错；或锁定测试传参违反真源结构/Authz 协议；或增量生成路径/清理缺陷 | **编译器 / 生成器（`metarch-truthsrc`）** | 提上游 Issue 附精确文件行号与最小复现 → 按四步探针法修复并锁入 `SPEC-S*` |
 
-> **结语**：这份地图的价值不在一次性读完，而在**每次准备交付新特性或接入新多域项目前，拿出图 3 的 14 条暗道与雷达表 M32–M35，挑出最危险的 3–5 个接缝写 100 行对抗探针跑一遍真实 `sbt stage` + Play HTTP**。把暗道变成亮路，把踩坑变成探针，这就是 `metarch-truthsrc` 持续逼近工业级确定性的核心打法。
+> **结语**：这份地图的价值不在一次性读完，而在**每次准备交付新特性或接入新多域项目前，拿出图 3 的 14 条暗道与雷达表 M32 / M34 / M35，挑出最危险的 3–5 个接缝写 100 行对抗探针跑一遍真实 `sbt stage` + Play HTTP**。把暗道变成亮路，把踩坑变成探针，这就是 `metarch-truthsrc` 持续逼近工业级确定性的核心打法。

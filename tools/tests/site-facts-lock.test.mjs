@@ -18,7 +18,7 @@ test('assets/data/facts.lock.json is sanitized, matches current explorer pointer
   assert.equal(lock.cohort.explorerSnapshot, current.snapshot);
   assert.ok(Array.isArray(lock.capabilities.cliCommands) && lock.capabilities.cliCommands.length >= 30);
   assert.equal(lock.capabilities.mcpTotal, 32);
-  assert.equal(lock.pilot.governedFiles, 188);
+  assert.equal(lock.pilot.governedFiles, 190);
   assert.equal(lock.pilot.coverageRatio, 1);
   assert.ok(Array.isArray(lock.capabilities.targetArtifactCatalogs) && lock.capabilities.targetArtifactCatalogs.length >= 1);
 

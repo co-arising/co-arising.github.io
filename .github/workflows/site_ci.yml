@@ -14,8 +14,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 0  
-          
+          # historical-workshop.test.mjs reads v1 workshop blobs from git history (shallow clone breaks `git show <blob>`)
+          fetch-depth: 0
+
       - name: Setup Node.js 22
         uses: actions/setup-node@v4
         with:

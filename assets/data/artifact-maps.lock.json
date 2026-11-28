@@ -5,8 +5,8 @@
   "maps": {
     "scala-cqrs-play-service:2": {
       "slug": "play-cqrs-artifact-type-map-20261127",
-      "truthsrcShort": "ab207e7",
-      "bankShort": "b5cadc0",
+      "truthsrcShort": "64ade76",
+      "bankShort": "e0a33fa",
       "catalogSha256": "156b224f36141e33507879d5f35a5e8be2d572fe431781d6b9ff315812abf068",
       "totalUnifiedFamilies": 60,
       "producerCount": 14,
@@ -19,9 +19,9 @@
   "architectureMaps": {
     "metarch-truthsrc:v2": {
       "slug": "metarch-truthsrc-architecture-minefield-map-20261127",
-      "truthsrcCommit": "ab207e7d2fae55feffafd9c9a13d61ccd6b9d829",
-      "truthsrcShort": "ab207e7",
-      "bankShort": "b5cadc0",
+      "truthsrcCommit": "64ade76ff86207e28e65fd7e95fc9decff9c2042",
+      "truthsrcShort": "64ade76",
+      "bankShort": "018c411",
       "zhRoute": "/zh/articles/metarch-truthsrc-architecture-minefield-map-20261127/",
       "enRoute": "/articles/metarch-truthsrc-architecture-minefield-map-20261127/"
     }

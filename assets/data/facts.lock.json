@@ -1,13 +1,13 @@
 {
   "schemaVersion": "co-arising.site-facts-lock/v1",
   "cohort": {
-    "truthsrcCommit": "ab207e7d2fae55feffafd9c9a13d61ccd6b9d829",
-    "truthsrcShort": "ab207e7",
-    "bankCommit": "b5cadc007770943bdc0bc913329a8b4f44ca4f8d",
-    "bankShort": "b5cadc0",
-    "explorerSnapshot": "56efe8d051dd3d837d2819ed698c5c47b75e6f1712878e956cb1364212893f25",
-    "explorerSnapshotShort": "56efe8d0",
-    "capturedDate": "2026-11-27"
+    "truthsrcCommit": "64ade76ff86207e28e65fd7e95fc9decff9c2042",
+    "truthsrcShort": "64ade76",
+    "bankCommit": "018c411e2d27809e370e055460763d805cc54b9f",
+    "bankShort": "018c411",
+    "explorerSnapshot": "08f4f60420b6fb661509d2d8a56f5bc16dc4d5a4499bd06ad13ddd1bf80acdcb",
+    "explorerSnapshotShort": "08f4f604",
+    "capturedDate": "2026-11-28"
   },
   "capabilities": {
     "version": "2.0.0",
@@ -87,7 +87,7 @@
       "three-phase-reconcile",
       "transactional-outbox"
     ],
-    "errorCodeCount": 159,
+    "errorCodeCount": 161,
     "targetArtifactCatalogs": [
       {
         "id": "scala-cqrs-play-service:2",
@@ -166,30 +166,30 @@
         "catalogSha256": "156b224f36141e33507879d5f35a5e8be2d572fe431781d6b9ff315812abf068"
       }
     ],
-    "surfaceSha256": "7f981e7d86baafc87552d19a5a085d28c5c7d79f19e1f645b480a52d4f595a80"
+    "surfaceSha256": "2c2a456db8614beb6e997b8a19a07ece7e6dfc511ce04accca062e9505b7fd6b"
   },
   "pilot": {
-    "governedFiles": 188,
+    "governedFiles": 190,
     "coverageRatio": 1,
     "countsByTier": {
       "D1": 28,
       "D2": 27,
-      "S1": 73,
-      "S2": 58,
+      "S1": 74,
+      "S2": 59,
       "S3": 2
     },
     "countsByEvidence": {
       "E1": 55,
-      "E2": 73,
-      "E3": 58,
+      "E2": 74,
+      "E3": 59,
       "E4": 2
     },
     "tsSuites": 6,
     "scalaSuites": 6,
     "lockedFiles": 17,
-    "onionCheckedFiles": 126,
+    "onionCheckedFiles": 127,
     "onionViolations": 0,
-    "sbtRuntimeFilesCount": 71,
+    "sbtRuntimeFilesCount": 73,
     "mutationTs": null,
     "mutationScala": null,
     "tckPassed": 8,
@@ -197,14 +197,14 @@
     "graphKinds": 18,
     "graphEdges": 87,
     "clozeSlots": 3,
-    "evidenceSha256": "7e6e19b6e807dc1a7e5fd753f169bdb48d7bfef6431bee77d29239c3d4b2e16a"
+    "evidenceSha256": "b3942ca232eb0bbf0e01e06a741f930d037207e46c52dcf1bbf1f58c31e92176"
   },
   "explorer": {
-    "activeSnapshot": "56efe8d051dd3d837d2819ed698c5c47b75e6f1712878e956cb1364212893f25",
-    "publishedFiles": 194,
+    "activeSnapshot": "08f4f60420b6fb661509d2d8a56f5bc16dc4d5a4499bd06ad13ddd1bf80acdcb",
+    "publishedFiles": 196,
     "withheldFiles": 1,
-    "totalFiles": 195,
-    "workshopBytes": 1129972
+    "totalFiles": 197,
+    "workshopBytes": 1135392
   },
-  "generatedAt": "2026-11-28T02:25:00.000Z"
+  "generatedAt": "2026-11-28T15:58:27.269Z"
 }

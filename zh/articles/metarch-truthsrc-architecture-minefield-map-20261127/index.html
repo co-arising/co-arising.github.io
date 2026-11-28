@@ -40,7 +40,7 @@
     <aside class="editorial-note" aria-label="editorial distinction"><p>本文整理自公开分享对话，保留原文观点、引文与来源链接。所引外部数据和结论未在本次发布中独立核验，宜结合原始来源阅读。</p><p>本文通过 artifact-maps.lock.json 与 metarch-truthsrc v2.0.0（提交 ab207e7，bank-wealth-demo @ b5cadc0）精确绑定，记录当前模块拓扑、14 条跨文件隐蔽耦合暗道、八波 36 项已实锤修复（SPEC-S13..S31）及 Wave-9 诚实边界雷达；正式产品验收基线请以状态页（F-32–F-35）为准。</p><p><a href="/zh/status/">当前已交付能力与证据请以状态页为准</a>。发布说明不改写下方原文观点。</p></aside>
     <div class="article-layout">
       <aside class="article-sidebar">
-        <details class="article-toc" open="open"><summary>阅读目录</summary><nav aria-label="文章目录"><ol><li><a href="#section-1"><span class="toc-number">01</span> 战略俯瞰（Level 0）：整座城池的宏观地形图</a></li><li><a href="#section-2"><span class="toc-number">02</span> 战区与目录地图（Level 1）：六大模块与源码索引</a></li><li><a href="#section-3"><span class="toc-number">03</span> 核心数据流与状态机（Level 2）：一条规则如何穿越全链路？</a></li><li><a href="#section-4"><span class="toc-number">04</span> 地下暗道图（Level 3）：14 条最容易踩爆的跨文件隐蔽耦合</a></li><li><a href="#section-5"><span class="toc-number">05</span> 实战复盘（Level 4A）：八波「按图排雷」战报（SPEC-S13..S31）</a></li><li><a href="#section-6"><span class="toc-number">06</span> 下一波排雷手册（Level 4B）：四步探针法与 Wave-9 诚实边界雷达</a></li></ol></nav></details>
+        <details class="article-toc" open="open"><summary>阅读目录</summary><nav aria-label="文章目录"><ol><li><a href="#section-1"><span class="toc-number">01</span> 战略俯瞰（Level 0）：整座城池的宏观地形图</a></li><li><a href="#section-2"><span class="toc-number">02</span> 战区与目录地图（Level 1）：六大模块与源码索引</a></li><li><a href="#section-3"><span class="toc-number">03</span> 核心数据流与状态机（Level 2）：一条规则如何穿越全链路？</a></li><li><a href="#section-4"><span class="toc-number">04</span> 地下暗道图（Level 3）：14 条最容易踩爆的跨文件隐蔽耦合</a></li><li><a href="#section-5"><span class="toc-number">05</span> 实战复盘（Level 4A）：九波「按图排雷」战报（SPEC-S13..S31 + Wave-9 回归套件）</a></li><li><a href="#section-6"><span class="toc-number">06</span> 下一波排雷手册（Level 4B）：四步探针法与剩余诚实边界雷达</a></li></ol></nav></details>
         <p id="reading-position" class="reading-position">阅读全文</p>
         <div class="sidebar-community">
           <p class="sidebar-community-kicker">社区讨论</p>
@@ -49,13 +49,13 @@
         </div>
       </aside>
       <article id="article-body" class="article-body"><blockquote>
-<p><strong>文档定位与源码基线</strong>：本文对照 <a href="https://github.com/co-arising/metarch-truthsrc"><code>metarch-truthsrc</code></a> <strong>v2.0.0</strong>（锁定提交 <a href="https://github.com/co-arising/metarch-truthsrc/commit/ab207e7d2fae55feffafd9c9a13d61ccd6b9d829"><code>ab207e7</code></a>，<code>bank-wealth-demo</code> @ <code>b5cadc0</code>）全部核心源码撰写，是一份<strong>从粗到细、从宏观主干到源码接缝</strong>的工程作战地图。与介绍设计理念的 <a href="https://co-arising.github.io/zh/articles/co-arising-v2-ears-native-architecture-20261126/">co-arising 2.0 长期架构蓝图</a> 以及面向用户的 <a href="https://co-arising.github.io/zh/articles/co-arising-v2-ga-prd-to-running-guide-20261126/">GA 完整指南</a> 不同，本文把整个编译器切开，标注<strong>模块边界、数据流向、14 条跨文件隐蔽耦合（地下暗道）</strong>，以及一套已被八波实证的<strong>探针排雷法、36 项已清零缺陷（含 Wave-1..8 实锤与连带修复，锁入 <code>SPEC-S13..S31</code>）与下一波 Wave-9 诚实靶点</strong>，并通过 <code>artifact-maps.lock.json</code> 与仓库提交哈希机读绑定。</p>
+<p><strong>文档定位与源码基线</strong>：本文对照 <a href="https://github.com/co-arising/metarch-truthsrc"><code>metarch-truthsrc</code></a> <strong>v2.0.0</strong>（锁定提交 <a href="https://github.com/co-arising/metarch-truthsrc/commit/64ade76ff86207e28e65fd7e95fc9decff9c2042"><code>64ade76</code></a>，<code>bank-wealth-demo</code> @ <code>018c411</code>）全部核心源码撰写，是一份<strong>从粗到细、从宏观主干到源码接缝</strong>的工程作战地图。与介绍设计理念的 <a href="https://co-arising.github.io/zh/articles/co-arising-v2-ears-native-architecture-20261126/">co-arising 2.0 长期架构蓝图</a> 以及面向用户的 <a href="https://co-arising.github.io/zh/articles/co-arising-v2-ga-prd-to-running-guide-20261126/">GA 完整指南</a> 不同，本文把整个编译器切开，标注<strong>模块边界、数据流向、14 条跨文件隐蔽耦合（地下暗道）</strong>，以及一套已被九波实证的<strong>探针排雷法、86 项已清零缺陷（Wave-1..8 共 36 项锁入 <code>SPEC-S13..S31</code>；Wave-9 共 50 项锁入 <code>test:wave9</code> 回归套件与 Play 黑盒 E2E）与剩余诚实靶点（M32 / M34 / M35）</strong>，并通过 <code>artifact-maps.lock.json</code> 与仓库提交哈希机读绑定。</p>
 </blockquote>
 <div class="co-kpi-strip" role="region" aria-label="metarch-truthsrc v2.0.0 源码规模与排雷基线">
 <div><div class="kpi-num">34.5k + 14.1k</div><div class="kpi-label">v2 主干与 EARS/Play 生成器 34.5k+ LOC + 1.0 精选 24 家族发射器 14,125 LOC</div></div>
 <div><div class="kpi-num">44 / 32 / 159</div><div class="kpi-label">surface-registry 锁定的 44 个 CLI 命令、32 个 MCP 工具与 159 个诊断错误码</div></div>
 <div><div class="kpi-num red">14 条暗道</div><div class="kpi-label">横跨类型系统、1.0/2.0 桥接、测试预言机与门禁断层的隐蔽耦合拓扑</div></div>
-<div><div class="kpi-num">八波 36 雷清零</div><div class="kpi-label">Waves 1–6(29 @ 8950ba3) + Wave-7(5 @ cf4545a) + Wave-8(2 @ ab207e7)，锁定 SPEC-S13..S31</div></div>
+<div><div class="kpi-num">九波 86 雷清零</div><div class="kpi-label">Waves 1–8（36 @ 2f4d33d..ab207e7，SPEC-S13..S31）+ Wave-9（50 @ 114cd92..64ade76，test:wave9 + Play E2E）</div></div>
 </div>
 
 <h2 id="section-1">一、战略俯瞰（Level 0）：整座城池的宏观地形图</h2>
@@ -570,8 +570,8 @@
     - <code>HandwrittenBindingsModule.scala</code>、<code>ServerSnapshotProviderImpl.scala</code> 与全部 <code>@cloze</code> <code>*Impl.scala</code> 文件一旦落盘就永不覆写。当上游生成器新增 DI 参数（例如控制器新增 <code>ServerSnapshotProvider</code> 注入）或更新 <code>AuthEndpointDsl</code> 签名时，全新目录能过，<strong>存量老项目原地重生成却会因旧手写绑定文件缺新绑定而编译失败</strong>。</li>
 </ol>
 <hr>
-<h2 id="section-5">五、实战复盘（Level 4A）：八波「按图排雷」战报（<code>SPEC-S13..S31</code>）</h2>
-<p>在 6 子域考试平台首轮反馈（<a href="https://github.com/co-arising/metarch-truthsrc/issues/2">Issue #2</a>、<a href="https://github.com/co-arising/metarch-truthsrc/issues/3">#3</a>、<a href="https://github.com/co-arising/metarch-truthsrc/issues/4">#4</a>）落地修复后，我们顺着上述暗道图持续推进八波对抗探针排雷（均走真实 <code>compileCanonicalV2</code> + <code>node --test</code> + 离线 <code>scalac</code>/ScalaTest/Mutation Gate + 真实 <code>sbt -batch compile</code>）。<strong>Wave-1（7/7）</strong> 率先验证了按图推演法的命中率：</p>
+<h2 id="section-5">五、实战复盘（Level 4A）：九波「按图排雷」战报（<code>SPEC-S13..S31</code> + Wave-9 回归套件）</h2>
+<p>在 6 子域考试平台首轮反馈（<a href="https://github.com/co-arising/metarch-truthsrc/issues/2">Issue #2</a>、<a href="https://github.com/co-arising/metarch-truthsrc/issues/3">#3</a>、<a href="https://github.com/co-arising/metarch-truthsrc/issues/4">#4</a>）落地修复后，我们顺着上述暗道图持续推进九波对抗探针排雷（均走真实 <code>compileCanonicalV2</code> + <code>node --test</code> + 离线 <code>scalac</code>/ScalaTest/Mutation Gate + 真实 <code>sbt -batch compile</code>）。<strong>Wave-1（7/7）</strong> 率先验证了按图推演法的命中率：</p>
 <div class="article-table" tabindex="0" role="region" aria-label="表格：序号 / 实锤 Bug 症状 / 命中的暗道 / 最小对抗探针特征 / 最终修复与锁定验收"><table>
 <thead>
 <tr>
@@ -852,7 +852,67 @@
 </tbody>
 </table></div>
 <hr>
-<h2 id="section-6">六、下一波排雷手册（Level 4B）：四步探针法与 Wave-9 诚实边界雷达</h2>
+<h3 id="section-5-8">第九波按图排雷战绩（提交 <code>114cd92</code>..<code>64ade76</code> · Play 生产化拦截 + 九批次 48 项编号缺陷清零）</h3>
+<p>Wave-9 是首次由<strong>真实 Play 生产交付诉求</strong>驱动的排雷波次：外部贡献者以 <code>scala-cqrs-play-service:2</code> 的真实 <code>sbt stage</code> + Play 启动为验收目标，连续提交九个批次，全部经全链路复验（628 文件 <code>lint:arch</code> 0 违规、<code>check:contracts</code>、<code>test:ears</code> 15/15、<code>test:acceptance-v2</code> 31/31 含全部 scalac/scalatest 阶段、真实 <code>sbt -batch stage</code> + Play HTTP 黑盒 E2E）后合入：</p>
+<div class="article-table" tabindex="0" role="region" aria-label="表格：批次（提交） / 清零缺陷 / 杀伤面"><table>
+<thead>
+<tr>
+<th scope="col">批次（提交）</th>
+<th scope="col">清零缺陷</th>
+<th scope="col">杀伤面</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>P0</strong>（<code>114cd92</code>）</td>
+<td>A01 真实 <code>JdbcProjection.atLeastOnceAsync</code> + <code>ProjectionBehavior</code> 装配（原为丢弃 handler 返回 <code>Behaviors.empty</code> 的空壳启动）、A02 fail-closed <code>AuthorizationPortImpl</code> + Guice 绑定 + <code>403 FORBIDDEN_PDP</code>、A04 Guice <code>play.modules.enabled</code> 启动（原 loader 强转）、F1 ReadSide 投影 handler 真实事件列填充、A03-wildcard 移除 <code>RoleGate</code> <code>"*"</code> 越权旁路、A07 缺失 principal 绑定 <code>403 PRINCIPAL_BINDING_MISSING</code> fail-closed</td>
+<td>ReadSide/Policy 空转启动、鉴权旁路、服务引导</td>
+</tr>
+<tr>
+<td><strong>P1</strong>（<code>90b5321</code>）</td>
+<td>A4-01/02 多子域 BC 合并冲突检测与 testing/readside/lineage 保留、A06、F2/F5–F9 ReadSide 标识符与 SQL、A10 DLQ 死信</td>
+<td>BC 合并、ReadSide SQL、死信</td>
+</tr>
+<tr>
+<td><strong>P2</strong>（<code>18f0547</code>）</td>
+<td>A4-05/07、A13/15/16/17 guard/HTTP/Policy 运行时、E2-08/12/13 SMT 加固</td>
+<td>防越界 guard、HTTP 运行时、SMT</td>
+</tr>
+<tr>
+<td><strong>Batch4</strong>（<code>f23cf14</code>）</td>
+<td>A4-10/17、A09 路由冲突、E2-01/02/05/06/07 SMT 量词与门禁健全性</td>
+<td>路由冲突、SMT 量词</td>
+</tr>
+<tr>
+<td><strong>Batch5</strong>（<code>64db480</code>）</td>
+<td>A14、A19、E2-09/17/18/20b authz/见证物化/求解器健壮性</td>
+<td>authz、witness、solver</td>
+</tr>
+<tr>
+<td><strong>Batch6</strong>（<code>85d55d6</code>）</td>
+<td>A08 CSRF 过滤器、A12 多值查询参数、E2-10 嵌套 <code>Optional</code> post、E2-14 聚合 arity</td>
+<td><strong>雷达 M33 主体清零</strong></td>
+</tr>
+<tr>
+<td><strong>Batch7</strong>（<code>c070fb5</code>）</td>
+<td>A4-11、A11、F13、E2-04 收尾项</td>
+<td>ReadSide/check-v2 门禁</td>
+</tr>
+<tr>
+<td><strong>Batch8</strong>（<code>3589163</code>）</td>
+<td>测试基建：47 项 Wave-9 回归套件（<code>test:wave9</code> 26/26）、fail-fast lint 守卫、<strong>Play 黑盒 E2E</strong>（<code>test:e2e-play</code>：<code>sbt stage</code> → 启动真实 Play 进程 → <code>/health</code> 200 / 未认证 401 / 鉴权 200 / 聚合查询 200）</td>
+<td>排雷锁定机制升级</td>
+</tr>
+<tr>
+<td><strong>Batch9</strong>（<code>64ade76</code>）</td>
+<td><code>AuthorizationPortImpl</code> 孤儿 <code>app/</code> 落盘路径修复（写入 sbt 不编译的 v1 目录致 <code>sbt stage</code> 失败，e2e 首跑即捕获）+ <code>arch/no-orphan-handwritten-app-path</code> lint 守卫 + 回归断言从宽松 fallback 收紧为强制路径；mutation gate 并行化（验收墙钟 1104s → 627s，<strong>-43%</strong>）</td>
+<td>生成物落盘路径、验证性能</td>
+</tr>
+</tbody>
+</table></div>
+<p>本机全链路复验另捕获并修复 2 项连带缺陷：<code>PolicyMachine</code> bury 路径 <code>$aggType·</code> 插值被 scalac 2.12 解析为单一未定义标识符（存量 bug，SPEC-S28 scalac 阶段首次被真实编译即暴露，已修复并使 SPEC-S28 转绿）；Batch7 改变 ReadSide reader 生成形态后 SPEC-S10 golden 断言同步适配。</p>
+<p><strong>锁定机制升级</strong>：Wave-9 回归不再新增 <code>SPEC-S*</code> 编号，而是固化到 <code>test/v2-wave9-regressions.test.mjs</code>（47 项断言）+ fail-fast lint 守卫 + 真实 Play E2E；验收从「18 项非 scalac 子集」升级为 <strong>31/31 全量（必跑 scalac/scalatest/sbt）</strong>。</p>
+<h2 id="section-6">六、下一波排雷手册（Level 4B）：四步探针法与剩余诚实边界雷达</h2>
 <h3 id="section-6-1">四步对抗探针排雷法</h3>
 <ol>
 <li><strong>选暗道</strong>：从图 3 的 <code>T01–T14</code> 暗道中挑一个尚未被极端组合打过的跨模块接缝。</li>
@@ -866,8 +926,8 @@
 </li>
 <li><strong>实锤即上锁</strong>：确认 Bug 后先修通用推导（守 <code>npm run lint:arch</code> 0 违规 + <code>emitter/parity.mjs</code> 24/24 全绿），再把对抗样例固化为 <code>SPEC-S32+</code>，绝不靠人眼审查结案。</li>
 </ol>
-<h3 id="section-6-2">Wave-9 高危潜在地雷雷达（基于 <code>ab207e7</code> 诚实盘点）</h3>
-<p>M01–M31（含 8 波 36 处确认缺陷与 5 处深水接缝实测验真）已于 <code>2f4d33d</code> / <code>57e6440</code> / <code>1e87c6a</code> / <code>93a6350</code> / <code>8950ba3</code> / <code>cf4545a</code> / <code>ab207e7</code> 全部闭环并锁入 <code>SPEC-S13..S31</code>；下表诚实盘点截至 <code>ab207e7</code> 仍待 Wave-9 继续推进的 <strong>4 个真实工程边界（M32–M35）</strong>：</p>
+<h3 id="section-6-2">剩余高危潜在地雷雷达（截至 <code>64ade76</code> 诚实盘点）</h3>
+<p>M01–M31（8 波 36 处确认缺陷与 5 处深水接缝实测验真）已于 <code>2f4d33d</code>..<code>ab207e7</code> 闭环并锁入 <code>SPEC-S13..S31</code>；Wave-9（<code>114cd92</code>..<code>64ade76</code>）再清零 50 项（48 项编号缺陷 + 2 项全链路复验连带捕获）并锁入 <code>test:wave9</code> 回归套件与 Play 黑盒 E2E，其中<strong>雷达 M33（畸形查询参数与嵌套 <code>Optional</code> JSON 的真实 Play 响应）已由 Batch6（A08/A12/E2-10/E2-14）修复 + Batch8 真实 Play E2E 实机验证而主体清零</strong>。下表为剩余 <strong>3 个真实工程边界（M32 / M34 / M35）</strong>：</p>
 <div class="article-table" tabindex="0" role="region" aria-label="表格：雷达编号 / 疑似地雷点 / 已知边界 / 关联暗道 / 建议对抗探针设计 / 预期杀伤面"><table>
 <thead>
 <tr>
@@ -885,13 +945,6 @@
 <td><strong>T08 + T09</strong></td>
 <td>构造 <code>sum(items.amount) &lt;= limit</code> 与 <code>state.items'</code> 增量更新的 <code>.ears</code> 探针，验证 SMT、TS/Scala 与变异门禁</td>
 <td>复杂明细行聚合与增删状态折叠表达力边界</td>
-</tr>
-<tr>
-<td><strong>M33</strong></td>
-<td><strong>Play 2.8.18 真实 HTTP 路演下的畸形查询参数与嵌套 <code>Optional[VO]</code> JSON 反序列化</strong>：Wave-7 已完成正常类型 <code>GET</code> 查询强转，但异常输入（如 <code>?page=abc</code> / <code>?onlyActive=maybe</code>）及深层 <code>Optional[VO]</code> POST JSON 在真实 Play 路由中的 400 vs 500 响应尚待实机压测</td>
-<td><strong>T10</strong></td>
-<td><code>sbt -batch stage</code> 拉起真实 Play 进程，发送畸形类型查询串与缺省可选嵌套 JSON 请求核验状态码与错误体</td>
-<td>边缘异常输入返回非预期状态码</td>
 </tr>
 <tr>
 <td><strong>M34</strong></td>
@@ -938,7 +991,7 @@
 </tbody>
 </table></div>
 <blockquote>
-<p><strong>结语</strong>：这份地图的价值不在一次性读完，而在<strong>每次准备交付新特性或接入新多域项目前，拿出图 3 的 14 条暗道与雷达表 M32–M35，挑出最危险的 3–5 个接缝写 100 行对抗探针跑一遍真实 <code>sbt stage</code> + Play HTTP</strong>。把暗道变成亮路，把踩坑变成探针，这就是 <code>metarch-truthsrc</code> 持续逼近工业级确定性的核心打法。</p>
+<p><strong>结语</strong>：这份地图的价值不在一次性读完，而在<strong>每次准备交付新特性或接入新多域项目前，拿出图 3 的 14 条暗道与雷达表 M32 / M34 / M35，挑出最危险的 3–5 个接缝写 100 行对抗探针跑一遍真实 <code>sbt stage</code> + Play HTTP</strong>。把暗道变成亮路，把踩坑变成探针，这就是 <code>metarch-truthsrc</code> 持续逼近工业级确定性的核心打法。</p>
 </blockquote></article>
     </div>
     <aside class="article-community" aria-label="加入 Discord 社区">

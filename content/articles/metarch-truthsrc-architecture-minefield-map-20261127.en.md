@@ -1,12 +1,12 @@
 # metarch-truthsrc Strategic Architecture Map & Underground Tunnels Mine-Sweeping Manual (v2.0.0 Source-Level Atlas)
 
-> **Scope & Source Baseline**: Written directly against [`metarch-truthsrc`](https://github.com/co-arising/metarch-truthsrc) **v2.0.0** (pinned commit [`ab207e7`](https://github.com/co-arising/metarch-truthsrc/commit/ab207e7d2fae55feffafd9c9a13d61ccd6b9d829), `bank-wealth-demo` @ `b5cadc0`), this is a **coarse-to-fine, macro-to-seam engineering battle map**. Unlike the [co-arising 2.0 Long-Term Architecture Blueprint](https://co-arising.github.io/articles/co-arising-v2-ears-native-architecture-20261126/) (design philosophy) or the [GA Complete Guide](https://co-arising.github.io/articles/co-arising-v2-ga-prd-to-running-guide-20261126/) (user workflow), this manual slices the compiler open to chart its **module boundaries, vertical dataflows, 14 cross-file hidden couplings ("underground tunnels")**, and an empirically validated **probe-based mine-sweeping playbook covering 36 confirmed fixes across Waves 1–8 (locked in `SPEC-S13..S31`) plus Wave-9 honest targets**, machine-locked to the repository commit via `artifact-maps.lock.json`.
+> **Scope & Source Baseline**: Written directly against [`metarch-truthsrc`](https://github.com/co-arising/metarch-truthsrc) **v2.0.0** (pinned commit [`64ade76`](https://github.com/co-arising/metarch-truthsrc/commit/64ade76ff86207e28e65fd7e95fc9decff9c2042), `bank-wealth-demo` @ `018c411`), this is a **coarse-to-fine, macro-to-seam engineering battle map**. Unlike the [co-arising 2.0 Long-Term Architecture Blueprint](https://co-arising.github.io/articles/co-arising-v2-ears-native-architecture-20261126/) (design philosophy) or the [GA Complete Guide](https://co-arising.github.io/articles/co-arising-v2-ga-prd-to-running-guide-20261126/) (user workflow), this manual slices the compiler open to chart its **module boundaries, vertical dataflows, 14 cross-file hidden couplings ("underground tunnels")**, and an empirically validated **probe-based mine-sweeping playbook covering 86 confirmed fixes (Waves 1–8: 36 locked in `SPEC-S13..S31`; Wave-9: 50 locked into the `test:wave9` regression suite & black-box Play E2E) plus the remaining honest targets (M32 / M34 / M35)**, machine-locked to the repository commit via `artifact-maps.lock.json`.
 
 <div class="co-kpi-strip" role="region" aria-label="metarch-truthsrc v2.0.0 codebase scale and mine-sweeping baseline">
 <div><div class="kpi-num">34.5k + 14.1k</div><div class="kpi-label">34.5k+ LOC in v2 trunk/EARS/Play emitters + 14,125 LOC in 24 curated 1.0 families</div></div>
 <div><div class="kpi-num">44 / 32 / 159</div><div class="kpi-label">surface-registry lock: 44 CLI commands, 32 MCP tools, 159 diagnostic error codes</div></div>
 <div><div class="kpi-num red">14 Tunnels</div><div class="kpi-label">Hidden cross-file couplings spanning types, 1.0/2.0 bridge, oracles, and verify gates</div></div>
-<div><div class="kpi-num">8 Waves · 36 Cleared</div><div class="kpi-label">Waves 1–6(29 @ 8950ba3) + Wave-7(5 @ cf4545a) + Wave-8(2 @ ab207e7), locked in SPEC-S13..S31</div></div>
+<div><div class="kpi-num">9 Waves · 86 Cleared</div><div class="kpi-label">Waves 1–8 (36 @ 2f4d33d..ab207e7, SPEC-S13..S31) + Wave-9 (50 @ 114cd92..64ade76, test:wave9 + Play E2E)</div></div>
 </div>
 
 ## 1. Strategic Overview (Level 0): The Macro Terrain Map
@@ -367,7 +367,7 @@ On the surface the compiler pipeline looks clean and modular. What actually brea
 
 ---
 
-## 5. Empirical Retrospective (Level 4A): Eight-Wave Mine-Sweeping Battle Report (`SPEC-S13..S31`)
+## 5. Empirical Retrospective (Level 4A): Nine-Wave Mine-Sweeping Battle Report (`SPEC-S13..S31` + Wave-9 Regression Suite)
 
 Right after fixing the first real-world 6-subdomain run ([Issue #2](https://github.com/co-arising/metarch-truthsrc/issues/2), [#3](https://github.com/co-arising/metarch-truthsrc/issues/3), [#4](https://github.com/co-arising/metarch-truthsrc/issues/4)), we used the tunnel map above to drive eight consecutive waves of real adversarial probes (`compileCanonicalV2` + `node --test` + offline `scalac`/ScalaTest/Mutation Gate + real `sbt -batch compile`). **Wave-1 (7/7)** validated the methodology on the very first run:
 
@@ -459,7 +459,27 @@ Wave-8 pushed real **`sbt -batch compile`** across four deep seams—Multi-BC pa
 
 ---
 
-## 6. Next-Wave Mine-Sweeping Playbook (Level 4B): Probe Method & Wave-9 Honest Radar
+### Wave-9 Empirical Sweep (Commits `114cd92`..`64ade76` · Play Production Interception + 48 Numbered Defects Across Nine Batches)
+
+Wave-9 was the first sweep driven by **real Play production delivery demands**: an external contributor targeted real `sbt stage` + live Play boot of `scala-cqrs-play-service:2` as the acceptance bar and landed nine consecutive batches, each re-verified end-to-end (628-file `lint:arch` 0 issues, `check:contracts`, `test:ears` 15/15, `test:acceptance-v2` 31/31 including all scalac/scalatest stages, real `sbt -batch stage` + black-box Play HTTP E2E) before merging:
+
+| Batch (Commit) | Defects Cleared | Blast Radius |
+|---|---|---|
+| **P0** (`114cd92`) | A01 real `JdbcProjection.atLeastOnceAsync` + `ProjectionBehavior` assembly (previously discarded handlers and returned `Behaviors.empty` shells), A02 fail-closed `AuthorizationPortImpl` + Guice binding + `403 FORBIDDEN_PDP`, A04 Guice `play.modules.enabled` boot (previously a loader cast), F1 ReadSide projection handler population from canonical event fields, A03-wildcard removal of the `RoleGate` `"*"` bypass, A07 `403 PRINCIPAL_BINDING_MISSING` fail-closed | ReadSide/Policy no-op boot, authz bypass, service bootstrap |
+| **P1** (`90b5321`) | A4-01/02 multi-subdomain BC merge conflict detection preserving testing/readside/lineage, A06, F2/F5–F9 ReadSide identifiers & SQL, A10 DLQ semantics | BC merge, ReadSide SQL, dead letters |
+| **P2** (`18f0547`) | A4-05/07, A13/15/16/17 guard/HTTP/Policy runtime, E2-08/12/13 SMT hardening | guard-write, HTTP runtime, SMT |
+| **Batch4** (`f23cf14`) | A4-10/17, A09 route collision, E2-01/02/05/06/07 SMT quantifier & gate soundness | route collision, SMT quantifiers |
+| **Batch5** (`64db480`) | A14, A19, E2-09/17/18/20b authz / witness materialization / solver robustness | authz, witness, solver |
+| **Batch6** (`85d55d6`) | A08 CSRF filter, A12 multi-value query params, E2-10 nested `Optional` post, E2-14 aggregate arity | **radar M33 mostly cleared** |
+| **Batch7** (`c070fb5`) | A4-11, A11, F13, E2-04 final items | ReadSide / check-v2 gates |
+| **Batch8** (`3589163`) | Test infrastructure: 47-assertion Wave-9 regression suite (`test:wave9` 26/26), fail-fast lint guardrails, **black-box Play E2E** (`test:e2e-play`: `sbt stage` → boot real Play → `/health` 200 / unauth 401 / authed 200 / aggregate query 200) | lock-in mechanism upgrade |
+| **Batch9** (`64ade76`) | `AuthorizationPortImpl` orphan `app/` emission path fix (written into an sbt-uncompiled v1 directory breaking `sbt stage`; caught by the E2E's very first run) + `arch/no-orphan-handwritten-app-path` lint guardrail + regression assertion tightened from loose fallback to exact path; parallelized mutation gate (acceptance wall time 1104s → 627s, **-43%**) | emission paths, verification performance |
+
+End-to-end re-verification on this machine additionally caught and fixed 2 collateral defects: the `PolicyMachine` bury paths' `$aggType·` interpolation parsed by scalac 2.12 as a single undefined identifier (pre-existing bug surfaced the first time SPEC-S28's scalac stage was actually compiled; fixed and SPEC-S28 green), and the SPEC-S10 golden assertion adapted after Batch7 changed the ReadSide reader emission shape.
+
+**Lock-in mechanism upgrade**: Wave-9 regressions no longer add `SPEC-S*` numbers; they are pinned into `test/v2-wave9-regressions.test.mjs` (47 assertions) + fail-fast lint guardrails + real Play E2E, and acceptance was upgraded from "18 non-scalac items" to the **full 31/31 (scalac/scalatest/sbt mandatory)**.
+
+## 6. Next-Wave Mine-Sweeping Playbook (Level 4B): Probe Method & Residual Honest Radar
 
 ### The 4-Step Adversarial Probe Method
 
@@ -472,14 +492,13 @@ Wave-8 pushed real **`sbt -batch compile`** across four deep seams—Multi-BC pa
    - `node --test` + offline `scalac` + **real `sbt -batch stage` + live Play HTTP roadshow**
 4. **Lock Every Confirmed Hit**: Fix via general derivation (`npm run lint:arch` = 0 issues, `emitter/parity.mjs` = 24/24 green) and lock the probe permanently as `SPEC-S32+`.
 
-### Wave-9 High-Risk Radar (Honest Boundaries as of `ab207e7`)
+### Residual High-Risk Radar (Honest Boundaries as of `64ade76`)
 
-M01–M31 (36 confirmed defects eliminated + 5 deep seams empirically verified healthy) are closed and locked in `SPEC-S13..S31` through commits `2f4d33d`, `57e6440`, `1e87c6a`, `93a6350`, `8950ba3`, `cf4545a`, and `ab207e7`. The table below honestly inventories the **4 remaining engineering boundaries (M32–M35)** queued for Wave-9 probing:
+M01–M31 (8 waves, 36 confirmed defects + 5 deep seams empirically verified healthy) were closed and locked in `SPEC-S13..S31` through `2f4d33d`..`ab207e7`. Wave-9 (`114cd92`..`64ade76`) cleared 50 more (48 numbered defects + 2 collateral catches from full-chain re-verification) locked into the `test:wave9` regression suite and black-box Play E2E — **radar M33 (malformed queries & nested `Optional[VO]` JSON against live Play) is mostly cleared** by Batch6 (A08/A12/E2-10/E2-14) verified by the Batch8 live Play E2E. The table below inventories the **3 remaining engineering boundaries (M32 / M34 / M35)**:
 
 | Radar ID | Suspected Latent Mine / Known Boundary | Linked Tunnel | Recommended Adversarial Probe | Blast Radius |
 |---|---|---|---|---|
 | **M32** | **`Seq[VO]` Field-Level Aggregation (`sum(items.amount)`) & Incremental `post:` Append/Remove Folds**: Scalar `sum(scores)` and full sequence replacement `state.items' = items` are verified end-to-end, while VO-field sums and incremental sequence append/remove folds remain unimplemented | **T08 + T09** | `.ears` combining `sum(items.amount) <= limit` and incremental `state.items'` append/remove folds → SMT, TS/Scala & mutation gate | Expressiveness boundary on line-item aggregation and incremental sequence folds |
-| **M33** | **Live Play 2.8.18 HTTP Roadshow of Malformed `GET` Queries & Nested `Optional[VO]` JSON Payloads**: Valid typed `GET` query coercion is locked in Wave-7, while malformed query values (`?page=abc` / `?onlyActive=maybe`) and deeply nested optional JSON payloads need live Play 400 vs. 500 verification | **T10** | Boot `sbt -batch stage` Play binary and send malformed query strings and partial nested `Optional[VO]` POST JSON | Edge-case invalid inputs returning unexpected status codes |
 | **M34** | **Guided Migration CLI (`migrate-handwritten-v2`) for User-Edited Stale Files**: Wave-7 surfaces `staleHandwrittenFiles` and `handwrittenDrift` via `check-v2 --sync`, but major package refactors still require manual file moves | **T14** | Add dry-run / interactive migration helper verified by zero-regression `verify-v2 --strict` | Manual refactor friction on large package renames |
 | **M35** | **ReadSide `#26 projection-apply-event` Advanced Forms (`updateOnly` / `delete` / `persistenceIdCreate`) & Cross-Aggregate Views**: v2 currently routes projections through `create` form (Option-safe as of M30); delete events and cross-aggregate merged projections await full bridge support | **T01 + T05** | Probe a ReadModel updated by two aggregates plus a delete event through real `sbt -batch compile` while keeping 1.0 parity 24/24 | Expressiveness boundary on delete & multi-aggregate CQRS views |
 
@@ -491,4 +510,4 @@ M01–M31 (36 confirmed defects eliminated + 5 deep seams empirically verified h
 | Locked oracle matches truth, but `@cloze` implementation or `ServerSnapshotProviderImpl` diverges | **Handwritten Isolation Zone** | Fix logic strictly inside `@cloze:start..end` or handwritten provider |
 | Generated code fails `sbt stage`, locked oracle sends inputs violating truth/Authz contracts, or incremental packaging leaves stale artifacts | **Compiler / Generator (`metarch-truthsrc`)** | File upstream issue with file:line & minimal repro → fix via 4-step probe and lock in `SPEC-S*` |
 
-> **Closing Takeaway**: Do not read this map once and file it away. Before every major release or multi-subdomain onboarding, pick the 3–5 riskiest seams from Figure 3 and radar targets M32–M35, write a 100-line adversarial probe, and run it through real `sbt stage` + Play HTTP. Turning underground tunnels into lit corridors and turning surprises into locked probes is how `metarch-truthsrc` converges on industrial-grade determinism.
+> **Closing Takeaway**: Do not read this map once and file it away. Before every major release or multi-subdomain onboarding, pick the 3–5 riskiest seams from Figure 3 and radar targets M32 / M34 / M35, write a 100-line adversarial probe, and run it through real `sbt stage` + Play HTTP. Turning underground tunnels into lit corridors and turning surprises into locked probes is how `metarch-truthsrc` converges on industrial-grade determinism.
