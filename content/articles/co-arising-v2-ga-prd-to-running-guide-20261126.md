@@ -1,6 +1,6 @@
 # co-arising 2.0 GA 完整指南：核心特色、从 PRD 到 Scala/Play 生产级服务全流程与立刻上手（CLI + MCP + Skills）
 
-**发布日期：2026-11-26（2026-11-28 同步至最新主干）** · 对应版本：`@madpolaris/truthsrc` `v2.0.0`（`main` @ `ab207e7`，含 Waves 1–8 扫雷与 Scala 单栈模式） · `bank-wealth-demo` `v2.0.0`（`b5cadc0`，原始 v1 基线已保留为 tag `v1.0.0-baseline`）
+**发布日期：2026-11-26（2026-11-28 同步至最新主干（Wave-9 全量合入））** · 对应版本：`@madpolaris/truthsrc` `v2.0.0`（`main` @ `64ade76`，含 Waves 1–9 扫雷与加固与 Scala 单栈模式） · `bank-wealth-demo` `v2.0.0`（`e0a33fa`，原始 v1 基线已保留为 tag `v1.0.0-baseline`）
 
 如果你手里正拿着一份充满模糊自然语言的业务 PRD，想让 AI Agent 帮你落地成**数学上无歧义、业务规则不漂移、架构分层不退化、可直接通过 `sbt` 编译部署的 `--target scala-cqrs-play-service-v2` 生产级 Scala / Play CQRS 服务**——这篇文章就是为你写的。
 
@@ -54,7 +54,7 @@ v2 编译器内置 **Path-to-Layer 门禁**与**四道领域边界闸门**：领
 
 许多“规约驱动”方案的盲区在于只管住了 30% 的核心规则，剩下 70% 的胶水代码、适配器和脚本沦为无人治理的灰区。v2 引入了**问题空间（D1/D2 → E1）**与**解空间（S1/S2/S3 → E2/E3/E4）**的二维分类账：
 
-- **`audit-coverage-v2`** 强制仓库内 **100% 的受控文件**（在 `bank-wealth-demo` 最新试点中为 **188 / 188**）都归属明确分区，零未归类灰区、零架构违规；
+- **`audit-coverage-v2`** 强制仓库内 **100% 的受控文件**（在 `bank-wealth-demo` 最新试点中为 **190 / 190**）都归属明确分区，零未归类灰区、零架构违规；
 - **`audit-system-lineage-v2`** 基于 SQLite 递归校验跨子域字段血缘、PII 污点传播与环路门禁；
 - 针对 S1 基础设施适配器，工具链内置 **4 套混沌 TCK 测试套件**（`three-phase-reconcile`、`transactional-outbox`、`saga-compensation`、`idempotent-consumer`）及 **Scala/JVM 运行器**，用乱序、重复投递、半成功崩溃等对抗用例检验真实适配器。
 
@@ -153,7 +153,7 @@ npm run validate
 npm run v2:compile
 npm run v2:verify
 
-# 3. 100% 全覆盖审计（188 / 188 文件，0 灰区，0 架构违规）
+# 3. 100% 全覆盖审计（190 / 190 文件，0 灰区，0 架构违规）
 npm run v2:audit-coverage
 
 # 4. S1 混沌 TCK（8 / 8）与端到端变异体击杀测试（5 / 5）
@@ -446,14 +446,14 @@ Agent 自动生成三张 **A/B 业务澄清卡**请业务负责人拍板。业�
 
 ### Step 5：全仓审计、`sbt` 实测起服与对抗回归
 
-最后运行 `audit-coverage-v2`、`run-tck-v2` 与 `sbt -batch stage`：在 `bank-wealth-demo` 最新试点中，**188 / 188** 文件全部纳入显式治理分区（0 灰区、0 架构与洋葱 DIP 越界），`sbt -batch stage` 零报错编译 8 个 `.proto` + 169 个 Scala + 2 个 Java 源文件并跑通真实 Play 2.8.18 HTTP 接口（`/health` 200、未认证 401、越权 403、非法入参 400、合法申购与读侧查询 200），TA 外部适配器通过 8/8 混沌 TCK，变异体门禁证实若有人在隔离区偷偷把 `UNKNOWN` 当成失败直接退款，锁定预言机将 100% 击杀该错误实现。
+最后运行 `audit-coverage-v2`、`run-tck-v2` 与 `sbt -batch stage`：在 `bank-wealth-demo` 最新试点中，**190 / 190** 文件全部纳入显式治理分区（0 灰区、0 架构与洋葱 DIP 越界），`sbt -batch stage` 零报错编译 8 个 `.proto` + 130 个 Scala 源文件并跑通真实 Play 2.8.18 HTTP 接口（`/health` 200、未认证 401、越权 403、非法入参 400、合法申购与读侧查询 200），TA 外部适配器通过 8/8 混沌 TCK，变异体门禁证实若有人在隔离区偷偷把 `UNKNOWN` 当成失败直接退款，锁定预言机将 100% 击杀该错误实现。
 
 ---
 
 ## 六、与 v1 的关系及诚实边界
 
 - **平滑共存，零破坏兼容**：原始 v1 架构与 `bank-wealth-demo` 160 原子真源树已完整保留并打上 **`v1.0.0-baseline`** 标签；在 `metarch-truthsrc` `v2.0.0` 中，所有 v1 命令（`validate`、`roundtrip`、`graph`、`generate-project`、`verify-project`）与 26 个 v1 MCP 工具继续原样可用，`scala-cqrs-play-service-v2` 本身也是 `scala-cqrs-play-service@1` 的严格超集。
-- **诚实边界声明**：`bank-wealth-demo` v2 试点（[状态页 F-33](/zh/status/#F-33)）验证的是正交 EARS 真源编译、Z3 严格证明、`scala-cqrs-play-service:2` + TypeScript 试点实测、真实 `sbt -batch stage` 与 Play 2.8.18 本地 HTTP Roadshow、188/188 覆盖率审计、混沌 TCK 与变异体击杀；它**不替代** v1 在 2026-11-12 记录的独立全服务多 JVM 恢复验收（[F-24](/zh/status/#F-24)–[F-28](/zh/status/#F-28)）。所有量化事实与复现命令均登记在[状态与台账](/zh/status/#F-32)。
+- **诚实边界声明**：`bank-wealth-demo` v2 试点（[状态页 F-33](/zh/status/#F-33)）验证的是正交 EARS 真源编译、Z3 严格证明、`scala-cqrs-play-service:2` + TypeScript 试点实测、真实 `sbt -batch stage` 与 Play 2.8.18 本地 HTTP Roadshow、190/190 覆盖率审计、混沌 TCK 与变异体击杀；它**不替代** v1 在 2026-11-12 记录的独立全服务多 JVM 恢复验收（[F-24](/zh/status/#F-24)–[F-28](/zh/status/#F-28)）。所有量化事实与复现命令均登记在[状态与台账](/zh/status/#F-32)。
 - **延伸阅读**：
   - [co-arising 2.0 长期架构蓝图（ADR）](/zh/articles/co-arising-v2-ears-native-architecture-20261126/)
   - [开始使用指南（含 v1 Counter 与 v2 快速入口）](/zh/guide/)

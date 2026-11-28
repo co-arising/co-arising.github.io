@@ -5,8 +5,8 @@
   "maps": {
     "scala-cqrs-play-service:2": {
       "slug": "play-cqrs-artifact-type-map-20261127",
-      "truthsrcShort": "ab207e7",
-      "bankShort": "b5cadc0",
+      "truthsrcShort": "64ade76",
+      "bankShort": "e0a33fa",
       "catalogSha256": "156b224f36141e33507879d5f35a5e8be2d572fe431781d6b9ff315812abf068",
       "totalUnifiedFamilies": 60,
       "producerCount": 14,
