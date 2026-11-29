@@ -1,12 +1,12 @@
 {
   "schemaVersion": "co-arising.site-facts-lock/v1",
   "cohort": {
-    "truthsrcCommit": "04b7dee873e7514578443636eb39b86a1369ea10",
-    "truthsrcShort": "04b7dee",
-    "bankCommit": "51d9dcaf7c0302fb856473aaf934217906b362ad",
-    "bankShort": "51d9dca",
-    "explorerSnapshot": "84e906b143ca876e35d303647ba9b81d4e4344ba7d6f9547fb7545270a56695d",
-    "explorerSnapshotShort": "84e906b1",
+    "truthsrcCommit": "516f312642301bbcda00d3fe9e944bf6c2d73698",
+    "truthsrcShort": "516f312",
+    "bankCommit": "025fa8d2953aa004fd44f5d9db8effea48490234",
+    "bankShort": "025fa8d",
+    "explorerSnapshot": "3a4117337dc17885f3b26f4f37177fa9a0caa116d8fb1ff45aff2b91a95abaa2",
+    "explorerSnapshotShort": "3a411733",
     "capturedDate": "2026-11-28"
   },
   "capabilities": {
@@ -197,14 +197,14 @@
     "graphKinds": 18,
     "graphEdges": 87,
     "clozeSlots": 3,
-    "evidenceSha256": "c5b8b42bbd96c52a94f5bce9f52ff702009a70ef39243f33c4548a74217ada04"
+    "evidenceSha256": "ee6b0980e44e3de9fdca04b726d81d3a61e5ea9266b9f5911eac8229d03ad583"
   },
   "explorer": {
-    "activeSnapshot": "84e906b143ca876e35d303647ba9b81d4e4344ba7d6f9547fb7545270a56695d",
+    "activeSnapshot": "3a4117337dc17885f3b26f4f37177fa9a0caa116d8fb1ff45aff2b91a95abaa2",
     "publishedFiles": 196,
     "withheldFiles": 1,
     "totalFiles": 197,
     "workshopBytes": 1135392
   },
-  "generatedAt": "2026-11-29T07:04:39.034Z"
+  "generatedAt": "2026-11-29T07:30:08.325Z"
 }
