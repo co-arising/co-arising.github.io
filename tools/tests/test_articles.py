@@ -57,6 +57,8 @@ HASHES = {
     "metarch-truthsrc-architecture-minefield-map-20261127.en.md": "f8e189f7232b9f81da93e6ba977c4c014b36ef476f385206ea437bc4dc3dc920",
     "metarch-truthsrc-artifact-bug-taxonomy-20261128.md": "23d7096be6a39bab1820befabf36371ea6b762e2499626811f3f88c34055f5b6",
     "metarch-truthsrc-artifact-bug-taxonomy-20261128.en.md": "eb2e48510db2551033efa435e7737eb8ae7573b21386bca79bff1feac4dfc181",
+    "dexter-horthy-12-factor-factories-anti-slop-20261129.md": "7ade65caa33c07918481c65c2abe24694f127ed5929ecb7b8be8d7e379c83d4f",
+    "dexter-horthy-12-factor-factories-anti-slop-20261129.en.md": "6b51ae1c9edbad8a9a39a6dccfeb0fa0b7dee0a8e003067e097be5d23775f1eb",
 }
 
 

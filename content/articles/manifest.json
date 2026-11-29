@@ -167,6 +167,18 @@
       "title_en": "66 Artifact Types & 79 Verified Bugs: Layer-by-Layer Anatomy of an AI Deterministic Code Generation System",
       "deck_en": "An exhaustive inventory of all 66 artifact types emitted by metarch-truthsrc (scala-cqrs-play-service-v2) by layer, role, ownership zone, and origin, paired with a full-cycle post-mortem of 79 verified bugs across the Friday real-PRD roadshow (Waves 4–8, 13), Wave-9 audit (47), and differential/real-JVM probing (0010–0023, 19), plus the 3-tier data-lineage gate.",
       "source_en": "metarch-truthsrc-artifact-bug-taxonomy-20261128.en.md"
+    },
+    {
+      "slug": "dexter-horthy-12-factor-factories-anti-slop-20261129",
+      "title": "软件工厂的双向压力与反 AI Slop 12 条军规：Dexter Horthy 演讲精解与 co-arising 79 坑实证对照",
+      "deck": "精解 Factory（原 HumanLayer CEO）Dexter Horthy 在 AI Engineer CODE 2026 的 S 级演讲：完整拆解 12 条软件工厂军规（前向压力 + 反向背压）、Slopcode Bench 15%–16.3% 演进基准与 slopmanifesto.com《反垃圾宣言》，并与 metarch-truthsrc 79 个真实缺陷逐项对照，给出直接解法与 4 项下一步工程升级。",
+      "category": "技术观察",
+      "date": "2026-11-29",
+      "source": "dexter-horthy-12-factor-factories-anti-slop-20261129.md",
+      "related": "metarch-truthsrc-artifact-bug-taxonomy-20261128",
+      "title_en": "Pressure in Both Directions & 12 Anti-Slop Rules for Software Factories: Dexter Horthy's Talk Mapped Against co-arising's 79 Verified Bugs",
+      "deck_en": "Deep technical observation of Dexter Horthy's (Factory) AI Engineer CODE 2026 talk: unpacking all 12 rules for a software factory that doesn't ship slop, Slopcode Bench's 15%–16.3% codebase-evolution results, and slopmanifesto.com, mapped directly against metarch-truthsrc's 79 verified bugs and four concrete next upgrades.",
+      "source_en": "dexter-horthy-12-factor-factories-anti-slop-20261129.en.md"
     }
   ]
 }

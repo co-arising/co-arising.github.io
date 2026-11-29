@@ -48,6 +48,7 @@ V2_PLAYBOOK_SLUG = "co-arising-v2-deterministic-playbook-20261126"
 PLAY_CQRS_MAP_SLUG = "play-cqrs-artifact-type-map-20261127"
 MINEFIELD_MAP_SLUG = "metarch-truthsrc-architecture-minefield-map-20261127"
 BUG_TAXONOMY_SLUG = "metarch-truthsrc-artifact-bug-taxonomy-20261128"
+ANTI_SLOP_SLUG = "dexter-horthy-12-factor-factories-anti-slop-20261129"
 NESTED_TOC_SLUGS = frozenset({PLAY_CQRS_MAP_SLUG})
 # Initial publication fixture; future valid manifest slugs stay in /zh/articles/.
 OWNED_OUTPUTS = (
@@ -81,6 +82,8 @@ OWNED_OUTPUTS = (
     f"articles/{MINEFIELD_MAP_SLUG}/index.html",
     f"zh/articles/{BUG_TAXONOMY_SLUG}/index.html",
     f"articles/{BUG_TAXONOMY_SLUG}/index.html",
+    f"zh/articles/{ANTI_SLOP_SLUG}/index.html",
+    f"articles/{ANTI_SLOP_SLUG}/index.html",
 )
 EDITORIAL = "本文整理自公开分享对话，保留原文观点、引文与来源链接。所引外部数据和结论未在本次发布中独立核验，宜结合原始来源阅读。"
 STRATEGY_NOTE = "本文是战略思考与工程路线建议，不是 co-arising 已交付能力清单；文中比例、竞争定位及拟议工具接口不构成实测或可用性承诺。"
@@ -113,6 +116,8 @@ MINEFIELD_MAP_NOTE = f"本文通过 artifact-maps.lock.json 与 metarch-truthsrc
 MINEFIELD_MAP_NOTE_EN = f"Commit-pinned via artifact-maps.lock.json to metarch-truthsrc v2.0.0 (commit {_MINEFIELD_TS_SHORT}, bank-wealth-demo @ {_MINEFIELD_BANK_SHORT}), this engineering manual maps the current module topology, 14 cross-file hidden couplings, 36 empirically confirmed fixes across Waves 1–8 (SPEC-S13..S31), and Wave-9 honest boundaries; formal product evidence remains tracked on the status page (F-32–F-35)."
 BUG_TAXONOMY_NOTE = "本文为持续演进的工程复盘活文档（Living Post-Mortem，截至 2026-11-28），综合记录 metarch-truthsrc v2.0.0 全部 66 类产出物盘点、周五真 PRD 路演（Wave 4–8，13 个）、Wave-9 审计（47 个）及差分/蜕变/真 JVM 探测（0010–0023，19 个）共 79 个实证缺陷；正式验收基线请以状态页为准。"
 BUG_TAXONOMY_NOTE_EN = "This article is a living engineering post-mortem (as of 2026-11-28) covering all 66 metarch-truthsrc v2.0.0 artifact types and 79 empirically verified bugs across the Friday real-PRD roadshow (Waves 4–8, 13), Wave-9 audit (47), and differential/metamorphic/real-JVM probing (0010–0023, 19); formal acceptance baselines remain on the status page."
+ANTI_SLOP_NOTE = "本文为技术观察文章，基于 Dexter Horthy（Factory）在 AI Engineer CODE 2026 的公开演讲原文与 slopmanifesto.com 整理，并结合 metarch-truthsrc 79 个实证缺陷做工程对照；演讲引用的外部基准数据均以原始来源为准。"
+ANTI_SLOP_NOTE_EN = "This technical observation synthesizes Dexter Horthy's (Factory) public AI Engineer CODE 2026 talk transcript and slopmanifesto.com, mapped against 79 empirically verified metarch-truthsrc defects; external benchmark figures reflect their original cited sources."
 NAV = (
     ("/", "Home", "首页"),
     ("/why-co-arising/", "Why co-arising", "为何 co-arising"),
@@ -150,6 +155,7 @@ CATEGORY_EN = {
     "战略思考": "Strategy",
     "工程实践": "Engineering practice",
     "设计规范": "Design specification",
+    "技术观察": "Technical observation",
 }
 
 
@@ -579,6 +585,8 @@ def detail_page(item, related, source, locale="zh"):
         note += f"<p>{MINEFIELD_MAP_NOTE if zh else MINEFIELD_MAP_NOTE_EN}</p>"
     if item["slug"] == BUG_TAXONOMY_SLUG:
         note += f"<p>{BUG_TAXONOMY_NOTE if zh else BUG_TAXONOMY_NOTE_EN}</p>"
+    if item["slug"] == ANTI_SLOP_SLUG:
+        note += f"<p>{ANTI_SLOP_NOTE if zh else ANTI_SLOP_NOTE_EN}</p>"
     category = item["category"] if zh else CATEGORY_EN[item["category"]]
     counterpart_route = detail_route(item["slug"], "en" if zh else "zh")
     switch_label = "Read in English" if zh else "中文原文"
