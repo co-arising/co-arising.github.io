@@ -48,7 +48,7 @@
           <a class="sidebar-community-btn" href="https://discord.gg/PwYrRpJu75">Join Discord <span aria-hidden="true">↗</span></a>
         </div>
       </aside>
-      <article id="article-body" class="article-body"><p><strong>Published: 2026-11-26 (Synced 2026-11-28 to latest <code>main</code>)</strong> · Release scope: <code>@madpolaris/truthsrc</code> <code>v2.0.0</code> (<code>main</code> @ <code>df54bbb</code>, incl. Waves 1–8 &amp; Scala single-stack mode) · <code>bank-wealth-demo</code> <code>v2.0.0</code> (<code>3e3522a</code>, original v1 baseline preserved as tag <code>v1.0.0-baseline</code>)</p>
+      <article id="article-body" class="article-body"><p><strong>Published: 2026-11-26 (Synced 2026-11-28 to latest <code>main</code>; synced 2026-11-29 to <code>v2.1.0</code> — Monarch 0.3.0 durable pipeline bridge + GL-24/25/26 closeout)</strong> · Release scope: <code>@madpolaris/truthsrc</code> <code>v2.1.0</code> (<code>main</code> @ <code>362433a</code>, incl. Waves 1–9, Scala single-stack mode &amp; the v2.1 Monarch bridge; GA baseline <code>v2.0.0</code> @ <code>df54bbb</code> preserved as tag <code>v2.0.0</code>) · <code>bank-wealth-demo</code> <code>v2.0.0</code> (<code>3e3522a</code>, original v1 baseline preserved as tag <code>v1.0.0-baseline</code>)</p>
 <p>If you have an unstructured product requirements document (PRD) and want AI agents to turn it into a <strong>mathematically unambiguous, drift-proof, architecturally sound, production-grade <code>--target scala-cqrs-play-service-v2</code> Scala / Play CQRS service</strong> ready for <code>sbt</code> build and deployment, this guide walks you through the entire co-arising 2.0.0 loop.</p>
 <p>With co-arising 2.0.0 GA and the Waves 1–8 production hardening sweeps, the toolchain moves beyond v1's model graph and scaffold generation into a full closed loop: <strong>PRD distillation → EARS-native single behavior truth → Z3 compile-time mathematical proof → 60-family <code>scala-cqrs-play-service-v2</code> deterministic codegen &amp; <code>*Impl.scala</code> locked-oracle AI <code>@cloze</code> TDD → 100% full-coverage governance and JVM chaos TCK</strong>. This guide covers:</p>
 <ol>
@@ -79,7 +79,7 @@
 <li>Passing specs emit concrete <strong>boundary witnesses</strong> that seed downstream ScalaTest oracles.</li>
 </ul>
 <h3 id="section-1-4">4. Production Single-Stack Delivery: <code>--target scala-cqrs-play-service-v2</code> × <code>*Impl.scala</code> Isolated TDD</h3>
-<p>For teams shipping production Scala / Play Framework services, co-arising 2.0 supports <strong>Scala single-stack mode</strong> backed by the 60-family strict-governance superset <strong><code>scala-cqrs-play-service-v2</code></strong> (inheriting all 47 traditional/curated families from <code>scala-cqrs-play-service@1</code> plus 13 v2 extensions)—no unnecessary TypeScript scaffolds to generate or maintain:</p>
+<p>For teams shipping production Scala / Play Framework services, co-arising 2.0 supports <strong>Scala single-stack mode</strong> backed by the 60-family strict-governance superset <strong><code>scala-cqrs-play-service-v2</code></strong> (inheriting all 47 traditional/curated families from <code>scala-cqrs-play-service@1</code> plus 13 v2 extensions)—one scaffold tree, shipped straight to production:</p>
 <div class="article-table" tabindex="0" role="region" aria-label="表格：Channel / Scope / Generation Strategy (scala-cqrs-play-service-v2) / Verification &amp; Locking"><table>
 <thead>
 <tr>
@@ -105,7 +105,7 @@
 </tbody>
 </table></div>
 <blockquote>
-<p><strong>Multi-subdomain monolith packaging</strong>: When a system spans multiple subdomains, run <code>generate-v2 --canonicals &lt;a.json,b.json&gt; --bc &lt;bcName&gt; --packaging monolith</code> to merge them into a single runnable Play CQRS monolith with automatic cross-subdomain conflict detection (<code>BC_MERGE_CONFLICT</code>) and stale-file pruning. (Optional <code>typescript</code> and lightweight <code>scala</code> targets remain available in the toolchain for rapid prototyping or regression suites, but production delivery only needs <code>--target scala-cqrs-play-service-v2</code>.)</p>
+<p><strong>Multi-subdomain monolith packaging</strong>: When a system spans multiple subdomains, run <code>generate-v2 --canonicals &lt;a.json,b.json&gt; --bc &lt;bcName&gt; --packaging monolith</code> to merge them into a single runnable Play CQRS monolith with automatic cross-subdomain conflict detection (<code>BC_MERGE_CONFLICT</code>) and stale-file pruning. (Always pass <code>--target scala-cqrs-play-service-v2</code> explicitly for production delivery; omitting <code>--target</code> makes the CLI fall back to its built-in <strong>non-production default target</strong> — do not use it.)</p>
 </blockquote>
 <h3 id="section-1-5">5. 100% Full-Coverage Zero-Gray-Zone Governance, System Lineage &amp; Chaos TCK</h3>
 <p>Most spec-driven approaches govern only 30% of core logic while leaving 70% of glue code, adapters, and scripts in an ungoverned gray zone. v2 introduces a complete ledger separating <strong>Problem Space (D1/D2 → E1)</strong> from <strong>Solution Space (S1/S2/S3 → E2/E3/E4)</strong>:</p>
@@ -195,15 +195,15 @@ z3 --version     # confirm z3 is on PATH
 sbt --version    # confirm sbt and JDK are available
 </code></pre>
 <h3 id="section-3-2">2. Clone the Toolchain and Scaffold a Scala Single-Stack Project (<code>init-v2</code>)</h3>
-<p>Passing <code>--target scala-cqrs-play-service-v2</code> to <code>init-v2</code> activates <strong>Scala single-stack mode</strong>: it records <code>"targets": ["scala-cqrs-play-service-v2"]</code> in <code>truthsrc.v2.json</code>, emits only Scala / Play / Proto3 / <code>build.sbt</code> and <code>*Impl.scala</code> scaffolds with <strong>zero TypeScript files</strong>, and downstream <code>check-v2</code>, <code>verify-v2</code>, and <code>tasks-v2</code> auto-detect the single-stack configuration.</p>
+<p>Passing <code>--target scala-cqrs-play-service-v2</code> to <code>init-v2</code> activates <strong>Scala single-stack mode</strong>: it records <code>"targets": ["scala-cqrs-play-service-v2"]</code> in <code>truthsrc.v2.json</code> and emits only Scala / Play / Proto3 / <code>build.sbt</code> and <code>*Impl.scala</code> scaffolds; downstream <code>check-v2</code>, <code>verify-v2</code>, and <code>tasks-v2</code> auto-detect the single-stack configuration.</p>
 <pre class="code"><code class="language-bash">export COARISING_WS="$PWD"
 git clone https://github.com/co-arising/metarch-truthsrc.git
 export TRUTHSRC_CLI="$COARISING_WS/metarch-truthsrc/bin/truthsrc.js"
 
-# Confirm version (prints 2.0.0)
+# Confirm version (prints 2.1.0)
 node "$TRUTHSRC_CLI" --version
 
-# Scaffold a ready-to-run Scala/Play production single-stack project (zero TypeScript artifacts)
+# Scaffold a ready-to-run Scala/Play production single-stack project
 node "$TRUTHSRC_CLI" init-v2 my-v2-app \
   --target scala-cqrs-play-service-v2 \
   --package example.myv2 \
@@ -509,7 +509,7 @@ open atlas.html
 <hr>
 <h2 id="section-6">6. Relationship with v1 and Honest Evidence Boundaries</h2>
 <ul>
-<li><strong>Coexistence without breaking changes</strong>: The original v1 architecture and frozen 160-atom <code>bank-wealth-demo</code> truth tree remain intact and tagged as <strong><code>v1.0.0-baseline</code></strong>. Inside <code>metarch-truthsrc</code> <code>v2.0.0</code>, every v1 command (<code>validate</code>, <code>roundtrip</code>, <code>graph</code>, <code>generate-project</code>, <code>verify-project</code>) and all 26 v1 MCP tools continue to work unchanged, and <code>scala-cqrs-play-service-v2</code> is itself a strict superset of <code>scala-cqrs-play-service@1</code>.</li>
+<li><strong>Coexistence without breaking changes</strong>: The original v1 architecture and frozen 160-atom <code>bank-wealth-demo</code> truth tree remain intact and tagged as <strong><code>v1.0.0-baseline</code></strong>. Inside <code>metarch-truthsrc</code> <code>v2.1.0</code>, every v1 command (<code>validate</code>, <code>roundtrip</code>, <code>graph</code>, <code>generate-project</code>, <code>verify-project</code>) and all 26 v1 MCP tools continue to work unchanged, and <code>scala-cqrs-play-service-v2</code> is itself a strict superset of <code>scala-cqrs-play-service@1</code>.</li>
 <li><strong>Explicit evidence scope</strong>: The <code>bank-wealth-demo</code> v2 pilot (<a href="/status/#F-33">Status F-33</a>) verifies orthogonal EARS compilation, strict Z3 proofs, <code>scala-cqrs-play-service:2</code> + TypeScript pilot suites, real <code>sbt -batch stage</code> &amp; local Play 2.8.18 HTTP roadshow, 190/190 file-coverage auditing, S1 chaos TCK, and mutation kills. It <strong>does not replace</strong> the separate 2026-11-12 v1 full-service multi-JVM recovery run (<a href="/status/#F-24">F-24</a>–<a href="/status/#F-28">F-28</a>). All quantitative claims and reproduction commands remain tracked on the <a href="/status/#F-32">Status &amp; Ledger page</a>.</li>
 <li><strong>Further reading</strong>:<ul>
 <li><a href="/articles/co-arising-v2-ears-native-architecture-20261126/">co-arising 2.0 Long-Term Architecture Blueprint (ADR)</a></li>
@@ -520,11 +520,12 @@ open atlas.html
 </ul>
 <h3 id="section-6-1">Source &amp; Reference Links</h3>
 <ul>
-<li><a href="https://github.com/co-arising/metarch-truthsrc">metarch-truthsrc Repository (v2.0.0)</a></li>
+<li><a href="https://github.com/co-arising/metarch-truthsrc">metarch-truthsrc Repository (v2.1.0)</a></li>
 <li><a href="https://github.com/co-arising/metarch-truthsrc/blob/main/knowledge_base/guides/co_arising_v2_quickstart.md">co-arising v2 Quickstart Guide</a></li>
 <li><a href="https://github.com/co-arising/metarch-truthsrc/blob/main/knowledge_base/reference/ears_v2_grammar_reference.md">EARS v2 Grammar Reference</a></li>
 <li><a href="https://github.com/co-arising/metarch-truthsrc/blob/main/knowledge_base/reference/v2_diagnostics_error_codes.md">v2 Diagnostics &amp; Error Codes</a></li>
-<li><a href="https://github.com/co-arising/metarch-truthsrc/blob/main/knowledge_base/releases/v2_0_0_release_notes.md">v2.0.0 Release Notes</a></li>
+<li><a href="https://github.com/co-arising/metarch-truthsrc/blob/main/knowledge_base/releases/v2_1_0_release_notes.md">v2.1.0 Release Notes</a></li>
+<li><a href="https://github.com/co-arising/metarch-truthsrc/blob/main/knowledge_base/releases/v2_0_0_release_notes.md">v2.0.0 GA Release Notes</a></li>
 <li><a href="https://github.com/co-arising/metarch-truthsrc/blob/main/skills/coarising_distill/SKILL.md">coarising-distill Skill (PRD Distillation)</a></li>
 <li><a href="https://github.com/co-arising/metarch-truthsrc/blob/main/skills/coarising_cloze_worker/SKILL.md">coarising-cloze-worker Skill (Isolated Cloze TDD)</a></li>
 <li><a href="https://github.com/co-arising/metarch-truthsrc/blob/main/workflows/coarising_cloze_pipeline.py">Antigravity Parallel Workflow Pipeline</a></li>

@@ -48,7 +48,7 @@
           <a class="sidebar-community-btn" href="https://discord.gg/PwYrRpJu75">加入 Discord 社区 <span aria-hidden="true">↗</span></a>
         </div>
       </aside>
-      <article id="article-body" class="article-body"><p><strong>发布日期：2026-11-26（2026-11-28 同步至最新主干（Wave-9 全量合入））</strong> · 对应版本：<code>@madpolaris/truthsrc</code> <code>v2.0.0</code>（<code>main</code> @ <code>df54bbb</code>，含 Waves 1–9 扫雷与加固与 Scala 单栈模式） · <code>bank-wealth-demo</code> <code>v2.0.0</code>（<code>3e3522a</code>，原始 v1 基线已保留为 tag <code>v1.0.0-baseline</code>）</p>
+      <article id="article-body" class="article-body"><p><strong>发布日期：2026-11-26（2026-11-28 同步至最新主干（Wave-9 全量合入）；2026-11-29 同步至 <code>v2.1.0</code>（Monarch 0.3.0 持久流水线桥接 + GL-24/25/26 收口））</strong> · 对应版本：<code>@madpolaris/truthsrc</code> <code>v2.1.0</code>（<code>main</code> @ <code>362433a</code>，含 Waves 1–9 扫雷与加固、Scala 单栈模式与 v2.1 Monarch 桥接；GA 基线 <code>v2.0.0</code> @ <code>df54bbb</code> 已保留为 tag <code>v2.0.0</code>） · <code>bank-wealth-demo</code> <code>v2.0.0</code>（<code>3e3522a</code>，原始 v1 基线已保留为 tag <code>v1.0.0-baseline</code>）</p>
 <p>如果你手里正拿着一份充满模糊自然语言的业务 PRD，想让 AI Agent 帮你落地成<strong>数学上无歧义、业务规则不漂移、架构分层不退化、可直接通过 <code>sbt</code> 编译部署的 <code>--target scala-cqrs-play-service-v2</code> 生产级 Scala / Play CQRS 服务</strong>——这篇文章就是为你写的。</p>
 <p>co-arising 2.0.0 正式发布（GA）并完成 Waves 1–8 生产级加固之后，整个工具链不再停留在“模型图谱 + 代码骨架”的 v1 阶段，而是打通了<strong>需求蒸馏 → EARS 唯一行为真源 → Z3 编译期数学证明 → 60-family <code>scala-cqrs-play-service-v2</code> 确定性生成与 <code>*Impl.scala</code> 隔离区 AI <code>@cloze</code> TDD → 100% 全覆盖审计与 JVM 混沌 TCK</strong> 的完整闭环。本文将依次介绍：</p>
 <ol>
@@ -79,7 +79,7 @@
 <li>通过证明后，自动导出<strong>边界见证人（Boundary Witnesses）</strong>，为下游 ScalaTest 预言机提供真实边界输入。</li>
 </ul>
 <h3 id="section-1-4">4. 单栈直出生产级代码：<code>--target scala-cqrs-play-service-v2</code> × <code>*Impl.scala</code> 隔离区 TDD</h3>
-<p>针对直接交付 Scala / Play Framework 生产服务的团队，co-arising 2.0 提供了<strong>Scala 单栈模式</strong>与 60-family 严格治理超集 <strong><code>scala-cqrs-play-service-v2</code></strong>（继承 <code>scala-cqrs-play-service@1</code> 全部 47 个传统与精选族 + 13 个 v2 扩展族），无需再生成或维护多余的 TypeScript 骨架代码：</p>
+<p>针对直接交付 Scala / Play Framework 生产服务的团队，co-arising 2.0 提供了<strong>Scala 单栈模式</strong>与 60-family 严格治理超集 <strong><code>scala-cqrs-play-service-v2</code></strong>（继承 <code>scala-cqrs-play-service@1</code> 全部 47 个传统与精选族 + 13 个 v2 扩展族），一套产物树直出生产、无需维护第二套骨架：</p>
 <div class="article-table" tabindex="0" role="region" aria-label="表格：通道 / 适用分层 / 生成方式（scala-cqrs-play-service-v2） / 验证与锁定机制"><table>
 <thead>
 <tr>
@@ -105,7 +105,7 @@
 </tbody>
 </table></div>
 <blockquote>
-<p><strong>多子域单体打包</strong>：当系统拆分为多个子域真源时，可以直接用 <code>generate-v2 --canonicals &lt;a.json,b.json&gt; --bc &lt;bcName&gt; --packaging monolith</code> 将多个子域合并打包为单一可运行的 Play CQRS 单体服务，并自动检测跨子域命名冲突（<code>BC_MERGE_CONFLICT</code>）与清理过期生成文件。（注：工具链底层仍保留可选的 <code>typescript</code> / 轻量 <code>scala</code> 目标供快速原型或历史回归使用，但生产级交付直接锁定 <code>--target scala-cqrs-play-service-v2</code> 即可。）</p>
+<p><strong>多子域单体打包</strong>：当系统拆分为多个子域真源时，可以直接用 <code>generate-v2 --canonicals &lt;a.json,b.json&gt; --bc &lt;bcName&gt; --packaging monolith</code> 将多个子域合并打包为单一可运行的 Play CQRS 单体服务，并自动检测跨子域命名冲突（<code>BC_MERGE_CONFLICT</code>）与清理过期生成文件。（注：生产级交付始终显式携带 <code>--target scala-cqrs-play-service-v2</code>；任何命令省略 <code>--target</code> 时 CLI 会退回内置的<strong>非生产级默认目标</strong>，请勿使用。）</p>
 </blockquote>
 <h3 id="section-1-5">5. 100% 全覆盖零灰区治理、系统血缘与混沌 TCK</h3>
 <p>许多“规约驱动”方案的盲区在于只管住了 30% 的核心规则，剩下 70% 的胶水代码、适配器和脚本沦为无人治理的灰区。v2 引入了<strong>问题空间（D1/D2 → E1）</strong>与<strong>解空间（S1/S2/S3 → E2/E3/E4）</strong>的二维分类账：</p>
@@ -195,15 +195,15 @@ z3 --version     # 验证 Z3 可执行文件在 PATH 中
 sbt --version    # 验证 sbt 与 JDK 可用
 </code></pre>
 <h3 id="section-3-2">2. 获取工具链并用 <code>init-v2</code> 生成 Scala 单栈生产项目</h3>
-<p>在最新主干中，只要在 <code>init-v2</code> 时直接指定 <code>--target scala-cqrs-play-service-v2</code>，工具链会自动进入 <strong>Scala 单栈模式</strong>：把 <code>"targets": ["scala-cqrs-play-service-v2"]</code> 写入 <code>truthsrc.v2.json</code>，只生成 Scala / Play / Proto3 / <code>build.sbt</code> 与 <code>*Impl.scala</code> 骨架，<strong>不会生成任何多余的 TypeScript 文件</strong>；后续 <code>check-v2</code>、<code>verify-v2</code>、<code>tasks-v2</code> 都会自动识别该单栈配置。</p>
+<p>在最新主干中，只要在 <code>init-v2</code> 时直接指定 <code>--target scala-cqrs-play-service-v2</code>，工具链会自动进入 <strong>Scala 单栈模式</strong>：把 <code>"targets": ["scala-cqrs-play-service-v2"]</code> 写入 <code>truthsrc.v2.json</code>，只生成 Scala / Play / Proto3 / <code>build.sbt</code> 与 <code>*Impl.scala</code> 骨架；后续 <code>check-v2</code>、<code>verify-v2</code>、<code>tasks-v2</code> 都会自动识别该单栈配置。</p>
 <pre class="code"><code class="language-bash">export COARISING_WS="$PWD"
 git clone https://github.com/co-arising/metarch-truthsrc.git
 export TRUTHSRC_CLI="$COARISING_WS/metarch-truthsrc/bin/truthsrc.js"
 
-# 查看版本（应输出 2.0.0）
+# 查看版本（应输出 2.1.0）
 node "$TRUTHSRC_CLI" --version
 
-# 初始化一个开箱即用的 Scala/Play 生产级单栈项目（零 TypeScript 产物）
+# 初始化一个开箱即用的 Scala/Play 生产级单栈项目
 node "$TRUTHSRC_CLI" init-v2 my-v2-app \
   --target scala-cqrs-play-service-v2 \
   --package example.myv2 \
@@ -509,7 +509,7 @@ open atlas.html
 <hr>
 <h2 id="section-6">六、与 v1 的关系及诚实边界</h2>
 <ul>
-<li><strong>平滑共存，零破坏兼容</strong>：原始 v1 架构与 <code>bank-wealth-demo</code> 160 原子真源树已完整保留并打上 <strong><code>v1.0.0-baseline</code></strong> 标签；在 <code>metarch-truthsrc</code> <code>v2.0.0</code> 中，所有 v1 命令（<code>validate</code>、<code>roundtrip</code>、<code>graph</code>、<code>generate-project</code>、<code>verify-project</code>）与 26 个 v1 MCP 工具继续原样可用，<code>scala-cqrs-play-service-v2</code> 本身也是 <code>scala-cqrs-play-service@1</code> 的严格超集。</li>
+<li><strong>平滑共存，零破坏兼容</strong>：原始 v1 架构与 <code>bank-wealth-demo</code> 160 原子真源树已完整保留并打上 <strong><code>v1.0.0-baseline</code></strong> 标签；在 <code>metarch-truthsrc</code> <code>v2.1.0</code> 中，所有 v1 命令（<code>validate</code>、<code>roundtrip</code>、<code>graph</code>、<code>generate-project</code>、<code>verify-project</code>）与 26 个 v1 MCP 工具继续原样可用，<code>scala-cqrs-play-service-v2</code> 本身也是 <code>scala-cqrs-play-service@1</code> 的严格超集。</li>
 <li><strong>诚实边界声明</strong>：<code>bank-wealth-demo</code> v2 试点（<a href="/zh/status/#F-33">状态页 F-33</a>）验证的是正交 EARS 真源编译、Z3 严格证明、<code>scala-cqrs-play-service:2</code> + TypeScript 试点实测、真实 <code>sbt -batch stage</code> 与 Play 2.8.18 本地 HTTP Roadshow、190/190 覆盖率审计、混沌 TCK 与变异体击杀；它<strong>不替代</strong> v1 在 2026-11-12 记录的独立全服务多 JVM 恢复验收（<a href="/zh/status/#F-24">F-24</a>–<a href="/zh/status/#F-28">F-28</a>）。所有量化事实与复现命令均登记在<a href="/zh/status/#F-32">状态与台账</a>。</li>
 <li><strong>延伸阅读</strong>：<ul>
 <li><a href="/zh/articles/co-arising-v2-ears-native-architecture-20261126/">co-arising 2.0 长期架构蓝图（ADR）</a></li>
@@ -520,11 +520,12 @@ open atlas.html
 </ul>
 <h3 id="section-6-1">相关源码与文档链接</h3>
 <ul>
-<li><a href="https://github.com/co-arising/metarch-truthsrc">metarch-truthsrc 仓库（v2.0.0）</a></li>
+<li><a href="https://github.com/co-arising/metarch-truthsrc">metarch-truthsrc 仓库（v2.1.0）</a></li>
 <li><a href="https://github.com/co-arising/metarch-truthsrc/blob/main/knowledge_base/guides/co_arising_v2_quickstart.md">co-arising v2 快速入门手册</a></li>
 <li><a href="https://github.com/co-arising/metarch-truthsrc/blob/main/knowledge_base/reference/ears_v2_grammar_reference.md">EARS v2 文法参考</a></li>
 <li><a href="https://github.com/co-arising/metarch-truthsrc/blob/main/knowledge_base/reference/v2_diagnostics_error_codes.md">v2 诊断码与修复指引</a></li>
-<li><a href="https://github.com/co-arising/metarch-truthsrc/blob/main/knowledge_base/releases/v2_0_0_release_notes.md">v2.0.0 发布说明</a></li>
+<li><a href="https://github.com/co-arising/metarch-truthsrc/blob/main/knowledge_base/releases/v2_1_0_release_notes.md">v2.1.0 发布说明</a></li>
+<li><a href="https://github.com/co-arising/metarch-truthsrc/blob/main/knowledge_base/releases/v2_0_0_release_notes.md">v2.0.0 GA 发布说明</a></li>
 <li><a href="https://github.com/co-arising/metarch-truthsrc/blob/main/skills/coarising_distill/SKILL.md">coarising-distill 技能（PRD 蒸馏）</a></li>
 <li><a href="https://github.com/co-arising/metarch-truthsrc/blob/main/skills/coarising_cloze_worker/SKILL.md">coarising-cloze-worker 技能（隔离区 TDD）</a></li>
 <li><a href="https://github.com/co-arising/metarch-truthsrc/blob/main/workflows/coarising_cloze_pipeline.py">Antigravity 并行编排工作流模板</a></li>
