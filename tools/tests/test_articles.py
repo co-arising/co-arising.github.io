@@ -51,7 +51,7 @@ HASHES = {
     "co-arising-v2-ga-prd-to-running-guide-20261126.en.md": "92f731fa8d40776a1caaf10d085b170b6c09b533235af32c5a08c0d621ac8825",
     "co-arising-v2-deterministic-playbook-20261126.md": "452566e71f8e6f4f7e1a11711edaca678a21daed72c350ea7fd3b4909e1345ec",
     "co-arising-v2-deterministic-playbook-20261126.en.md": "60c76b697569c51603a399e70967368702556294e7febe156fa23aaa900c0a11",
-    "play-cqrs-artifact-type-map-20261127.md": "1e4bb928ca23e8100585caf254da68c7eb9c1d0ba334f93491d2cff67fc47bcb",
+    "play-cqrs-artifact-type-map-20261127.md": "78a809aa2383a4b0f9815719979592adeb1fc4df72c29f6ad9c64644b90812b1",
     "play-cqrs-artifact-type-map-20261127.en.md": "bd093026efaa68232f2b4001408cf39a0e8c1e302364e96c8de193456e6320b1",
     "metarch-truthsrc-architecture-minefield-map-20261127.md": "07e6a3380d698d12d78ee27d6c23f6eb712de31d8e2c5f0e2bd3d83186c2b2e9",
     "metarch-truthsrc-architecture-minefield-map-20261127.en.md": "f8e189f7232b9f81da93e6ba977c4c014b36ef476f385206ea437bc4dc3dc920",
