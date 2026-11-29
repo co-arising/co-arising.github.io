@@ -47,6 +47,7 @@ V2_GA_GUIDE_SLUG = "co-arising-v2-ga-prd-to-running-guide-20261126"
 V2_PLAYBOOK_SLUG = "co-arising-v2-deterministic-playbook-20261126"
 PLAY_CQRS_MAP_SLUG = "play-cqrs-artifact-type-map-20261127"
 MINEFIELD_MAP_SLUG = "metarch-truthsrc-architecture-minefield-map-20261127"
+BUG_TAXONOMY_SLUG = "metarch-truthsrc-artifact-bug-taxonomy-20261128"
 NESTED_TOC_SLUGS = frozenset({PLAY_CQRS_MAP_SLUG})
 # Initial publication fixture; future valid manifest slugs stay in /zh/articles/.
 OWNED_OUTPUTS = (
@@ -78,6 +79,8 @@ OWNED_OUTPUTS = (
     f"articles/{PLAY_CQRS_MAP_SLUG}/index.html",
     f"zh/articles/{MINEFIELD_MAP_SLUG}/index.html",
     f"articles/{MINEFIELD_MAP_SLUG}/index.html",
+    f"zh/articles/{BUG_TAXONOMY_SLUG}/index.html",
+    f"articles/{BUG_TAXONOMY_SLUG}/index.html",
 )
 EDITORIAL = "本文整理自公开分享对话，保留原文观点、引文与来源链接。所引外部数据和结论未在本次发布中独立核验，宜结合原始来源阅读。"
 STRATEGY_NOTE = "本文是战略思考与工程路线建议，不是 co-arising 已交付能力清单；文中比例、竞争定位及拟议工具接口不构成实测或可用性承诺。"
@@ -108,6 +111,8 @@ def _load_minefield_cohort():
 _MINEFIELD_TS_SHORT, _MINEFIELD_BANK_SHORT = _load_minefield_cohort()
 MINEFIELD_MAP_NOTE = f"本文通过 artifact-maps.lock.json 与 metarch-truthsrc v2.0.0（提交 {_MINEFIELD_TS_SHORT}，bank-wealth-demo @ {_MINEFIELD_BANK_SHORT}）精确绑定，记录当前模块拓扑、14 条跨文件隐蔽耦合暗道、八波 36 项已实锤修复（SPEC-S13..S31）及 Wave-9 诚实边界雷达；正式产品验收基线请以状态页（F-32–F-35）为准。"
 MINEFIELD_MAP_NOTE_EN = f"Commit-pinned via artifact-maps.lock.json to metarch-truthsrc v2.0.0 (commit {_MINEFIELD_TS_SHORT}, bank-wealth-demo @ {_MINEFIELD_BANK_SHORT}), this engineering manual maps the current module topology, 14 cross-file hidden couplings, 36 empirically confirmed fixes across Waves 1–8 (SPEC-S13..S31), and Wave-9 honest boundaries; formal product evidence remains tracked on the status page (F-32–F-35)."
+BUG_TAXONOMY_NOTE = "本文为持续演进的工程复盘活文档（Living Post-Mortem，截至 2026-11-28），综合记录 metarch-truthsrc v2.0.0 全部 66 类产出物盘点、周五真 PRD 路演（Wave 4–8，13 个）、Wave-9 审计（47 个）及差分/蜕变/真 JVM 探测（0010–0023，19 个）共 79 个实证缺陷；正式验收基线请以状态页为准。"
+BUG_TAXONOMY_NOTE_EN = "This article is a living engineering post-mortem (as of 2026-11-28) covering all 66 metarch-truthsrc v2.0.0 artifact types and 79 empirically verified bugs across the Friday real-PRD roadshow (Waves 4–8, 13), Wave-9 audit (47), and differential/metamorphic/real-JVM probing (0010–0023, 19); formal acceptance baselines remain on the status page."
 NAV = (
     ("/", "Home", "首页"),
     ("/why-co-arising/", "Why co-arising", "为何 co-arising"),
@@ -572,6 +577,8 @@ def detail_page(item, related, source, locale="zh"):
         note += f"<p>{PLAY_CQRS_MAP_NOTE if zh else PLAY_CQRS_MAP_NOTE_EN}</p>"
     if item["slug"] == MINEFIELD_MAP_SLUG:
         note += f"<p>{MINEFIELD_MAP_NOTE if zh else MINEFIELD_MAP_NOTE_EN}</p>"
+    if item["slug"] == BUG_TAXONOMY_SLUG:
+        note += f"<p>{BUG_TAXONOMY_NOTE if zh else BUG_TAXONOMY_NOTE_EN}</p>"
     category = item["category"] if zh else CATEGORY_EN[item["category"]]
     counterpart_route = detail_route(item["slug"], "en" if zh else "zh")
     switch_label = "Read in English" if zh else "中文原文"

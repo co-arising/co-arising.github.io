@@ -47,14 +47,16 @@ HASHES = {
     "metarch-truthsrc-extending-code-generator-20261126.en.md": "5e26eddfdf65297b7d03db15395329fd97b40b031ed9c0d5cbeb646a393edfc1",
     "co-arising-v2-ears-native-architecture-20261126.md": "2e7a115ce0f1d1fa1730e0c5821078ab8632dcce34dfd8a8723a7f44829ee9b1",
     "co-arising-v2-ears-native-architecture-20261126.en.md": "0a892cb127974bd1586be972b059d2693ca7268ecb075cba2a5c81f5cc897099",
-    "co-arising-v2-ga-prd-to-running-guide-20261126.md": "f0b72ea865999ecaf9daa0a95276634de41bbad65711638cb1abeb278cfb3d85",
-    "co-arising-v2-ga-prd-to-running-guide-20261126.en.md": "aafd9b469cd2448f99d889f9e07824f2b425b16ccaa5584833cfe91527c084cf",
+    "co-arising-v2-ga-prd-to-running-guide-20261126.md": "c2ab381426e7a0c9685b25d931d84f9455972eab5e7c06dff10b8a0dcb390a48",
+    "co-arising-v2-ga-prd-to-running-guide-20261126.en.md": "92f731fa8d40776a1caaf10d085b170b6c09b533235af32c5a08c0d621ac8825",
     "co-arising-v2-deterministic-playbook-20261126.md": "452566e71f8e6f4f7e1a11711edaca678a21daed72c350ea7fd3b4909e1345ec",
     "co-arising-v2-deterministic-playbook-20261126.en.md": "60c76b697569c51603a399e70967368702556294e7febe156fa23aaa900c0a11",
-    "play-cqrs-artifact-type-map-20261127.md": "b205112495ab37fb2fd2ce21a14ecc848fa2a5ce734729f164bfcff1f52ac799",
-    "play-cqrs-artifact-type-map-20261127.en.md": "9640fea2accd6218f9443257a772d82ebc0546953c871f10e0df4ac0660aca7b",
-    "metarch-truthsrc-architecture-minefield-map-20261127.md": "b7020ab926bc81ec15d0c3f4a312538c153c98cef690d7a31a3504490a26a8cf",
-    "metarch-truthsrc-architecture-minefield-map-20261127.en.md": "54385079eb985f5f39b91b23465bc3fc1126aa946e9a38395bc4975ea24d0ef8",
+    "play-cqrs-artifact-type-map-20261127.md": "1e4bb928ca23e8100585caf254da68c7eb9c1d0ba334f93491d2cff67fc47bcb",
+    "play-cqrs-artifact-type-map-20261127.en.md": "bd093026efaa68232f2b4001408cf39a0e8c1e302364e96c8de193456e6320b1",
+    "metarch-truthsrc-architecture-minefield-map-20261127.md": "07e6a3380d698d12d78ee27d6c23f6eb712de31d8e2c5f0e2bd3d83186c2b2e9",
+    "metarch-truthsrc-architecture-minefield-map-20261127.en.md": "f8e189f7232b9f81da93e6ba977c4c014b36ef476f385206ea437bc4dc3dc920",
+    "metarch-truthsrc-artifact-bug-taxonomy-20261128.md": "23d7096be6a39bab1820befabf36371ea6b762e2499626811f3f88c34055f5b6",
+    "metarch-truthsrc-artifact-bug-taxonomy-20261128.en.md": "eb2e48510db2551033efa435e7737eb8ae7573b21386bca79bff1feac4dfc181",
 }
 
 

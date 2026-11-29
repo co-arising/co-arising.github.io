@@ -1,10 +1,10 @@
 {
   "schemaVersion": "co-arising.explorer-current/v1",
   "state": "available",
-  "snapshot": "08f4f60420b6fb661509d2d8a56f5bc16dc4d5a4499bd06ad13ddd1bf80acdcb",
+  "snapshot": "3ab67b13897a1d54c0086638480fc962b76e8921fe9f492dd9920627cf305957",
   "manifest": {
-    "path": "snapshots/08f4f60420b6fb661509d2d8a56f5bc16dc4d5a4499bd06ad13ddd1bf80acdcb/manifest.json",
+    "path": "snapshots/3ab67b13897a1d54c0086638480fc962b76e8921fe9f492dd9920627cf305957/manifest.json",
     "bytes": 1556,
-    "sha256": "af144b6db032cfee7dda2d8452616ba4a4ac7468b259895cfb2a2741db131bc1"
+    "sha256": "c6493d833d5e955879c73b5a3a4310650ef46f421947bf2e871b08ad55d1ce83"
   }
 }

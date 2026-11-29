@@ -155,6 +155,18 @@
       "title_en": "metarch-truthsrc Strategic Architecture Map & Underground Tunnels Mine-Sweeping Manual (v2.0.0 Source-Level Atlas)",
       "deck_en": "From the macro compilation trunk down to the 6-zone source atlas, 14 cross-file hidden-coupling underground tunnels, root-cause battle report of 36 empirically confirmed fixes across Waves 1–8 (SPEC-S13..S31), and a 4-step probe playbook plus Wave-9 honest boundary radar (commit-locked to metarch-truthsrc@ab207e7).",
       "source_en": "metarch-truthsrc-architecture-minefield-map-20261127.en.md"
+    },
+    {
+      "slug": "metarch-truthsrc-artifact-bug-taxonomy-20261128",
+      "title": "66 个产出物与 79 个真缺陷：AI 确定性代码生成系统的分层解剖与演进复盘",
+      "deck": "对 metarch-truthsrc（scala-cqrs-play-service-v2）全部 66 类产出物按架构分层、代码角色、所有权边界与规约来源做穷举盘点，并汇总周五路演真 PRD 踩坑（Wave 4–8，13 个）+ Wave-9 深度审计（47 个）+ 差分/蜕变/真 JVM/演进探测（0010–0023，19 个）累计 79 个实证真缺陷与数据血缘三层门禁解剖。",
+      "category": "工程实践",
+      "date": "2026-11-28",
+      "source": "metarch-truthsrc-artifact-bug-taxonomy-20261128.md",
+      "related": "metarch-truthsrc-architecture-minefield-map-20261127",
+      "title_en": "66 Artifact Types & 79 Verified Bugs: Layer-by-Layer Anatomy of an AI Deterministic Code Generation System",
+      "deck_en": "An exhaustive inventory of all 66 artifact types emitted by metarch-truthsrc (scala-cqrs-play-service-v2) by layer, role, ownership zone, and origin, paired with a full-cycle post-mortem of 79 verified bugs across the Friday real-PRD roadshow (Waves 4–8, 13), Wave-9 audit (47), and differential/real-JVM probing (0010–0023, 19), plus the 3-tier data-lineage gate.",
+      "source_en": "metarch-truthsrc-artifact-bug-taxonomy-20261128.en.md"
     }
   ]
 }
