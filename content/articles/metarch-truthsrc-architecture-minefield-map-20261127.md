@@ -1,6 +1,6 @@
 # metarch-truthsrc 战略架构地图与地下暗道排雷手册（v2.0.0 源码级全解）
 
-> **文档定位与源码基线**：本文对照 [`metarch-truthsrc`](https://github.com/co-arising/metarch-truthsrc) **v2.0.0**（锁定提交 [`ace8e7b9`](https://github.com/co-arising/metarch-truthsrc/commit/516f312642301bbcda00d3fe9e944bf6c2d73698)，`bank-wealth-demo` @ `51d9dcaf`）全部核心源码撰写，是一份**从粗到细、从宏观主干到源码接缝**的工程作战地图。与介绍设计理念的 [co-arising 2.0 长期架构蓝图](https://co-arising.github.io/zh/articles/co-arising-v2-ears-native-architecture-20261126/) 以及面向用户的 [GA 完整指南](https://co-arising.github.io/zh/articles/co-arising-v2-ga-prd-to-running-guide-20261126/) 不同，本文把整个编译器切开，标注**模块边界、数据流向、14 条跨文件隐蔽耦合（地下暗道）**，以及一套已被九波实证的**探针排雷法、86 项已清零缺陷（Wave-1..8 共 36 项锁入 `SPEC-S13..S31`；Wave-9 共 50 项锁入 `test:wave9` 回归套件与 Play 黑盒 E2E）与剩余诚实靶点（M32 / M34 / M35）**，并通过 `artifact-maps.lock.json` 与仓库提交哈希机读绑定。
+> **文档定位与源码基线**：本文对照 [`metarch-truthsrc`](https://github.com/co-arising/metarch-truthsrc) **v2.0.0**（锁定提交 [`ace8e7b9`](https://github.com/co-arising/metarch-truthsrc/commit/df54bbbb88592228288e6e12d7faf2b381828ba3)，`bank-wealth-demo` @ `51d9dcaf`）全部核心源码撰写，是一份**从粗到细、从宏观主干到源码接缝**的工程作战地图。与介绍设计理念的 [co-arising 2.0 长期架构蓝图](https://co-arising.github.io/zh/articles/co-arising-v2-ears-native-architecture-20261126/) 以及面向用户的 [GA 完整指南](https://co-arising.github.io/zh/articles/co-arising-v2-ga-prd-to-running-guide-20261126/) 不同，本文把整个编译器切开，标注**模块边界、数据流向、14 条跨文件隐蔽耦合（地下暗道）**，以及一套已被九波实证的**探针排雷法、86 项已清零缺陷（Wave-1..8 共 36 项锁入 `SPEC-S13..S31`；Wave-9 共 50 项锁入 `test:wave9` 回归套件与 Play 黑盒 E2E）与剩余诚实靶点（M32 / M34 / M35）**，并通过 `artifact-maps.lock.json` 与仓库提交哈希机读绑定。
 
 <div class="co-kpi-strip" role="region" aria-label="metarch-truthsrc v2.0.0 源码规模与排雷基线">
 <div><div class="kpi-num">34.5k + 14.1k</div><div class="kpi-label">v2 主干与 EARS/Play 生成器 34.5k+ LOC + 1.0 精选 24 家族发射器 14,125 LOC</div></div>
@@ -402,7 +402,7 @@
 
 ### 第三波按图排雷战绩（提交 `57e6440` · M02/M09–M12 + 4 项连带隐雷清零）
 
-紧接着 Wave-3 雷达表（M02 + Pre-Z3/Post-Z3 M09–M12），我们在提交 [`57e6440`](https://github.com/co-arising/metarch-truthsrc/commit/516f312642301bbcda00d3fe9e944bf6c2d73698) 落地全量探针并实锤清零 **全部 5 项雷达靶点 + 4 项执行期连带发现的深层隐雷**，经 `node --test` + 离线 `scalac` + 100% Scala Mutation Gate + 真实 Play 2.8.18 `sbt -batch compile`（69 Scala + 2 `.proto` 零错误）验收并锁入 `SPEC-S21..S24`：
+紧接着 Wave-3 雷达表（M02 + Pre-Z3/Post-Z3 M09–M12），我们在提交 [`57e6440`](https://github.com/co-arising/metarch-truthsrc/commit/df54bbbb88592228288e6e12d7faf2b381828ba3) 落地全量探针并实锤清零 **全部 5 项雷达靶点 + 4 项执行期连带发现的深层隐雷**，经 `node --test` + 离线 `scalac` + 100% Scala Mutation Gate + 真实 Play 2.8.18 `sbt -batch compile`（69 Scala + 2 `.proto` 零错误）验收并锁入 `SPEC-S21..S24`：
 
 | 编号 | 实锤缺陷与根因 | 最终修复与锁定验收（`57e6440`） |
 |---|---|---|
@@ -414,7 +414,7 @@
 
 ### 第四波按图排雷战绩（提交 `1e87c6a` · Proto3 嵌套容器 + Play 5 层鉴权对账清零）
 
-Wave-4 针对 **T01/T05（聚合状态嵌套容器 Proto3 持久化）** 与 **T10（PlayController 5 层 Authz 镜像）** 构造 2 子域单体（`orders` + `billing`，含 ReadModels、Stories、Authz 与 Aggregate 级嵌套容器）探针，在提交 [`1e87c6a`](https://github.com/co-arising/metarch-truthsrc/commit/516f312642301bbcda00d3fe9e944bf6c2d73698) 实锤清零 2 项跨层缺陷，真 **`sbt -batch compile`**（111 Scala 源码 + 3 `.proto`，16s 零错误）通过并锁入 `SPEC-S25`：
+Wave-4 针对 **T01/T05（聚合状态嵌套容器 Proto3 持久化）** 与 **T10（PlayController 5 层 Authz 镜像）** 构造 2 子域单体（`orders` + `billing`，含 ReadModels、Stories、Authz 与 Aggregate 级嵌套容器）探针，在提交 [`1e87c6a`](https://github.com/co-arising/metarch-truthsrc/commit/df54bbbb88592228288e6e12d7faf2b381828ba3) 实锤清零 2 项跨层缺陷，真 **`sbt -batch compile`**（111 Scala 源码 + 3 `.proto`，16s 零错误）通过并锁入 `SPEC-S25`：
 
 | 雷达编号 | 实锤缺陷与根因 | 最终修复与锁定验收（`1e87c6a`） |
 |---|---|---|
@@ -423,7 +423,7 @@ Wave-4 针对 **T01/T05（聚合状态嵌套容器 Proto3 持久化）** 与 **T
 
 ### 第五波按图排雷战绩（提交 `93a6350` · 多维嵌套 Map 递归崩溃 + 手写增量同步 + 改包名清理）
 
-Wave-5 对全部 **M16–M19** 实施真实 `sbt -batch compile` + Z3 + TS/Scala + Mutation Gate 探针验证：实测证实 **M16（`form: decimal` `ExactType`）**（66 Scala + 2 `.proto` 零错误）与 **M18B（`QF_NIA` 非线性 `qty * unitPrice`）** 已在全链路健康工作，同时精准引爆并清零 **3 项高危实锤缺陷（M18A / M17 / M19）**，于提交 [`93a6350`](https://github.com/co-arising/metarch-truthsrc/commit/516f312642301bbcda00d3fe9e944bf6c2d73698) 锁入 `SPEC-S26..S27`：
+Wave-5 对全部 **M16–M19** 实施真实 `sbt -batch compile` + Z3 + TS/Scala + Mutation Gate 探针验证：实测证实 **M16（`form: decimal` `ExactType`）**（66 Scala + 2 `.proto` 零错误）与 **M18B（`QF_NIA` 非线性 `qty * unitPrice`）** 已在全链路健康工作，同时精准引爆并清零 **3 项高危实锤缺陷（M18A / M17 / M19）**，于提交 [`93a6350`](https://github.com/co-arising/metarch-truthsrc/commit/df54bbbb88592228288e6e12d7faf2b381828ba3) 锁入 `SPEC-S26..S27`：
 
 | 雷达编号 | 实锤缺陷与根因 | 最终修复与锁定验收（`93a6350`） |
 |---|---|---|
@@ -433,7 +433,7 @@ Wave-5 对全部 **M16–M19** 实施真实 `sbt -batch compile` + Z3 + TS/Scala
 
 ### 第六波按图排雷战绩（提交 `8950ba3` · 事件驱动 Policy 血缘误报 + `Optional[VO]` 成员访问崩溃）
 
-Wave-6 深入 **T01/T08/T09** 的响应式 Policy、Map `post:` 变更与 `Optional[ValueObject]` 组合接缝：实测验证 **M21（`state.buckets'[bucket] = ...` + `state.note' = none`）** 全链路健康通过（49 Scala + 1 `.proto` 零错误 + 100% Mutation Gate），同时实锤引爆并清零 **2 项深层缺陷（M20 / M23）**，于提交 [`8950ba3`](https://github.com/co-arising/metarch-truthsrc/commit/516f312642301bbcda00d3fe9e944bf6c2d73698) 锁入 `SPEC-S28`：
+Wave-6 深入 **T01/T08/T09** 的响应式 Policy、Map `post:` 变更与 `Optional[ValueObject]` 组合接缝：实测验证 **M21（`state.buckets'[bucket] = ...` + `state.note' = none`）** 全链路健康通过（49 Scala + 1 `.proto` 零错误 + 100% Mutation Gate），同时实锤引爆并清零 **2 项深层缺陷（M20 / M23）**，于提交 [`8950ba3`](https://github.com/co-arising/metarch-truthsrc/commit/df54bbbb88592228288e6e12d7faf2b381828ba3) 锁入 `SPEC-S28`：
 
 | 雷达编号 | 实锤缺陷与根因 | 最终修复与锁定验收（`8950ba3`） |
 |---|---|---|
@@ -442,7 +442,7 @@ Wave-6 深入 **T01/T08/T09** 的响应式 Policy、Map `post:` 变更与 `Optio
 
 ### 第七波按图排雷战绩（提交 `cf4545a` · 标量 `Optional` 窄化与 `OR` 边界见证 + `GET` 查询强转 + `forall+sum` 公理 + `sync` 漂移透出）
 
-Wave-7 对原雷达 **M24–M27** 四发探针 **4/4 全中**，并在 100% 变异门禁实战中额外连带抓出 **M24B**（`OR` 短路分支掩盖 `<= -> <` 突变体），总计清零 **5 处跨层缺陷**，于提交 [`cf4545a`](https://github.com/co-arising/metarch-truthsrc/commit/516f312642301bbcda00d3fe9e944bf6c2d73698) 经 TS + Scala + 100% Mutation Gate + 三套真实 **`sbt -batch compile`**（`M24` 48 Scala + 1 `.proto`、`M25` 48 Scala、`M26` 48 Scala + 1 `.proto`，全部零错误）验收并锁入 `SPEC-S29..S30`：
+Wave-7 对原雷达 **M24–M27** 四发探针 **4/4 全中**，并在 100% 变异门禁实战中额外连带抓出 **M24B**（`OR` 短路分支掩盖 `<= -> <` 突变体），总计清零 **5 处跨层缺陷**，于提交 [`cf4545a`](https://github.com/co-arising/metarch-truthsrc/commit/df54bbbb88592228288e6e12d7faf2b381828ba3) 经 TS + Scala + 100% Mutation Gate + 三套真实 **`sbt -batch compile`**（`M24` 48 Scala + 1 `.proto`、`M25` 48 Scala、`M26` 48 Scala + 1 `.proto`，全部零错误）验收并锁入 `SPEC-S29..S30`：
 
 | 雷达编号 | 实锤缺陷与根因 | 最终修复与锁定验收（`cf4545a`） |
 |---|---|---|
@@ -454,7 +454,7 @@ Wave-7 对原雷达 **M24–M27** 四发探针 **4/4 全中**，并在 100% 变�
 
 ### 第八波按图排雷战绩（提交 `ace8e7b9` · Multi-BC 外部事件桥接类型化 + ReadSide 多事件 `Option` 包装）
 
-Wave-8 把真实 **`sbt -batch compile`** 压向多子域 BC 打包（`Saga` + `Effect` + `#46 external-event-bridge` + `ReadModel`）、`Seq[VO]` 含 `Optional` 子字段量词、多事件 ReadSide 部分投影与 `Map` 不变式公理四大深水接缝：实测证实 **M29（`Seq[VO]` 含 `Optional[String]` 子字段量词）**（52 Scala + 2 `.proto` 零错误 + 100% 变异门禁）与 **M31（`Map[String, Decimal(2)]` `ALWAYS` 不变式 + `in` + `post:` 变更）**（48 Scala + 1 `.proto` 零错误 + 100% 变异门禁）全链路健康，同时实锤引爆并清零 **2 处真实 `sbt compile` 硬编译炸弹（M28 / M30）**，于提交 [`ace8e7b9`](https://github.com/co-arising/metarch-truthsrc/commit/516f312642301bbcda00d3fe9e944bf6c2d73698) 锁入 `SPEC-S31`：
+Wave-8 把真实 **`sbt -batch compile`** 压向多子域 BC 打包（`Saga` + `Effect` + `#46 external-event-bridge` + `ReadModel`）、`Seq[VO]` 含 `Optional` 子字段量词、多事件 ReadSide 部分投影与 `Map` 不变式公理四大深水接缝：实测证实 **M29（`Seq[VO]` 含 `Optional[String]` 子字段量词）**（52 Scala + 2 `.proto` 零错误 + 100% 变异门禁）与 **M31（`Map[String, Decimal(2)]` `ALWAYS` 不变式 + `in` + `post:` 变更）**（48 Scala + 1 `.proto` 零错误 + 100% 变异门禁）全链路健康，同时实锤引爆并清零 **2 处真实 `sbt compile` 硬编译炸弹（M28 / M30）**，于提交 [`ace8e7b9`](https://github.com/co-arising/metarch-truthsrc/commit/df54bbbb88592228288e6e12d7faf2b381828ba3) 锁入 `SPEC-S31`：
 
 | 雷达编号 | 实锤缺陷与根因 | 最终修复与锁定验收（`ace8e7b9`） |
 |---|---|---|

@@ -1,6 +1,6 @@
 # metarch-truthsrc Strategic Architecture Map & Underground Tunnels Mine-Sweeping Manual (v2.0.0 Source-Level Atlas)
 
-> **Scope & Source Baseline**: Written directly against [`metarch-truthsrc`](https://github.com/co-arising/metarch-truthsrc) **v2.0.0** (pinned commit [`ace8e7b9`](https://github.com/co-arising/metarch-truthsrc/commit/516f312642301bbcda00d3fe9e944bf6c2d73698), `bank-wealth-demo` @ `51d9dcaf`), this is a **coarse-to-fine, macro-to-seam engineering battle map**. Unlike the [co-arising 2.0 Long-Term Architecture Blueprint](https://co-arising.github.io/articles/co-arising-v2-ears-native-architecture-20261126/) (design philosophy) or the [GA Complete Guide](https://co-arising.github.io/articles/co-arising-v2-ga-prd-to-running-guide-20261126/) (user workflow), this manual slices the compiler open to chart its **module boundaries, vertical dataflows, 14 cross-file hidden couplings ("underground tunnels")**, and an empirically validated **probe-based mine-sweeping playbook covering 86 confirmed fixes (Waves 1–8: 36 locked in `SPEC-S13..S31`; Wave-9: 50 locked into the `test:wave9` regression suite & black-box Play E2E) plus the remaining honest targets (M32 / M34 / M35)**, machine-locked to the repository commit via `artifact-maps.lock.json`.
+> **Scope & Source Baseline**: Written directly against [`metarch-truthsrc`](https://github.com/co-arising/metarch-truthsrc) **v2.0.0** (pinned commit [`ace8e7b9`](https://github.com/co-arising/metarch-truthsrc/commit/df54bbbb88592228288e6e12d7faf2b381828ba3), `bank-wealth-demo` @ `51d9dcaf`), this is a **coarse-to-fine, macro-to-seam engineering battle map**. Unlike the [co-arising 2.0 Long-Term Architecture Blueprint](https://co-arising.github.io/articles/co-arising-v2-ears-native-architecture-20261126/) (design philosophy) or the [GA Complete Guide](https://co-arising.github.io/articles/co-arising-v2-ga-prd-to-running-guide-20261126/) (user workflow), this manual slices the compiler open to chart its **module boundaries, vertical dataflows, 14 cross-file hidden couplings ("underground tunnels")**, and an empirically validated **probe-based mine-sweeping playbook covering 86 confirmed fixes (Waves 1–8: 36 locked in `SPEC-S13..S31`; Wave-9: 50 locked into the `test:wave9` regression suite & black-box Play E2E) plus the remaining honest targets (M32 / M34 / M35)**, machine-locked to the repository commit via `artifact-maps.lock.json`.
 
 <div class="co-kpi-strip" role="region" aria-label="metarch-truthsrc v2.0.0 codebase scale and mine-sweeping baseline">
 <div><div class="kpi-num">34.5k + 14.1k</div><div class="kpi-label">34.5k+ LOC in v2 trunk/EARS/Play emitters + 14,125 LOC in 24 curated 1.0 families</div></div>
@@ -398,7 +398,7 @@ Immediately after charting targets M01–M08, we ran Wave-2 adversarial probes (
 
 ### Wave-3 Empirical Sweep (Commit `57e6440` · M02/M09–M12 + 4 Bonus Mines Eliminated)
 
-Targeting the entire Wave-3 radar (M02 + Pre-Z3/Post-Z3 M09–M12), commit [`57e6440`](https://github.com/co-arising/metarch-truthsrc/commit/516f312642301bbcda00d3fe9e944bf6c2d73698) confirmed and eliminated **all 5 radar mines plus 4 bonus deep defects uncovered during execution**, verified via `node --test`, offline `scalac`, 100% Scala Mutation Gate, and real Play 2.8.18 `sbt -batch compile` (69 Scala + 2 `.proto`, 0 errors) and locked into `SPEC-S21..S24`:
+Targeting the entire Wave-3 radar (M02 + Pre-Z3/Post-Z3 M09–M12), commit [`57e6440`](https://github.com/co-arising/metarch-truthsrc/commit/df54bbbb88592228288e6e12d7faf2b381828ba3) confirmed and eliminated **all 5 radar mines plus 4 bonus deep defects uncovered during execution**, verified via `node --test`, offline `scalac`, 100% Scala Mutation Gate, and real Play 2.8.18 `sbt -batch compile` (69 Scala + 2 `.proto`, 0 errors) and locked into `SPEC-S21..S24`:
 
 | ID | Confirmed Defect & Root Cause | Fix & Regression Lock (`57e6440`) |
 |---|---|---|
@@ -410,7 +410,7 @@ Targeting the entire Wave-3 radar (M02 + Pre-Z3/Post-Z3 M09–M12), commit [`57e
 
 ### Wave-4 Empirical Sweep (Commit `1e87c6a` · Proto3 Nested Containers + Play 5-Layer Authz Parity)
 
-Wave-4 targeted **T01/T05 (Proto3 persistence for nested containers on Aggregate state)** and **T10 (PlayController 5-layer Authz parity)** using a 2-subdomain monolith probe (`orders` + `billing` with ReadModels, Stories, Authz, and nested containers). Commit [`1e87c6a`](https://github.com/co-arising/metarch-truthsrc/commit/516f312642301bbcda00d3fe9e944bf6c2d73698) eliminated both cross-layer defects, verified by real **`sbt -batch compile`** (111 Scala sources + 3 `.proto` files, 0 errors in 16s) and locked into `SPEC-S25`:
+Wave-4 targeted **T01/T05 (Proto3 persistence for nested containers on Aggregate state)** and **T10 (PlayController 5-layer Authz parity)** using a 2-subdomain monolith probe (`orders` + `billing` with ReadModels, Stories, Authz, and nested containers). Commit [`1e87c6a`](https://github.com/co-arising/metarch-truthsrc/commit/df54bbbb88592228288e6e12d7faf2b381828ba3) eliminated both cross-layer defects, verified by real **`sbt -batch compile`** (111 Scala sources + 3 `.proto` files, 0 errors in 16s) and locked into `SPEC-S25`:
 
 | Radar ID | Confirmed Defect & Root Cause | Fix & Regression Lock (`1e87c6a`) |
 |---|---|---|
@@ -419,7 +419,7 @@ Wave-4 targeted **T01/T05 (Proto3 persistence for nested containers on Aggregate
 
 ### Wave-5 Empirical Sweep (Commit `93a6350` · Nested-Map Stack Overflow + Handwritten Method Sync + Package-Rename Pruning)
 
-Wave-5 probed all four **M16–M19** targets through real `sbt -batch compile` + Z3 + TS/Scala + Mutation Gate: **M16 (`form: decimal` `ExactType`)** (66 Scala + 2 `.proto`, 0 errors) and **M18B (nonlinear `QF_NIA` `qty * unitPrice`)** verified healthy end-to-end, while **3 confirmed high-impact defects (M18A / M17 / M19)** were detonated, eliminated in commit [`93a6350`](https://github.com/co-arising/metarch-truthsrc/commit/516f312642301bbcda00d3fe9e944bf6c2d73698), and locked into `SPEC-S26..S27`:
+Wave-5 probed all four **M16–M19** targets through real `sbt -batch compile` + Z3 + TS/Scala + Mutation Gate: **M16 (`form: decimal` `ExactType`)** (66 Scala + 2 `.proto`, 0 errors) and **M18B (nonlinear `QF_NIA` `qty * unitPrice`)** verified healthy end-to-end, while **3 confirmed high-impact defects (M18A / M17 / M19)** were detonated, eliminated in commit [`93a6350`](https://github.com/co-arising/metarch-truthsrc/commit/df54bbbb88592228288e6e12d7faf2b381828ba3), and locked into `SPEC-S26..S27`:
 
 | Radar ID | Confirmed Defect & Root Cause | Fix & Regression Lock (`93a6350`) |
 |---|---|---|
@@ -429,7 +429,7 @@ Wave-5 probed all four **M16–M19** targets through real `sbt -batch compile` +
 
 ### Wave-6 Empirical Sweep (Commit `8950ba3` · Event-Triggered Policy Lineage + Null-Safe `Optional[VO]` Member Access)
 
-Wave-6 probed **T01/T08/T09** across reactive Policy stories, Map `post:` mutations, and `Optional[ValueObject]` member chains: **M21 (`state.buckets'[bucket] = ...` + `state.note' = none`)** verified healthy end-to-end (49 Scala + 1 `.proto`, 0 errors + 100% Mutation Gate), while **2 deep defects (M20 / M23)** were confirmed, eliminated in commit [`8950ba3`](https://github.com/co-arising/metarch-truthsrc/commit/516f312642301bbcda00d3fe9e944bf6c2d73698), and locked into `SPEC-S28`:
+Wave-6 probed **T01/T08/T09** across reactive Policy stories, Map `post:` mutations, and `Optional[ValueObject]` member chains: **M21 (`state.buckets'[bucket] = ...` + `state.note' = none`)** verified healthy end-to-end (49 Scala + 1 `.proto`, 0 errors + 100% Mutation Gate), while **2 deep defects (M20 / M23)** were confirmed, eliminated in commit [`8950ba3`](https://github.com/co-arising/metarch-truthsrc/commit/df54bbbb88592228288e6e12d7faf2b381828ba3), and locked into `SPEC-S28`:
 
 | Radar ID | Confirmed Defect & Root Cause | Fix & Regression Lock (`8950ba3`) |
 |---|---|---|
@@ -438,7 +438,7 @@ Wave-6 probed **T01/T08/T09** across reactive Policy stories, Map `post:` mutati
 
 ### Wave-7 Empirical Sweep (Commit `cf4545a` · Scalar Optional Narrowing + OR/Optional Boundary Witness + GET Query Coercion + forall+sum LIA + Sync Drift Surfacing)
 
-Wave-7 hit **4/4** across radar targets **M24–M27**, and the 100% Mutation Gate additionally caught bonus defect **M24B** (`<= -> <` mutants masked behind `OR` short-circuiting), eliminating **5 cross-layer defects** in commit [`cf4545a`](https://github.com/co-arising/metarch-truthsrc/commit/516f312642301bbcda00d3fe9e944bf6c2d73698), verified across TS + Scala + 100% Mutation Gate + three real **`sbt -batch compile`** builds (`M24` 48 Scala + 1 `.proto`, `M25` 48 Scala, `M26` 48 Scala + 1 `.proto`, all 0 errors) and locked into `SPEC-S29..S30`:
+Wave-7 hit **4/4** across radar targets **M24–M27**, and the 100% Mutation Gate additionally caught bonus defect **M24B** (`<= -> <` mutants masked behind `OR` short-circuiting), eliminating **5 cross-layer defects** in commit [`cf4545a`](https://github.com/co-arising/metarch-truthsrc/commit/df54bbbb88592228288e6e12d7faf2b381828ba3), verified across TS + Scala + 100% Mutation Gate + three real **`sbt -batch compile`** builds (`M24` 48 Scala + 1 `.proto`, `M25` 48 Scala, `M26` 48 Scala + 1 `.proto`, all 0 errors) and locked into `SPEC-S29..S30`:
 
 | Radar ID | Confirmed Defect & Root Cause | Fix & Regression Lock (`cf4545a`) |
 |---|---|---|
@@ -450,7 +450,7 @@ Wave-7 hit **4/4** across radar targets **M24–M27**, and the 100% Mutation Gat
 
 ### Wave-8 Empirical Sweep (Commit `ace8e7b9` · Multi-BC External-Event-Bridge Typed Payloads + ReadSide Multi-Event Option Wrapping)
 
-Wave-8 pushed real **`sbt -batch compile`** across four deep seams—Multi-BC packaging (`Saga` + `Effect` + `#46 external-event-bridge` + `ReadModel`), `Seq[VO]` quantifiers with `Optional` subfields, multi-event partial ReadSide projections, and `Map` invariant axioms: **M29 (`Seq[VO]` with `Optional[String]` subfield quantifier)** (52 Scala + 2 `.proto`, 0 errors + 100% Mutation Gate) and **M31 (`Map[String, Decimal(2)]` `ALWAYS` invariant + `in` + `post:` update)** (48 Scala + 1 `.proto`, 0 errors + 100% Mutation Gate) verified healthy end-to-end, while **2 real `sbt compile` bombs (M28 / M30)** were confirmed, eliminated in commit [`ace8e7b9`](https://github.com/co-arising/metarch-truthsrc/commit/516f312642301bbcda00d3fe9e944bf6c2d73698), and locked into `SPEC-S31`:
+Wave-8 pushed real **`sbt -batch compile`** across four deep seams—Multi-BC packaging (`Saga` + `Effect` + `#46 external-event-bridge` + `ReadModel`), `Seq[VO]` quantifiers with `Optional` subfields, multi-event partial ReadSide projections, and `Map` invariant axioms: **M29 (`Seq[VO]` with `Optional[String]` subfield quantifier)** (52 Scala + 2 `.proto`, 0 errors + 100% Mutation Gate) and **M31 (`Map[String, Decimal(2)]` `ALWAYS` invariant + `in` + `post:` update)** (48 Scala + 1 `.proto`, 0 errors + 100% Mutation Gate) verified healthy end-to-end, while **2 real `sbt compile` bombs (M28 / M30)** were confirmed, eliminated in commit [`ace8e7b9`](https://github.com/co-arising/metarch-truthsrc/commit/df54bbbb88592228288e6e12d7faf2b381828ba3), and locked into `SPEC-S31`:
 
 | Radar ID | Confirmed Defect & Root Cause | Fix & Regression Lock (`ace8e7b9`) |
 |---|---|---|
