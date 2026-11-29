@@ -55,6 +55,8 @@ HASHES = {
     "play-cqrs-artifact-type-map-20261127.en.md": "9640fea2accd6218f9443257a772d82ebc0546953c871f10e0df4ac0660aca7b",
     "metarch-truthsrc-architecture-minefield-map-20261127.md": "b7020ab926bc81ec15d0c3f4a312538c153c98cef690d7a31a3504490a26a8cf",
     "metarch-truthsrc-architecture-minefield-map-20261127.en.md": "54385079eb985f5f39b91b23465bc3fc1126aa946e9a38395bc4975ea24d0ef8",
+    "metarch-truthsrc-artifact-bug-taxonomy-20261128.md": "23d7096be6a39bab1820befabf36371ea6b762e2499626811f3f88c34055f5b6",
+    "metarch-truthsrc-artifact-bug-taxonomy-20261128.en.md": "eb2e48510db2551033efa435e7737eb8ae7573b21386bca79bff1feac4dfc181",
 }
 
 
