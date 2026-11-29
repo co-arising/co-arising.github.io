@@ -49,7 +49,7 @@
         </div>
       </aside>
       <article id="article-body" class="article-body"><blockquote>
-<p><strong>Scope &amp; Source Baseline</strong>: Written directly against <a href="https://github.com/co-arising/metarch-truthsrc"><code>metarch-truthsrc</code></a> <strong>v2.0.0</strong> (pinned commit <a href="https://github.com/co-arising/metarch-truthsrc/commit/df54bbbb88592228288e6e12d7faf2b381828ba3"><code>ace8e7b9</code></a>, <code>bank-wealth-demo</code> @ <code>51d9dcaf</code>), this is a <strong>coarse-to-fine, macro-to-seam engineering battle map</strong>. Unlike the <a href="https://co-arising.github.io/articles/co-arising-v2-ears-native-architecture-20261126/">co-arising 2.0 Long-Term Architecture Blueprint</a> (design philosophy) or the <a href="https://co-arising.github.io/articles/co-arising-v2-ga-prd-to-running-guide-20261126/">GA Complete Guide</a> (user workflow), this manual slices the compiler open to chart its <strong>module boundaries, vertical dataflows, 14 cross-file hidden couplings ("underground tunnels")</strong>, and an empirically validated <strong>probe-based mine-sweeping playbook covering 86 confirmed fixes (Waves 1–8: 36 locked in <code>SPEC-S13..S31</code>; Wave-9: 50 locked into the <code>test:wave9</code> regression suite &amp; black-box Play E2E) plus the remaining honest targets (M32 / M34 / M35)</strong>, machine-locked to the repository commit via <code>artifact-maps.lock.json</code>.</p>
+<p><strong>Scope &amp; Source Baseline</strong>: Written directly against <a href="https://github.com/co-arising/metarch-truthsrc"><code>metarch-truthsrc</code></a> <strong>v2.0.0</strong> (pinned commit <a href="https://github.com/co-arising/metarch-truthsrc/commit/df54bbbb88592228288e6e12d7faf2b381828ba3"><code>df54bbb</code></a>, <code>bank-wealth-demo</code> @ <code>7b5de44</code>), this is a <strong>coarse-to-fine, macro-to-seam engineering battle map</strong>. Unlike the <a href="https://co-arising.github.io/articles/co-arising-v2-ears-native-architecture-20261126/">co-arising 2.0 Long-Term Architecture Blueprint</a> (design philosophy) or the <a href="https://co-arising.github.io/articles/co-arising-v2-ga-prd-to-running-guide-20261126/">GA Complete Guide</a> (user workflow), this manual slices the compiler open to chart its <strong>module boundaries, vertical dataflows, 14 cross-file hidden couplings ("underground tunnels")</strong>, and an empirically validated <strong>probe-based mine-sweeping playbook covering 86 confirmed fixes (Waves 1–8: 36 locked in <code>SPEC-S13..S31</code>; Wave-9: 50 locked into the <code>test:wave9</code> regression suite &amp; black-box Play E2E) plus the remaining honest targets (M32 / M34 / M35)</strong>, machine-locked to the repository commit via <code>artifact-maps.lock.json</code>.</p>
 </blockquote>
 <div class="co-kpi-strip" role="region" aria-label="metarch-truthsrc v2.0.0 codebase scale and mine-sweeping baseline">
 <div><div class="kpi-num">34.5k + 14.1k</div><div class="kpi-label">34.5k+ LOC in v2 trunk/EARS/Play emitters + 14,125 LOC in 24 curated 1.0 families</div></div>
@@ -631,14 +631,14 @@
 </tbody>
 </table></div>
 <p>All regressions are locked in <a href="https://github.com/co-arising/metarch-truthsrc/blob/main/test/scala-cqrs-play-service-v2-acceptance.spec.mjs"><code>test/scala-cqrs-play-service-v2-acceptance.spec.mjs</code></a> (<code>SPEC-S1..S31</code>, 31/31 PASS), verified with real <code>sbt -batch compile</code> / <code>stage</code> and 100% Mutation Gate runs (see the <a href="https://co-arising.github.io/status/">status page</a>).</p>
-<h3 id="section-5-1">Wave-2 Empirical Sweep (Commit <code>ace8e7b9</code> · 6/6 Probes Confirmed &amp; Eliminated)</h3>
+<h3 id="section-5-1">Wave-2 Empirical Sweep (Commit <code>df54bbb</code> · 6/6 Probes Confirmed &amp; Eliminated)</h3>
 <p>Immediately after charting targets M01–M08, we ran Wave-2 adversarial probes (<code>probe_wave2_mines.mjs</code>) through real <code>compileCanonicalV2</code> + <code>generateScalaCqrsPlayServiceV2</code>/<code>ForBc</code> + <code>emitV2ExecutableTests</code> + offline <code>scalac</code> + real <strong><code>sbt -batch compile</code></strong>. <strong>All 6 probe groups confirmed as real defects (10 underlying fixes, locked in <code>SPEC-S18..S20</code>)</strong>:</p>
-<div class="article-table" tabindex="0" role="region" aria-label="表格：Radar ID / Confirmed Defect &amp; Root Cause / Fix &amp; Regression Lock (ace8e7b9)"><table>
+<div class="article-table" tabindex="0" role="region" aria-label="表格：Radar ID / Confirmed Defect &amp; Root Cause / Fix &amp; Regression Lock (df54bbb)"><table>
 <thead>
 <tr>
 <th scope="col">Radar ID</th>
 <th scope="col">Confirmed Defect &amp; Root Cause</th>
-<th scope="col">Fix &amp; Regression Lock (<code>ace8e7b9</code>)</th>
+<th scope="col">Fix &amp; Regression Lock (<code>df54bbb</code>)</th>
 </tr>
 </thead>
 <tbody>
@@ -824,14 +824,14 @@
 </tr>
 </tbody>
 </table></div>
-<h3 id="section-5-7">Wave-8 Empirical Sweep (Commit <code>ace8e7b9</code> · Multi-BC External-Event-Bridge Typed Payloads + ReadSide Multi-Event Option Wrapping)</h3>
-<p>Wave-8 pushed real <strong><code>sbt -batch compile</code></strong> across four deep seams—Multi-BC packaging (<code>Saga</code> + <code>Effect</code> + <code>#46 external-event-bridge</code> + <code>ReadModel</code>), <code>Seq[VO]</code> quantifiers with <code>Optional</code> subfields, multi-event partial ReadSide projections, and <code>Map</code> invariant axioms: <strong>M29 (<code>Seq[VO]</code> with <code>Optional[String]</code> subfield quantifier)</strong> (52 Scala + 2 <code>.proto</code>, 0 errors + 100% Mutation Gate) and <strong>M31 (<code>Map[String, Decimal(2)]</code> <code>ALWAYS</code> invariant + <code>in</code> + <code>post:</code> update)</strong> (48 Scala + 1 <code>.proto</code>, 0 errors + 100% Mutation Gate) verified healthy end-to-end, while <strong>2 real <code>sbt compile</code> bombs (M28 / M30)</strong> were confirmed, eliminated in commit <a href="https://github.com/co-arising/metarch-truthsrc/commit/df54bbbb88592228288e6e12d7faf2b381828ba3"><code>ace8e7b9</code></a>, and locked into <code>SPEC-S31</code>:</p>
-<div class="article-table" tabindex="0" role="region" aria-label="表格：Radar ID / Confirmed Defect &amp; Root Cause / Fix &amp; Regression Lock (ace8e7b9)"><table>
+<h3 id="section-5-7">Wave-8 Empirical Sweep (Commit <code>df54bbb</code> · Multi-BC External-Event-Bridge Typed Payloads + ReadSide Multi-Event Option Wrapping)</h3>
+<p>Wave-8 pushed real <strong><code>sbt -batch compile</code></strong> across four deep seams—Multi-BC packaging (<code>Saga</code> + <code>Effect</code> + <code>#46 external-event-bridge</code> + <code>ReadModel</code>), <code>Seq[VO]</code> quantifiers with <code>Optional</code> subfields, multi-event partial ReadSide projections, and <code>Map</code> invariant axioms: <strong>M29 (<code>Seq[VO]</code> with <code>Optional[String]</code> subfield quantifier)</strong> (52 Scala + 2 <code>.proto</code>, 0 errors + 100% Mutation Gate) and <strong>M31 (<code>Map[String, Decimal(2)]</code> <code>ALWAYS</code> invariant + <code>in</code> + <code>post:</code> update)</strong> (48 Scala + 1 <code>.proto</code>, 0 errors + 100% Mutation Gate) verified healthy end-to-end, while <strong>2 real <code>sbt compile</code> bombs (M28 / M30)</strong> were confirmed, eliminated in commit <a href="https://github.com/co-arising/metarch-truthsrc/commit/df54bbbb88592228288e6e12d7faf2b381828ba3"><code>df54bbb</code></a>, and locked into <code>SPEC-S31</code>:</p>
+<div class="article-table" tabindex="0" role="region" aria-label="表格：Radar ID / Confirmed Defect &amp; Root Cause / Fix &amp; Regression Lock (df54bbb)"><table>
 <thead>
 <tr>
 <th scope="col">Radar ID</th>
 <th scope="col">Confirmed Defect &amp; Root Cause</th>
-<th scope="col">Fix &amp; Regression Lock (<code>ace8e7b9</code>)</th>
+<th scope="col">Fix &amp; Regression Lock (<code>df54bbb</code>)</th>
 </tr>
 </thead>
 <tbody>
@@ -848,7 +848,7 @@
 </tbody>
 </table></div>
 <hr>
-<h3 id="section-5-8">Wave-9 Empirical Sweep (Commits <code>114cd92</code>..<code>ace8e7b9</code> · Play Production Interception + 48 Numbered Defects Across Nine Batches)</h3>
+<h3 id="section-5-8">Wave-9 Empirical Sweep (Commits <code>114cd92</code>..<code>df54bbb</code> · Play Production Interception + 48 Numbered Defects Across Nine Batches)</h3>
 <p>Wave-9 was the first sweep driven by <strong>real Play production delivery demands</strong>: an external contributor targeted real <code>sbt stage</code> + live Play boot of <code>scala-cqrs-play-service:2</code> as the acceptance bar and landed nine consecutive batches, each re-verified end-to-end (628-file <code>lint:arch</code> 0 issues, <code>check:contracts</code>, <code>test:ears</code> 15/15, <code>test:acceptance-v2</code> 31/31 including all scalac/scalatest stages, real <code>sbt -batch stage</code> + black-box Play HTTP E2E) before merging:</p>
 <div class="article-table" tabindex="0" role="region" aria-label="表格：Batch (Commit) / Defects Cleared / Blast Radius"><table>
 <thead>
@@ -900,7 +900,7 @@
 <td>lock-in mechanism upgrade</td>
 </tr>
 <tr>
-<td><strong>Batch9</strong> (<code>ace8e7b9</code>)</td>
+<td><strong>Batch9</strong> (<code>df54bbb</code>)</td>
 <td><code>AuthorizationPortImpl</code> orphan <code>app/</code> emission path fix (written into an sbt-uncompiled v1 directory breaking <code>sbt stage</code>; caught by the E2E's very first run) + <code>arch/no-orphan-handwritten-app-path</code> lint guardrail + regression assertion tightened from loose fallback to exact path; parallelized mutation gate (acceptance wall time 1104s → 627s, <strong>-43%</strong>)</td>
 <td>emission paths, verification performance</td>
 </tr>
@@ -922,8 +922,8 @@
 </li>
 <li><strong>Lock Every Confirmed Hit</strong>: Fix via general derivation (<code>npm run lint:arch</code> = 0 issues, <code>emitter/parity.mjs</code> = 24/24 green) and lock the probe permanently as <code>SPEC-S32+</code>.</li>
 </ol>
-<h3 id="section-6-2">Residual High-Risk Radar (Honest Boundaries as of <code>ace8e7b9</code>)</h3>
-<p>M01–M31 (8 waves, 36 confirmed defects + 5 deep seams empirically verified healthy) were closed and locked in <code>SPEC-S13..S31</code> through <code>ace8e7b9</code>..<code>ace8e7b9</code>. Wave-9 (<code>114cd92</code>..<code>ace8e7b9</code>) cleared 50 more (48 numbered defects + 2 collateral catches from full-chain re-verification) locked into the <code>test:wave9</code> regression suite and black-box Play E2E — <strong>radar M33 (malformed queries &amp; nested <code>Optional[VO]</code> JSON against live Play) is mostly cleared</strong> by Batch6 (A08/A12/E2-10/E2-14) verified by the Batch8 live Play E2E. The table below inventories the <strong>3 remaining engineering boundaries (M32 / M34 / M35)</strong>:</p>
+<h3 id="section-6-2">Residual High-Risk Radar (Honest Boundaries as of <code>df54bbb</code>)</h3>
+<p>M01–M31 (8 waves, 36 confirmed defects + 5 deep seams empirically verified healthy) were closed and locked in <code>SPEC-S13..S31</code> through <code>df54bbb</code>..<code>df54bbb</code>. Wave-9 (<code>114cd92</code>..<code>df54bbb</code>) cleared 50 more (48 numbered defects + 2 collateral catches from full-chain re-verification) locked into the <code>test:wave9</code> regression suite and black-box Play E2E — <strong>radar M33 (malformed queries &amp; nested <code>Optional[VO]</code> JSON against live Play) is mostly cleared</strong> by Batch6 (A08/A12/E2-10/E2-14) verified by the Batch8 live Play E2E. The table below inventories the <strong>3 remaining engineering boundaries (M32 / M34 / M35)</strong>:</p>
 <div class="article-table" tabindex="0" role="region" aria-label="表格：Radar ID / Suspected Latent Mine / Known Boundary / Linked Tunnel / Recommended Adversarial Probe / Blast Radius"><table>
 <thead>
 <tr>
