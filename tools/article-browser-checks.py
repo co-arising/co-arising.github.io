@@ -31,7 +31,9 @@ def verify(browser, base, evidence):
             page.on('pageerror', lambda error: errors.append(str(error)))
             try:
                 page.goto(base + ('/zh/' if locale == 'zh' else '/'))
-                page.locator('#insights a.btn').click()
+                # The v2 homepage pairs the articles CTA with a Discord CTA.
+                cta_href = '/zh/articles/' if locale == 'zh' else '/articles/'
+                page.locator(f'#insights a.btn[href="{cta_href}"]').click()
                 page.wait_for_url(base + index_path)
                 page.evaluate('document.fonts.ready')
                 assert page.locator('.article-card').count() == len(SLUGS)
@@ -39,7 +41,10 @@ def verify(browser, base, evidence):
                     assert 'English translation' in page.locator('.article-card').first.inner_text()
                 page.screenshot(path=str(evidence / f'{locale}-index-{width}.png'), full_page=True)
                 page.locator('.article-card h3 a').first.click()
-                page.wait_for_url(base + index_path + SLUGS[0] + '/')
+                # The v2 index orders cards newest-first; derive the landed slug
+                # from the URL instead of assuming manifest order.
+                page.wait_for_url(lambda url: base + index_path in url)
+                first_slug = page.url[len(base + index_path):].strip('/')
                 for slug in SLUGS:
                     if locale == 'en' and slug in ZH_ONLY:
                         continue
@@ -53,9 +58,14 @@ def verify(browser, base, evidence):
                         assert page.locator('html').get_attribute('data-theme') == theme
                         page.screenshot(path=str(evidence / f'{locale}-{slug}-{width}-{theme}.png'))
                         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1'), 'page-level overflow'
-                    toc = page.locator('.article-toc')
+                    # Nested TOC groups share the page with the outer details;
+                    # address the outer one explicitly.
+                    toc = page.locator('.article-toc').first
                     if not toc.evaluate('element => element.open'):
-                        toc.locator('summary').click()
+                        toc.locator('summary').first.click()
+                    # Nested TOCs (artifact maps) keep sub-sections inside
+                    # closed details; open them so the section link is clickable.
+                    page.evaluate("() => document.querySelectorAll('.article-toc details').forEach(d => { d.open = true; })")
                     page.locator('.article-toc a[href="#section-3"]').click()
                     # Smooth scrolling settles late on long articles; wait for the
                     # current-section state instead of a fixed delay.
