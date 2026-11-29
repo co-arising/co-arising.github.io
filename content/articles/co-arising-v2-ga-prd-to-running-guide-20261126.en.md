@@ -1,6 +1,6 @@
 # co-arising 2.0 GA Complete Guide: Core Features, End-to-End PRD-to-Production Scala/Play Flow, and Quick Start (CLI + MCP + Skills)
 
-**Published: 2026-11-26 (Synced 2026-11-28 to latest `main`)** · Release scope: `@madpolaris/truthsrc` `v2.0.0` (`main` @ `ace8e7b`, incl. Waves 1–8 & Scala single-stack mode) · `bank-wealth-demo` `v2.0.0` (`3e3522a`, original v1 baseline preserved as tag `v1.0.0-baseline`)
+**Published: 2026-11-26 (Synced 2026-11-28 to latest `main`)** · Release scope: `@madpolaris/truthsrc` `v2.0.0` (`main` @ `04b7dee8`, incl. Waves 1–8 & Scala single-stack mode) · `bank-wealth-demo` `v2.0.0` (`3e3522a`, original v1 baseline preserved as tag `v1.0.0-baseline`)
 
 If you have an unstructured product requirements document (PRD) and want AI agents to turn it into a **mathematically unambiguous, drift-proof, architecturally sound, production-grade `--target scala-cqrs-play-service-v2` Scala / Play CQRS service** ready for `sbt` build and deployment, this guide walks you through the entire co-arising 2.0.0 loop.
 

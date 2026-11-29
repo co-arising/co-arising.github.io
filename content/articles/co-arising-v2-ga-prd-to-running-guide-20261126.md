@@ -1,6 +1,6 @@
 # co-arising 2.0 GA 完整指南：核心特色、从 PRD 到 Scala/Play 生产级服务全流程与立刻上手（CLI + MCP + Skills）
 
-**发布日期：2026-11-26（2026-11-28 同步至最新主干（Wave-9 全量合入））** · 对应版本：`@madpolaris/truthsrc` `v2.0.0`（`main` @ `ace8e7b`，含 Waves 1–9 扫雷与加固与 Scala 单栈模式） · `bank-wealth-demo` `v2.0.0`（`3e3522a`，原始 v1 基线已保留为 tag `v1.0.0-baseline`）
+**发布日期：2026-11-26（2026-11-28 同步至最新主干（Wave-9 全量合入））** · 对应版本：`@madpolaris/truthsrc` `v2.0.0`（`main` @ `04b7dee8`，含 Waves 1–9 扫雷与加固与 Scala 单栈模式） · `bank-wealth-demo` `v2.0.0`（`3e3522a`，原始 v1 基线已保留为 tag `v1.0.0-baseline`）
 
 如果你手里正拿着一份充满模糊自然语言的业务 PRD，想让 AI Agent 帮你落地成**数学上无歧义、业务规则不漂移、架构分层不退化、可直接通过 `sbt` 编译部署的 `--target scala-cqrs-play-service-v2` 生产级 Scala / Play CQRS 服务**——这篇文章就是为你写的。
 
