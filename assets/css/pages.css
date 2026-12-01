@@ -31,6 +31,69 @@
 
 /* ---------- community artwork and invitation ---------- */
 .community-grid { display: grid; grid-template-columns: minmax(0, 400px) minmax(0, 1fr); align-items: center; gap: clamp(28px, 5vw, 72px); }
+
+/* ---------- home 3D neural lotus showcase ---------- */
+.lotus-showcase-head {
+  display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between;
+  gap: 16px 28px; margin-bottom: 18px;
+}
+.lotus-showcase-head h2 { margin: 4px 0 8px; }
+.lotus-showcase-head p:not(.kicker) { max-width: 66ch; margin: 0; color: var(--ink-2); }
+.lotus-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.lotus-stage {
+  position: relative; width: 100%; aspect-ratio: 16 / 9; min-height: 360px; max-height: 680px;
+  border-radius: 14px; overflow: hidden;
+  border: 1px solid var(--line-strong);
+  background: radial-gradient(ellipse at 50% 45%, #0e1630 0%, #050914 70%, #03050c 100%);
+  box-shadow: var(--shadow);
+}
+.lotus-poster {
+  display: block; width: 100%; height: 100%; object-fit: cover;
+  transition: transform .45s ease, filter .35s ease;
+}
+.lotus-stage:hover .lotus-poster { transform: scale(1.015); }
+.lotus-overlay {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
+  padding: 24px;
+  background: linear-gradient(180deg, rgba(4, 7, 17, 0.08) 0%, rgba(4, 7, 17, 0.35) 55%, rgba(4, 7, 17, 0.86) 100%);
+  text-align: center; gap: 12px;
+}
+.lotus-overlay-pills {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 6px;
+}
+.lotus-overlay-pills span {
+  font: 600 11.5px/1 var(--font-mono);
+  padding: 5px 10px; border-radius: 999px;
+  background: rgba(8, 14, 30, 0.78); color: #dce8ff;
+  border: 1px solid rgba(148, 179, 255, 0.28);
+}
+.lotus-launch-btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  min-height: 44px; padding: 10px 22px; border-radius: 999px;
+  border: 1px solid rgba(123, 232, 255, 0.55);
+  background: linear-gradient(135deg, rgba(46, 230, 166, 0.94), rgba(56, 189, 248, 0.94));
+  color: #04101d; font: 700 14px/1 var(--font-sans);
+  cursor: pointer; box-shadow: 0 10px 28px rgba(46, 230, 166, 0.32);
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+.lotus-launch-btn:hover { transform: translateY(-1px); box-shadow: 0 14px 36px rgba(56, 189, 248, 0.45); }
+.lotus-iframe {
+  position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block;
+}
+.lotus-exit-btn {
+  position: absolute; top: 10px; left: 10px; z-index: 6;
+  min-height: 36px; padding: 6px 12px; border-radius: 8px;
+  border: 1px solid rgba(148, 179, 255, 0.36);
+  background: rgba(6, 10, 22, 0.86); color: #eef3ff;
+  font: 600 12px/1 var(--font-sans); cursor: pointer;
+}
+.lotus-exit-btn:hover { background: rgba(251, 113, 133, 0.22); border-color: #fb7185; }
+.lotus-caption { margin-top: 10px; font-size: 12.5px; color: var(--ink-3); }
+@media (max-width: 720px) {
+  .lotus-stage { aspect-ratio: 4 / 3; min-height: 300px; }
+  .lotus-overlay { padding: 14px; }
+}
 .community-art { margin: 0; width: 100%; max-width: 400px; }
 .community-art img { display: block; width: 100%; height: auto; border: 1px solid var(--line-strong); border-radius: 12px; box-shadow: var(--shadow); }
 .community-art figcaption { margin-top: 10px; font-size: 12px; color: var(--ink-3); text-align: center; }

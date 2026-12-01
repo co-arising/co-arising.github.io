@@ -1,0 +1,1587 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>co-arising 3D 缘起神经莲华图谱 · Neural Lotus Lineage Map (appssv-v2)</title>
+<meta name="description" content="Interactive 3D neural lotus visualizing all 6 co-arising planes, 83 empirical elements, and 228 real lineage &amp; backpressure fibers from appssv-v2." />
+<link rel="canonical" href="https://co-arising.github.io/lotus/" />
+<link rel="icon" href="/assets/img/co-arising-icon.png" type="image/png" sizes="64x64" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="co-arising 3D Neural Lotus · 缘起神经莲华图谱" />
+<meta property="og:description" content="Explore how Skills, Single Source of Truth, 66+ Onion Templates, 535 Scala files, 1,001 Tests &amp; Docker E2E, and 4/4 Executive KPIs co-arise in appssv-v2." />
+<meta property="og:image" content="https://co-arising.github.io/assets/img/co-arising-neural-lotus.webp" />
+<style>
+  :root {
+    --bg-deep: #040711;
+    --bg-panel: rgba(10, 15, 30, 0.80);
+    --bg-panel-solid: #0b1122;
+    --border-glass: rgba(148, 179, 255, 0.16);
+    --border-bright: rgba(148, 179, 255, 0.34);
+    --text-main: #edf2ff;
+    --text-muted: #93a3c7;
+    --text-dim: #627296;
+    --gold: #f5b041;
+    --emerald: #2ee6a6;
+    --violet: #9b87ff;
+    --cyan: #38bdf8;
+    --rose: #fb7185;
+    --pearl: #f3dca2;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100%; height: 100%; overflow: hidden;
+    background: radial-gradient(ellipse at 50% 45%, #0e1630 0%, #060a17 55%, #03050c 100%);
+    color: var(--text-main);
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    user-select: none;
+  }
+
+  #stage {
+    position: fixed; inset: 0; width: 100vw; height: 100vh;
+    cursor: grab; display: block;
+  }
+  #stage:active { cursor: grabbing; }
+
+  /* Top Brand & Telemetry Bar */
+  .hud-top {
+    position: fixed; top: 14px; left: 16px; right: 16px;
+    display: flex; align-items: flex-start; justify-content: space-between;
+    pointer-events: none; z-index: 20; gap: 12px;
+  }
+  .brand-card {
+    pointer-events: auto;
+    background: var(--bg-panel);
+    backdrop-filter: blur(18px) saturate(140%);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    border: 1px solid var(--border-glass);
+    border-radius: 15px;
+    padding: 11px 15px;
+    max-width: 392px;
+    box-shadow: 0 18px 45px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255,255,255,0.06);
+  }
+  .brand-kicker {
+    display: flex; align-items: center; gap: 7px;
+    font-size: 10px; letter-spacing: 0.11em; text-transform: uppercase;
+    color: var(--emerald); font-weight: 600; margin-bottom: 3px;
+  }
+  .pulse-dot {
+    width: 7px; height: 7px; border-radius: 50%; background: var(--emerald);
+    box-shadow: 0 0 10px var(--emerald);
+    animation: breathe 2.4s ease-in-out infinite;
+  }
+  @keyframes breathe {
+    0%, 100% { transform: scale(1); opacity: 0.9; }
+    50% { transform: scale(1.45); opacity: 0.45; }
+  }
+  .brand-title {
+    font-size: 16px; font-weight: 700; letter-spacing: 0.01em;
+    background: linear-gradient(100deg, #ffffff 0%, #c8e6ff 45%, #f3dca2 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    line-height: 1.25;
+  }
+  .brand-sub {
+    margin-top: 4px; font-size: 11px; color: var(--text-muted); line-height: 1.42;
+  }
+  .telemetry-pills {
+    display: flex; flex-wrap: wrap; gap: 5px; margin-top: 7px;
+  }
+  .t-pill {
+    font-size: 10.5px; font-family: "SF Mono", Menlo, monospace;
+    padding: 2.5px 7px; border-radius: 999px;
+    background: rgba(255, 255, 255, 0.045);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    color: #d6e2ff;
+  }
+  .t-pill b { color: var(--emerald); font-weight: 600; }
+
+  /* Right Controls Toolbar */
+  .controls-col {
+    pointer-events: auto;
+    display: flex; flex-direction: column; align-items: flex-end; gap: 8px;
+  }
+  .toolbar-row {
+    display: flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: flex-end;
+    background: var(--bg-panel);
+    backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+    border: 1px solid var(--border-glass);
+    border-radius: 13px; padding: 6px 8px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+  }
+  .search-wrap {
+    position: relative; display: flex; align-items: center;
+  }
+  .search-input {
+    width: 196px; padding: 5px 10px 5px 28px;
+    border-radius: 8px; border: 1px solid rgba(148,179,255,0.2);
+    background: rgba(4, 8, 20, 0.72); color: var(--text-main);
+    font-size: 12px; outline: none; transition: border-color .2s, width .2s;
+  }
+  .search-input:focus { border-color: var(--cyan); width: 235px; }
+  .search-icon {
+    position: absolute; left: 9px; font-size: 12px; color: var(--text-dim); pointer-events: none;
+  }
+
+  .btn {
+    border: 1px solid rgba(148,179,255,0.16);
+    background: rgba(255,255,255,0.04);
+    color: var(--text-muted);
+    font-size: 11.5px; font-weight: 500;
+    padding: 5px 10px; border-radius: 8px;
+    cursor: pointer; transition: all .18s ease;
+    white-space: nowrap;
+  }
+  .btn:hover {
+    color: #fff; border-color: rgba(148,179,255,0.42);
+    background: rgba(148,179,255,0.12);
+  }
+  .btn.active {
+    color: #06101e; background: linear-gradient(135deg, #7be8ff, #2ee6a6);
+    border-color: transparent; font-weight: 700;
+    box-shadow: 0 0 16px rgba(46,230,166,0.35);
+  }
+  .btn.btn-rose.active { background: linear-gradient(135deg, #fda4af, #fb7185); box-shadow: 0 0 16px rgba(251,113,133,0.38); }
+  .btn.btn-gold.active { background: linear-gradient(135deg, #fde68a, #f5b041); box-shadow: 0 0 16px rgba(245,176,65,0.38); }
+
+  /* Left Plane Ring Navigator */
+  .plane-dock {
+    position: fixed; left: 16px; top: 218px;
+    width: 222px;
+    max-height: calc(100vh - 288px);
+    overflow-y: auto;
+    background: var(--bg-panel);
+    backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+    border: 1px solid var(--border-glass);
+    border-radius: 15px; padding: 10px;
+    z-index: 18;
+    box-shadow: 0 18px 42px rgba(0, 0, 0, 0.45);
+    scrollbar-width: none;
+  }
+  .plane-dock::-webkit-scrollbar { display: none; }
+  .dock-head {
+    font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.11em;
+    color: var(--text-dim); font-weight: 700; padding: 2px 6px 8px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .plane-item {
+    display: flex; align-items: center; gap: 9px;
+    padding: 7px 8px; border-radius: 10px; cursor: pointer;
+    border: 1px solid transparent;
+    transition: all .18s ease; margin-bottom: 3px;
+  }
+  .plane-item:hover {
+    background: rgba(255,255,255,0.05);
+    border-color: rgba(255,255,255,0.09);
+  }
+  .plane-item.active {
+    background: rgba(255,255,255,0.09);
+    border-color: rgba(255,255,255,0.24);
+  }
+  .plane-swatch {
+    width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0;
+  }
+  .plane-meta { min-width: 0; flex: 1; }
+  .plane-name { font-size: 12.5px; font-weight: 600; color: #eef3ff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .plane-stat { font-size: 10.5px; color: var(--text-dim); margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  .divider { height: 1px; background: rgba(148,179,255,0.12); margin: 8px 4px; }
+
+  /* Domain Spotlight Pills */
+  .domain-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 2px;
+  }
+  .dom-chip {
+    font-size: 11px; padding: 5px 6px; border-radius: 7px; text-align: center;
+    background: rgba(255,255,255,0.035); border: 1px solid rgba(148,179,255,0.13);
+    color: var(--text-muted); cursor: pointer; transition: all .16s;
+  }
+  .dom-chip:hover { color: #fff; border-color: rgba(148,179,255,0.4); }
+  .dom-chip.active {
+    background: rgba(46, 230, 166, 0.18); border-color: var(--emerald);
+    color: #c8ffea; font-weight: 600; box-shadow: 0 0 12px rgba(46,230,166,0.22);
+  }
+
+  /* Bottom Legend & Hint Bar */
+  .hud-bottom {
+    position: fixed; left: 16px; right: 16px; bottom: 14px;
+    display: flex; align-items: center; justify-content: space-between;
+    pointer-events: none; z-index: 18; gap: 12px;
+  }
+  .legend-bar {
+    pointer-events: auto;
+    display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+    background: var(--bg-panel);
+    backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--border-glass);
+    border-radius: 12px; padding: 8px 14px;
+    font-size: 11.5px; color: var(--text-muted);
+  }
+  .leg-item {
+    display: flex; align-items: center; gap: 6px; cursor: pointer;
+    opacity: 0.92; transition: opacity .15s;
+  }
+  .leg-item:hover { opacity: 1; color: #fff; }
+  .leg-item.dim { opacity: 0.32; }
+  .leg-line { width: 18px; height: 2.5px; border-radius: 2px; }
+  .hint-pill {
+    pointer-events: auto;
+    background: var(--bg-panel);
+    backdrop-filter: blur(16px);
+    border: 1px solid var(--border-glass);
+    border-radius: 12px; padding: 8px 13px;
+    font-size: 11px; color: var(--text-dim);
+  }
+  .hint-pill b { color: var(--text-muted); font-weight: 600; }
+
+  /* Right Inspector Drawer */
+  .inspector {
+    position: fixed; right: 16px; top: 118px; bottom: 64px;
+    width: 344px;
+    background: rgba(8, 13, 27, 0.88);
+    backdrop-filter: blur(22px) saturate(150%);
+    -webkit-backdrop-filter: blur(22px) saturate(150%);
+    border: 1px solid var(--border-bright);
+    border-radius: 16px;
+    z-index: 25;
+    display: flex; flex-direction: column;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.62);
+    transform: translateX(380px);
+    opacity: 0;
+    transition: transform .28s cubic-bezier(.22,1,.36,1), opacity .22s ease;
+    pointer-events: none;
+  }
+  .inspector.open {
+    transform: translateX(0); opacity: 1; pointer-events: auto;
+  }
+  .ins-head {
+    padding: 15px 16px 12px; border-bottom: 1px solid rgba(148,179,255,0.14);
+    display: flex; justify-content: space-between; align-items: flex-start; gap: 10px;
+  }
+  .ins-badges { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 6px; }
+  .ins-badge {
+    font-size: 10.5px; font-weight: 600; padding: 2px 8px; border-radius: 999px;
+    background: rgba(255,255,255,0.08); color: #fff;
+  }
+  .ins-title { font-size: 16px; font-weight: 700; color: #fff; line-height: 1.25; }
+  .ins-en { font-size: 11.5px; color: var(--text-muted); font-family: "SF Mono", Menlo, monospace; margin-top: 2px; }
+  .ins-close {
+    width: 26px; height: 26px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.12);
+    background: rgba(255,255,255,0.05); color: var(--text-muted);
+    cursor: pointer; font-size: 14px; display: grid; place-items: center; flex-shrink: 0;
+  }
+  .ins-close:hover { background: rgba(255,255,255,0.14); color: #fff; }
+  .ins-body {
+    padding: 13px 16px 16px; overflow-y: auto; flex: 1;
+    scrollbar-width: thin; scrollbar-color: rgba(148,179,255,0.28) transparent;
+  }
+  .ins-desc { font-size: 12.5px; line-height: 1.62; color: #d7e2fa; margin-bottom: 12px; }
+  .ins-metric-box {
+    font-family: "SF Mono", Menlo, monospace; font-size: 11.5px;
+    padding: 8px 10px; border-radius: 10px; margin-bottom: 14px;
+    background: rgba(46,230,166,0.08); border: 1px solid rgba(46,230,166,0.25);
+    color: #9bf6d8;
+  }
+  .ins-sec-title {
+    font-size: 11px; text-transform: uppercase; letter-spacing: 0.09em;
+    color: var(--text-dim); font-weight: 700; margin: 12px 0 6px;
+    display: flex; justify-content: space-between;
+  }
+  .rel-list { display: flex; flex-direction: column; gap: 4px; }
+  .rel-item {
+    display: flex; align-items: center; gap: 7px;
+    padding: 6px 8px; border-radius: 8px;
+    background: rgba(255,255,255,0.035); border: 1px solid rgba(255,255,255,0.06);
+    cursor: pointer; transition: all .15s; font-size: 11.8px;
+  }
+  .rel-item:hover { background: rgba(148,179,255,0.13); border-color: rgba(148,179,255,0.34); }
+  .rel-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+  .rel-main { flex: 1; min-width: 0; }
+  .rel-name { color: #eaf1ff; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .rel-edge { font-size: 10.5px; color: var(--text-dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  .file-list {
+    display: flex; flex-direction: column; gap: 3px;
+    font-family: "SF Mono", Menlo, monospace; font-size: 10.5px; color: #9ab3dc;
+  }
+  .file-chip {
+    padding: 4px 7px; border-radius: 6px;
+    background: rgba(4, 8, 20, 0.72); border: 1px solid rgba(148,179,255,0.12);
+    word-break: break-all;
+  }
+
+  /* Hover Tooltip */
+  #tooltip {
+    position: fixed; pointer-events: none; z-index: 30;
+    background: rgba(7, 11, 24, 0.94);
+    border: 1px solid rgba(148,179,255,0.35);
+    border-radius: 11px; padding: 9px 12px;
+    max-width: 280px; opacity: 0;
+    transition: opacity .12s ease;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.58);
+  }
+  #tooltip.show { opacity: 1; }
+  .tt-plane { font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 3px; }
+  .tt-title { font-size: 13px; font-weight: 700; color: #fff; }
+  .tt-sub { font-size: 11px; color: var(--text-muted); margin-top: 2px; line-height: 1.4; }
+  .tt-metric { font-size: 10.5px; font-family: "SF Mono", Menlo, monospace; color: var(--emerald); margin-top: 5px; }
+
+  .brand-top-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    margin-bottom: 5px;
+  }
+  .site-back-link {
+    font-size: 11px; color: var(--text-muted); text-decoration: none;
+    padding: 2px 8px; border-radius: 6px;
+    border: 1px solid rgba(148,179,255,0.2);
+    background: rgba(255,255,255,0.04);
+    transition: all .16s;
+  }
+  .site-back-link:hover { color: #fff; border-color: var(--cyan); background: rgba(56,189,248,0.14); }
+  body.embed-mode .brand-card,
+  body.embed-mode .plane-dock,
+  body.embed-mode .hint-pill { display: none !important; }
+  body.embed-mode .hud-top { justify-content: flex-end; top: 10px; right: 10px; left: 10px; }
+  body.embed-mode .hud-bottom { bottom: 10px; left: 10px; right: 10px; }
+  body.embed-mode .inspector { top: 64px; bottom: 56px; width: 300px; }
+
+  @media (max-width: 980px) {
+    .plane-dock { display: none; }
+    .brand-card { max-width: 340px; }
+    .inspector { width: 300px; }
+  }
+</style>
+</head>
+<body>
+<canvas id="stage"></canvas>
+
+<!-- Top HUD -->
+<div class="hud-top">
+  <div class="brand-card">
+    <div class="brand-top-row">
+      <div class="brand-kicker" style="margin-bottom:0;">
+        <span class="pulse-dot"></span>
+        <span id="txtKicker">CO-ARISING NEURAL LOTUS · 3D 缘起神经莲华图谱</span>
+      </div>
+      <div style="display:flex;gap:5px;align-items:center;">
+        <button class="btn" id="btnLang" style="padding:2px 8px;font-size:11px;">EN</button>
+        <a class="site-back-link" id="linkBackHome" href="/zh/">← 官网</a>
+      </div>
+    </div>
+    <div class="brand-title" id="txtTitle">appssv-v2 真实血缘与六平面共生网络</div>
+    <div class="brand-sub" id="txtSub">
+      以 <code>appssv-v2 @ 2a9d100</code> 与 <code>metarch-truthsrc @ 85c4e33</code> 实测真源构建：
+      六瓣平面环绕 Z3 / Canonical 内核盛放，每一根神经纤维都是真实可审计的塑形、派生、验证背压与治理闭环。
+    </div>
+    <div class="telemetry-pills" id="telemetryPills">
+      <span class="t-pill">真源 <b>86</b> 文件</span>
+      <span class="t-pill">生产 Scala <b>535</b> (<b>90.6%</b> 生成)</span>
+      <span class="t-pill">手写隔离 <b>9.43%</b></span>
+      <span class="t-pill">验证 <b>102</b> 套件 / <b>1,001</b> 用例</span>
+      <span class="t-pill">公理 <b>8/8 (94)</b> · KPI <b>4/4 PASS</b></span>
+    </div>
+  </div>
+
+  <div class="controls-col">
+    <div class="toolbar-row">
+      <div class="search-wrap">
+        <span class="search-icon">⌕</span>
+        <input id="searchInput" class="search-input" type="text" placeholder="搜索节点: PreBatch / Monarch / 领域专家..." />
+      </div>
+      <button class="btn active" data-cam="lotus" id="btnCamLotus">🌸 3D 莲华全景</button>
+      <button class="btn" data-cam="top" id="btnCamTop">⭕ 俯瞰缘起环</button>
+      <button class="btn" data-cam="side" id="btnCamSide">🧬 神经层剖面</button>
+      <button class="btn" data-cam="core" id="btnCamCore">💎 聚焦内核</button>
+      <a class="btn" id="btnFullscreenLink" href="/lotus/" target="_top" style="display:none;text-decoration:none;">⛶ 全屏 ↗</a>
+    </div>
+    <div class="toolbar-row">
+      <button class="btn active" id="btnAutoRotate">⟳ 自动公转</button>
+      <button class="btn active" id="btnPulses">⚡ 神经脉冲</button>
+      <button class="btn active" id="btnPetals">🪷 平面花瓣</button>
+      <button class="btn active" id="btnLabels">Aa 节点标签</button>
+      <button class="btn btn-rose" id="btnBackpressure">🛡 仅看反向背压</button>
+      <button class="btn" id="btnReset">↺ 重置</button>
+    </div>
+  </div>
+</div>
+
+<!-- Left Plane & Domain Spotlight Dock -->
+<div class="plane-dock">
+  <div class="dock-head">
+    <span>六瓣平面环 · 点击聚焦</span>
+    <span id="nodeEdgeCount" style="font-family:monospace;color:#7be8ff;"></span>
+  </div>
+  <div id="planeList"></div>
+  <div class="divider"></div>
+  <div class="dock-head">
+    <span>业务切片聚光灯 · 360° 穿透</span>
+  </div>
+  <div class="domain-grid" id="domainGrid">
+    <div class="dom-chip active" data-dom="all">全部全景</div>
+    <div class="dom-chip" data-dom="salary">定投 SalaryPlan</div>
+    <div class="dom-chip" data-dom="quota">额度 Quota</div>
+    <div class="dom-chip" data-dom="prebatch">批前 PreBatch</div>
+    <div class="dom-chip" data-dom="purchase">申购 Purchase</div>
+    <div class="dom-chip" data-dom="recharge">充值 Recharge</div>
+    <div class="dom-chip" data-dom="reminder">提醒 Reminder</div>
+    <div class="dom-chip" data-dom="core">治理与内核</div>
+  </div>
+</div>
+
+<!-- Bottom Legend & Interactions Hint -->
+<div class="hud-bottom">
+  <div class="legend-bar" id="legendBar">
+    <div class="leg-item" data-etype="shapes"><span class="leg-line" style="background:#f5b041;box-shadow:0 0 8px #f5b041;"></span><span>技能塑形 (Skill→Truth/Map)</span></div>
+    <div class="leg-item" data-etype="derives"><span class="leg-line" style="background:#2ee6a6;box-shadow:0 0 8px #2ee6a6;"></span><span>确定性派生 (Truth→Template→Code/Test)</span></div>
+    <div class="leg-item" data-etype="verifies"><span class="leg-line" style="background:#fb7185;box-shadow:0 0 8px #fb7185;"></span><span>反向验证背压 (Test/TCK/E2E→Code)</span></div>
+    <div class="leg-item" data-etype="audits"><span class="leg-line" style="background:#f3dca2;box-shadow:0 0 8px #f3dca2;"></span><span>签收审计与 KPI 闭环 (→Role)</span></div>
+    <div class="leg-item" data-etype="intra"><span class="leg-line" style="background:#8b9dff;box-shadow:0 0 8px #8b9dff;"></span><span>平面内部血缘</span></div>
+  </div>
+  <div class="hint-pill">
+    <b>左键拖拽</b> 360° 旋转 · <b>滚轮</b> 缩放 · <b>悬停</b> 点亮多跳神经血缘 · <b>点击</b> 打开真实文件与上下游抽屉
+  </div>
+</div>
+
+<!-- Right Inspector Drawer -->
+<aside class="inspector" id="inspector">
+  <div class="ins-head">
+    <div>
+      <div class="ins-badges" id="insBadges"></div>
+      <div class="ins-title" id="insTitle">节点详情</div>
+      <div class="ins-en" id="insEn"></div>
+    </div>
+    <button class="ins-close" id="insClose" title="关闭">✕</button>
+  </div>
+  <div class="ins-body">
+    <div class="ins-desc" id="insDesc"></div>
+    <div class="ins-metric-box" id="insMetric"></div>
+    <div class="ins-sec-title"><span>上游塑形 / 来源神经 (Upstream)</span><span id="upCount">0</span></div>
+    <div class="rel-list" id="upList"></div>
+    <div class="ins-sec-title"><span>下游派生 / 验证神经 (Downstream)</span><span id="downCount">0</span></div>
+    <div class="rel-list" id="downList"></div>
+    <div class="ins-sec-title"><span>appssv-v2 真实资产文件</span><span id="fileCount">0</span></div>
+    <div class="file-list" id="fileList"></div>
+  </div>
+</aside>
+
+<!-- Floating Tooltip -->
+<div id="tooltip">
+  <div class="tt-plane" id="ttPlane"></div>
+  <div class="tt-title" id="ttTitle"></div>
+  <div class="tt-sub" id="ttSub"></div>
+  <div class="tt-metric" id="ttMetric"></div>
+</div>
+
+<script>
+const GRAPH = {"meta": {"repo": "appssv-v2 @ 2a9d100", "toolchain": "metarch-truthsrc @ 85c4e33", "canonicalSha": "467b51056b1e", "generatedAt": "2026-12-01T11:11:55.769Z", "stats": {"truthFiles": 86, "truthLoc": 5992, "genProdFiles": 497, "hwProdFiles": 38, "prodLoc": 24124, "testSuites": 102, "testCases": 1001, "signoffDocs": 160, "axioms": 94, "deadlines": 10, "genRatioPct": 88.9, "hwProdPct": 9.43, "hwCovPct": 87.05}}, "planes": [{"id": "skills", "index": 0, "name": "技能策源面", "en": "Role & Skill Genesis", "subtitle": "7 类人类与 AI 角色技能共同驱动真源、模板与防线", "color": "#f5b041", "glow": "rgba(245, 176, 65, 0.32)", "stat": "7 类核心技能 · 人机协同策源", "regions": [{"id": "sk_strategy", "name": "决策与领域塑形", "en": "Strategy & Domain"}, {"id": "sk_design", "name": "产品与架构设计", "en": "Product & Architecture"}, {"id": "sk_build", "name": "研发与纵深验证", "en": "Build, QA & SRE"}]}, {"id": "truth", "index": 1, "name": "单一真源面", "en": "Single Source of Truth", "subtitle": "appssv-v2/truth/savings-plan/ · 86 文件 · 5,992 LOC", "color": "#2ee6a6", "glow": "rgba(46, 230, 166, 0.30)", "stat": "8 聚合 · 71 EARS · 94 公理 · 10 Deadlines", "regions": [{"id": "tr_problem", "name": "问题空间 · 8 核心聚合", "en": "Problem Space · Aggregates"}, {"id": "tr_subdomains", "name": "解空间 · 域映射与合规", "en": "Subdomains, RBAC & PII"}, {"id": "tr_stories", "name": "解空间 · 故事与读模型", "en": "12 Stories & 14 Views"}, {"id": "tr_dist", "name": "解空间 · 批处理与契约", "en": "4 Pipelines · 10 Deadlines · 6 Ports"}]}, {"id": "templates", "index": 2, "name": "形式化与洋葱模板面", "en": "Formal Kernel & 66+ Artifact Map", "subtitle": "metarch-truthsrc v2.1 · Z3 SMT (GL-25) + 洋葱五层 66+ 模板", "color": "#9b87ff", "glow": "rgba(155, 135, 255, 0.32)", "stat": "66+ Artifact Types · Z3 Pre/Post 求解", "regions": [{"id": "tp_formal", "name": "形式化求解与血缘内核", "en": "Z3 SMT & Lineage Kernel"}, {"id": "tp_domain", "name": "洋葱模板 · 领域层", "en": "Domain Layer Templates"}, {"id": "tp_app", "name": "洋葱模板 · 应用编排层", "en": "Application & Monarch Templates"}, {"id": "tp_infra", "name": "洋葱模板 · 设施与接口层", "en": "Infra, Timer & Play Templates"}]}, {"id": "code", "index": 3, "name": "生产代码实体面", "en": "Production Code (535 Scala)", "subtitle": "90.6% 编译器确定性生成 (497) + 9.43% 手写 @cloze 隔离区 (38)", "color": "#38bdf8", "glow": "rgba(56, 189, 248, 0.32)", "stat": "535 Scala · 24,124 LOC · 仅 9.43% 手写", "regions": [{"id": "cd_domain", "name": "生成骨架 · 领域与聚合", "en": "Generated Domain & Aggregates"}, {"id": "cd_app", "name": "生成骨架 · 编排与读侧", "en": "Generated Monarch & Readside"}, {"id": "cd_infra", "name": "生成骨架 · 设施与 Web", "en": "Generated Infra, Timer & Play"}, {"id": "cd_hw", "name": "手写 @cloze 隔离区", "en": "Handwritten Quarantine (38 files)"}]}, {"id": "verify", "index": 4, "name": "纵深验证与背压面", "en": "Verification & Backpressure", "subtitle": "102 套件 · 1,001 用例 · 100% 双变异 · 87.05% 手写覆盖 · 真库 E2E", "color": "#fb7185", "glow": "rgba(251, 113, 133, 0.32)", "stat": "102 Suites · 1,001 Tests · 4 Docker E2E", "regions": [{"id": "vf_domain", "name": "领域行为与不变量测试", "en": "59 Domain EARS & Mutation"}, {"id": "vf_app", "name": "应用用例与定时器测试", "en": "12 Story EARS, HTTP & Timers"}, {"id": "vf_tck", "name": "契约、投影与容灾 TCK", "en": "22 Protocol/Projection/Monarch TCK"}, {"id": "vf_e2e", "name": "手写防线与真库 Docker E2E", "en": "HW Mut/Scoverage & Real-DB E2E"}]}, {"id": "govern", "index": 5, "name": "签收审计与治理闭环面", "en": "Signoff & Executive Governance", "subtitle": "160 份人机双读签收文档 · 535/535 审计 · 4/4 KPI 全绿回环", "color": "#f3dca2", "glow": "rgba(243, 220, 162, 0.30)", "stat": "160 Signoff · 165 Hash Locks · 4/4 KPI", "regions": [{"id": "gv_signoff", "name": "人机双读签收资产", "en": "160 Signoff Docs & Atlas"}, {"id": "gv_audit", "name": "架构与防篡改硬锁", "en": "Hash Locks & Onion Audit"}, {"id": "gv_kpi", "name": "管理层四项 KPI 看板", "en": "scorecard-v2 · 4/4 PASS"}]}], "nodes": [{"id": "skill_exec", "plane": "skills", "region": "sk_strategy", "label": "决策层技能", "en": "Executive & Governance Skill", "kind": "skill", "summary": "定义业务子域划分、上下文映射边界、合规红线，并在闭环端验收 scorecard-v2 四项经营 KPI。", "metrics": "Subdomains · ContextMap · 4 KPIs", "files": ["signoff/quality-scorecard.md", "governance/coverage-manifest.json"], "fileCount": 2, "domains": ["core", "salary", "quota", "prebatch", "purchase", "recharge", "reminder"], "size": 1.35}, {"id": "skill_domain", "plane": "skills", "region": "sk_strategy", "label": "领域专家技能", "en": "Domain Expert Skill", "kind": "skill", "summary": "提炼问题空间的统一语言、8 个核心聚合状态机、59 份领域 EARS 规则与 94 条不变量公理。", "metrics": "8 Aggregates · 59 EARS · 94 Axioms", "files": ["truth/savings-plan/structures/plan-quota.yaml", "truth/savings-plan/behaviors/domain/"], "fileCount": 2, "domains": ["core", "salary", "quota", "prebatch", "purchase", "recharge", "reminder"], "size": 1.4}, {"id": "skill_pm", "plane": "skills", "region": "sk_design", "label": "产品经理技能", "en": "Product Manager Skill", "kind": "skill", "summary": "打造解决方案空间的 12 份用户故事/集成 EARS 规约、14 个查询读模型视图与业务签收标准。", "metrics": "12 Story EARS · 14 ReadModels · 71 AC", "files": ["truth/savings-plan/behaviors/application/", "signoff/use-cases.md"], "fileCount": 2, "domains": ["core", "salary", "quota", "prebatch", "purchase", "recharge", "reminder"], "size": 1.35}, {"id": "skill_arch", "plane": "skills", "region": "sk_design", "label": "架构师技能", "en": "Architect Skill", "kind": "skill", "summary": "在真源层定义 4 条 Monarch 分布式批处理、10 条带参超时 deadlines 与 6 个外部契约端口；并在下一平面打造洋葱五层 66+ Artifact Type Map。", "metrics": "4 Pipelines · 10 Deadlines · 66+ Templates", "files": ["truth/savings-plan/bindings/", "truth/savings-plan/structures/purchase-pipeline.yaml"], "fileCount": 2, "domains": ["core", "salary", "quota", "prebatch", "purchase", "recharge", "reminder"], "size": 1.45}, {"id": "skill_dev", "plane": "skills", "region": "sk_build", "label": "开发工程师技能", "en": "Developer & @cloze Skill", "kind": "skill", "summary": "打造 metarch-truthsrc 每一种 Artifact 生成器，并在 9.43% 的受管隔离区（38 文件）内完成 @cloze 业务编排、投影语义与外部连接器实现。", "metrics": "66+ Generators · 38 @cloze Files", "files": ["handwritten/scala/com/goldledger/appssv/application/services/ConfigureSalaryPlanImpl.scala", "handwritten/scala/com/goldledger/appssv/application/services/DeleteSalaryPlanImpl.scala", "handwritten/scala/com/goldledger/appssv/application/services/PrebatchOrchestrationImpl.scala", "handwritten/scala/com/goldledger/appssv/application/services/PrebatchPipelineIntakeImpl.scala", "handwritten/scala/com/goldledger/appssv/application/services/PurchasePipelineIntakeImpl.scala", "handwritten/scala/com/goldledger/appssv/application/services/PurchaseSettlementOrchestrationImpl.scala", "handwritten/scala/com/goldledger/appssv/application/services/RechargePipelineIntakeImpl.scala", "handwritten/scala/com/goldledger/appssv/application/services/RechargeSettlementOrchestrationImpl.scala", "handwritten/scala/com/goldledger/appssv/application/services/ReminderOrchestrationImpl.scala", "handwritten/scala/com/goldledger/appssv/application/services/ReminderPipelineIntakeImpl.scala", "handwritten/scala/com/goldledger/appssv/application/services/ReserveUserQuotaIntakeImpl.scala", "handwritten/scala/com/goldledger/appssv/application/services/SalaryPlanQueryImpl.scala"], "fileCount": 38, "domains": ["core", "salary", "quota", "prebatch", "purchase", "recharge", "reminder"], "size": 1.35}, {"id": "skill_qa", "plane": "skills", "region": "sk_build", "label": "测试经理技能", "en": "Test Manager Skill", "kind": "skill", "summary": "基于领域 EARS 打造 59 份不变量与规则规格测试，基于应用故事 EARS 打造 12 份用例规格测试与定时器行为验证。", "metrics": "59 Domain Specs · 12 Story Specs", "files": ["generated-tests/scala/com/goldledger/appssv/application/services/ConfigureSalaryPlanEarsSpec.scala", "generated-tests/scala/com/goldledger/appssv/application/services/DeleteSalaryPlanEarsSpec.scala", "generated-tests/scala/com/goldledger/appssv/application/services/PrebatchOrchestrationEarsSpec.scala", "generated-tests/scala/com/goldledger/appssv/application/services/PrebatchPipelineIntakeEarsSpec.scala", "generated-tests/scala/com/goldledger/appssv/application/services/PurchasePipelineIntakeEarsSpec.scala", "generated-tests/scala/com/goldledger/appssv/application/services/PurchaseSettlementOrchestrationEarsSpec.scala", "generated-tests/scala/com/goldledger/appssv/application/services/RechargePipelineIntakeEarsSpec.scala", "generated-tests/scala/com/goldledger/appssv/application/services/RechargeSettlementOrchestrationEarsSpec.scala", "generated-tests/scala/com/goldledger/appssv/application/services/ReminderOrchestrationEarsSpec.scala", "generated-tests/scala/com/goldledger/appssv/application/services/ReminderPipelineIntakeEarsSpec.scala", "generated-tests/scala/com/goldledger/appssv/application/services/ReserveUserQuotaIntakeEarsSpec.scala", "generated-tests/scala/com/goldledger/appssv/application/services/SalaryPlanQueryEarsSpec.scala"], "fileCount": 71, "domains": ["core", "salary", "quota", "prebatch", "purchase", "recharge", "reminder"], "size": 1.35}, {"id": "skill_tech", "plane": "skills", "region": "sk_build", "label": "技术经理技能", "en": "Tech Lead & SRE Quality Skill", "kind": "skill", "summary": "打造契约层 4 套连接器协议 TCK、14 套读模型投影 TCK、4 套 Monarch 崩溃续传 TCK、双变异与 Scoverage 门禁，以及真实 MongoDB+PG Docker 冒烟与 E2E。", "metrics": "22 TCKs · 100% Mut · Docker E2E", "files": ["handwritten/test/com/goldledger/appssv/e2e/BatchFaultChaosE2ESpec.scala", "handwritten/test/com/goldledger/appssv/e2e/DeadlineSchedulerSpec.scala", "handwritten/test/com/goldledger/appssv/e2e/DockerBatchPolicyE2ESpec.scala", "handwritten/test/com/goldledger/appssv/e2e/DockerMonarchRebatchFailureE2ESpec.scala", "handwritten/test/com/goldledger/appssv/e2e/DockerPrebatchTotalQuotaE2ESpec.scala", "handwritten/test/com/goldledger/appssv/e2e/DockerPurchaseReminderE2ESpec.scala", "handwritten/test/com/goldledger/appssv/e2e/FullBatchPipelineE2ESpec.scala", "handwritten/test/com/goldledger/appssv/e2e/ServerSnapshotProviderSpec.scala", "local-e2e/run-docker-smoke.sh"], "fileCount": 9, "domains": ["core", "salary", "quota", "prebatch", "purchase", "recharge", "reminder"], "size": 1.4}, {"id": "agg_SalaryPlan", "plane": "truth", "region": "tr_problem", "label": "SalaryPlan", "en": "薪资定投计划", "kind": "aggregate", "summary": "核心领域聚合（薪资定投计划）：声明 4 条命令、5 个领域事件、18 条 EARS 规则、1 条 Z3 不变量公理与 0 条业务超时 deadline。", "metrics": "4 cmd · 5 evt · 1 ax · 0 dl", "files": ["truth/savings-plan/behaviors/domain/salary-plan-configure.ears", "truth/savings-plan/behaviors/domain/salary-plan-delete.ears", "truth/savings-plan/behaviors/domain/salary-plan-processing-finish.ears", "truth/savings-plan/behaviors/domain/salary-plan-processing-start.ears"], "fileCount": 4, "domains": ["salary"], "size": 1.1300000000000001}, {"id": "agg_DailyQuotaReservation", "plane": "truth", "region": "tr_problem", "label": "DailyQuotaReservation", "en": "日额度预占", "kind": "aggregate", "summary": "核心领域聚合（日额度预占）：声明 3 条命令、4 个领域事件、8 条 EARS 规则、7 条 Z3 不变量公理与 0 条业务超时 deadline。", "metrics": "3 cmd · 4 evt · 7 ax · 0 dl", "files": ["truth/savings-plan/behaviors/domain/quota-reservation-complete.ears", "truth/savings-plan/behaviors/domain/quota-reservation-outcome.ears", "truth/savings-plan/behaviors/domain/quota-reservation-request.ears"], "fileCount": 3, "domains": ["quota"], "size": 1.11}, {"id": "agg_UserQuotaRelease", "plane": "truth", "region": "tr_problem", "label": "UserQuotaRelease", "en": "用户额度释放", "kind": "aggregate", "summary": "核心领域聚合（用户额度释放）：声明 3 条命令、4 个领域事件、9 条 EARS 规则、6 条 Z3 不变量公理与 1 条业务超时 deadline。", "metrics": "3 cmd · 4 evt · 6 ax · 1 dl", "files": ["truth/savings-plan/behaviors/domain/quota-release-outcome.ears", "truth/savings-plan/behaviors/domain/quota-release-request.ears", "truth/savings-plan/behaviors/domain/quota-release-timeout.ears"], "fileCount": 3, "domains": ["quota"], "size": 1.11}, {"id": "agg_TotalQuota", "plane": "truth", "region": "tr_problem", "label": "TotalQuota", "en": "总池额度账本", "kind": "aggregate", "summary": "核心领域聚合（总池额度账本）：声明 3 条命令、4 个领域事件、9 条 EARS 规则、4 条 Z3 不变量公理与 0 条业务超时 deadline。", "metrics": "3 cmd · 4 evt · 4 ax · 0 dl", "files": ["truth/savings-plan/behaviors/domain/total-quota-record.ears", "truth/savings-plan/behaviors/domain/total-quota-release.ears", "truth/savings-plan/behaviors/domain/total-quota-released.ears"], "fileCount": 3, "domains": ["quota"], "size": 1.11}, {"id": "agg_PreBatchExecution", "plane": "truth", "region": "tr_problem", "label": "PreBatchExecution", "en": "批前预处理执行", "kind": "aggregate", "summary": "核心领域聚合（批前预处理执行）：声明 13 条命令、14 个领域事件、36 条 EARS 规则、11 条 Z3 不变量公理与 1 条业务超时 deadline。", "metrics": "13 cmd · 14 evt · 11 ax · 1 dl", "files": ["truth/savings-plan/behaviors/domain/prebatch-abort.ears", "truth/savings-plan/behaviors/domain/prebatch-backlog-adjust.ears", "truth/savings-plan/behaviors/domain/prebatch-batch-complete.ears", "truth/savings-plan/behaviors/domain/prebatch-batch-start.ears", "truth/savings-plan/behaviors/domain/prebatch-excess-release.ears", "truth/savings-plan/behaviors/domain/prebatch-fail.ears", "truth/savings-plan/behaviors/domain/prebatch-plan-align.ears", "truth/savings-plan/behaviors/domain/prebatch-quota-record.ears", "truth/savings-plan/behaviors/domain/prebatch-quota-submit.ears", "truth/savings-plan/behaviors/domain/prebatch-skip-release.ears", "truth/savings-plan/behaviors/domain/prebatch-start.ears", "truth/savings-plan/behaviors/domain/prebatch-user-quota-complete.ears"], "fileCount": 13, "domains": ["prebatch"], "size": 1.31}, {"id": "agg_PurchaseBatchExecution", "plane": "truth", "region": "tr_problem", "label": "PurchaseBatchExecution", "en": "申购批次执行", "kind": "aggregate", "summary": "核心领域聚合（申购批次执行）：声明 13 条命令、23 个领域事件、48 条 EARS 规则、12 条 Z3 不变量公理与 3 条业务超时 deadline。", "metrics": "13 cmd · 23 evt · 12 ax · 3 dl", "files": ["truth/savings-plan/behaviors/domain/purchase-batch-start.ears", "truth/savings-plan/behaviors/domain/purchase-p2b-confirm.ears", "truth/savings-plan/behaviors/domain/purchase-p2b-timeout.ears", "truth/savings-plan/behaviors/domain/purchase-polling-start.ears", "truth/savings-plan/behaviors/domain/purchase-quota-release.ears", "truth/savings-plan/behaviors/domain/purchase-reconfirm-resolve.ears", "truth/savings-plan/behaviors/domain/purchase-reconfirm-timeout.ears", "truth/savings-plan/behaviors/domain/purchase-request-fail.ears", "truth/savings-plan/behaviors/domain/purchase-request-stage.ears", "truth/savings-plan/behaviors/domain/purchase-response-classify.ears", "truth/savings-plan/behaviors/domain/purchase-response-reject.ears", "truth/savings-plan/behaviors/domain/purchase-response-verify.ears"], "fileCount": 13, "domains": ["purchase"], "size": 1.31}, {"id": "agg_RechargeBatchExecution", "plane": "truth", "region": "tr_problem", "label": "RechargeBatchExecution", "en": "充值批次执行", "kind": "aggregate", "summary": "核心领域聚合（充值批次执行）：声明 16 条命令、26 个领域事件、60 条 EARS 规则、27 条 Z3 不变量公理与 3 条业务超时 deadline。", "metrics": "16 cmd · 26 evt · 27 ax · 3 dl", "files": ["truth/savings-plan/behaviors/domain/recharge-batch-start.ears", "truth/savings-plan/behaviors/domain/recharge-p2b-confirm.ears", "truth/savings-plan/behaviors/domain/recharge-p2b-timeout.ears", "truth/savings-plan/behaviors/domain/recharge-polling-start.ears", "truth/savings-plan/behaviors/domain/recharge-purchase-trigger.ears", "truth/savings-plan/behaviors/domain/recharge-quota-release.ears", "truth/savings-plan/behaviors/domain/recharge-reconfirm-complete.ears", "truth/savings-plan/behaviors/domain/recharge-reconfirm-resolve.ears", "truth/savings-plan/behaviors/domain/recharge-reconfirm-start.ears", "truth/savings-plan/behaviors/domain/recharge-reconfirm-timeout.ears", "truth/savings-plan/behaviors/domain/recharge-request-fail.ears", "truth/savings-plan/behaviors/domain/recharge-request-stage.ears"], "fileCount": 16, "domains": ["recharge"], "size": 1.37}, {"id": "agg_ReminderExecution", "plane": "truth", "region": "tr_problem", "label": "ReminderExecution", "en": "提醒任务执行", "kind": "aggregate", "summary": "核心领域聚合（提醒任务执行）：声明 4 条命令、5 个领域事件、14 条 EARS 规则、12 条 Z3 不变量公理与 2 条业务超时 deadline。", "metrics": "4 cmd · 5 evt · 12 ax · 2 dl", "files": ["truth/savings-plan/behaviors/domain/reminder-confirm.ears", "truth/savings-plan/behaviors/domain/reminder-start.ears", "truth/savings-plan/behaviors/domain/reminder-timeout.ears", "truth/savings-plan/behaviors/domain/reminder-window.ears"], "fileCount": 4, "domains": ["reminder"], "size": 1.1300000000000001}, {"id": "tr_ctx_map", "plane": "truth", "region": "tr_subdomains", "label": "Subdomains & 上下文映射", "en": "savings-plan Bounded Context", "kind": "context", "summary": "定义 appssv 系统的 savings-plan 子域边界、与 EAMS/P2B/Quota 系统的上下游上下文映射及 5 份结构 YAML。", "metrics": "5 Structures · 3 Roles", "files": ["truth/savings-plan/structures/plan-quota.yaml", "truth/savings-plan/structures/prebatch.yaml", "truth/savings-plan/structures/purchase-pipeline.yaml", "truth/savings-plan/structures/recharge-pipeline.yaml", "truth/savings-plan/structures/reminder.yaml"], "fileCount": 5, "domains": ["core"], "size": 1.15}, {"id": "tr_security", "plane": "truth", "region": "tr_subdomains", "label": "RBAC · IDOR · RowScope", "en": "Security & Row-Level Authz", "kind": "policy", "summary": "在真源层声明 Customer / BatchScheduler / QuotaPipeline 三类角色与资源级行权限矩阵，编译期强校验无越权漏洞。", "metrics": "3 Roles · Row-Level Authz", "files": ["truth/savings-plan/structures/plan-quota.yaml"], "fileCount": 1, "domains": ["core", "salary"], "size": 1.0}, {"id": "tr_pii", "plane": "truth", "region": "tr_subdomains", "label": "PII 合规与脱敏契约", "en": "PII Field Lineage & Masking", "kind": "policy", "summary": "对 salaryCardToken / customerNameToken / mobileToken 等敏感字段声明 PII 标签与脱敏传播规则。", "metrics": "Tokenized PII Fields", "files": ["truth/savings-plan/structures/plan-quota.yaml"], "fileCount": 1, "domains": ["core", "salary"], "size": 0.95}, {"id": "tr_bindings", "plane": "truth", "region": "tr_subdomains", "label": "10 份 Effect & Readside 绑定", "en": "10 Effects & Readside Bindings", "kind": "binding", "summary": "5 份 effects 绑定（映射命令派发与外部副作用）+ 5 份 readside 绑定（映射领域事件到 14 张 PG 读表）。", "metrics": "5 Effects + 5 Readside YAML", "files": ["truth/savings-plan/bindings/savings-plan-effects.yaml", "truth/savings-plan/bindings/savings-plan-prebatch-effects.yaml", "truth/savings-plan/bindings/savings-plan-purchase-effects.yaml", "truth/savings-plan/bindings/savings-plan-recharge-effects.yaml", "truth/savings-plan/bindings/savings-plan-reminder-effects.yaml"], "fileCount": 5, "domains": ["core", "salary", "quota", "prebatch", "purchase", "recharge", "reminder"], "size": 1.1}, {"id": "st_salary", "plane": "truth", "region": "tr_stories", "label": "定投计划故事 (3)", "en": "Configure / Delete / Query Story", "kind": "story", "summary": "产品经理在解决方案空间定义的应用层 EARS 故事与验收规则（configure-salary-plan.story.ears, delete-salary-plan.story.ears, plan-query.story.ears），直接驱动 StoryPort、StoryImpl @cloze 与应用层规格测试。", "metrics": "3 Story EARS", "files": ["truth/savings-plan/behaviors/application/configure-salary-plan.story.ears", "truth/savings-plan/behaviors/application/delete-salary-plan.story.ears", "truth/savings-plan/behaviors/application/plan-query.story.ears"], "fileCount": 3, "domains": ["salary"], "size": 1.05}, {"id": "st_quota", "plane": "truth", "region": "tr_stories", "label": "额度准入集成故事 (1)", "en": "Quota Intake Integration EARS", "kind": "story", "summary": "产品经理在解决方案空间定义的应用层 EARS 故事与验收规则（quota-intake.integration.ears），直接驱动 StoryPort、StoryImpl @cloze 与应用层规格测试。", "metrics": "1 Story EARS", "files": ["truth/savings-plan/behaviors/application/quota-intake.integration.ears"], "fileCount": 1, "domains": ["quota"], "size": 1.05}, {"id": "st_prebatch", "plane": "truth", "region": "tr_stories", "label": "批前编排故事 (2)", "en": "Prebatch Intake & Orchestration", "kind": "story", "summary": "产品经理在解决方案空间定义的应用层 EARS 故事与验收规则（prebatch-pipeline.story.ears, prebatch-orchestration.integration.ears），直接驱动 StoryPort、StoryImpl @cloze 与应用层规格测试。", "metrics": "2 Story EARS", "files": ["truth/savings-plan/behaviors/application/prebatch-pipeline.story.ears", "truth/savings-plan/behaviors/application/prebatch-orchestration.integration.ears"], "fileCount": 2, "domains": ["prebatch"], "size": 1.05}, {"id": "st_purchase", "plane": "truth", "region": "tr_stories", "label": "申购清算故事 (2)", "en": "Purchase Intake & Settlement", "kind": "story", "summary": "产品经理在解决方案空间定义的应用层 EARS 故事与验收规则（purchase-pipeline.story.ears, purchase-flow.integration.ears），直接驱动 StoryPort、StoryImpl @cloze 与应用层规格测试。", "metrics": "2 Story EARS", "files": ["truth/savings-plan/behaviors/application/purchase-pipeline.story.ears", "truth/savings-plan/behaviors/application/purchase-flow.integration.ears"], "fileCount": 2, "domains": ["purchase"], "size": 1.05}, {"id": "st_recharge", "plane": "truth", "region": "tr_stories", "label": "充值清算故事 (2)", "en": "Recharge Intake & Settlement", "kind": "story", "summary": "产品经理在解决方案空间定义的应用层 EARS 故事与验收规则（recharge-pipeline.story.ears, recharge-flow.integration.ears），直接驱动 StoryPort、StoryImpl @cloze 与应用层规格测试。", "metrics": "2 Story EARS", "files": ["truth/savings-plan/behaviors/application/recharge-pipeline.story.ears", "truth/savings-plan/behaviors/application/recharge-flow.integration.ears"], "fileCount": 2, "domains": ["recharge"], "size": 1.05}, {"id": "st_reminder", "plane": "truth", "region": "tr_stories", "label": "提醒编排故事 (2)", "en": "Reminder Intake & Flow", "kind": "story", "summary": "产品经理在解决方案空间定义的应用层 EARS 故事与验收规则（reminder-pipeline.story.ears, reminder-flow.integration.ears），直接驱动 StoryPort、StoryImpl @cloze 与应用层规格测试。", "metrics": "2 Story EARS", "files": ["truth/savings-plan/behaviors/application/reminder-pipeline.story.ears", "truth/savings-plan/behaviors/application/reminder-flow.integration.ears"], "fileCount": 2, "domains": ["reminder"], "size": 1.05}, {"id": "rm_plan_quota", "plane": "truth", "region": "tr_stories", "label": "计划与额度读模型 (5)", "en": "plan-detail / tally / limit / quota-fail / release", "kind": "readmodel", "summary": "真源声明的 CQRS 读模型视图：plan-detail-view, plan-tally-view, amount-limit-view, quota-failure-records-view, quota-release-outcome-view，由领域事件单向物化至 PostgreSQL 读表并受血缘追踪保护。", "metrics": "5 ReadModels", "files": ["readModel:plan-detail-view", "readModel:plan-tally-view", "readModel:amount-limit-view", "readModel:quota-failure-records-view", "readModel:quota-release-outcome-view"], "fileCount": 5, "domains": ["salary", "quota"], "size": 1.0}, {"id": "rm_prebatch", "plane": "truth", "region": "tr_stories", "label": "批前计划读模型 (1)", "en": "prebatch-plan-view", "kind": "readmodel", "summary": "真源声明的 CQRS 读模型视图：prebatch-plan-view，由领域事件单向物化至 PostgreSQL 读表并受血缘追踪保护。", "metrics": "1 ReadModels", "files": ["readModel:prebatch-plan-view"], "fileCount": 1, "domains": ["prebatch"], "size": 1.0}, {"id": "rm_purchase", "plane": "truth", "region": "tr_stories", "label": "申购全链路读模型 (3)", "en": "purchase-batch / item / reconfirm", "kind": "readmodel", "summary": "真源声明的 CQRS 读模型视图：purchase-batch-view, purchase-item-view, purchase-reconfirm-view，由领域事件单向物化至 PostgreSQL 读表并受血缘追踪保护。", "metrics": "3 ReadModels", "files": ["readModel:purchase-batch-view", "readModel:purchase-item-view", "readModel:purchase-reconfirm-view"], "fileCount": 3, "domains": ["purchase"], "size": 1.0}, {"id": "rm_recharge", "plane": "truth", "region": "tr_stories", "label": "充值全链路读模型 (3)", "en": "recharge-batch / item / reconfirm", "kind": "readmodel", "summary": "真源声明的 CQRS 读模型视图：recharge-batch-view, recharge-item-view, recharge-reconfirm-view，由领域事件单向物化至 PostgreSQL 读表并受血缘追踪保护。", "metrics": "3 ReadModels", "files": ["readModel:recharge-batch-view", "readModel:recharge-item-view", "readModel:recharge-reconfirm-view"], "fileCount": 3, "domains": ["recharge"], "size": 1.0}, {"id": "rm_reminder", "plane": "truth", "region": "tr_stories", "label": "提醒作业与回执读模型 (2)", "en": "reminder-job / receipt", "kind": "readmodel", "summary": "真源声明的 CQRS 读模型视图：reminder-job-view, reminder-receipt-view，由领域事件单向物化至 PostgreSQL 读表并受血缘追踪保护。", "metrics": "2 ReadModels", "files": ["readModel:reminder-job-view", "readModel:reminder-receipt-view"], "fileCount": 2, "domains": ["reminder"], "size": 1.0}, {"id": "pl_prebatch", "plane": "truth", "region": "tr_dist", "label": "prebatchPipeline", "en": "6-Stage Monarch 批前流水线", "kind": "pipeline", "summary": "架构师声明的分布式持久化状态机流程（6 阶段），编译生成 Monarch 0.3.0 持久化执行引擎与断点续传 TCK。", "metrics": "6 Stages · Monarch 0.3.0", "files": ["truth/savings-plan/structures/prebatch.yaml"], "fileCount": 1, "domains": ["prebatch", "quota"], "size": 1.15}, {"id": "pl_purchase", "plane": "truth", "region": "tr_dist", "label": "purchasePipeline", "en": "Monarch 申购批处理流水线", "kind": "pipeline", "summary": "架构师声明的分布式持久化状态机流程（8 阶段），编译生成 Monarch 0.3.0 持久化执行引擎与断点续传 TCK。", "metrics": "8 Stages · Monarch 0.3.0", "files": ["truth/savings-plan/structures/purchase-pipeline.yaml"], "fileCount": 1, "domains": ["purchase"], "size": 1.15}, {"id": "pl_recharge", "plane": "truth", "region": "tr_dist", "label": "rechargePipeline", "en": "Monarch 充值批处理流水线", "kind": "pipeline", "summary": "架构师声明的分布式持久化状态机流程（9 阶段），编译生成 Monarch 0.3.0 持久化执行引擎与断点续传 TCK。", "metrics": "9 Stages · Monarch 0.3.0", "files": ["truth/savings-plan/structures/recharge-pipeline.yaml"], "fileCount": 1, "domains": ["recharge"], "size": 1.15}, {"id": "pl_reminder", "plane": "truth", "region": "tr_dist", "label": "reminderPipeline", "en": "Monarch 提醒批处理流水线", "kind": "pipeline", "summary": "架构师声明的分布式持久化状态机流程（3 阶段），编译生成 Monarch 0.3.0 持久化执行引擎与断点续传 TCK。", "metrics": "3 Stages · Monarch 0.3.0", "files": ["truth/savings-plan/structures/reminder.yaml"], "fileCount": 1, "domains": ["reminder"], "size": 1.15}, {"id": "tr_deadlines", "plane": "truth", "region": "tr_dist", "label": "10 条带参业务 Deadlines", "en": "Parameterized Akka Timers", "kind": "deadline", "summary": "跨越 UserQuotaRelease(1)、PreBatchExecution(1)、PurchaseBatchExecution(3)、RechargeBatchExecution(3)、ReminderExecution(2) 的 10 条业务超时规则（含类型安全的 commandArgs 字面量）。", "metrics": "5 Aggregates · 10 Deadlines", "files": ["truth/savings-plan/structures/purchase-pipeline.yaml", "truth/savings-plan/structures/recharge-pipeline.yaml"], "fileCount": 2, "domains": ["quota", "prebatch", "purchase", "recharge", "reminder"], "size": 1.15}, {"id": "tr_ports", "plane": "truth", "region": "tr_dist", "label": "6 个外部系统契约端口", "en": "Portal / Quota / Prebatch / Purchase / Recharge / Reminder", "kind": "port", "summary": "面向 EAMS / P2B / SFTP / 门户的 6 个外部契约端口（SalarySavingPortal、QuotaPipelinePort、PrebatchPipelinePort、PurchasePipelinePort、RechargePipelinePort、ReminderPipelinePort），严格约束出站协议与异常分类。", "metrics": "6 External Ports", "files": ["truth/savings-plan/structures/plan-quota.yaml", "truth/savings-plan/structures/purchase-pipeline.yaml"], "fileCount": 2, "domains": ["core", "salary", "quota", "prebatch", "purchase", "recharge", "reminder"], "size": 1.15}, {"id": "tp_z3", "plane": "templates", "region": "tp_formal", "label": "Z3 SMT 前后态求解器", "en": "GL-25 Pre & Post-State Witness", "kind": "kernel", "summary": "在编译期对 71 份 EARS 行为与 94 条不变量公理执行前态+后态（GL-25）数学证明与 First-Hit 见证合成，零歧义拦截逻辑冲突。", "metrics": "Z3 5.1 · 94 Axioms · 0 Conflicts", "files": ["metarch-truthsrc/lib/v2/first-hit-witness.mjs"], "fileCount": 1, "domains": ["core", "salary", "quota", "prebatch", "purchase", "recharge", "reminder"], "size": 1.35}, {"id": "tp_lineage", "plane": "templates", "region": "tp_formal", "label": "严格数据血缘分析器", "en": "Strict Field Lineage (67+14)", "kind": "kernel", "summary": "端到端校验 67 条 Story→Aggregate 命令派发参数血缘与 14 张读模型字段来源，拒绝悬空字段与隐蔽耦合。", "metrics": "67 Dispatches · 14 Views · 0 Drift", "files": ["appssv-v2/signoff/lineage.md"], "fileCount": 1, "domains": ["core", "salary", "quota", "prebatch", "purchase", "recharge", "reminder"], "size": 1.2}, {"id": "tp_canonical", "plane": "templates", "region": "tp_formal", "label": "Canonical Model v2 IR", "en": "Immutable Compiled IR (SHA-256)", "kind": "kernel", "summary": "结构 YAML + 行为 EARS 融合后的唯一确定性中间表示（sha256: 467b51056b1e），一切代码、测试、签收与图谱的共同父节点。", "metrics": "sha256: 467b51056b1e", "files": [".truthsrc/canonical-v2.json"], "fileCount": 1, "domains": ["core", "salary", "quota", "prebatch", "purchase", "recharge", "reminder"], "size": 1.4}, {"id": "tp_dom_entity", "plane": "templates", "region": "tp_domain", "label": "领域实体与事件折叠模板", "en": "Entity / Event / EventHandler / VO", "kind": "template", "summary": "洋葱核心层 Artifact Type（约 11 类）：生成纯函数式 Entity State、不可变 Event、EventHandler 折叠器与精确值对象。", "metrics": "11 Domain Artifact Types", "files": ["domain/entities/*Entity.scala", "domain/entities/behaviors/*EventHandler.scala"], "fileCount": 2, "domains": ["salary", "quota", "prebatch", "purchase", "recharge", "reminder"], "size": 1.15}, {"id": "tp_dom_rules", "plane": "templates", "region": "tp_domain", "label": "不变量规则与公理模板", "en": "InvariantRules / Params / Axioms", "kind": "template", "summary": "由 EARS 规则确定性编译为纯 Scala InvariantRule、RuleParams、Axioms 断言与 Computations 宿主接口，零框架依赖。", "metrics": "Zero-IO Pure Domain Rules", "files": ["domain/invariants/*Rules.scala", "domain/entities/*Axioms.scala"], "fileCount": 2, "domains": ["salary", "quota", "prebatch", "purchase", "recharge", "reminder"], "size": 1.2}, {"id": "tp_app_agg", "plane": "templates", "region": "tp_app", "label": "聚合协议与行为模板", "en": "Aggregate / Protocol / Behaviors", "kind": "template", "summary": "洋葱应用层 Artifact Type：生成 Akka Typed 聚合协议、CommandBehaviors、CommandHelpers 与状态查询响应器。", "metrics": "Aggregate Actor Wiring", "files": ["application/aggregates/*Aggregate.scala", "application/aggregates/*Protocol.scala"], "fileCount": 2, "domains": ["salary", "quota", "prebatch", "purchase", "recharge", "reminder"], "size": 1.15}, {"id": "tp_app_story", "plane": "templates", "region": "tp_app", "label": "用例端口与 @cloze 契约模板", "en": "StoryPort / ClozeSlot / CallerSpec", "kind": "template", "summary": "生成不可变 StoryPort 接口与带围栏的 @cloze 实现槽位，将 AI 与人工手写代码物理锁定在最小边界内。", "metrics": "12 @cloze Slots", "files": ["application/services/*Port.scala"], "fileCount": 1, "domains": ["salary", "quota", "prebatch", "purchase", "recharge", "reminder"], "size": 1.15}, {"id": "tp_app_monarch", "plane": "templates", "region": "tp_app", "label": "Monarch 0.3 编排模板", "en": "MonarchExecution / Host / Face", "kind": "template", "summary": "将 pipelines[].steps[].outcomes 编译为 Monarch 0.3.0 持久化执行状态机、CompositionHost 与 InvocationFace。", "metrics": "Durable Saga / Batch Templates", "files": ["application/process/*MonarchExecution.scala"], "fileCount": 1, "domains": ["prebatch", "purchase", "recharge", "reminder"], "size": 1.2}, {"id": "tp_app_readside", "plane": "templates", "region": "tp_app", "label": "CQRS 读侧投影模板", "en": "Projection / Projector / Handler / View", "kind": "template", "summary": "为 14 个读模型生成 Akka Projection 处理器、事件应用接口与可插拔的 ReadsideSemantics 手写槽位。", "metrics": "14 Readside Families", "files": ["application/readmodels/*Projection.scala", "application/projection/*ApplyEvent.scala"], "fileCount": 2, "domains": ["salary", "quota", "prebatch", "purchase", "recharge", "reminder"], "size": 1.15}, {"id": "tp_inf_timer", "plane": "templates", "region": "tp_infra", "label": "Akka Timer 超时调度模板", "en": "DeadlineScheduler (commandArgs)", "kind": "template", "summary": "架构师定义的 deadlines[] + commandArgs 经模板编译为类型安全的 Akka Typed 定时调度器。", "metrics": "5 DeadlineScheduler Templates", "files": ["infrastructure/bootstrap/*DeadlineScheduler.scala"], "fileCount": 1, "domains": ["quota", "prebatch", "purchase", "recharge", "reminder"], "size": 1.15}, {"id": "tp_inf_persist", "plane": "templates", "region": "tp_infra", "label": "持久化与 Protobuf 模板", "en": "Proto / Adapters / Repo / Bootstrap", "kind": "template", "summary": "生成 Protobuf 协议文件、Event/Snapshot Adapter、MongoDB Journal 装配与 PostgreSQL 读库仓储实现。", "metrics": "Proto · Mongo · PG Repo", "files": ["infrastructure/persistence/*Adapter.scala", "infrastructure/bootstrap/*Bootstrap.scala"], "fileCount": 2, "domains": ["salary", "quota", "prebatch", "purchase", "recharge", "reminder"], "size": 1.15}, {"id": "tp_inf_web", "plane": "templates", "region": "tp_infra", "label": "Play HTTP 与出站连接器模板", "en": "Controller / Router / DTO / Connector", "kind": "template", "summary": "生成 Play Controller、路由表、API DTO、AuthEndpointDsl、Toolgate ConnectorPort 与 Guice 模块粘合。", "metrics": "Play HTTP · Guice DI · Ports", "files": ["interfaces/http/*Controller.scala", "modules/GeneratedBindingsModule.scala"], "fileCount": 2, "domains": ["core", "salary", "quota", "prebatch", "purchase", "recharge", "reminder"], "size": 1.15}, {"id": "cd_entities", "plane": "code", "region": "cd_domain", "label": "领域实体与公理 (37)", "en": "Entities, Axioms & ValueObjects", "kind": "code_gen", "summary": "8 个核心聚合的不可变状态、事件定义、事件折叠器、公理对象与值类型（100% 确定性生成）。", "metrics": "37 Generated Scala", "files": ["generated-scaffold/scala/com/goldledger/appssv/domain/entities/DailyQuotaReservationAxioms.scala", "generated-scaffold/scala/com/goldledger/appssv/domain/entities/DailyQuotaReservationEntity.scala", "generated-scaffold/scala/com/goldledger/appssv/domain/entities/PreBatchExecutionAxioms.scala", "generated-scaffold/scala/com/goldledger/appssv/domain/entities/PreBatchExecutionEntity.scala", "generated-scaffold/scala/com/goldledger/appssv/domain/entities/PurchaseBatchExecutionAxioms.scala", "generated-scaffold/scala/com/goldledger/appssv/domain/entities/PurchaseBatchExecutionEntity.scala", "generated-scaffold/scala/com/goldledger/appssv/domain/entities/RechargeBatchExecutionAxioms.scala", "generated-scaffold/scala/com/goldledger/appssv/domain/entities/RechargeBatchExecutionEntity.scala", "generated-scaffold/scala/com/goldledger/appssv/domain/entities/ReminderExecutionAxioms.scala", "generated-scaffold/scala/com/goldledger/appssv/domain/entities/ReminderExecutionEntity.scala", "generated-scaffold/scala/com/goldledger/appssv/domain/entities/SalaryPlanAxioms.scala", "generated-scaffold/scala/com/goldledger/appssv/domain/entities/SalaryPlanEntity.scala"], "fileCount": 37, "domains": ["salary", "quota", "prebatch", "purchase", "recharge", "reminder"], "size": 1.15}, {"id": "cd_rules", "plane": "code", "region": "cd_domain", "label": "不变量规则实现 (16)", "en": "8 *Rules.scala + 8 *RuleParams.scala", "kind": "code_gen", "summary": "由 59 份领域 EARS 直接生成的 348 条纯函数业务规则与参数对象，零 IO 依赖，受领域变异门禁 100% 守护。", "metrics": "16 Generated Scala", "files": ["generated-scaffold/scala/com/goldledger/appssv/domain/invariants/DailyQuotaReservationRules.scala", "generated-scaffold/scala/com/goldledger/appssv/domain/invariants/PreBatchExecutionRules.scala", "generated-scaffold/scala/com/goldledger/appssv/domain/invariants/PurchaseBatchExecutionRules.scala", "generated-scaffold/scala/com/goldledger/appssv/domain/invariants/RechargeBatchExecutionRules.scala", "generated-scaffold/scala/com/goldledger/appssv/domain/invariants/ReminderExecutionRules.scala", "generated-scaffold/scala/com/goldledger/appssv/domain/invariants/SalaryPlanRules.scala", "generated-scaffold/scala/com/goldledger/appssv/domain/invariants/TotalQuotaRules.scala", "generated-scaffold/scala/com/goldledger/appssv/domain/invariants/UserQuotaReleaseRules.scala", "generated-scaffold/scala/com/goldledger/appssv/domain/invariants/params/DailyQuotaReservationRuleParams.scala", "generated-scaffold/scala/com/goldledger/appssv/domain/invariants/params/PreBatchExecutionRuleParams.scala", "generated-scaffold/scala/com/goldledger/appssv/domain/invariants/params/PurchaseBatchExecutionRuleParams.scala", "generated-scaffold/scala/com/goldledger/appssv/domain/invariants/params/RechargeBatchExecutionRuleParams.scala"], "fileCount": 16, "domains": ["salary", "quota", "prebatch", "purchase", "recharge", "reminder"], "size": 1.2}, {"id": "cd_aggregates", "plane": "code", "region": "cd_domain", "label": "聚合行为与协议 (48)", "en": "Aggregates, Protocols & Behaviors", "kind": "code_gen", "summary": "8 个 Akka Cluster Sharding 聚合的 Protocol、CommandHandler、Behaviors 与 CommandHelpers。", "metrics": "48 Generated Scala", "files": ["generated-scaffold/scala/com/goldledger/appssv/application/aggregates/DailyQuotaReservationAggregate.scala", "generated-scaffold/scala/com/goldledger/appssv/application/aggregates/DailyQuotaReservationProtocol.scala", "generated-scaffold/scala/com/goldledger/appssv/application/aggregates/PreBatchExecutionAggregate.scala", "generated-scaffold/scala/com/goldledger/appssv/application/aggregates/PreBatchExecutionProtocol.scala", "generated-scaffold/scala/com/goldledger/appssv/application/aggregates/PurchaseBatchExecutionAggregate.scala", "generated-scaffold/scala/com/goldledger/appssv/application/aggregates/PurchaseBatchExecutionProtocol.scala", "generated-scaffold/scala/com/goldledger/appssv/application/aggregates/RechargeBatchExecutionAggregate.scala", "generated-scaffold/scala/com/goldledger/appssv/application/aggregates/RechargeBatchExecutionProtocol.scala", "generated-scaffold/scala/com/goldledger/appssv/application/aggregates/ReminderExecutionAggregate.scala", "generated-scaffold/scala/com/goldledger/appssv/application/aggregates/ReminderExecutionProtocol.scala", "generated-scaffold/scala/com/goldledger/appssv/application/aggregates/SalaryPlanAggregate.scala", "generated-scaffold/scala/com/goldledger/appssv/application/aggregates/SalaryPlanProtocol.scala"], "fileCount": 48, "domains": ["salary", "quota", "prebatch", "purchase", "recharge", "reminder"], "size": 1.15}, {"id": "cd_monarch", "plane": "code", "region": "cd_app", "label": "Monarch 批处理引擎 (23)", "en": "4 Durable Pipeline Executions", "kind": "code_gen", "summary": "Prebatch / Purchase / Recharge / Reminder 四条批处理流水线的 Monarch 0.3.0 持久化状态机与宿主胶水。", "metrics": "23 Generated Scala", "files": ["generated-scaffold/scala/com/goldledger/appssv/application/process/PrebatchPipelineCompositionHost.scala", "generated-scaffold/scala/com/goldledger/appssv/application/process/PrebatchPipelineFixtureHost.scala", "generated-scaffold/scala/com/goldledger/appssv/application/process/PrebatchPipelineInvocationFace.scala", "generated-scaffold/scala/com/goldledger/appssv/application/process/PrebatchPipelineMonarchExecution.scala", "generated-scaffold/scala/com/goldledger/appssv/application/process/PrebatchPipelineSagaModule.scala", "generated-scaffold/scala/com/goldledger/appssv/application/process/PurchasePipelineCompositionHost.scala", "generated-scaffold/scala/com/goldledger/appssv/application/process/PurchasePipelineFixtureHost.scala", "generated-scaffold/scala/com/goldledger/appssv/application/process/PurchasePipelineInvocationFace.scala", "generated-scaffold/scala/com/goldledger/appssv/application/process/PurchasePipelineMonarchExecution.scala", "generated-scaffold/scala/com/goldledger/appssv/application/process/PurchasePipelineSagaModule.scala", "generated-scaffold/scala/com/goldledger/appssv/application/process/RechargePipelineCompositionHost.scala", "generated-scaffold/scala/com/goldledger/appssv/application/process/RechargePipelineFixtureHost.scala"], "fileCount": 23, "domains": ["prebatch", "purchase", "recharge", "reminder"], "size": 1.2}, {"id": "cd_readside", "plane": "code", "region": "cd_app", "label": "CQRS 投影与视图 (193)", "en": "14 Readside Projections & Views", "kind": "code_gen", "summary": "14 张 PostgreSQL 读模型表的 Projection、Projector、Handler、View 模型与事件路由骨架。", "metrics": "193 Generated Scala", "files": ["generated-scaffold/scala/com/goldledger/appssv/application/projection/handlers/AmountLimitApplyEvent.scala", "generated-scaffold/scala/com/goldledger/appssv/application/projection/handlers/AmountLimitApplyEventSemantics.scala", "generated-scaffold/scala/com/goldledger/appssv/application/projection/handlers/PlanDetailApplyEvent.scala", "generated-scaffold/scala/com/goldledger/appssv/application/projection/handlers/PlanDetailApplyEventSemantics.scala", "generated-scaffold/scala/com/goldledger/appssv/application/projection/handlers/PlanTallyApplyEvent.scala", "generated-scaffold/scala/com/goldledger/appssv/application/projection/handlers/PlanTallyApplyEventSemantics.scala", "generated-scaffold/scala/com/goldledger/appssv/application/projection/handlers/PrebatchPlanApplyEvent.scala", "generated-scaffold/scala/com/goldledger/appssv/application/projection/handlers/PrebatchPlanApplyEventSemantics.scala", "generated-scaffold/scala/com/goldledger/appssv/application/projection/handlers/PurchaseBatchApplyEvent.scala", "generated-scaffold/scala/com/goldledger/appssv/application/projection/handlers/PurchaseBatchApplyEventSemantics.scala", "generated-scaffold/scala/com/goldledger/appssv/application/projection/handlers/PurchaseItemApplyEvent.scala", "generated-scaffold/scala/com/goldledger/appssv/application/projection/handlers/PurchaseItemApplyEventSemantics.scala"], "fileCount": 193, "domains": ["salary", "quota", "prebatch", "purchase", "recharge", "reminder"], "size": 1.25}, {"id": "cd_ports", "plane": "code", "region": "cd_app", "label": "用例端口与出站门面 (18)", "en": "StoryPorts & ConnectorPorts", "kind": "code_gen", "summary": "12 个应用用例端口接口与 4 个外部连接器 Toolgate 抽象契约。", "metrics": "18 Generated Scala", "files": ["generated-scaffold/scala/com/goldledger/appssv/application/connectors/OutboundConnectors.scala", "generated-scaffold/scala/com/goldledger/appssv/application/services/CallerContractSpec.scala", "generated-scaffold/scala/com/goldledger/appssv/application/services/ConfigureSalaryPlanPort.scala", "generated-scaffold/scala/com/goldledger/appssv/application/services/DeleteSalaryPlanPort.scala", "generated-scaffold/scala/com/goldledger/appssv/application/services/PrebatchOrchestrationPort.scala", "generated-scaffold/scala/com/goldledger/appssv/application/services/PrebatchPipelineIntakePort.scala", "generated-scaffold/scala/com/goldledger/appssv/application/services/PurchasePipelineIntakePort.scala", "generated-scaffold/scala/com/goldledger/appssv/application/services/PurchaseSettlementOrchestrationPort.scala", "generated-scaffold/scala/com/goldledger/appssv/application/services/RechargePipelineIntakePort.scala", "generated-scaffold/scala/com/goldledger/appssv/application/services/RechargeSettlementOrchestrationPort.scala", "generated-scaffold/scala/com/goldledger/appssv/application/services/ReminderOrchestrationPort.scala", "generated-scaffold/scala/com/goldledger/appssv/application/services/ReminderPipelineIntakePort.scala"], "fileCount": 18, "domains": ["core", "salary", "quota", "prebatch", "purchase", "recharge", "reminder"], "size": 1.05}, {"id": "cd_deadlines", "plane": "code", "region": "cd_infra", "label": "超时调度器 (5)", "en": "5 *DeadlineScheduler.scala", "kind": "code_gen", "summary": "全新生成的 5 个 Akka Typed Timer 调度器（UserQuotaRelease / PreBatch / Purchase / Recharge / Reminder），携带类型安全 commandArgs。", "metrics": "5 Timer Schedulers", "files": ["generated-scaffold/scala/com/goldledger/appssv/infrastructure/bootstrap/PreBatchExecutionDeadlineScheduler.scala", "generated-scaffold/scala/com/goldledger/appssv/infrastructure/bootstrap/PurchaseBatchExecutionDeadlineScheduler.scala", "generated-scaffold/scala/com/goldledger/appssv/infrastructure/bootstrap/RechargeBatchExecutionDeadlineScheduler.scala", "generated-scaffold/scala/com/goldledger/appssv/infrastructure/bootstrap/ReminderExecutionDeadlineScheduler.scala", "generated-scaffold/scala/com/goldledger/appssv/infrastructure/bootstrap/UserQuotaReleaseDeadlineScheduler.scala"], "fileCount": 5, "domains": ["quota", "prebatch", "purchase", "recharge", "reminder"], "size": 1.15}, {"id": "cd_persist", "plane": "code", "region": "cd_infra", "label": "持久化与启动装配 (126)", "en": "Bootstraps, Proto Adapters & Repos", "kind": "code_gen", "summary": "MongoDB Akka Persistence 日志/快照适配器、Protobuf 编解码器、PostgreSQL 仓储实现与集群启动装配。", "metrics": "126 Generated Scala", "files": ["generated-scaffold/scala/com/goldledger/appssv/infrastructure/bootstrap/AmountLimitReadsideBootstrap.scala", "generated-scaffold/scala/com/goldledger/appssv/infrastructure/bootstrap/ApplicationBootstrap.scala", "generated-scaffold/scala/com/goldledger/appssv/infrastructure/bootstrap/DailyQuotaReservationBootstrap.scala", "generated-scaffold/scala/com/goldledger/appssv/infrastructure/bootstrap/PlanDetailReadsideBootstrap.scala", "generated-scaffold/scala/com/goldledger/appssv/infrastructure/bootstrap/PlanTallyReadsideBootstrap.scala", "generated-scaffold/scala/com/goldledger/appssv/infrastructure/bootstrap/PolicyOnCompleteUserQuotaReservationBootstrap.scala", "generated-scaffold/scala/com/goldledger/appssv/infrastructure/persistence/DailyQuotaReservationEventAdapter.scala", "generated-scaffold/scala/com/goldledger/appssv/infrastructure/persistence/DailyQuotaReservationSnapshotAdapter.scala", "generated-scaffold/scala/com/goldledger/appssv/infrastructure/persistence/DomainEventDecoder.scala", "generated-scaffold/scala/com/goldledger/appssv/infrastructure/persistence/DomainProtoSerializer.scala", "generated-scaffold/scala/com/goldledger/appssv/infrastructure/persistence/InMemoryStore.scala", "generated-scaffold/scala/com/goldledger/appssv/infrastructure/persistence/PreBatchExecutionEventAdapter.scala"], "fileCount": 12, "domains": ["salary", "quota", "prebatch", "purchase", "recharge", "reminder"], "size": 1.2}, {"id": "cd_web", "plane": "code", "region": "cd_infra", "label": "Play HTTP 与 DI 胶水 (27)", "en": "Controllers, Router, DTO & Guice", "kind": "code_gen", "summary": "Play Framework HTTP 控制器、路由器、统一错误映射、认证 DSL 与 Guice 依赖注入模块。", "metrics": "27 Generated Scala", "files": ["generated-scaffold/scala/com/goldledger/appssv/infrastructure/api/AggregateBackedServerSnapshotProvider.scala", "generated-scaffold/scala/com/goldledger/appssv/infrastructure/api/AuthEndpointDsl.scala", "generated-scaffold/scala/com/goldledger/appssv/infrastructure/api/CommandDsl.scala", "generated-scaffold/scala/com/goldledger/appssv/infrastructure/api/ServerSnapshotProvider.scala", "generated-scaffold/scala/com/goldledger/appssv/infrastructure/connectors/AggregateCommandDispatcher.scala", "generated-scaffold/scala/com/goldledger/appssv/infrastructure/connectors/ConnectorBackedOutboundConnectors.scala", "generated-scaffold/scala/com/goldledger/appssv/infrastructure/connectors/DefaultOutboundConnectors.scala", "generated-scaffold/scala/com/goldledger/appssv/infrastructure/connectors/WireClock.scala", "generated-scaffold/scala/com/goldledger/appssv/interfaces/api/ApiDto.scala", "generated-scaffold/scala/com/goldledger/appssv/interfaces/http/ConfigureSalaryPlanController.scala", "generated-scaffold/scala/com/goldledger/appssv/interfaces/http/DeleteSalaryPlanController.scala", "generated-scaffold/scala/com/goldledger/appssv/interfaces/http/HttpRouter.scala"], "fileCount": 27, "domains": ["core", "salary", "quota", "prebatch", "purchase", "recharge", "reminder"], "size": 1.1}, {"id": "hw_stories", "plane": "code", "region": "cd_hw", "label": "手写 StoryImpl (12)", "en": "12 @cloze Orchestration Impls", "kind": "code_hw", "summary": "位于 handwritten/scala/application/services/ 的 12 个受管 @cloze 编排实现，严格受应用层规格测试与手写变异门禁双锁控制。", "metrics": "12 @cloze Files", "files": ["handwritten/scala/com/goldledger/appssv/application/services/ConfigureSalaryPlanImpl.scala", "handwritten/scala/com/goldledger/appssv/application/services/DeleteSalaryPlanImpl.scala", "handwritten/scala/com/goldledger/appssv/application/services/PrebatchOrchestrationImpl.scala", "handwritten/scala/com/goldledger/appssv/application/services/PrebatchPipelineIntakeImpl.scala", "handwritten/scala/com/goldledger/appssv/application/services/PurchasePipelineIntakeImpl.scala", "handwritten/scala/com/goldledger/appssv/application/services/PurchaseSettlementOrchestrationImpl.scala", "handwritten/scala/com/goldledger/appssv/application/services/RechargePipelineIntakeImpl.scala", "handwritten/scala/com/goldledger/appssv/application/services/RechargeSettlementOrchestrationImpl.scala", "handwritten/scala/com/goldledger/appssv/application/services/ReminderOrchestrationImpl.scala", "handwritten/scala/com/goldledger/appssv/application/services/ReminderPipelineIntakeImpl.scala", "handwritten/scala/com/goldledger/appssv/application/services/ReserveUserQuotaIntakeImpl.scala", "handwritten/scala/com/goldledger/appssv/application/services/SalaryPlanQueryImpl.scala"], "fileCount": 12, "domains": ["salary", "quota", "prebatch", "purchase", "recharge", "reminder"], "size": 1.25}, {"id": "hw_projections", "plane": "code", "region": "cd_hw", "label": "手写读侧语义 (17)", "en": "17 Readside ApplyEvent & Derived", "kind": "code_hw", "summary": "位于 handwritten/scala/infrastructure/projection/ 的 17 个读模型字段投影与派生计算实现。", "metrics": "17 @cloze Files", "files": ["handwritten/scala/com/goldledger/appssv/infrastructure/projection/AmountLimitApplyEventSemanticsImpl.scala", "handwritten/scala/com/goldledger/appssv/infrastructure/projection/PlanDetailApplyEventSemanticsImpl.scala", "handwritten/scala/com/goldledger/appssv/infrastructure/projection/PlanDetailReadsideDerivedSemanticsImpl.scala", "handwritten/scala/com/goldledger/appssv/infrastructure/projection/PlanTallyApplyEventSemanticsImpl.scala", "handwritten/scala/com/goldledger/appssv/infrastructure/projection/PlanTallyReadsideDerivedSemanticsImpl.scala", "handwritten/scala/com/goldledger/appssv/infrastructure/projection/PrebatchPlanApplyEventSemanticsImpl.scala", "handwritten/scala/com/goldledger/appssv/infrastructure/projection/PurchaseBatchApplyEventSemanticsImpl.scala", "handwritten/scala/com/goldledger/appssv/infrastructure/projection/PurchaseItemApplyEventSemanticsImpl.scala", "handwritten/scala/com/goldledger/appssv/infrastructure/projection/PurchaseReconfirmApplyEventSemanticsImpl.scala", "handwritten/scala/com/goldledger/appssv/infrastructure/projection/QuotaFailureRecordsApplyEventSemanticsImpl.scala", "handwritten/scala/com/goldledger/appssv/infrastructure/projection/QuotaFailureRecordsReadsideDerivedSemanticsImpl.scala", "handwritten/scala/com/goldledger/appssv/infrastructure/projection/QuotaReleaseOutcomeApplyEventSemanticsImpl.scala"], "fileCount": 17, "domains": ["salary", "quota", "prebatch", "purchase", "recharge", "reminder"], "size": 1.2}, {"id": "hw_connectors", "plane": "code", "region": "cd_hw", "label": "手写连接器与快照 (9)", "en": "6 Connectors, Snapshot & Authz", "kind": "code_hw", "summary": "6 个外部 HTTP/P2B/EAMS 连接器实现、ServerSnapshotProviderImpl、AppssvServerSnapshotProvider、AuthorizationPortImpl 与绑定模块。", "metrics": "9 Handwritten Files", "files": ["handwritten/scala/com/goldledger/appssv/infrastructure/api/AuthorizationPortImpl.scala", "handwritten/scala/com/goldledger/appssv/infrastructure/api/ServerSnapshotProviderImpl.scala", "handwritten/scala/com/goldledger/appssv/infrastructure/connectors/AppssvServerSnapshotProvider.scala", "handwritten/scala/com/goldledger/appssv/infrastructure/connectors/ConnectorWireSupport.scala", "handwritten/scala/com/goldledger/appssv/infrastructure/connectors/PurchasePipelinePortConnectorImpl.scala", "handwritten/scala/com/goldledger/appssv/infrastructure/connectors/QuotaPipelinePortConnectorImpl.scala", "handwritten/scala/com/goldledger/appssv/infrastructure/connectors/RechargePipelinePortConnectorImpl.scala", "handwritten/scala/com/goldledger/appssv/infrastructure/connectors/SalarySavingPortalConnectorImpl.scala", "handwritten/scala/com/goldledger/appssv/modules/HandwrittenBindingsModule.scala"], "fileCount": 9, "domains": ["core", "salary", "quota", "prebatch", "purchase", "recharge", "reminder"], "size": 1.2}, {"id": "vf_dom_salary_quota", "plane": "verify", "region": "vf_domain", "label": "定投与额度领域规格 (13)", "en": "SalaryPlan / DailyQuota / UserQuota / TotalQuota", "kind": "test_locked", "summary": "由测试经理的领域 EARS 规约经 Z3 见证自动生成并 SHA-256 锁定的规格测试（18 套件），零遗漏覆盖全部规则与不变量。", "metrics": "18 Locked Specs", "files": ["generated-tests/scala/com/goldledger/appssv/domain/invariants/DailyQuotaReservationCompleteReservationEarsSpec.scala", "generated-tests/scala/com/goldledger/appssv/domain/invariants/DailyQuotaReservationRecordUserQuotaOutcomeEarsSpec.scala", "generated-tests/scala/com/goldledger/appssv/domain/invariants/DailyQuotaReservationReserveUserQuotasEarsSpec.scala", "generated-tests/scala/com/goldledger/appssv/domain/invariants/PreBatchExecutionCompleteUserQuotaReservationEarsSpec.scala", "generated-tests/scala/com/goldledger/appssv/domain/invariants/PreBatchExecutionRecordTotalQuotaReservedEarsSpec.scala", "generated-tests/scala/com/goldledger/appssv/domain/invariants/PreBatchExecutionReleaseSkippedUserQuotaEarsSpec.scala", "generated-tests/scala/com/goldledger/appssv/domain/invariants/PreBatchExecutionSubmitTotalQuotaReservationEarsSpec.scala", "generated-tests/scala/com/goldledger/appssv/domain/invariants/PreBatchExecutionSubmitUserQuotaReservationEarsSpec.scala", "generated-tests/scala/com/goldledger/appssv/domain/invariants/SalaryPlanConfigurePlanEarsSpec.scala", "generated-tests/scala/com/goldledger/appssv/domain/invariants/SalaryPlanDeletePlanEarsSpec.scala", "generated-tests/scala/com/goldledger/appssv/domain/invariants/SalaryPlanMarkProcessingFinishedEarsSpec.scala", "generated-tests/scala/com/goldledger/appssv/domain/invariants/SalaryPlanMarkProcessingStartedEarsSpec.scala"], "fileCount": 18, "domains": ["salary", "quota"], "size": 1.15}, {"id": "vf_dom_prebatch", "plane": "verify", "region": "vf_domain", "label": "批前预处理领域规格 (13)", "en": "PreBatchExecution 13 EARS Specs", "kind": "test_locked", "summary": "由测试经理的领域 EARS 规约经 Z3 见证自动生成并 SHA-256 锁定的规格测试（13 套件），零遗漏覆盖全部规则与不变量。", "metrics": "13 Locked Specs", "files": ["generated-tests/scala/com/goldledger/appssv/domain/invariants/PreBatchExecutionAbortPreBatchEarsSpec.scala", "generated-tests/scala/com/goldledger/appssv/domain/invariants/PreBatchExecutionCompleteBatchCreationEarsSpec.scala", "generated-tests/scala/com/goldledger/appssv/domain/invariants/PreBatchExecutionCompletePlanAlignmentEarsSpec.scala", "generated-tests/scala/com/goldledger/appssv/domain/invariants/PreBatchExecutionCompleteUserQuotaReservationEarsSpec.scala", "generated-tests/scala/com/goldledger/appssv/domain/invariants/PreBatchExecutionFailPreBatchEarsSpec.scala", "generated-tests/scala/com/goldledger/appssv/domain/invariants/PreBatchExecutionMarkBacklogAdjustedEarsSpec.scala", "generated-tests/scala/com/goldledger/appssv/domain/invariants/PreBatchExecutionRecordTotalQuotaReservedEarsSpec.scala", "generated-tests/scala/com/goldledger/appssv/domain/invariants/PreBatchExecutionReleaseExcessQuotaEarsSpec.scala", "generated-tests/scala/com/goldledger/appssv/domain/invariants/PreBatchExecutionReleaseSkippedUserQuotaEarsSpec.scala", "generated-tests/scala/com/goldledger/appssv/domain/invariants/PreBatchExecutionStartBatchCreationEarsSpec.scala", "generated-tests/scala/com/goldledger/appssv/domain/invariants/PreBatchExecutionStartPreBatchEarsSpec.scala", "generated-tests/scala/com/goldledger/appssv/domain/invariants/PreBatchExecutionSubmitTotalQuotaReservationEarsSpec.scala"], "fileCount": 13, "domains": ["prebatch"], "size": 1.15}, {"id": "vf_dom_purchase", "plane": "verify", "region": "vf_domain", "label": "申购批次领域规格 (13)", "en": "PurchaseBatchExecution 13 EARS Specs", "kind": "test_locked", "summary": "由测试经理的领域 EARS 规约经 Z3 见证自动生成并 SHA-256 锁定的规格测试（13 套件），零遗漏覆盖全部规则与不变量。", "metrics": "13 Locked Specs", "files": ["generated-tests/scala/com/goldledger/appssv/domain/invariants/PurchaseBatchExecutionAcceptResponseFileVerificationEarsSpec.scala", "generated-tests/scala/com/goldledger/appssv/domain/invariants/PurchaseBatchExecutionCompleteSettlementEarsSpec.scala", "generated-tests/scala/com/goldledger/appssv/domain/invariants/PurchaseBatchExecutionConfirmP2bFlowRecordedEarsSpec.scala", "generated-tests/scala/com/goldledger/appssv/domain/invariants/PurchaseBatchExecutionConfirmStageEarsSpec.scala", "generated-tests/scala/com/goldledger/appssv/domain/invariants/PurchaseBatchExecutionFailStageEarsSpec.scala", "generated-tests/scala/com/goldledger/appssv/domain/invariants/PurchaseBatchExecutionMarkP2bNotifyTimedOutEarsSpec.scala", "generated-tests/scala/com/goldledger/appssv/domain/invariants/PurchaseBatchExecutionMarkReconfirmTimedOutEarsSpec.scala", "generated-tests/scala/com/goldledger/appssv/domain/invariants/PurchaseBatchExecutionRecordResponseItemEarsSpec.scala", "generated-tests/scala/com/goldledger/appssv/domain/invariants/PurchaseBatchExecutionRejectResponseFileVerificationEarsSpec.scala", "generated-tests/scala/com/goldledger/appssv/domain/invariants/PurchaseBatchExecutionRequestQuotaReleaseEarsSpec.scala", "generated-tests/scala/com/goldledger/appssv/domain/invariants/PurchaseBatchExecutionResolveReconfirmEarsSpec.scala", "generated-tests/scala/com/goldledger/appssv/domain/invariants/PurchaseBatchExecutionStartRequestFileGenerationEarsSpec.scala"], "fileCount": 13, "domains": ["purchase"], "size": 1.15}, {"id": "vf_dom_recharge_rem", "plane": "verify", "region": "vf_domain", "label": "充值与提醒领域规格 (20)", "en": "Recharge (16) & Reminder (4) EARS Specs", "kind": "test_locked", "summary": "由测试经理的领域 EARS 规约经 Z3 见证自动生成并 SHA-256 锁定的规格测试（20 套件），零遗漏覆盖全部规则与不变量。", "metrics": "20 Locked Specs", "files": ["generated-tests/scala/com/goldledger/appssv/domain/invariants/RechargeBatchExecutionAcceptRechargeFileVerificationEarsSpec.scala", "generated-tests/scala/com/goldledger/appssv/domain/invariants/RechargeBatchExecutionCompleteRechargeSettlementEarsSpec.scala", "generated-tests/scala/com/goldledger/appssv/domain/invariants/RechargeBatchExecutionCompleteReconfirmEarsSpec.scala", "generated-tests/scala/com/goldledger/appssv/domain/invariants/RechargeBatchExecutionConfirmRechargeP2bFlowRecordedEarsSpec.scala", "generated-tests/scala/com/goldledger/appssv/domain/invariants/RechargeBatchExecutionConfirmRechargeStageEarsSpec.scala", "generated-tests/scala/com/goldledger/appssv/domain/invariants/RechargeBatchExecutionFailRechargeStageEarsSpec.scala", "generated-tests/scala/com/goldledger/appssv/domain/invariants/RechargeBatchExecutionMarkRechargeP2bNotifyTimedOutEarsSpec.scala", "generated-tests/scala/com/goldledger/appssv/domain/invariants/RechargeBatchExecutionMarkReconfirmTimedOutEarsSpec.scala", "generated-tests/scala/com/goldledger/appssv/domain/invariants/RechargeBatchExecutionRecordRechargeItemEarsSpec.scala", "generated-tests/scala/com/goldledger/appssv/domain/invariants/RechargeBatchExecutionRejectRechargeFileVerificationEarsSpec.scala", "generated-tests/scala/com/goldledger/appssv/domain/invariants/RechargeBatchExecutionRequestRechargeQuotaReleaseEarsSpec.scala", "generated-tests/scala/com/goldledger/appssv/domain/invariants/RechargeBatchExecutionResolveReconfirmItemEarsSpec.scala"], "fileCount": 20, "domains": ["recharge", "reminder"], "size": 1.15}, {"id": "vf_dom_mut", "plane": "verify", "region": "vf_domain", "label": "领域变异门禁 (100%)", "en": "Domain Mutation Gate (12/12)", "kind": "gate", "summary": "对领域层不变量规则注入算子变异，验证锁定规格测试的真实检错能力：12/12 全部击杀（100%）。", "metrics": "12 / 12 Killed (100%)", "files": ["metarch-truthsrc/lib/v2/mutation-gate.mjs"], "fileCount": 1, "domains": ["core", "salary", "quota", "prebatch", "purchase", "recharge", "reminder"], "size": 1.15}, {"id": "vf_app_stories", "plane": "verify", "region": "vf_app", "label": "应用故事规格测试 (12)", "en": "12 Story & Integration EARS Specs", "kind": "test_locked", "summary": "覆盖全部 12 个应用层 StoryImpl @cloze 的锁定规格测试（含修复后的 SHALL succeed-empty 非空副作用强断言）。", "metrics": "12 Locked Story Specs", "files": ["generated-tests/scala/com/goldledger/appssv/application/services/ConfigureSalaryPlanEarsSpec.scala", "generated-tests/scala/com/goldledger/appssv/application/services/DeleteSalaryPlanEarsSpec.scala", "generated-tests/scala/com/goldledger/appssv/application/services/PrebatchOrchestrationEarsSpec.scala", "generated-tests/scala/com/goldledger/appssv/application/services/PrebatchPipelineIntakeEarsSpec.scala", "generated-tests/scala/com/goldledger/appssv/application/services/PurchasePipelineIntakeEarsSpec.scala", "generated-tests/scala/com/goldledger/appssv/application/services/PurchaseSettlementOrchestrationEarsSpec.scala", "generated-tests/scala/com/goldledger/appssv/application/services/RechargePipelineIntakeEarsSpec.scala", "generated-tests/scala/com/goldledger/appssv/application/services/RechargeSettlementOrchestrationEarsSpec.scala", "generated-tests/scala/com/goldledger/appssv/application/services/ReminderOrchestrationEarsSpec.scala", "generated-tests/scala/com/goldledger/appssv/application/services/ReminderPipelineIntakeEarsSpec.scala", "generated-tests/scala/com/goldledger/appssv/application/services/ReserveUserQuotaIntakeEarsSpec.scala", "generated-tests/scala/com/goldledger/appssv/application/services/SalaryPlanQueryEarsSpec.scala"], "fileCount": 12, "domains": ["salary", "quota", "prebatch", "purchase", "recharge", "reminder"], "size": 1.2}, {"id": "vf_http_spec", "plane": "verify", "region": "vf_app", "label": "Play HTTP 契约测试 (1)", "en": "InterfacesHttpSpec (Routes & Authz)", "kind": "test_locked", "summary": "校验 Play HTTP 路由、参数解码、认证拦截与错误码响应契约。", "metrics": "1 Locked HTTP Spec", "files": ["generated-tests/scala/com/goldledger/appssv/interfaces/http/InterfacesHttpSpec.scala"], "fileCount": 1, "domains": ["core", "salary"], "size": 1.0}, {"id": "vf_deadline_spec", "plane": "verify", "region": "vf_app", "label": "Akka Timer 超时实测 (1)", "en": "DeadlineSchedulerSpec (5 Timers)", "kind": "test_hw", "summary": "真实 Akka Typed Timer 触发全部 5 个 *DeadlineScheduler，验证 10 条超时规则的带参命令精确送达目标聚合。", "metrics": "5 Schedulers Verified", "files": ["handwritten/test/com/goldledger/appssv/e2e/DeadlineSchedulerSpec.scala"], "fileCount": 1, "domains": ["quota", "prebatch", "purchase", "recharge", "reminder"], "size": 1.1}, {"id": "vf_rm_tck", "plane": "verify", "region": "vf_tck", "label": "读侧投影 TCK (14)", "en": "14 Readside Projection TCKs", "kind": "test_locked", "summary": "校验全部 14 个读模型投影的事件幂等、字段映射与派生逻辑。", "metrics": "14 Projection TCKs", "files": ["generated-tests/scala/com/goldledger/appssv/application/readmodels/amount_limit_readside/AmountLimitReadsideProjectionTckSpec.scala", "generated-tests/scala/com/goldledger/appssv/application/readmodels/plan_detail_readside/PlanDetailReadsideProjectionTckSpec.scala", "generated-tests/scala/com/goldledger/appssv/application/readmodels/plan_tally_readside/PlanTallyReadsideProjectionTckSpec.scala", "generated-tests/scala/com/goldledger/appssv/application/readmodels/prebatch_plan_readside/PrebatchPlanReadsideProjectionTckSpec.scala", "generated-tests/scala/com/goldledger/appssv/application/readmodels/purchase_batch_readside/PurchaseBatchReadsideProjectionTckSpec.scala", "generated-tests/scala/com/goldledger/appssv/application/readmodels/purchase_item_readside/PurchaseItemReadsideProjectionTckSpec.scala", "generated-tests/scala/com/goldledger/appssv/application/readmodels/purchase_reconfirm_readside/PurchaseReconfirmReadsideProjectionTckSpec.scala", "generated-tests/scala/com/goldledger/appssv/application/readmodels/quota_failure_records_readside/QuotaFailureRecordsReadsideProjectionTckSpec.scala", "generated-tests/scala/com/goldledger/appssv/application/readmodels/quota_release_outcome_readside/QuotaReleaseOutcomeReadsideProjectionTckSpec.scala", "generated-tests/scala/com/goldledger/appssv/application/readmodels/recharge_batch_readside/RechargeBatchReadsideProjectionTckSpec.scala", "generated-tests/scala/com/goldledger/appssv/application/readmodels/recharge_item_readside/RechargeItemReadsideProjectionTckSpec.scala", "generated-tests/scala/com/goldledger/appssv/application/readmodels/recharge_reconfirm_readside/RechargeReconfirmReadsideProjectionTckSpec.scala"], "fileCount": 14, "domains": ["salary", "quota", "prebatch", "purchase", "recharge", "reminder"], "size": 1.15}, {"id": "vf_conn_tck", "plane": "verify", "region": "vf_tck", "label": "外部连接器协议 TCK (4)", "en": "4 Connector Protocol TCKs", "kind": "test_locked", "summary": "技术经理主导的外部契约层协议 TCK，覆盖重试、超时、响应码分类与报文序列化边界。", "metrics": "4 Protocol TCKs", "files": ["generated-tests/scala/com/goldledger/appssv/infrastructure/connectors/PurchasePipelinePortConnectorProtocolTckSpec.scala", "generated-tests/scala/com/goldledger/appssv/infrastructure/connectors/QuotaPipelinePortConnectorProtocolTckSpec.scala", "generated-tests/scala/com/goldledger/appssv/infrastructure/connectors/RechargePipelinePortConnectorProtocolTckSpec.scala", "generated-tests/scala/com/goldledger/appssv/infrastructure/connectors/SalarySavingPortalConnectorProtocolTckSpec.scala"], "fileCount": 4, "domains": ["salary", "quota", "purchase", "recharge"], "size": 1.15}, {"id": "vf_monarch_tck", "plane": "verify", "region": "vf_tck", "label": "Monarch 容灾续传 TCK (4)", "en": "4 Crash-Resume Persistence TCKs", "kind": "test_locked", "summary": "验证 4 条批处理流水线在任意阶段崩溃后的事件日志恢复，保证已确认前缀永不重复执行。", "metrics": "4 Crash-Resume TCKs", "files": ["generated-tests/scala/com/goldledger/appssv/infrastructure/bootstrap/PrebatchPipelineMonarchPersistenceTckSpec.scala", "generated-tests/scala/com/goldledger/appssv/infrastructure/bootstrap/PurchasePipelineMonarchPersistenceTckSpec.scala", "generated-tests/scala/com/goldledger/appssv/infrastructure/bootstrap/RechargePipelineMonarchPersistenceTckSpec.scala", "generated-tests/scala/com/goldledger/appssv/infrastructure/bootstrap/ReminderPipelineMonarchPersistenceTckSpec.scala"], "fileCount": 4, "domains": ["prebatch", "purchase", "recharge", "reminder"], "size": 1.2}, {"id": "vf_snap_spec", "plane": "verify", "region": "vf_tck", "label": "快照与权限单测 (1)", "en": "ServerSnapshotProviderSpec", "kind": "test_hw", "summary": "内置真实 HTTP 服务器验证 AppssvServerSnapshotProvider（GL-01 P2B 解析）、ServerSnapshotProviderImpl 与 AuthorizationPortImpl。", "metrics": "Lifted HW Cov 69%→87%", "files": ["handwritten/test/com/goldledger/appssv/e2e/ServerSnapshotProviderSpec.scala"], "fileCount": 1, "domains": ["core", "salary"], "size": 1.05}, {"id": "vf_hw_mut", "plane": "verify", "region": "vf_e2e", "label": "手写变异与覆盖门禁", "en": "HW Mut 24/24 · Scoverage 87.05%", "kind": "gate", "summary": "针对 handwritten/scala/ 的手写变异测试（24/24 = 100%，首轮捕获 4 处空洞断言）与 Scoverage 2.2.2 手写语句覆盖（87.05% stmt / 78.17% branch）。", "metrics": "Mut 100% · Stmt 87.05%", "files": ["metarch-truthsrc/lib/v2/mutation-gate.mjs", "metarch-truthsrc/lib/v2/verify-gate.mjs"], "fileCount": 2, "domains": ["core", "salary", "quota", "prebatch", "purchase", "recharge", "reminder"], "size": 1.25}, {"id": "vf_docker_smoke", "plane": "verify", "region": "vf_e2e", "label": "真库冒烟测试 (CASE 1–6)", "en": "run-docker-smoke.sh (Play+Mongo+PG)", "kind": "e2e", "summary": "一键拉起真实 Docker MongoDB + PostgreSQL + Mock EAMS/P2B + Play 生产服务，实测 HTTP CRUD、事件落盘、PG 投影与服务重启恢复。", "metrics": "CASE 1–6 Live PASS", "files": ["local-e2e/run-docker-smoke.sh"], "fileCount": 1, "domains": ["core", "salary"], "size": 1.2}, {"id": "vf_docker_e2e", "plane": "verify", "region": "vf_e2e", "label": "全链路真库 E2E (6 套件)", "en": "4 Docker Real-DB + Chaos + FullBatch", "kind": "e2e", "summary": "涵盖全部 8 聚合与 4 条 Monarch 流水线的真实 MongoDB 崩溃续传与 PostgreSQL 读表全链路验证（Stage 4 7/7 PASS + 混沌故障注入）。", "metrics": "4 Docker + 2 Chaos/Batch", "files": ["handwritten/test/com/goldledger/appssv/e2e/BatchFaultChaosE2ESpec.scala", "handwritten/test/com/goldledger/appssv/e2e/DockerBatchPolicyE2ESpec.scala", "handwritten/test/com/goldledger/appssv/e2e/DockerMonarchRebatchFailureE2ESpec.scala", "handwritten/test/com/goldledger/appssv/e2e/DockerPrebatchTotalQuotaE2ESpec.scala", "handwritten/test/com/goldledger/appssv/e2e/DockerPurchaseReminderE2ESpec.scala", "handwritten/test/com/goldledger/appssv/e2e/FullBatchPipelineE2ESpec.scala"], "fileCount": 6, "domains": ["salary", "quota", "prebatch", "purchase", "recharge", "reminder"], "size": 1.3}, {"id": "gv_ac_tables", "plane": "govern", "region": "gv_signoff", "label": "142 份 AC 与决策表", "en": "71 AC Docs + 71 Decision Tables", "kind": "signoff", "summary": "由真源与 Z3 见证自动生成的人类可读验收标准（AC）与完备决策表，让业务方、产品与审计无需读代码即可逐条签收。", "metrics": "71 AC + 71 Tables", "files": ["signoff/ac/configure-salary-plan.story.md", "signoff/ac/delete-salary-plan.story.md", "signoff/ac/plan-query.story.md", "signoff/ac/prebatch-abort.md", "signoff/ac/prebatch-backlog-adjust.md", "signoff/ac/prebatch-batch-complete.md"], "fileCount": 6, "domains": ["core", "salary", "quota", "prebatch", "purchase", "recharge", "reminder"], "size": 1.15}, {"id": "gv_atlas", "plane": "govern", "region": "gv_signoff", "label": "全景图谱与事件矩阵", "en": "atlas.html (11 Diagrams) & Lineage", "kind": "signoff", "summary": "离线可浏览的 11 张架构/血缘/读侧拓扑全景图（atlas.html），配合 event-matrix.md、lineage.md、use-cases.md 形成活文档。", "metrics": "11 Diagrams · 160 Signoff", "files": ["signoff/atlas.html", "signoff/event-matrix.md", "signoff/lineage.md", "signoff/use-cases.md"], "fileCount": 4, "domains": ["core"], "size": 1.15}, {"id": "gv_locks", "plane": "govern", "region": "gv_audit", "label": "防篡改指纹与覆盖审计", "en": "165 SHA-256 Locks · 535/535 Audit", "kind": "audit", "summary": "165 份锁定测试产物受 SHA-256 指纹锁保护防止 AI 篡改验收；coverage-manifest.json 达成 535/535（100%，0 诊断）；Onion 489/489、Testability 62/62。", "metrics": "165 Locks · 535/535 (100%)", "files": [".truthsrc/generated-scala-manifest.json", "governance/coverage-manifest.json"], "fileCount": 2, "domains": ["core"], "size": 1.2}, {"id": "gv_ci", "plane": "govern", "region": "gv_audit", "label": "全量 CI 门禁流水线", "en": ".github/workflows/ci.yml (100%)", "kind": "audit", "summary": "已彻底移除原 23.4% testOnly 白名单，每次提交强制执行 sbt coverage test coverageReport coverageOff + Universal/stage（1,001 用例 0 失败）。", "metrics": "102 Suites · 1,001 Tests", "files": [".github/workflows/ci.yml"], "fileCount": 1, "domains": ["core"], "size": 1.15}, {"id": "kpi_1", "plane": "govern", "region": "gv_kpi", "label": "KPI-1 生成占比 88.9%", "en": "Generated Ratio >= 85% (PASS)", "kind": "kpi", "summary": "41,575 / 46,764 治理代码由编译器确定性生成（88.9% ≥ 85%），生产手写面锁死在 9.43%，结构性免疫 AI Slop。", "metrics": "PASS · 88.9% (6.94x)", "files": ["signoff/quality-scorecard.md", ".truthsrc/scorecard.json"], "fileCount": 2, "domains": ["core"], "size": 1.15}, {"id": "kpi_2", "plane": "govern", "region": "gv_kpi", "label": "KPI-2 CI 执行率 100%", "en": "Full sbt test · 0 Allowlist (PASS)", "kind": "kpi", "summary": "全量执行 102 套件 / 1,001 用例，0 失败，无任何限制性 testOnly 过滤器。", "metrics": "PASS · 100% (1,001/1,001)", "files": ["signoff/quality-scorecard.md"], "fileCount": 1, "domains": ["core"], "size": 1.15}, {"id": "kpi_3", "plane": "govern", "region": "gv_kpi", "label": "KPI-3 公理覆盖 100%", "en": "8/8 Aggregates · 10 Deadlines (PASS)", "kind": "kpi", "summary": "8/8 核心聚合全部具备显式 Z3 不变量公理（94 条公理，0 零公理聚合）并激活 10 条带参业务 deadlines。", "metrics": "PASS · 8/8 (94 Axioms)", "files": ["signoff/quality-scorecard.md"], "fileCount": 1, "domains": ["core"], "size": 1.15}, {"id": "kpi_4", "plane": "govern", "region": "gv_kpi", "label": "KPI-4 手写防线全绿", "en": "HW 87.05% · Dual Mut 100% (PASS)", "kind": "kpi", "summary": "手写区 Scoverage 语句覆盖 87.05%（≥80%）、分支 78.17%，领域变异 100%（12/12），手写变异 100%（24/24）。", "metrics": "PASS · 87.05% / 100% Mut", "files": ["signoff/quality-scorecard.md"], "fileCount": 1, "domains": ["core"], "size": 1.2}], "edges": [{"source": "skill_exec", "target": "tr_ctx_map", "type": "shapes", "label": "定义子域与上下文映射"}, {"source": "skill_exec", "target": "tr_security", "type": "shapes", "label": "制定行级权限与合规红线"}, {"source": "skill_exec", "target": "tr_pii", "type": "shapes", "label": "制定 PII 合规策略"}, {"source": "skill_domain", "target": "agg_SalaryPlan", "type": "shapes", "label": "提炼 SalaryPlan 领域规则与公理"}, {"source": "skill_domain", "target": "agg_DailyQuotaReservation", "type": "shapes", "label": "提炼 DailyQuotaReservation 领域规则与公理"}, {"source": "skill_domain", "target": "agg_UserQuotaRelease", "type": "shapes", "label": "提炼 UserQuotaRelease 领域规则与公理"}, {"source": "skill_domain", "target": "agg_TotalQuota", "type": "shapes", "label": "提炼 TotalQuota 领域规则与公理"}, {"source": "skill_domain", "target": "agg_PreBatchExecution", "type": "shapes", "label": "提炼 PreBatchExecution 领域规则与公理"}, {"source": "skill_domain", "target": "agg_PurchaseBatchExecution", "type": "shapes", "label": "提炼 PurchaseBatchExecution 领域规则与公理"}, {"source": "skill_domain", "target": "agg_RechargeBatchExecution", "type": "shapes", "label": "提炼 RechargeBatchExecution 领域规则与公理"}, {"source": "skill_domain", "target": "agg_ReminderExecution", "type": "shapes", "label": "提炼 ReminderExecution 领域规则与公理"}, {"source": "skill_pm", "target": "st_salary", "type": "shapes", "label": "定义用户故事与验收 EARS"}, {"source": "skill_pm", "target": "st_quota", "type": "shapes", "label": "定义用户故事与验收 EARS"}, {"source": "skill_pm", "target": "st_prebatch", "type": "shapes", "label": "定义用户故事与验收 EARS"}, {"source": "skill_pm", "target": "st_purchase", "type": "shapes", "label": "定义用户故事与验收 EARS"}, {"source": "skill_pm", "target": "st_recharge", "type": "shapes", "label": "定义用户故事与验收 EARS"}, {"source": "skill_pm", "target": "st_reminder", "type": "shapes", "label": "定义用户故事与验收 EARS"}, {"source": "skill_pm", "target": "rm_plan_quota", "type": "shapes", "label": "定义业务读模型视图"}, {"source": "skill_pm", "target": "rm_prebatch", "type": "shapes", "label": "定义业务读模型视图"}, {"source": "skill_pm", "target": "rm_purchase", "type": "shapes", "label": "定义业务读模型视图"}, {"source": "skill_pm", "target": "rm_recharge", "type": "shapes", "label": "定义业务读模型视图"}, {"source": "skill_pm", "target": "rm_reminder", "type": "shapes", "label": "定义业务读模型视图"}, {"source": "skill_arch", "target": "pl_prebatch", "type": "shapes", "label": "设计 Monarch 分布式批处理"}, {"source": "skill_arch", "target": "pl_purchase", "type": "shapes", "label": "设计 Monarch 分布式批处理"}, {"source": "skill_arch", "target": "pl_recharge", "type": "shapes", "label": "设计 Monarch 分布式批处理"}, {"source": "skill_arch", "target": "pl_reminder", "type": "shapes", "label": "设计 Monarch 分布式批处理"}, {"source": "skill_arch", "target": "tr_deadlines", "type": "shapes", "label": "设计 10 条带参业务超时"}, {"source": "skill_arch", "target": "tr_ports", "type": "shapes", "label": "定义 6 个外部契约端口"}, {"source": "skill_arch", "target": "tr_bindings", "type": "shapes", "label": "编写 Effect & Readside 绑定"}, {"source": "skill_arch", "target": "tp_dom_entity", "type": "shapes", "label": "设计洋葱 66+ Artifact Type Map"}, {"source": "skill_arch", "target": "tp_dom_rules", "type": "shapes", "label": "设计洋葱 66+ Artifact Type Map"}, {"source": "skill_arch", "target": "tp_app_agg", "type": "shapes", "label": "设计洋葱 66+ Artifact Type Map"}, {"source": "skill_arch", "target": "tp_app_story", "type": "shapes", "label": "设计洋葱 66+ Artifact Type Map"}, {"source": "skill_arch", "target": "tp_app_monarch", "type": "shapes", "label": "设计洋葱 66+ Artifact Type Map"}, {"source": "skill_arch", "target": "tp_app_readside", "type": "shapes", "label": "设计洋葱 66+ Artifact Type Map"}, {"source": "skill_arch", "target": "tp_inf_timer", "type": "shapes", "label": "设计洋葱 66+ Artifact Type Map"}, {"source": "skill_arch", "target": "tp_inf_persist", "type": "shapes", "label": "设计洋葱 66+ Artifact Type Map"}, {"source": "skill_arch", "target": "tp_inf_web", "type": "shapes", "label": "设计洋葱 66+ Artifact Type Map"}, {"source": "skill_dev", "target": "tp_dom_rules", "type": "shapes", "label": "实现确定性代码生成器"}, {"source": "skill_dev", "target": "tp_app_monarch", "type": "shapes", "label": "实现确定性代码生成器"}, {"source": "skill_dev", "target": "tp_inf_timer", "type": "shapes", "label": "实现确定性代码生成器"}, {"source": "skill_dev", "target": "tp_inf_web", "type": "shapes", "label": "实现确定性代码生成器"}, {"source": "skill_dev", "target": "hw_stories", "type": "shapes", "label": "实现 12 个 @cloze StoryImpl"}, {"source": "skill_dev", "target": "hw_projections", "type": "shapes", "label": "实现 17 个读侧语义槽位"}, {"source": "skill_dev", "target": "hw_connectors", "type": "shapes", "label": "实现 6 个外部连接器与快照"}, {"source": "skill_qa", "target": "vf_dom_salary_quota", "type": "shapes", "label": "基于领域 EARS 打造不变量测试"}, {"source": "skill_qa", "target": "vf_dom_prebatch", "type": "shapes", "label": "基于领域 EARS 打造不变量测试"}, {"source": "skill_qa", "target": "vf_dom_purchase", "type": "shapes", "label": "基于领域 EARS 打造不变量测试"}, {"source": "skill_qa", "target": "vf_dom_recharge_rem", "type": "shapes", "label": "基于领域 EARS 打造不变量测试"}, {"source": "skill_qa", "target": "vf_app_stories", "type": "shapes", "label": "基于应用 EARS 打造用例测试"}, {"source": "skill_qa", "target": "vf_http_spec", "type": "shapes", "label": "定义 HTTP 验收规格"}, {"source": "skill_qa", "target": "vf_deadline_spec", "type": "shapes", "label": "验证 5 个超时调度行为"}, {"source": "skill_tech", "target": "vf_conn_tck", "type": "shapes", "label": "打造外部契约协议 TCK"}, {"source": "skill_tech", "target": "vf_monarch_tck", "type": "shapes", "label": "打造 Monarch 崩溃续传 TCK"}, {"source": "skill_tech", "target": "vf_rm_tck", "type": "shapes", "label": "打造 14 套读侧投影 TCK"}, {"source": "skill_tech", "target": "vf_snap_spec", "type": "shapes", "label": "补齐快照与权限实测"}, {"source": "skill_tech", "target": "vf_dom_mut", "type": "shapes", "label": "设立 100% 领域变异门禁"}, {"source": "skill_tech", "target": "vf_hw_mut", "type": "shapes", "label": "设立手写变异与 Scoverage 门禁"}, {"source": "skill_tech", "target": "vf_docker_smoke", "type": "shapes", "label": "建设真库冒烟闭环"}, {"source": "skill_tech", "target": "vf_docker_e2e", "type": "shapes", "label": "建设全链路真实 DB E2E"}, {"source": "st_salary", "target": "agg_SalaryPlan", "type": "intra", "label": "派发命令至 SalaryPlan"}, {"source": "st_prebatch", "target": "agg_PreBatchExecution", "type": "intra", "label": "派发命令至 PreBatchExecution"}, {"source": "st_purchase", "target": "agg_PurchaseBatchExecution", "type": "intra", "label": "派发命令至 PurchaseBatchExecution"}, {"source": "st_quota", "target": "agg_DailyQuotaReservation", "type": "intra", "label": "派发命令至 DailyQuotaReservation"}, {"source": "st_quota", "target": "agg_SalaryPlan", "type": "intra", "label": "派发命令至 SalaryPlan"}, {"source": "st_recharge", "target": "agg_RechargeBatchExecution", "type": "intra", "label": "派发命令至 RechargeBatchExecution"}, {"source": "st_reminder", "target": "agg_ReminderExecution", "type": "intra", "label": "派发命令至 ReminderExecution"}, {"source": "agg_SalaryPlan", "target": "rm_plan_quota", "type": "intra", "label": "事件物化至 plan-detail-view"}, {"source": "agg_DailyQuotaReservation", "target": "rm_plan_quota", "type": "intra", "label": "事件物化至 quota-failure-records-view"}, {"source": "agg_UserQuotaRelease", "target": "rm_plan_quota", "type": "intra", "label": "事件物化至 quota-release-outcome-view"}, {"source": "agg_PreBatchExecution", "target": "rm_prebatch", "type": "intra", "label": "事件物化至 prebatch-plan-view"}, {"source": "agg_PurchaseBatchExecution", "target": "rm_purchase", "type": "intra", "label": "事件物化至 purchase-batch-view"}, {"source": "agg_RechargeBatchExecution", "target": "rm_recharge", "type": "intra", "label": "事件物化至 recharge-batch-view"}, {"source": "agg_ReminderExecution", "target": "rm_reminder", "type": "intra", "label": "事件物化至 reminder-job-view"}, {"source": "pl_prebatch", "target": "agg_PreBatchExecution", "type": "intra", "label": "编排驱动聚合状态机"}, {"source": "pl_prebatch", "target": "agg_TotalQuota", "type": "intra", "label": "编排驱动聚合状态机"}, {"source": "pl_prebatch", "target": "agg_DailyQuotaReservation", "type": "intra", "label": "编排驱动聚合状态机"}, {"source": "pl_purchase", "target": "agg_PurchaseBatchExecution", "type": "intra", "label": "编排驱动聚合状态机"}, {"source": "pl_purchase", "target": "agg_UserQuotaRelease", "type": "intra", "label": "编排驱动聚合状态机"}, {"source": "pl_recharge", "target": "agg_RechargeBatchExecution", "type": "intra", "label": "编排驱动聚合状态机"}, {"source": "pl_recharge", "target": "agg_UserQuotaRelease", "type": "intra", "label": "编排驱动聚合状态机"}, {"source": "pl_reminder", "target": "agg_ReminderExecution", "type": "intra", "label": "编排驱动聚合状态机"}, {"source": "tr_deadlines", "target": "agg_UserQuotaRelease", "type": "intra", "label": "挂载 1 条超时规则"}, {"source": "tr_deadlines", "target": "agg_PreBatchExecution", "type": "intra", "label": "挂载 1 条超时规则"}, {"source": "tr_deadlines", "target": "agg_PurchaseBatchExecution", "type": "intra", "label": "挂载 3 条超时规则"}, {"source": "tr_deadlines", "target": "agg_RechargeBatchExecution", "type": "intra", "label": "挂载 3 条超时规则"}, {"source": "tr_deadlines", "target": "agg_ReminderExecution", "type": "intra", "label": "挂载 2 条超时规则"}, {"source": "agg_SalaryPlan", "target": "tp_z3", "type": "derives", "label": "送入 Z3 前后态公理求解"}, {"source": "agg_SalaryPlan", "target": "tp_dom_entity", "type": "derives", "label": "映射实体/事件模板"}, {"source": "agg_SalaryPlan", "target": "tp_dom_rules", "type": "derives", "label": "编译不变量规则模板"}, {"source": "agg_DailyQuotaReservation", "target": "tp_z3", "type": "derives", "label": "送入 Z3 前后态公理求解"}, {"source": "agg_DailyQuotaReservation", "target": "tp_dom_entity", "type": "derives", "label": "映射实体/事件模板"}, {"source": "agg_DailyQuotaReservation", "target": "tp_dom_rules", "type": "derives", "label": "编译不变量规则模板"}, {"source": "agg_UserQuotaRelease", "target": "tp_z3", "type": "derives", "label": "送入 Z3 前后态公理求解"}, {"source": "agg_UserQuotaRelease", "target": "tp_dom_entity", "type": "derives", "label": "映射实体/事件模板"}, {"source": "agg_UserQuotaRelease", "target": "tp_dom_rules", "type": "derives", "label": "编译不变量规则模板"}, {"source": "agg_TotalQuota", "target": "tp_z3", "type": "derives", "label": "送入 Z3 前后态公理求解"}, {"source": "agg_TotalQuota", "target": "tp_dom_entity", "type": "derives", "label": "映射实体/事件模板"}, {"source": "agg_TotalQuota", "target": "tp_dom_rules", "type": "derives", "label": "编译不变量规则模板"}, {"source": "agg_PreBatchExecution", "target": "tp_z3", "type": "derives", "label": "送入 Z3 前后态公理求解"}, {"source": "agg_PreBatchExecution", "target": "tp_dom_entity", "type": "derives", "label": "映射实体/事件模板"}, {"source": "agg_PreBatchExecution", "target": "tp_dom_rules", "type": "derives", "label": "编译不变量规则模板"}, {"source": "agg_PurchaseBatchExecution", "target": "tp_z3", "type": "derives", "label": "送入 Z3 前后态公理求解"}, {"source": "agg_PurchaseBatchExecution", "target": "tp_dom_entity", "type": "derives", "label": "映射实体/事件模板"}, {"source": "agg_PurchaseBatchExecution", "target": "tp_dom_rules", "type": "derives", "label": "编译不变量规则模板"}, {"source": "agg_RechargeBatchExecution", "target": "tp_z3", "type": "derives", "label": "送入 Z3 前后态公理求解"}, {"source": "agg_RechargeBatchExecution", "target": "tp_dom_entity", "type": "derives", "label": "映射实体/事件模板"}, {"source": "agg_RechargeBatchExecution", "target": "tp_dom_rules", "type": "derives", "label": "编译不变量规则模板"}, {"source": "agg_ReminderExecution", "target": "tp_z3", "type": "derives", "label": "送入 Z3 前后态公理求解"}, {"source": "agg_ReminderExecution", "target": "tp_dom_entity", "type": "derives", "label": "映射实体/事件模板"}, {"source": "agg_ReminderExecution", "target": "tp_dom_rules", "type": "derives", "label": "编译不变量规则模板"}, {"source": "st_salary", "target": "tp_lineage", "type": "derives", "label": "校验 67 条命令派发血缘"}, {"source": "st_salary", "target": "tp_app_story", "type": "derives", "label": "映射 StoryPort & @cloze 模板"}, {"source": "st_quota", "target": "tp_lineage", "type": "derives", "label": "校验 67 条命令派发血缘"}, {"source": "st_quota", "target": "tp_app_story", "type": "derives", "label": "映射 StoryPort & @cloze 模板"}, {"source": "st_prebatch", "target": "tp_lineage", "type": "derives", "label": "校验 67 条命令派发血缘"}, {"source": "st_prebatch", "target": "tp_app_story", "type": "derives", "label": "映射 StoryPort & @cloze 模板"}, {"source": "st_purchase", "target": "tp_lineage", "type": "derives", "label": "校验 67 条命令派发血缘"}, {"source": "st_purchase", "target": "tp_app_story", "type": "derives", "label": "映射 StoryPort & @cloze 模板"}, {"source": "st_recharge", "target": "tp_lineage", "type": "derives", "label": "校验 67 条命令派发血缘"}, {"source": "st_recharge", "target": "tp_app_story", "type": "derives", "label": "映射 StoryPort & @cloze 模板"}, {"source": "st_reminder", "target": "tp_lineage", "type": "derives", "label": "校验 67 条命令派发血缘"}, {"source": "st_reminder", "target": "tp_app_story", "type": "derives", "label": "映射 StoryPort & @cloze 模板"}, {"source": "rm_plan_quota", "target": "tp_lineage", "type": "derives", "label": "校验 14 读模型字段血缘"}, {"source": "rm_plan_quota", "target": "tp_app_readside", "type": "derives", "label": "映射 CQRS 读侧投影模板"}, {"source": "rm_prebatch", "target": "tp_lineage", "type": "derives", "label": "校验 14 读模型字段血缘"}, {"source": "rm_prebatch", "target": "tp_app_readside", "type": "derives", "label": "映射 CQRS 读侧投影模板"}, {"source": "rm_purchase", "target": "tp_lineage", "type": "derives", "label": "校验 14 读模型字段血缘"}, {"source": "rm_purchase", "target": "tp_app_readside", "type": "derives", "label": "映射 CQRS 读侧投影模板"}, {"source": "rm_recharge", "target": "tp_lineage", "type": "derives", "label": "校验 14 读模型字段血缘"}, {"source": "rm_recharge", "target": "tp_app_readside", "type": "derives", "label": "映射 CQRS 读侧投影模板"}, {"source": "rm_reminder", "target": "tp_lineage", "type": "derives", "label": "校验 14 读模型字段血缘"}, {"source": "rm_reminder", "target": "tp_app_readside", "type": "derives", "label": "映射 CQRS 读侧投影模板"}, {"source": "pl_prebatch", "target": "tp_app_monarch", "type": "derives", "label": "编译 Monarch 0.3 状态机模板"}, {"source": "pl_purchase", "target": "tp_app_monarch", "type": "derives", "label": "编译 Monarch 0.3 状态机模板"}, {"source": "pl_recharge", "target": "tp_app_monarch", "type": "derives", "label": "编译 Monarch 0.3 状态机模板"}, {"source": "pl_reminder", "target": "tp_app_monarch", "type": "derives", "label": "编译 Monarch 0.3 状态机模板"}, {"source": "tr_deadlines", "target": "tp_inf_timer", "type": "derives", "label": "映射 Akka Timer 调度模板"}, {"source": "tr_ports", "target": "tp_inf_web", "type": "derives", "label": "映射出站连接器与 HTTP 模板"}, {"source": "tr_bindings", "target": "tp_inf_persist", "type": "derives", "label": "映射持久化与装配模板"}, {"source": "tr_ctx_map", "target": "tp_canonical", "type": "derives", "label": "编译为 Canonical IR v2"}, {"source": "tr_security", "target": "tp_inf_web", "type": "derives", "label": "注入 AuthEndpointDsl 权限门禁"}, {"source": "tr_pii", "target": "tp_lineage", "type": "derives", "label": "校验 PII 字段脱敏血缘"}, {"source": "tp_z3", "target": "tp_canonical", "type": "intra", "label": "证明通过并盖章"}, {"source": "tp_lineage", "target": "tp_canonical", "type": "intra", "label": "血缘 0 漂移并盖章"}, {"source": "tp_canonical", "target": "tp_dom_entity", "type": "intra", "label": "驱动确定性模板展开"}, {"source": "tp_canonical", "target": "tp_dom_rules", "type": "intra", "label": "驱动确定性模板展开"}, {"source": "tp_canonical", "target": "tp_app_agg", "type": "intra", "label": "驱动确定性模板展开"}, {"source": "tp_canonical", "target": "tp_app_story", "type": "intra", "label": "驱动确定性模板展开"}, {"source": "tp_canonical", "target": "tp_app_monarch", "type": "intra", "label": "驱动确定性模板展开"}, {"source": "tp_canonical", "target": "tp_app_readside", "type": "intra", "label": "驱动确定性模板展开"}, {"source": "tp_canonical", "target": "tp_inf_timer", "type": "intra", "label": "驱动确定性模板展开"}, {"source": "tp_canonical", "target": "tp_inf_persist", "type": "intra", "label": "驱动确定性模板展开"}, {"source": "tp_canonical", "target": "tp_inf_web", "type": "intra", "label": "驱动确定性模板展开"}, {"source": "tp_dom_entity", "target": "cd_entities", "type": "derives", "label": "生成 37 个实体/值/计算文件"}, {"source": "tp_dom_rules", "target": "cd_rules", "type": "derives", "label": "生成 16 个纯领域规则文件"}, {"source": "tp_app_agg", "target": "cd_aggregates", "type": "derives", "label": "生成 48 个聚合协议与行为"}, {"source": "tp_app_monarch", "target": "cd_monarch", "type": "derives", "label": "生成 23 个 Monarch 执行引擎"}, {"source": "tp_app_readside", "target": "cd_readside", "type": "derives", "label": "生成 193 个投影与视图文件"}, {"source": "tp_app_readside", "target": "hw_projections", "type": "derives", "label": "预留 17 个读侧语义 @cloze"}, {"source": "tp_app_story", "target": "cd_ports", "type": "derives", "label": "生成 18 个用例与工具门端口"}, {"source": "tp_app_story", "target": "hw_stories", "type": "derives", "label": "预留 12 个 StoryImpl @cloze"}, {"source": "tp_inf_timer", "target": "cd_deadlines", "type": "derives", "label": "生成 5 个带参超时调度器"}, {"source": "tp_inf_persist", "target": "cd_persist", "type": "derives", "label": "生成 126 个持久化与装配文件"}, {"source": "tp_inf_web", "target": "cd_web", "type": "derives", "label": "生成 23 个 Play 控制器与 DI"}, {"source": "tp_inf_web", "target": "hw_connectors", "type": "derives", "label": "约束 6 个手写连接器与权限"}, {"source": "agg_SalaryPlan", "target": "vf_dom_salary_quota", "type": "derives", "label": "生成 4 份定投 EARS 规格测试"}, {"source": "agg_DailyQuotaReservation", "target": "vf_dom_salary_quota", "type": "derives", "label": "生成日额度 EARS 规格测试"}, {"source": "agg_UserQuotaRelease", "target": "vf_dom_salary_quota", "type": "derives", "label": "生成用户释放 EARS 规格测试"}, {"source": "agg_TotalQuota", "target": "vf_dom_salary_quota", "type": "derives", "label": "生成总池公理 EARS 规格测试"}, {"source": "agg_PreBatchExecution", "target": "vf_dom_prebatch", "type": "derives", "label": "生成 13 份批前 EARS 规格测试"}, {"source": "agg_PurchaseBatchExecution", "target": "vf_dom_purchase", "type": "derives", "label": "生成 13 份申购 EARS 规格测试"}, {"source": "agg_RechargeBatchExecution", "target": "vf_dom_recharge_rem", "type": "derives", "label": "生成 16 份充值 EARS 规格测试"}, {"source": "agg_ReminderExecution", "target": "vf_dom_recharge_rem", "type": "derives", "label": "生成 4 份提醒 EARS 规格测试"}, {"source": "tp_z3", "target": "vf_dom_mut", "type": "derives", "label": "以 Z3 见证驱动领域变异门禁"}, {"source": "tp_canonical", "target": "vf_app_stories", "type": "derives", "label": "发射 12 份锁定应用故事测试"}, {"source": "tp_canonical", "target": "vf_rm_tck", "type": "derives", "label": "发射 14 份读侧投影 TCK"}, {"source": "tp_canonical", "target": "vf_monarch_tck", "type": "derives", "label": "发射 4 份 Monarch 续传 TCK"}, {"source": "tr_ports", "target": "vf_conn_tck", "type": "derives", "label": "发射 4 份外部协议 TCK"}, {"source": "tr_deadlines", "target": "vf_deadline_spec", "type": "derives", "label": "校验 10 条带参超时规则"}, {"source": "vf_dom_salary_quota", "target": "cd_rules", "type": "verifies", "label": "锁定断言反向验证纯领域规则"}, {"source": "vf_dom_salary_quota", "target": "cd_entities", "type": "verifies", "label": "反向验证状态与事件折叠"}, {"source": "vf_dom_prebatch", "target": "cd_rules", "type": "verifies", "label": "锁定断言反向验证纯领域规则"}, {"source": "vf_dom_prebatch", "target": "cd_entities", "type": "verifies", "label": "反向验证状态与事件折叠"}, {"source": "vf_dom_purchase", "target": "cd_rules", "type": "verifies", "label": "锁定断言反向验证纯领域规则"}, {"source": "vf_dom_purchase", "target": "cd_entities", "type": "verifies", "label": "反向验证状态与事件折叠"}, {"source": "vf_dom_recharge_rem", "target": "cd_rules", "type": "verifies", "label": "锁定断言反向验证纯领域规则"}, {"source": "vf_dom_recharge_rem", "target": "cd_entities", "type": "verifies", "label": "反向验证状态与事件折叠"}, {"source": "vf_dom_mut", "target": "cd_rules", "type": "verifies", "label": "12/12 变异击杀守卫领域层"}, {"source": "vf_app_stories", "target": "hw_stories", "type": "verifies", "label": "锁定预言机守卫 12 个 @cloze"}, {"source": "vf_http_spec", "target": "cd_web", "type": "verifies", "label": "验证 Play 路由、DTO 与鉴权"}, {"source": "vf_deadline_spec", "target": "cd_deadlines", "type": "verifies", "label": "真实 Timer 触发验证 5 个调度器"}, {"source": "vf_rm_tck", "target": "cd_readside", "type": "verifies", "label": "验证 14 个读侧投影骨架"}, {"source": "vf_rm_tck", "target": "hw_projections", "type": "verifies", "label": "验证 17 个手写读侧语义"}, {"source": "vf_conn_tck", "target": "hw_connectors", "type": "verifies", "label": "验证外部连接器协议与重试"}, {"source": "vf_snap_spec", "target": "hw_connectors", "type": "verifies", "label": "实测快照提供者与 GL-01 P2B"}, {"source": "vf_monarch_tck", "target": "cd_monarch", "type": "verifies", "label": "验证 Monarch 崩溃断点续传"}, {"source": "vf_hw_mut", "target": "hw_stories", "type": "verifies", "label": "手写变异 24/24 + Scoverage 87%"}, {"source": "vf_hw_mut", "target": "hw_projections", "type": "verifies", "label": "Scoverage 监控手写投影覆盖"}, {"source": "vf_hw_mut", "target": "hw_connectors", "type": "verifies", "label": "Scoverage 监控连接器与快照"}, {"source": "vf_docker_smoke", "target": "cd_web", "type": "verifies", "label": "真库 HTTP 全链路与重启恢复"}, {"source": "vf_docker_e2e", "target": "cd_monarch", "type": "verifies", "label": "真 MongoDB 4 流水线崩溃续传"}, {"source": "vf_docker_e2e", "target": "cd_persist", "type": "verifies", "label": "真 MongoDB + PG 持久化与投影"}, {"source": "vf_docker_e2e", "target": "cd_aggregates", "type": "verifies", "label": "8 聚合真实集群分片生命周期"}, {"source": "tp_canonical", "target": "gv_ac_tables", "type": "audits", "label": "生成 71 AC + 71 决策表"}, {"source": "tp_lineage", "target": "gv_atlas", "type": "audits", "label": "渲染 11 张全景架构与血缘图"}, {"source": "cd_entities", "target": "gv_locks", "type": "audits", "label": "纳入 535/535 覆盖审计"}, {"source": "hw_stories", "target": "gv_locks", "type": "audits", "label": "手写区受洋葱与覆盖门禁审查"}, {"source": "vf_dom_salary_quota", "target": "gv_locks", "type": "audits", "label": "纳入 165 份 SHA-256 锁定清单"}, {"source": "vf_app_stories", "target": "gv_locks", "type": "audits", "label": "纳入 165 份 SHA-256 锁定清单"}, {"source": "vf_dom_prebatch", "target": "gv_ci", "type": "audits", "label": "CI 全量回归零跳过"}, {"source": "vf_dom_purchase", "target": "gv_ci", "type": "audits", "label": "CI 全量回归零跳过"}, {"source": "vf_dom_recharge_rem", "target": "gv_ci", "type": "audits", "label": "CI 全量回归零跳过"}, {"source": "vf_conn_tck", "target": "gv_ci", "type": "audits", "label": "协议 TCK 接入 CI 每次提交"}, {"source": "vf_monarch_tck", "target": "gv_ci", "type": "audits", "label": "Monarch TCK 接入 CI 每次提交"}, {"source": "vf_hw_mut", "target": "kpi_4", "type": "audits", "label": "驱动 KPI-4: 87.05% / 100% Mut"}, {"source": "vf_dom_mut", "target": "kpi_4", "type": "audits", "label": "驱动 KPI-4: 领域变异 100%"}, {"source": "vf_docker_e2e", "target": "kpi_2", "type": "audits", "label": "真库实证背书发布确定性"}, {"source": "gv_locks", "target": "kpi_1", "type": "audits", "label": "汇总 KPI-1: 生成占比 88.9%"}, {"source": "gv_ci", "target": "kpi_2", "type": "audits", "label": "汇总 KPI-2: CI 有效执行 100%"}, {"source": "gv_ac_tables", "target": "kpi_3", "type": "audits", "label": "汇总 KPI-3: 8/8 聚合公理 100%"}, {"source": "kpi_1", "target": "skill_exec", "type": "audits", "label": "KPI-1 反馈决策层防手写反弹"}, {"source": "kpi_2", "target": "skill_exec", "type": "audits", "label": "KPI-2 反馈决策层确认全量执行"}, {"source": "kpi_3", "target": "skill_domain", "type": "audits", "label": "KPI-3 反馈领域专家确认 0 盲区"}, {"source": "kpi_4", "target": "skill_tech", "type": "audits", "label": "KPI-4 反馈技术经理确认防线全绿"}, {"source": "gv_ac_tables", "target": "skill_pm", "type": "audits", "label": "人机双读 AC 交付产品经理签收"}, {"source": "gv_atlas", "target": "skill_arch", "type": "audits", "label": "11 张活图谱反馈架构师演进"}, {"source": "gv_locks", "target": "skill_dev", "type": "audits", "label": "门禁结果驱动下一轮 @cloze 迭代"}]};
+
+(() => {
+  const params = new URLSearchParams(window.location.search);
+  const IS_EMBED = params.get("embed") === "1";
+  let LANG = params.get("lang") === "en" ? "en" : "zh";
+  if (IS_EMBED) {
+    document.body.classList.add("embed-mode");
+    const fsBtn = document.getElementById("btnFullscreenLink");
+    if (fsBtn) {
+      fsBtn.style.display = "inline-block";
+      fsBtn.href = LANG === "en" ? "/lotus/?lang=en" : "/lotus/";
+    }
+  }
+
+  const I18N = {
+    zh: {
+      kicker: "CO-ARISING NEURAL LOTUS · 3D 缘起神经莲华图谱",
+      title: "appssv-v2 真实血缘与六平面共生网络",
+      sub: "以 <code>appssv-v2 @ 2a9d100</code> 与 <code>metarch-truthsrc @ 85c4e33</code> 实测真源构建：六瓣平面环绕 Z3 / Canonical 内核盛放，每一根神经纤维都是真实可审计的塑形、派生、验证背压与治理闭环。",
+      back: "← 官网", backHref: "/zh/", langBtn: "EN",
+      searchPh: "搜索节点: PreBatch / Monarch / 领域专家...",
+      camLotus: "🌸 3D 莲华全景", camTop: "⭕ 俯瞰缘起环", camSide: "🧬 神经层剖面", camCore: "💎 聚焦内核",
+      fs: "⛶ 全屏 ↗",
+      autoRot: "⟳ 自动公转", pulses: "⚡ 神经脉冲", petals: "🪷 平面花瓣", labels: "Aa 节点标签", bp: "🛡 仅看反向背压", reset: "↺ 重置",
+      coreTitle: "CO-ARISING 内核",
+      petalPrefix: (i) => `瓣 ${i + 1} · `,
+      legend: { shapes: "技能塑形 (Skill→Truth/Map)", derives: "确定性派生 (Truth→Template→Code/Test)", verifies: "反向验证背压 (Test/TCK/E2E→Code)", audits: "签收审计与 KPI 闭环 (→Role)", intra: "平面内部血缘" },
+      hint: "<b>左键拖拽</b> 360° 旋转 · <b>滚轮</b> 缩放 · <b>悬停</b> 点亮多跳神经血缘 · <b>点击</b> 打开真实文件与上下游抽屉",
+      pills: `<span class="t-pill">真源 <b>86</b> 文件</span><span class="t-pill">生产 Scala <b>535</b> (<b>90.6%</b> 生成)</span><span class="t-pill">手写隔离 <b>9.43%</b></span><span class="t-pill">验证 <b>102</b> 套件 / <b>1,001</b> 用例</span><span class="t-pill">公理 <b>8/8 (94)</b> · KPI <b>4/4 PASS</b></span>`,
+      dockPlanes: "六瓣平面环 · 点击聚焦", dockDom: "业务切片聚光灯 · 360° 穿透",
+      upHead: "上游塑形 / 来源神经 (Upstream)", downHead: "下游派生 / 验证神经 (Downstream)", fileHead: "appssv-v2 真实资产文件",
+    },
+    en: {
+      kicker: "CO-ARISING NEURAL LOTUS · 3D LINEAGE ARCHITECTURE",
+      title: "appssv-v2 Live 6-Plane Co-Arising Network",
+      sub: "Built directly from <code>appssv-v2 @ 2a9d100</code> &amp; <code>metarch-truthsrc @ 85c4e33</code>: six translucent planes bloom around the Z3 / Canonical core—every fiber is an auditable shaping, compilation, backpressure, or governance link.",
+      back: "← Site", backHref: "/", langBtn: "中文",
+      searchPh: "Search nodes: PreBatch / Monarch / Z3...",
+      camLotus: "🌸 3D Lotus", camTop: "⭕ Top Ring", camSide: "🧬 Strata Side", camCore: "💎 Focus Core",
+      fs: "⛶ Fullscreen ↗",
+      autoRot: "⟳ Orbit", pulses: "⚡ Impulses", petals: "🪷 Petals", labels: "Aa Labels", bp: "🛡 Backpressure Only", reset: "↺ Reset",
+      coreTitle: "CO-ARISING CORE",
+      petalPrefix: (i) => `Plane ${i + 1} · `,
+      legend: { shapes: "Role Shaping (Skill→Truth/Map)", derives: "Deterministic Derivation (Truth→Template→Code/Test)", verifies: "Verification Backpressure (Test/TCK/E2E→Code)", audits: "Signoff & KPI Closure (→Role)", intra: "Intra-Plane Lineage" },
+      hint: "<b>Drag</b> 360° orbit · <b>Scroll</b> zoom · <b>Hover</b> trace multi-hop neural lineage · <b>Click</b> inspect real appssv-v2 files",
+      pills: `<span class="t-pill">Truth <b>86</b> files</span><span class="t-pill">Scala <b>535</b> (<b>90.6%</b> gen)</span><span class="t-pill">HW Zone <b>9.43%</b></span><span class="t-pill">Tests <b>102</b> / <b>1,001</b></span><span class="t-pill">Axioms <b>8/8 (94)</b> · KPI <b>4/4 PASS</b></span>`,
+      dockPlanes: "6 Lotus Planes · Click to Focus", dockDom: "Domain Slice Spotlight · 360°",
+      upHead: "Upstream Shaping / Sources", downHead: "Downstream Derivations / Verifiers", fileHead: "Real appssv-v2 Asset Files",
+    },
+  };
+
+  function nodeLabel(n) { return LANG === "en" ? n.en : n.label; }
+  function planeName(p) { return LANG === "en" ? p.en : p.name; }
+  function regionName(r) { return LANG === "en" ? r.en : r.name; }
+
+  const canvas = document.getElementById("stage");
+  const ctx = canvas.getContext("2d");
+
+  let W = window.innerWidth;
+  let H = window.innerHeight;
+  let DPR = Math.min(window.devicePixelRatio || 1, 2);
+
+  function resize() {
+    W = window.innerWidth;
+    H = window.innerHeight;
+    DPR = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.round(W * DPR);
+    canvas.height = Math.round(H * DPR);
+    canvas.style.width = W + "px";
+    canvas.style.height = H + "px";
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  }
+  resize();
+  window.addEventListener("resize", resize);
+
+  // =========================================================================
+  // 1. 3D LOTUS COROLLA GEOMETRY CONSTRUCTION
+  // =========================================================================
+  const planeById = {};
+  GRAPH.planes.forEach(p => { planeById[p.id] = p; });
+
+  const nodeById = {};
+  GRAPH.nodes.forEach(n => { nodeById[n.id] = n; });
+
+  // Build adjacency for instant multi-hop lineage highlighting
+  const outEdges = {};
+  const inEdges = {};
+  GRAPH.nodes.forEach(n => { outEdges[n.id] = []; inEdges[n.id] = []; });
+  GRAPH.edges.forEach((e, idx) => {
+    e._idx = idx;
+    if (outEdges[e.source]) outEdges[e.source].push(e);
+    if (inEdges[e.target]) inEdges[e.target].push(e);
+  });
+
+  // Petal geometry parameters:
+  // 6 lotus petals arranged in a full 360 deg ring around central core (0, -20, 0).
+  // Each petal has a local coordinate frame:
+  //   u in [-1, 1] (tangential width across petal)
+  //   v in [0, 1]  (radial distance from inner base near core to outer lotus tip)
+  //   w            (normal height slightly lifted off petal surface)
+  const PETAL_INNER_R = 148;
+  const PETAL_LEN = 392;
+  const PETAL_HALF_W = 166;
+  const PETAL_TILT = 0.34; // ~20 deg graceful open blooming lotus corolla!
+
+  function petalWidthFactor(v) {
+    // Organic lotus petal silhouette: narrow base -> wide belly -> graceful pointed tip
+    return Math.sin(Math.pow(Math.max(0.01, Math.min(0.999, v)), 0.72) * Math.PI) * 1.04 + 0.08 * (1 - v);
+  }
+
+  function petalLocalToWorld(planeIdx, u, v, w = 0) {
+    const theta = (planeIdx / GRAPH.planes.length) * Math.PI * 2 - Math.PI / 2;
+    const cosT = Math.cos(theta);
+    const sinT = Math.sin(theta);
+
+    // Slight gentle cup curvature along v and across u
+    const rad = PETAL_INNER_R + v * PETAL_LEN;
+    const widthAtV = PETAL_HALF_W * petalWidthFactor(v);
+    const tang = u * widthAtV;
+
+    // Elevation curve: blooms upward with graceful lotus curl at the tip
+    const elev = Math.sin(PETAL_TILT) * (v * PETAL_LEN) - 34 * Math.pow(v, 2.4) + 16 * (u * u) * Math.sin(v * Math.PI);
+    const flatR = PETAL_INNER_R + Math.cos(PETAL_TILT) * (v * PETAL_LEN);
+
+    // Normal lift w
+    const nR = -Math.sin(PETAL_TILT);
+    const nY = Math.cos(PETAL_TILT);
+
+    const rFinal = flatR + w * nR;
+    const yFinal = -55 + elev + w * nY;
+
+    // Tangential perpendicular vector in XZ plane: (-sinT, cosT)
+    const x = rFinal * cosT - tang * sinT;
+    const z = rFinal * sinT + tang * cosT;
+    return { x, y: yFinal, z };
+  }
+
+  // Precompute petal outline polygons + region frames + node 3D positions
+  const petalPolys = [];
+  const regionFrames = [];
+
+  GRAPH.planes.forEach((plane, pIdx) => {
+    // Smooth lotus petal silhouette (48 boundary points)
+    const pts = [];
+    const steps = 24;
+    for (let i = 0; i <= steps; i++) {
+      const v = i / steps;
+      pts.push(petalLocalToWorld(pIdx, -1, v, -4));
+    }
+    for (let i = steps; i >= 0; i--) {
+      const v = i / steps;
+      pts.push(petalLocalToWorld(pIdx, 1, v, -4));
+    }
+    const labelPos = petalLocalToWorld(pIdx, 0, 1.09, 10);
+    const centerPos = petalLocalToWorld(pIdx, 0, 0.52, 0);
+    petalPolys.push({ plane, pIdx, pts, labelPos, centerPos });
+
+    // Partition v in [0.10, 0.90] across regions of this plane
+    const regs = plane.regions;
+    const rCount = regs.length;
+    const vStart = 0.09;
+    const vEnd = 0.91;
+    const band = (vEnd - vStart) / rCount;
+
+    regs.forEach((reg, rIdx) => {
+      const v0 = vStart + rIdx * band + 0.015;
+      const v1 = vStart + (rIdx + 1) * band - 0.015;
+      const rPts = [
+        petalLocalToWorld(pIdx, -0.84, v0, 0),
+        petalLocalToWorld(pIdx,  0.84, v0, 0),
+        petalLocalToWorld(pIdx,  0.84, v1, 0),
+        petalLocalToWorld(pIdx, -0.84, v1, 0),
+      ];
+      const rHeader = petalLocalToWorld(pIdx, 0, v0 + 0.022, 4);
+      regionFrames.push({ plane, pIdx, reg, rIdx, pts: rPts, header: rHeader, v0, v1 });
+
+      // Position nodes belonging to this region inside (u, v) cleanly without overlap
+      const rNodes = GRAPH.nodes.filter(n => n.plane === plane.id && n.region === reg.id);
+      const count = rNodes.length;
+      const cols = count <= 3 ? count : (count <= 6 ? Math.ceil(count / 2) : 4);
+      const rows = Math.ceil(count / cols);
+
+      rNodes.forEach((n, ni) => {
+        const row = Math.floor(ni / cols);
+        const col = ni % cols;
+        const inThisRow = (row === rows - 1) ? (count - row * cols) : cols;
+        const uSpan = inThisRow === 1 ? 0 : Math.min(0.68, 0.24 * (inThisRow - 1));
+        const u = inThisRow === 1 ? 0 : (-uSpan + (2 * uSpan * col) / (inThisRow - 1));
+        const vMid = (v0 + v1) * 0.5 + 0.012;
+        const vSpan = rows === 1 ? 0 : (v1 - v0) * 0.26;
+        const v = rows === 1 ? vMid : (vMid - vSpan + (2 * vSpan * row) / (rows - 1));
+        const w = 10 + (n.size - 1) * 14 + Math.sin((ni + 1) * 1.7) * 4;
+        n.pos = petalLocalToWorld(pIdx, u, v, w);
+        n.planeIdx = pIdx;
+        n.color = plane.color;
+        n.baseRadius = 5.4 * (n.size || 1);
+      });
+    });
+  });
+
+  // Precompute 3D cubic Bezier control points for each neural fiber
+  const EDGE_COLORS = {
+    shapes:   "#f5b041",
+    derives:  "#2ee6a6",
+    verifies: "#fb7185",
+    audits:   "#f3dca2",
+    intra:    "#8b9dff",
+  };
+
+  GRAPH.edges.forEach((e, idx) => {
+    const a = nodeById[e.source];
+    const b = nodeById[e.target];
+    if (!a || !b) return;
+    const samePlane = a.plane === b.plane;
+    const mid = {
+      x: (a.pos.x + b.pos.x) * 0.5,
+      y: (a.pos.y + b.pos.y) * 0.5,
+      z: (a.pos.z + b.pos.z) * 0.5,
+    };
+
+    if (samePlane) {
+      // Delicate local arched synapse above the petal
+      const lift = 36 + (idx % 5) * 7;
+      e.c1 = { x: a.pos.x * 0.65 + b.pos.x * 0.35, y: mid.y + lift, z: a.pos.z * 0.65 + b.pos.z * 0.35 };
+      e.c2 = { x: a.pos.x * 0.35 + b.pos.x * 0.65, y: mid.y + lift, z: a.pos.z * 0.35 + b.pos.z * 0.65 };
+    } else {
+      // Sweeping 3D lotus nerve axon: arches organically through the luminous canopy or heart
+      const stepDiff = (b.planeIdx - a.planeIdx + 6) % 6;
+      const pullToHeart = (e.type === "derives" || e.type === "verifies") ? 0.44 : 0.62;
+      const archY = e.type === "verifies"
+        ? -105 - (idx % 7) * 12   // reverse backpressure arcs gracefully underneath like root nerves!
+        : (e.type === "audits" ? 135 + (idx % 5) * 14 : 68 + (idx % 9) * 11);
+      const jitter = ((idx % 7) - 3) * 10;
+
+      e.c1 = {
+        x: a.pos.x * pullToHeart + mid.x * (1 - pullToHeart) * 0.5 + jitter,
+        y: a.pos.y * 0.45 + archY * 0.55,
+        z: a.pos.z * pullToHeart + mid.z * (1 - pullToHeart) * 0.5 - jitter,
+      };
+      e.c2 = {
+        x: b.pos.x * pullToHeart + mid.x * (1 - pullToHeart) * 0.5 - jitter,
+        y: b.pos.y * 0.45 + archY * 0.55,
+        z: b.pos.z * pullToHeart + mid.z * (1 - pullToHeart) * 0.5 + jitter,
+      };
+    }
+
+    // Traveling synaptic light pulses (1–2 sparks per fiber)
+    e.pulses = [
+      { t: (idx * 0.137) % 1, speed: 0.11 + (idx % 5) * 0.022 },
+    ];
+    if (e.type === "verifies" || e.type === "derives") {
+      e.pulses.push({ t: ((idx * 0.137) + 0.5) % 1, speed: 0.11 + (idx % 5) * 0.022 });
+    }
+  });
+
+  // Ambient cosmic dust / pollen particles around the lotus
+  const stars = Array.from({ length: 140 }, (_, i) => {
+    const a = (i * 2.39996) % (Math.PI * 2);
+    const r = 180 + ((i * 73) % 720);
+    const y = -280 + ((i * 97) % 620);
+    return {
+      x: Math.cos(a) * r,
+      y,
+      z: Math.sin(a) * r,
+      r: 0.7 + (i % 3) * 0.55,
+      alpha: 0.15 + (i % 5) * 0.08,
+      phase: i * 0.6,
+    };
+  });
+
+  // =========================================================================
+  // 2. 3D CAMERA & SMOOTH INTERPOLATION
+  // =========================================================================
+  const cam = {
+    yaw: 0.44, pitch: 0.84, dist: IS_EMBED ? 1130 : 1290, panX: IS_EMBED ? 0 : 88, panY: IS_EMBED ? 16 : 22,
+    tYaw: 0.44, tPitch: 0.84, tDist: IS_EMBED ? 1130 : 1290, tPanX: IS_EMBED ? 0 : 88, tPanY: IS_EMBED ? 16 : 22,
+  };
+
+  const state = {
+    autoRotate: true,
+    showPulses: true,
+    showPetals: true,
+    showLabels: true,
+    backpressureOnly: false,
+    activePlane: null,
+    activeDomain: "all",
+    enabledEdgeTypes: { shapes: true, derives: true, verifies: true, audits: true, intra: true },
+    hoveredId: null,
+    selectedId: null,
+    searchQuery: "",
+  };
+
+  function project(pt) {
+    const cy = Math.cos(cam.yaw), sy = Math.sin(cam.yaw);
+    const cp = Math.cos(cam.pitch), sp = Math.sin(cam.pitch);
+
+    // Rotate around Y (yaw)
+    const x1 = pt.x * cy - pt.z * sy;
+    const z1 = pt.x * sy + pt.z * cy;
+    // Rotate around X (pitch)
+    const y2 = pt.y * cp - z1 * sp;
+    const z2 = pt.y * sp + z1 * cp;
+
+    const fov = 940;
+    const zCam = z2 + cam.dist;
+    const scale = fov / Math.max(120, zCam);
+    return {
+      x: W * 0.5 + cam.panX + x1 * scale,
+      y: H * 0.5 + cam.panY - y2 * scale,
+      z: zCam,
+      scale,
+      visible: zCam > 80,
+    };
+  }
+
+  function cubicPt(p0, c1, c2, p3, t) {
+    const u = 1 - t;
+    const tt = t * t, uu = u * u;
+    const uuu = uu * u, ttt = tt * t;
+    return {
+      x: uuu * p0.x + 3 * uu * t * c1.x + 3 * u * tt * c2.x + ttt * p3.x,
+      y: uuu * p0.y + 3 * uu * t * c1.y + 3 * u * tt * c2.y + ttt * p3.y,
+      z: uuu * p0.z + 3 * uu * t * c1.z + 3 * u * tt * c2.z + ttt * p3.z,
+    };
+  }
+
+  // =========================================================================
+  // 3. MULTI-HOP LINEAGE HIGHLIGHTING ENGINE
+  // =========================================================================
+  function computeHighlightSet() {
+    const focusId = state.hoveredId || state.selectedId;
+    const nodeSet = new Set();
+    const edgeSet = new Set();
+    let hasFocus = false;
+
+    if (focusId && nodeById[focusId]) {
+      hasFocus = true;
+      nodeSet.add(focusId);
+      // 2-hop upstream & 2-hop downstream lineage trace!
+      const bfs = (start, map, maxDepth) => {
+        const q = [{ id: start, d: 0 }];
+        const vis = new Set([start]);
+        while (q.length) {
+          const cur = q.shift();
+          if (cur.d >= maxDepth) continue;
+          (map[cur.id] || []).forEach(e => {
+            if (!state.enabledEdgeTypes[e.type]) return;
+            edgeSet.add(e._idx);
+            const nxt = map === outEdges ? e.target : e.source;
+            nodeSet.add(nxt);
+            if (!vis.has(nxt)) {
+              vis.add(nxt);
+              q.push({ id: nxt, d: cur.d + 1 });
+            }
+          });
+        }
+      };
+      bfs(focusId, outEdges, 2);
+      bfs(focusId, inEdges, 2);
+    } else if (state.activeDomain !== "all") {
+      hasFocus = true;
+      GRAPH.nodes.forEach(n => {
+        if (n.domains.includes(state.activeDomain)) nodeSet.add(n.id);
+      });
+      GRAPH.edges.forEach(e => {
+        if (nodeSet.has(e.source) && nodeSet.has(e.target)) edgeSet.add(e._idx);
+      });
+    } else if (state.searchQuery.trim()) {
+      hasFocus = true;
+      const q = state.searchQuery.trim().toLowerCase();
+      GRAPH.nodes.forEach(n => {
+        const hay = `${n.label} ${n.en} ${n.summary} ${n.metrics} ${(n.files || []).join(" ")}`.toLowerCase();
+        if (hay.includes(q)) nodeSet.add(n.id);
+      });
+      GRAPH.edges.forEach(e => {
+        if (nodeSet.has(e.source) || nodeSet.has(e.target)) {
+          edgeSet.add(e._idx);
+          nodeSet.add(e.source);
+          nodeSet.add(e.target);
+        }
+      });
+    } else if (state.activePlane) {
+      hasFocus = true;
+      GRAPH.nodes.forEach(n => {
+        if (n.plane === state.activePlane) nodeSet.add(n.id);
+      });
+      GRAPH.edges.forEach(e => {
+        if (nodeSet.has(e.source) || nodeSet.has(e.target)) edgeSet.add(e._idx);
+      });
+    }
+
+    return { hasFocus, nodeSet, edgeSet };
+  }
+
+  // =========================================================================
+  // 4. RENDER LOOP (60fps HiDPI Bioluminescent 3D Canvas)
+  // =========================================================================
+  let lastTs = performance.now();
+  let screenNodes = []; // cached for hit-testing
+
+  function drawCentralCore(time) {
+    const core = project({ x: 0, y: -26, z: 0 });
+    if (!core.visible) return;
+    const pulse = 1 + 0.08 * Math.sin(time * 2.2);
+    const baseR = 44 * core.scale * pulse;
+
+    // Soft bioluminescent lotus heart aura
+    const grad = ctx.createRadialGradient(core.x, core.y, 2, core.x, core.y, baseR * 2.4);
+    grad.addColorStop(0, "rgba(190, 245, 255, 0.88)");
+    grad.addColorStop(0.25, "rgba(139, 123, 255, 0.42)");
+    grad.addColorStop(0.6, "rgba(46, 230, 166, 0.14)");
+    grad.addColorStop(1, "rgba(4, 7, 17, 0)");
+    ctx.save();
+    ctx.globalCompositeOperation = "lighter";
+    ctx.fillStyle = grad;
+    ctx.beginPath();
+    ctx.arc(core.x, core.y, baseR * 2.4, 0, Math.PI * 2);
+    ctx.fill();
+
+    // 3 rotating crystalline orbital rings in 3D around the core
+    const rings = [
+      { r: 78, tiltX: 0.35, speed: 0.45, color: "rgba(46, 230, 166, 0.42)" },
+      { r: 96, tiltX: -0.48, speed: -0.32, color: "rgba(155, 135, 255, 0.38)" },
+      { r: 116, tiltX: 0.14, speed: 0.22, color: "rgba(243, 220, 162, 0.28)" },
+    ];
+    rings.forEach(rg => {
+      ctx.beginPath();
+      for (let i = 0; i <= 48; i++) {
+        const a = (i / 48) * Math.PI * 2 + time * rg.speed;
+        const rx = Math.cos(a) * rg.r;
+        const rz = Math.sin(a) * rg.r;
+        const ry = -26 + Math.sin(a * 2 + rg.tiltX) * 14 * rg.tiltX;
+        const p = project({ x: rx, y: ry, z: rz });
+        if (i === 0) ctx.moveTo(p.x, p.y);
+        else ctx.lineTo(p.x, p.y);
+      }
+      ctx.strokeStyle = rg.color;
+      ctx.lineWidth = Math.max(0.8, 1.3 * core.scale);
+      ctx.stroke();
+    });
+    ctx.restore();
+
+    // Core label
+    if (state.showLabels && core.scale > 0.45) {
+      ctx.save();
+      ctx.textAlign = "center";
+      ctx.font = `700 ${Math.max(10, Math.round(12 * core.scale))}px -apple-system, "PingFang SC", sans-serif`;
+      ctx.fillStyle = "rgba(255,255,255,0.92)";
+      ctx.fillText(I18N[LANG].coreTitle, core.x, core.y - 4 * core.scale);
+      ctx.font = `500 ${Math.max(8, Math.round(9.5 * core.scale))}px "SF Mono", Menlo, monospace`;
+      ctx.fillStyle = "rgba(155, 246, 216, 0.85)";
+      ctx.fillText("canonical-v2 · Z3 SMT", core.x, core.y + 10 * core.scale);
+      ctx.restore();
+    }
+  }
+
+  function render(now) {
+    const dt = Math.min(0.05, (now - lastTs) / 1000);
+    lastTs = now;
+    const time = now * 0.001;
+
+    // Smooth camera damping
+    if (state.autoRotate && !dragging) {
+      cam.tYaw += dt * 0.11;
+    }
+    cam.yaw += (cam.tYaw - cam.yaw) * Math.min(1, dt * 7);
+    cam.pitch += (cam.tPitch - cam.pitch) * Math.min(1, dt * 7);
+    cam.dist += (cam.tDist - cam.dist) * Math.min(1, dt * 7);
+    cam.panX += (cam.tPanX - cam.panX) * Math.min(1, dt * 7);
+    cam.panY += (cam.tPanY - cam.panY) * Math.min(1, dt * 7);
+
+    // Clear with subtle deep cosmos vignette
+    ctx.clearRect(0, 0, W, H);
+
+    // 1. Subtle cosmic stardust / lotus pollen
+    stars.forEach(s => {
+      const p = project(s);
+      if (!p.visible) return;
+      const tw = 0.55 + 0.45 * Math.sin(time * 1.4 + s.phase);
+      ctx.fillStyle = `rgba(180, 210, 255, ${s.alpha * tw})`;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, s.r * p.scale * 1.1, 0, Math.PI * 2);
+      ctx.fill();
+    });
+
+    // 2. Subtle outer lotus orbital halo ring (y = -55)
+    ctx.save();
+    ctx.beginPath();
+    for (let i = 0; i <= 72; i++) {
+      const a = (i / 72) * Math.PI * 2;
+      const p = project({ x: Math.cos(a) * 520, y: -62, z: Math.sin(a) * 520 });
+      if (i === 0) ctx.moveTo(p.x, p.y);
+      else ctx.lineTo(p.x, p.y);
+    }
+    ctx.strokeStyle = "rgba(125, 165, 255, 0.08)";
+    ctx.lineWidth = 1;
+    ctx.setLineDash([4, 8]);
+    ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.restore();
+
+    const { hasFocus, nodeSet, edgeSet } = computeHighlightSet();
+
+    // 3. Draw depth-sorted frosted-glass lotus petals & internal regions
+    if (state.showPetals) {
+      const sortedPetals = petalPolys
+        .map(pp => ({ pp, depth: project(pp.centerPos).z }))
+        .sort((a, b) => b.depth - a.depth);
+
+      sortedPetals.forEach(({ pp }) => {
+        const isPlaneDim = state.activePlane && state.activePlane !== pp.plane.id;
+        const projPts = pp.pts.map(project);
+        ctx.save();
+        ctx.beginPath();
+        projPts.forEach((p, idx) => idx === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y));
+        ctx.closePath();
+
+        // Frosted-glass petal fill with subtle radial shimmer
+        const cProj = project(pp.centerPos);
+        const pGrad = ctx.createRadialGradient(cProj.x, cProj.y, 12, cProj.x, cProj.y, 260 * cProj.scale);
+        pGrad.addColorStop(0, pp.plane.color + (isPlaneDim ? "09" : "1c"));
+        pGrad.addColorStop(0.7, pp.plane.color + (isPlaneDim ? "05" : "0e"));
+        pGrad.addColorStop(1, "rgba(8, 14, 30, 0.04)");
+        ctx.fillStyle = pGrad;
+        ctx.fill();
+
+        ctx.strokeStyle = pp.plane.color + (isPlaneDim ? "22" : "62");
+        ctx.lineWidth = isPlaneDim ? 0.9 : 1.5;
+        ctx.stroke();
+
+        // Delicate glowing lotus midrib vein along petal center
+        const veinBase = project(petalLocalToWorld(pp.pIdx, 0, 0.02, -2));
+        const veinMid  = project(petalLocalToWorld(pp.pIdx, 0, 0.52, -2));
+        const veinTip  = project(petalLocalToWorld(pp.pIdx, 0, 0.98, -2));
+        ctx.beginPath();
+        ctx.moveTo(veinBase.x, veinBase.y);
+        ctx.quadraticCurveTo(veinMid.x, veinMid.y, veinTip.x, veinTip.y);
+        ctx.strokeStyle = pp.plane.color + (isPlaneDim ? "12" : "36");
+        ctx.lineWidth = 1.0;
+        ctx.stroke();
+        ctx.restore();
+
+        // Draw internal regions of this petal
+        regionFrames
+          .filter(rf => rf.pIdx === pp.pIdx)
+          .forEach(rf => {
+            const rProj = rf.pts.map(project);
+            ctx.save();
+            ctx.beginPath();
+            rProj.forEach((p, idx) => idx === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y));
+            ctx.closePath();
+            ctx.fillStyle = pp.plane.color + (isPlaneDim ? "04" : "0b");
+            ctx.fill();
+            ctx.strokeStyle = pp.plane.color + (isPlaneDim ? "14" : "30");
+            ctx.lineWidth = 0.85;
+            ctx.setLineDash([3, 4]);
+            ctx.stroke();
+            ctx.setLineDash([]);
+
+            // Region subtle header (crisp on closer zoom or focused plane)
+            const hProj = project(rf.header);
+            if (state.showLabels && hProj.visible && (hProj.scale > 0.80 || state.activePlane === pp.plane.id) && !isPlaneDim) {
+              ctx.textAlign = "center";
+              ctx.font = `600 ${Math.max(8.5, Math.round(9.5 * hProj.scale))}px -apple-system, "PingFang SC", sans-serif`;
+              ctx.fillStyle = pp.plane.color + "9a";
+              ctx.fillText(regionName(rf.reg), hProj.x, hProj.y);
+            }
+            ctx.restore();
+          });
+
+        // Petal outer title badge
+        const lp = project(pp.labelPos);
+        if (lp.visible) {
+          ctx.save();
+          ctx.textAlign = "center";
+          const fSize = Math.max(11, Math.min(16, Math.round(13.5 * lp.scale)));
+          ctx.font = `700 ${fSize}px -apple-system, "PingFang SC", sans-serif`;
+          ctx.fillStyle = isPlaneDim ? pp.plane.color + "44" : pp.plane.color;
+          ctx.shadowColor = pp.plane.color;
+          ctx.shadowBlur = isPlaneDim ? 0 : 12;
+          ctx.fillText(`${I18N[LANG].petalPrefix(pp.pIdx)}${planeName(pp.plane)}`, lp.x, lp.y);
+          ctx.shadowBlur = 0;
+          ctx.font = `500 ${Math.max(9, Math.round(10 * lp.scale))}px "SF Mono", Menlo, monospace`;
+          ctx.fillStyle = isPlaneDim ? "rgba(180,198,235,0.22)" : "rgba(215,228,255,0.72)";
+          ctx.fillText(pp.plane.stat, lp.x, lp.y + fSize + 3);
+          ctx.restore();
+        }
+      });
+    }
+
+    // 4. Central Luminous Canonical Core
+    drawCentralCore(time);
+
+    // 5. Neural Fibers (3D Cubic Bezier Curves + Bioluminescent Action Potentials)
+    ctx.save();
+    ctx.globalCompositeOperation = "lighter";
+
+    GRAPH.edges.forEach(e => {
+      if (!state.enabledEdgeTypes[e.type]) return;
+      if (state.backpressureOnly && e.type !== "verifies") return;
+
+      const a = nodeById[e.source];
+      const b = nodeById[e.target];
+      if (!a || !b) return;
+
+      const isLit = !hasFocus || edgeSet.has(e._idx);
+      const baseAlpha = hasFocus
+        ? (isLit ? 0.86 : 0.035)
+        : (e.type === "intra" ? 0.16 : (e.type === "verifies" ? 0.28 : 0.23));
+
+      const p0 = project(a.pos);
+      const p1 = project(e.c1);
+      const p2 = project(e.c2);
+      const p3 = project(b.pos);
+      if (!p0.visible || !p3.visible) return;
+
+      const col = EDGE_COLORS[e.type] || "#7be8ff";
+      ctx.beginPath();
+      ctx.moveTo(p0.x, p0.y);
+      ctx.bezierCurveTo(p1.x, p1.y, p2.x, p2.y, p3.x, p3.y);
+
+      ctx.strokeStyle = col;
+      ctx.globalAlpha = baseAlpha;
+      ctx.lineWidth = isLit && hasFocus ? 2.1 : (e.type === "intra" ? 0.85 : 1.15);
+      ctx.stroke();
+
+      // Traveling synaptic nerve impulse sparks!
+      if (state.showPulses && (isLit || !hasFocus)) {
+        const sparkAlpha = hasFocus ? 0.98 : (e.type === "intra" ? 0.42 : 0.72);
+        e.pulses.forEach(pl => {
+          pl.t = (pl.t + dt * pl.speed * (hasFocus && isLit ? 1.55 : 1.0)) % 1;
+          const pt3d = cubicPt(a.pos, e.c1, e.c2, b.pos, pl.t);
+          const sp = project(pt3d);
+          if (!sp.visible) return;
+          const r = (hasFocus && isLit ? 3.2 : 2.1) * sp.scale;
+          ctx.globalAlpha = sparkAlpha;
+          ctx.fillStyle = "#ffffff";
+          ctx.beginPath();
+          ctx.arc(sp.x, sp.y, r * 0.55, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.globalAlpha = sparkAlpha * 0.55;
+          ctx.fillStyle = col;
+          ctx.beginPath();
+          ctx.arc(sp.x, sp.y, r * 1.9, 0, Math.PI * 2);
+          ctx.fill();
+        });
+      }
+    });
+    ctx.restore();
+
+    // 6. Depth-Sorted Bioluminescent Neuron Nodes + Zero-Overlap Label Pass
+    screenNodes = GRAPH.nodes
+      .map(n => ({ n, p: project(n.pos) }))
+      .filter(item => item.p.visible)
+      .sort((a, b) => b.p.z - a.p.z);
+
+    const labelCandidates = [];
+
+    screenNodes.forEach(({ n, p }) => {
+      const isLit = !hasFocus || nodeSet.has(n.id);
+      const isHovered = state.hoveredId === n.id;
+      const isSelected = state.selectedId === n.id;
+      const r = Math.max(3.4, n.baseRadius * p.scale * (isHovered || isSelected ? 1.5 : 1.05));
+      n._sx = p.x;
+      n._sy = p.y;
+      n._sr = Math.max(10, r + 5);
+
+      ctx.save();
+      const alpha = isLit ? 1.0 : 0.14;
+
+      // Outer neural soma halo
+      if (isLit) {
+        const haloR = r * (isHovered || isSelected ? 4.0 : 2.6);
+        const g = ctx.createRadialGradient(p.x, p.y, r * 0.2, p.x, p.y, haloR);
+        g.addColorStop(0, n.color + "b5");
+        g.addColorStop(0.45, n.color + "38");
+        g.addColorStop(1, "rgba(0,0,0,0)");
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, haloR, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Main neuron body
+      ctx.globalAlpha = alpha;
+      ctx.fillStyle = n.kind === "code_hw" ? "#ff9f43" : n.color;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Crystalline bright nucleus
+      ctx.fillStyle = "#ffffff";
+      ctx.beginPath();
+      ctx.arc(p.x - r * 0.22, p.y - r * 0.22, r * 0.36, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Selection / hover orbital ring
+      if (isHovered || isSelected) {
+        ctx.strokeStyle = "#ffffff";
+        ctx.lineWidth = 1.7;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, r + 4.5, 0, Math.PI * 2);
+        ctx.stroke();
+      } else if (n.kind === "code_hw" || n.kind === "kpi") {
+        ctx.strokeStyle = n.kind === "code_hw" ? "#ffd18c" : "#ffffffaa";
+        ctx.lineWidth = 1.1;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, r + 2.6, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+      ctx.restore();
+
+      const shouldLabel = state.showLabels && (
+        isHovered || isSelected ||
+        (hasFocus && isLit && p.scale > 0.45) ||
+        (!hasFocus && p.scale > 0.62)
+      );
+      if (shouldLabel) {
+        const prio = (isHovered ? 10000 : 0) + (isSelected ? 9000 : 0) + (hasFocus && isLit ? 500 : 0) + (n.size * 100) + (1000 / Math.max(1, p.z));
+        labelCandidates.push({ n, p, r, isHovered, isSelected, prio });
+      }
+    });
+
+    // Screen-space AABB collision-free label placement (zero overlapping text!)
+    labelCandidates.sort((a, b) => b.prio - a.prio);
+    const placedBoxes = [];
+    const padX = 5, padY = 3;
+    ctx.save();
+    ctx.textAlign = "center";
+    labelCandidates.forEach(({ n, p, r, isHovered, isSelected }) => {
+      const lbl = nodeLabel(n);
+      const fontPx = Math.max(9.5, Math.min(12.5, Math.round((isHovered || isSelected ? 12 : 10.5) * Math.max(0.85, p.scale))));
+      ctx.font = `${isHovered || isSelected ? 700 : 500} ${fontPx}px -apple-system, "PingFang SC", sans-serif`;
+      const tw = ctx.measureText(lbl).width;
+      const bx = p.x - tw * 0.5 - 4;
+      const by = p.y + r + 2;
+      const bw = tw + 8;
+      const bh = fontPx + 5;
+
+      // Keep clear of top-left brand card & left dock unless hovered/selected
+      if (!isHovered && !isSelected) {
+        if (!IS_EMBED && bx < 248 && by < H - 70) return;
+        if (!IS_EMBED && bx < 415 && by < 215) return;
+        let collides = false;
+        for (let i = 0; i < placedBoxes.length; i++) {
+          const o = placedBoxes[i];
+          if (bx - padX < o.x + o.w && bx + bw + padX > o.x && by - padY < o.y + o.h && by + bh + padY > o.y) {
+            collides = true; break;
+          }
+        }
+        if (collides) return;
+      }
+
+      placedBoxes.push({ x: bx, y: by, w: bw, h: bh });
+      ctx.fillStyle = isHovered || isSelected ? "rgba(8, 16, 36, 0.92)" : "rgba(4, 7, 17, 0.74)";
+      ctx.beginPath();
+      ctx.roundRect(bx, by, bw, bh, 4);
+      ctx.fill();
+      if (isHovered || isSelected) {
+        ctx.strokeStyle = n.color;
+        ctx.lineWidth = 1;
+        ctx.stroke();
+      }
+      ctx.fillStyle = isHovered || isSelected ? "#ffffff" : "#e3ecff";
+      ctx.fillText(lbl, p.x, by + fontPx + 1);
+    });
+    ctx.restore();
+
+    requestAnimationFrame(render);
+  }
+
+  requestAnimationFrame(render);
+
+  // =========================================================================
+  // 5. POINTER INTERACTION (Orbit, Pan, Zoom, Hover, Click)
+  // =========================================================================
+  let dragging = false;
+  let dragMode = "orbit";
+  let lastX = 0, lastY = 0;
+  let movedDist = 0;
+
+  function hitTest(mx, my) {
+    // Search front-to-back (reverse of depth-sorted draw order)
+    for (let i = screenNodes.length - 1; i >= 0; i--) {
+      const n = screenNodes[i].n;
+      const dx = mx - n._sx;
+      const dy = my - n._sy;
+      if (dx * dx + dy * dy <= n._sr * n._sr) return n;
+    }
+    return null;
+  }
+
+  const tooltip = document.getElementById("tooltip");
+  const ttPlane = document.getElementById("ttPlane");
+  const ttTitle = document.getElementById("ttTitle");
+  const ttSub = document.getElementById("ttSub");
+  const ttMetric = document.getElementById("ttMetric");
+
+  canvas.addEventListener("mousedown", e => {
+    dragging = true;
+    movedDist = 0;
+    dragMode = (e.button === 2 || e.shiftKey) ? "pan" : "orbit";
+    lastX = e.clientX;
+    lastY = e.clientY;
+  });
+  canvas.addEventListener("contextmenu", e => e.preventDefault());
+
+  window.addEventListener("mousemove", e => {
+    const mx = e.clientX, my = e.clientY;
+    if (dragging) {
+      const dx = mx - lastX;
+      const dy = my - lastY;
+      movedDist += Math.hypot(dx, dy);
+      lastX = mx;
+      lastY = my;
+      if (dragMode === "orbit") {
+        cam.tYaw += dx * 0.0058;
+        cam.tPitch = Math.max(-1.18, Math.min(1.38, cam.tPitch + dy * 0.0052));
+      } else {
+        cam.tPanX += dx;
+        cam.tPanY += dy;
+      }
+      tooltip.classList.remove("show");
+      return;
+    }
+
+    const hit = hitTest(mx, my);
+    state.hoveredId = hit ? hit.id : null;
+    canvas.style.cursor = hit ? "pointer" : "grab";
+
+    if (hit) {
+      const pl = planeById[hit.plane];
+      ttPlane.textContent = `瓣 ${pl.index + 1} · ${pl.name}`;
+      ttPlane.style.color = pl.color;
+      ttTitle.textContent = hit.label;
+      ttSub.textContent = hit.en;
+      ttMetric.textContent = hit.metrics || `${(inEdges[hit.id]||[]).length} 入 · ${(outEdges[hit.id]||[]).length} 出`;
+      const tx = Math.min(W - 295, mx + 16);
+      const ty = Math.min(H - 110, my + 16);
+      tooltip.style.left = tx + "px";
+      tooltip.style.top = ty + "px";
+      tooltip.classList.add("show");
+    } else {
+      tooltip.classList.remove("show");
+    }
+  });
+
+  window.addEventListener("mouseup", e => {
+    if (!dragging) return;
+    dragging = false;
+    if (movedDist < 6) {
+      const hit = hitTest(e.clientX, e.clientY);
+      if (hit) {
+        selectNode(hit.id);
+      } else if (state.selectedId) {
+        closeInspector();
+      }
+    }
+  });
+
+  canvas.addEventListener("wheel", e => {
+    e.preventDefault();
+    cam.tDist = Math.max(460, Math.min(1950, cam.tDist * (1 + e.deltaY * 0.0011)));
+  }, { passive: false });
+
+  // =========================================================================
+  // 6. INSPECTOR DRAWER & UI CONTROLS
+  // =========================================================================
+  const inspector = document.getElementById("inspector");
+  const insBadges = document.getElementById("insBadges");
+  const insTitle = document.getElementById("insTitle");
+  const insEn = document.getElementById("insEn");
+  const insDesc = document.getElementById("insDesc");
+  const insMetric = document.getElementById("insMetric");
+  const upList = document.getElementById("upList");
+  const downList = document.getElementById("downList");
+  const upCount = document.getElementById("upCount");
+  const downCount = document.getElementById("downCount");
+  const fileList = document.getElementById("fileList");
+  const fileCount = document.getElementById("fileCount");
+
+  function selectNode(id, flyCamera = false) {
+    const n = nodeById[id];
+    if (!n) return;
+    state.selectedId = id;
+    const pl = planeById[n.plane];
+    const reg = pl.regions.find(r => r.id === n.region);
+
+    insBadges.innerHTML = `
+      <span class="ins-badge" style="background:${pl.color}28;color:${pl.color};border:1px solid ${pl.color}66;">瓣 ${pl.index + 1} · ${pl.name}</span>
+      <span class="ins-badge">${reg ? reg.name : n.region}</span>
+    `;
+    insTitle.textContent = n.label;
+    insEn.textContent = n.en;
+    insDesc.textContent = n.summary;
+    insMetric.textContent = n.metrics || "appssv-v2 实证节点";
+
+    const ins = inEdges[id] || [];
+    const outs = outEdges[id] || [];
+    upCount.textContent = ins.length;
+    downCount.textContent = outs.length;
+
+    upList.innerHTML = ins.length ? ins.map(e => {
+      const s = nodeById[e.source];
+      return `<div class="rel-item" data-jump="${s.id}">
+        <span class="rel-dot" style="background:${EDGE_COLORS[e.type]};box-shadow:0 0 6px ${EDGE_COLORS[e.type]};"></span>
+        <div class="rel-main"><div class="rel-name">${s.label}</div><div class="rel-edge">${e.label || e.type}</div></div>
+      </div>`;
+    }).join("") : `<div style="font-size:11px;color:var(--text-dim);padding:4px 2px;">策源起点节点</div>`;
+
+    downList.innerHTML = outs.length ? outs.map(e => {
+      const t = nodeById[e.target];
+      return `<div class="rel-item" data-jump="${t.id}">
+        <span class="rel-dot" style="background:${EDGE_COLORS[e.type]};box-shadow:0 0 6px ${EDGE_COLORS[e.type]};"></span>
+        <div class="rel-main"><div class="rel-name">${t.label}</div><div class="rel-edge">${e.label || e.type}</div></div>
+      </div>`;
+    }).join("") : `<div style="font-size:11px;color:var(--text-dim);padding:4px 2px;">终端产出节点</div>`;
+
+    upList.querySelectorAll("[data-jump]").forEach(el => el.onclick = () => selectNode(el.dataset.jump, true));
+    downList.querySelectorAll("[data-jump]").forEach(el => el.onclick = () => selectNode(el.dataset.jump, true));
+
+    fileCount.textContent = n.fileCount || (n.files ? n.files.length : 0);
+    fileList.innerHTML = (n.files && n.files.length)
+      ? n.files.map(f => `<div class="file-chip">${f}</div>`).join("")
+      : `<div style="font-size:11px;color:var(--text-dim);">模型元概念 / 聚合视图</div>`;
+
+    inspector.classList.add("open");
+
+    if (flyCamera) {
+      const theta = (pl.index / GRAPH.planes.length) * Math.PI * 2 - Math.PI / 2;
+      cam.tYaw = -theta + Math.PI / 2;
+      cam.tPitch = 0.44;
+      cam.tDist = 860;
+      state.autoRotate = false;
+      document.getElementById("btnAutoRotate").classList.remove("active");
+    }
+  }
+
+  function closeInspector() {
+    state.selectedId = null;
+    inspector.classList.remove("open");
+  }
+  document.getElementById("insClose").onclick = closeInspector;
+
+  // Populate Left Plane Dock
+  document.getElementById("nodeEdgeCount").textContent = `${GRAPH.nodes.length}N · ${GRAPH.edges.length}E`;
+  const planeList = document.getElementById("planeList");
+  GRAPH.planes.forEach(p => {
+    const div = document.createElement("div");
+    div.className = "plane-item";
+    div.dataset.plane = p.id;
+    div.innerHTML = `
+      <span class="plane-swatch" style="background:${p.color};box-shadow:0 0 9px ${p.color};"></span>
+      <div class="plane-meta">
+        <div class="plane-name">瓣 ${p.index + 1} · ${p.name}</div>
+        <div class="plane-stat">${p.stat}</div>
+      </div>
+    `;
+    div.onclick = () => {
+      if (state.activePlane === p.id) {
+        state.activePlane = null;
+        div.classList.remove("active");
+      } else {
+        state.activePlane = p.id;
+        state.activeDomain = "all";
+        updateDomainChips();
+        planeList.querySelectorAll(".plane-item").forEach(el => el.classList.toggle("active", el.dataset.plane === p.id));
+        const theta = (p.index / GRAPH.planes.length) * Math.PI * 2 - Math.PI / 2;
+        cam.tYaw = -theta + Math.PI / 2;
+        cam.tPitch = 0.48;
+        cam.tDist = 830;
+        cam.tPanX = 0; cam.tPanY = 20;
+        state.autoRotate = false;
+        document.getElementById("btnAutoRotate").classList.remove("active");
+      }
+    };
+    planeList.appendChild(div);
+  });
+
+  // Camera Preset Buttons
+  const camButtons = document.querySelectorAll("[data-cam]");
+  camButtons.forEach(btn => {
+    btn.onclick = () => {
+      camButtons.forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      const mode = btn.dataset.cam;
+      cam.tPanX = 88; cam.tPanY = 22;
+      if (mode === "lotus") { cam.tPitch = 0.84; cam.tDist = 1290; }
+      else if (mode === "top") { cam.tPitch = 1.38; cam.tDist = 1320; cam.tPanY = 10; }
+      else if (mode === "side") { cam.tPitch = 0.14; cam.tDist = 1140; cam.tPanY = 38; }
+      else if (mode === "core") { cam.tPitch = 0.68; cam.tDist = 720; }
+    };
+  });
+
+  // Toggle buttons
+  const bindToggle = (id, key) => {
+    const el = document.getElementById(id);
+    el.onclick = () => {
+      state[key] = !state[key];
+      el.classList.toggle("active", state[key]);
+    };
+  };
+  bindToggle("btnAutoRotate", "autoRotate");
+  bindToggle("btnPulses", "showPulses");
+  bindToggle("btnPetals", "showPetals");
+  bindToggle("btnLabels", "showLabels");
+  bindToggle("btnBackpressure", "backpressureOnly");
+
+  // Legend edge-type filters
+  document.querySelectorAll(".leg-item").forEach(el => {
+    el.onclick = () => {
+      const et = el.dataset.etype;
+      state.enabledEdgeTypes[et] = !state.enabledEdgeTypes[et];
+      el.classList.toggle("dim", !state.enabledEdgeTypes[et]);
+    };
+  });
+
+  // Domain Spotlight Chips
+  function updateDomainChips() {
+    document.querySelectorAll(".dom-chip").forEach(c => {
+      c.classList.toggle("active", c.dataset.dom === state.activeDomain);
+    });
+  }
+  document.querySelectorAll(".dom-chip").forEach(chip => {
+    chip.onclick = () => {
+      state.activeDomain = chip.dataset.dom;
+      state.activePlane = null;
+      planeList.querySelectorAll(".plane-item").forEach(el => el.classList.remove("active"));
+      updateDomainChips();
+    };
+  });
+
+  // Live Search
+  const searchInput = document.getElementById("searchInput");
+  searchInput.addEventListener("input", () => {
+    state.searchQuery = searchInput.value;
+    if (state.searchQuery.trim()) {
+      const q = state.searchQuery.trim().toLowerCase();
+      const first = GRAPH.nodes.find(n => `${n.label} ${n.en}`.toLowerCase().includes(q));
+      if (first) {
+        const pl = planeById[first.plane];
+        const theta = (pl.index / GRAPH.planes.length) * Math.PI * 2 - Math.PI / 2;
+        cam.tYaw = -theta + Math.PI / 2;
+      }
+    }
+  });
+
+  // Apply ZH / EN language across all HUD elements & dock
+  function applyLanguage() {
+    const T = I18N[LANG];
+    document.documentElement.lang = LANG === "en" ? "en" : "zh-CN";
+    document.getElementById("txtKicker").textContent = T.kicker;
+    document.getElementById("txtTitle").textContent = T.title;
+    document.getElementById("txtSub").innerHTML = T.sub;
+    document.getElementById("telemetryPills").innerHTML = T.pills;
+    document.getElementById("btnLang").textContent = T.langBtn;
+    const back = document.getElementById("linkBackHome");
+    back.textContent = T.back; back.href = T.backHref;
+    document.getElementById("searchInput").placeholder = T.searchPh;
+    document.getElementById("btnCamLotus").textContent = T.camLotus;
+    document.getElementById("btnCamTop").textContent = T.camTop;
+    document.getElementById("btnCamSide").textContent = T.camSide;
+    document.getElementById("btnCamCore").textContent = T.camCore;
+    const fsBtn = document.getElementById("btnFullscreenLink");
+    if (fsBtn) { fsBtn.textContent = T.fs; fsBtn.href = LANG === "en" ? "/lotus/?lang=en" : "/lotus/"; }
+    document.getElementById("btnAutoRotate").textContent = T.autoRot;
+    document.getElementById("btnPulses").textContent = T.pulses;
+    document.getElementById("btnPetals").textContent = T.petals;
+    document.getElementById("btnLabels").textContent = T.labels;
+    document.getElementById("btnBackpressure").textContent = T.bp;
+    document.getElementById("btnReset").textContent = T.reset;
+    document.querySelector(".hint-pill").innerHTML = T.hint;
+    document.querySelectorAll(".leg-item").forEach(el => {
+      const sp = el.querySelectorAll("span")[1];
+      if (sp && T.legend[el.dataset.etype]) sp.textContent = T.legend[el.dataset.etype];
+    });
+    planeList.querySelectorAll(".plane-item").forEach(el => {
+      const p = planeById[el.dataset.plane];
+      if (p) el.querySelector(".plane-name").textContent = `${T.petalPrefix(p.index)}${planeName(p)}`;
+    });
+    if (state.selectedId) selectNode(state.selectedId, false);
+  }
+  document.getElementById("btnLang").onclick = () => {
+    LANG = LANG === "en" ? "zh" : "en";
+    applyLanguage();
+  };
+  applyLanguage();
+
+  // Reset Button
+  document.getElementById("btnReset").onclick = () => {
+    state.activePlane = null;
+    state.activeDomain = "all";
+    state.searchQuery = "";
+    state.backpressureOnly = false;
+    state.autoRotate = true;
+    state.enabledEdgeTypes = { shapes: true, derives: true, verifies: true, audits: true, intra: true };
+    searchInput.value = "";
+    closeInspector();
+    updateDomainChips();
+    planeList.querySelectorAll(".plane-item").forEach(el => el.classList.remove("active"));
+    document.querySelectorAll(".leg-item").forEach(el => el.classList.remove("dim"));
+    document.getElementById("btnBackpressure").classList.remove("active");
+    document.getElementById("btnAutoRotate").classList.add("active");
+    cam.tYaw = 0.44; cam.tPitch = 0.84; cam.tDist = IS_EMBED ? 1130 : 1290; cam.tPanX = IS_EMBED ? 0 : 88; cam.tPanY = IS_EMBED ? 16 : 22;
+  };
+})();
+</script>
+</body>
+</html>

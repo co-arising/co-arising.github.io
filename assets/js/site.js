@@ -316,6 +316,34 @@ const STR = {
     pre.appendChild(button);
     pre.appendChild(status);
   });
+
+  /* Lazy-mount the standalone 3D neural lotus iframe only when explicitly requested. */
+  document.querySelectorAll("[data-lotus-launch]").forEach((launchBtn) => {
+    const stage = launchBtn.closest(".lotus-stage");
+    const overlay = stage && stage.querySelector(".lotus-overlay");
+    if (!stage || !overlay) return;
+    launchBtn.addEventListener("click", () => {
+      if (stage.querySelector("iframe.lotus-iframe")) return;
+      const iframe = document.createElement("iframe");
+      iframe.className = "lotus-iframe";
+      iframe.src = launchBtn.getAttribute("data-lotus-launch");
+      iframe.title = launchBtn.getAttribute("data-lotus-title") || "co-arising 3D Neural Lotus";
+      iframe.setAttribute("allow", "fullscreen");
+      const exitBtn = document.createElement("button");
+      exitBtn.type = "button";
+      exitBtn.className = "lotus-exit-btn";
+      exitBtn.textContent = launchBtn.getAttribute("data-lotus-exit") || (isZh ? "✕ 退出 3D" : "✕ Close 3D");
+      exitBtn.addEventListener("click", () => {
+        iframe.remove();
+        exitBtn.remove();
+        overlay.hidden = false;
+      });
+      overlay.hidden = true;
+      stage.appendChild(iframe);
+      stage.appendChild(exitBtn);
+    });
+  });
+
   function fallbackCopy(text) {
     const previous = document.activeElement;
     const ta = document.createElement("textarea");
