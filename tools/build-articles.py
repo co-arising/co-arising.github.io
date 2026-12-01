@@ -121,8 +121,8 @@ BUG_TAXONOMY_NOTE = "本文为持续演进的工程复盘活文档（Living Post
 BUG_TAXONOMY_NOTE_EN = "This article is a living engineering post-mortem (as of 2026-11-28) covering all 66 metarch-truthsrc v2.0.0 artifact types and 79 empirically verified bugs across the Friday real-PRD roadshow (Waves 4–8, 13), Wave-9 audit (47), and differential/metamorphic/real-JVM probing (0010–0023, 19); formal acceptance baselines remain on the status page."
 ANTI_SLOP_NOTE = "本文为技术观察文章，基于 Dexter Horthy（Factory）在 AI Engineer CODE 2026 的公开演讲原文与 slopmanifesto.com 整理，并结合 metarch-truthsrc 79 个实证缺陷做工程对照；演讲引用的外部基准数据均以原始来源为准。"
 ANTI_SLOP_NOTE_EN = "This technical observation synthesizes Dexter Horthy's (Factory) public AI Engineer CODE 2026 talk transcript and slopmanifesto.com, mapped against 79 empirically verified metarch-truthsrc defects; external benchmark figures reflect their original cited sources."
-EXEC_QUALITY_NOTE = "本文为技术观察与治理评估文章，基于 2026-11-30 对 appssv-v2（f259626）与 metarch-truthsrc（f90fc1a）的实测代码行数、CI 配置与公理覆盖数据整理；文中多切片累计成本曲线为架构经济学示意模型，人日估算供管理层排期参考。"
-EXEC_QUALITY_NOTE_EN = "This technical observation and governance assessment is grounded in empirical measurements of appssv-v2 (f259626) and metarch-truthsrc (f90fc1a) as of 2026-11-30; the multi-slice cost curve is an illustrative unit-economics model and remediation bands are engineering estimates."
+EXEC_QUALITY_NOTE = "本文为技术观察与治理评估文章，基于 appssv-v2（f259626 → 2a9d100）与 metarch-truthsrc（f90fc1a → 85c4e33）截至 2026-12-01 的实测代码行数、CI 全量运行、Scoverage/双变异门禁、Docker 真库 E2E 与 truthsrc scorecard-v2 输出整理；文中多切片累计成本曲线为架构经济学示意模型。"
+EXEC_QUALITY_NOTE_EN = "This technical observation and governance assessment is grounded in empirical measurements of appssv-v2 (f259626 → 2a9d100) and metarch-truthsrc (f90fc1a → 85c4e33) as of 2026-12-01, including full CI runs, Scoverage/dual mutation gates, live Docker real-DB E2E, and truthsrc scorecard-v2 outputs; the multi-slice cost curve is an illustrative unit-economics model."
 NAV = (
     ("/", "Home", "首页"),
     ("/why-co-arising/", "Why co-arising", "为何 co-arising"),

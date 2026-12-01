@@ -59,8 +59,8 @@ HASHES = {
     "metarch-truthsrc-artifact-bug-taxonomy-20261128.en.md": "eb2e48510db2551033efa435e7737eb8ae7573b21386bca79bff1feac4dfc181",
     "dexter-horthy-12-factor-factories-anti-slop-20261129.md": "7ade65caa33c07918481c65c2abe24694f127ed5929ecb7b8be8d7e379c83d4f",
     "dexter-horthy-12-factor-factories-anti-slop-20261129.en.md": "6b51ae1c9edbad8a9a39a6dccfeb0fa0b7dee0a8e003067e097be5d23775f1eb",
-    "executive-software-quality-control-20261201.md": "496e755cd508dcf10ce6ba65638b2107eb1590d0db48450f29c829e2523e43a0",
-    "executive-software-quality-control-20261201.en.md": "3876840e8db5f44a501cd13c3c1b450377e206fff9dc0155800a36d5125ec5a9",
+    "executive-software-quality-control-20261201.md": "3de8d1cf55f14614de16e4d39be47d1e349b200f435fd7c4dfc08d59f458cf41",
+    "executive-software-quality-control-20261201.en.md": "f027749e6c09dbd4c52e3259aac2d08ed8021740966d5ee8e9f529dfd19a36c0",
 }
 
 

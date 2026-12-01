@@ -183,13 +183,13 @@
     {
       "slug": "executive-software-quality-control-20261201",
       "title": "从测试策略到软件质量控制：投资与管理层视角的确定性工程评估",
-      "deck": "基于 appssv-v2（f259626）与 metarch-truthsrc（f90fc1a）实测数据，从功能准确交付、无 AI Slop、架构解耦、研发成本与周期、质量可预期六大维度建立投资与管理层质量控制记分卡，并量化放量扩张前必须关闭的五项治理敞口。",
+      "deck": "基于 appssv-v2（f259626 → 2a9d100）与 metarch-truthsrc（f90fc1a → 85c4e33）实测数据，从六大经营维度建立投资与管理层质量控制记分卡，完整记录五项治理敞口（W1–W5）的通电闭环与 truthsrc scorecard-v2 四项 KPI 全绿实证。",
       "category": "技术观察",
       "date": "2026-12-01",
       "source": "executive-software-quality-control-20261201.md",
       "related": "dexter-horthy-12-factor-factories-anti-slop-20261129",
       "title_en": "From Test Strategy to Software Quality Control: An Executive & Investor Assessment of Deterministic Engineering",
-      "deck_en": "Grounded in empirical telemetry from appssv-v2 (f259626) and metarch-truthsrc (f90fc1a), this executive brief translates deterministic compilation into six auditable operating controls—accurate delivery, zero AI slop, clean decoupling, R&D cost leverage, lead-time compression, and risk underwriting.",
+      "deck_en": "Grounded in empirical telemetry from appssv-v2 (f259626 → 2a9d100) and metarch-truthsrc (f90fc1a → 85c4e33), this executive brief translates deterministic compilation into six auditable operating controls and documents the live closure of all five due-diligence exposures (W1–W5) with a 4/4 PASS scorecard-v2 gate.",
       "source_en": "executive-software-quality-control-20261201.en.md"
     }
   ]
