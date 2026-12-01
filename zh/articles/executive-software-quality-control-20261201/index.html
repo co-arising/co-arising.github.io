@@ -54,7 +54,7 @@
 <div class="verdict">
 <p><strong>核心判断：</strong>传统研发管理最大的痛点在于“不可承保”——业务签了需求文档却无法证明代码忠实执行，引入 AI 编程后初期提速却在多轮迭代中积累坏味道（AI Slop），将隐性审查与返工成本转嫁给核心团队。<code>metarch-truthsrc</code> 与 <code>appssv-v2</code> 验证了一种不同的资本结构：将业务规则、状态机公理与协议契约前置为机器可求解的单一真源，把 <strong>88.9%</strong> 的治理代码（以及 <strong>90.6%</strong> 的生产 Scala 代码）交给确定性编译器产出并加盖防篡改锁，将人工与 AI 的自由发挥严格压缩在不到 <strong>10%</strong> 的受控隔离区内。</p>
 <p><strong>2026-12-01 闭环进展：</strong>初评（<code>f259626</code>）曾如实披露五项放量前治理敞口，其中最紧迫的 CI 白名单限制导致仅运行 23.4%（227 / 969）用例。截至 <code>2a9d100</code> / <code>85c4e33</code>，全部五项敞口（W1–W5）已关闭并实测通过：CI 全量放行率提升至 <strong>100%</strong>（102 套件 / 1,001 用例，0 失败），核心聚合公理覆盖达到 <strong>100%</strong>（8/8 聚合、94 条公理、10 条带参业务 <code>deadlines</code> 与 GL-25 后态 SMT 校验），手写代码防线录得 <strong>87.05% 语句覆盖率</strong>与 <strong>100% 领域/手写双变异击杀率</strong>，且 Docker 真库 E2E 已覆盖全部 8 个聚合与 4 条 Monarch 持久化流水线——<code>truthsrc scorecard-v2</code> 四项管理层 KPI 全部 <strong>PASS</strong>。</p>
-<p><strong>3D 交互全景：</strong>想直观感受六大平面（技能策源 → 86 份真源 → Z3 与 66+ 洋葱模板 → 535 份 Scala 代码 → 1,001 条验证与真库 E2E → 四项 KPI 闭环）的 228 条真实神经血缘？<a href="/lotus/"><strong>立即打开 appssv-v2 3D 缘起神经莲华图谱 ↗</strong></a>。</p>
+<p><strong>3D 交互全景（双视角）：</strong>想直观感受各平面间的真实神经血缘？可进入 <a href="/lotus/"><strong>宏观 6 瓣缘起莲华图谱（83 模块节点 · 业务切片聚光灯 · 4/4 KPI）↗</strong></a>，或深入 <a href="/lotus/micro/"><strong>微观真源之花（Three.js WebGL · 715 原子节点 · 830 条神经连线）↗</strong></a>。</p>
 </div>
 
 <section class="hero-strip" id="co-metrics" aria-label="核心实证指标">

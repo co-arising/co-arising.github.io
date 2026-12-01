@@ -68,16 +68,26 @@
   background: rgba(8, 14, 30, 0.78); color: #dce8ff;
   border: 1px solid rgba(148, 179, 255, 0.28);
 }
+.lotus-launch-row {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 10px;
+}
 .lotus-launch-btn {
   display: inline-flex; align-items: center; gap: 8px;
-  min-height: 44px; padding: 10px 22px; border-radius: 999px;
+  min-height: 44px; padding: 10px 20px; border-radius: 999px;
   border: 1px solid rgba(123, 232, 255, 0.55);
   background: linear-gradient(135deg, rgba(46, 230, 166, 0.94), rgba(56, 189, 248, 0.94));
-  color: #04101d; font: 700 14px/1 var(--font-sans);
+  color: #04101d; font: 700 13.5px/1 var(--font-sans);
   cursor: pointer; box-shadow: 0 10px 28px rgba(46, 230, 166, 0.32);
   transition: transform .18s ease, box-shadow .18s ease;
 }
+.lotus-launch-btn.micro {
+  background: rgba(12, 20, 40, 0.88);
+  color: #e8f1ff;
+  border-color: rgba(155, 135, 255, 0.62);
+  box-shadow: 0 10px 26px rgba(155, 135, 255, 0.25);
+}
 .lotus-launch-btn:hover { transform: translateY(-1px); box-shadow: 0 14px 36px rgba(56, 189, 248, 0.45); }
+.lotus-launch-btn.micro:hover { background: rgba(155, 135, 255, 0.28); border-color: #c4b5fd; }
 .lotus-iframe {
   position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block;
 }

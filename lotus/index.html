@@ -365,6 +365,7 @@
         <span id="txtKicker">CO-ARISING NEURAL LOTUS · 3D 缘起神经莲华图谱</span>
       </div>
       <div style="display:flex;gap:5px;align-items:center;">
+        <a class="site-back-link" id="linkMicroView" href="/lotus/micro/" style="color:#7be8ff;border-color:rgba(123,232,255,0.34);">🔬 715 微观版</a>
         <button class="btn" id="btnLang" style="padding:2px 8px;font-size:11px;">EN</button>
         <a class="site-back-link" id="linkBackHome" href="/zh/">← 官网</a>
       </div>
@@ -1532,6 +1533,8 @@ const GRAPH = {"meta": {"repo": "appssv-v2 @ 2a9d100", "toolchain": "metarch-tru
     document.getElementById("txtSub").innerHTML = T.sub;
     document.getElementById("telemetryPills").innerHTML = T.pills;
     document.getElementById("btnLang").textContent = T.langBtn;
+    const microLink = document.getElementById("linkMicroView");
+    if (microLink) microLink.textContent = LANG === "en" ? "🔬 715-Node WebGL" : "🔬 715 微观版";
     const back = document.getElementById("linkBackHome");
     back.textContent = T.back; back.href = T.backHref;
     document.getElementById("searchInput").placeholder = T.searchPh;
