@@ -179,6 +179,18 @@
       "title_en": "Pressure in Both Directions & 12 Anti-Slop Rules for Software Factories: Dexter Horthy's Talk Mapped Against co-arising's 79 Verified Bugs",
       "deck_en": "Deep technical observation of Dexter Horthy's (Factory) AI Engineer CODE 2026 talk: unpacking all 12 rules for a software factory that doesn't ship slop, Slopcode Bench's 15%–16.3% codebase-evolution results, and slopmanifesto.com, mapped directly against metarch-truthsrc's 79 verified bugs and four concrete next upgrades.",
       "source_en": "dexter-horthy-12-factor-factories-anti-slop-20261129.en.md"
+    },
+    {
+      "slug": "executive-software-quality-control-20261201",
+      "title": "从测试策略到软件质量控制：投资与管理层视角的确定性工程评估",
+      "deck": "基于 appssv-v2（f259626）与 metarch-truthsrc（f90fc1a）实测数据，从功能准确交付、无 AI Slop、架构解耦、研发成本与周期、质量可预期六大维度建立投资与管理层质量控制记分卡，并量化放量扩张前必须关闭的五项治理敞口。",
+      "category": "技术观察",
+      "date": "2026-12-01",
+      "source": "executive-software-quality-control-20261201.md",
+      "related": "dexter-horthy-12-factor-factories-anti-slop-20261129",
+      "title_en": "From Test Strategy to Software Quality Control: An Executive & Investor Assessment of Deterministic Engineering",
+      "deck_en": "Grounded in empirical telemetry from appssv-v2 (f259626) and metarch-truthsrc (f90fc1a), this executive brief translates deterministic compilation into six auditable operating controls—accurate delivery, zero AI slop, clean decoupling, R&D cost leverage, lead-time compression, and risk underwriting.",
+      "source_en": "executive-software-quality-control-20261201.en.md"
     }
   ]
 }
