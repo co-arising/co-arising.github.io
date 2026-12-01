@@ -170,14 +170,45 @@
         font-size: 11.5px; color: var(--ink-faint); letter-spacing: 0.08em; pointer-events: none;
         background: var(--panel); border: 1px solid var(--line); padding: 6px 14px; border-radius: 999px; backdrop-filter: blur(10px);
       }
+      #mobCtlToggle { display: none; }
       @media (max-width: 900px) {
-        #legend { display: none; }
-        #controls { width: 192px; padding: 10px; top: 66px; max-height: calc(100vh - 190px); overflow-y: auto; }
-        #masthead { max-width: calc(100vw - 32px); }
-        #masthead h1 { font-size: 21px; }
-        #masthead h1 .thin { display: block; margin: 3px 0 0; font-size: 10px; letter-spacing: 0.26em; }
+        #legend, #hint { display: none !important; }
+        #masthead { top: max(8px, env(safe-area-inset-top)); left: 10px; right: 98px; max-width: none; }
+        #masthead h1 { font-size: 17px; }
+        #masthead h1 .thin { display: none; }
         #masthead p { display: none; }
-        #hint { display: none; }
+        .nav-pills { margin-bottom: 4px; gap: 5px; }
+        .nav-pill { font-size: 11px; padding: 3px 8px; }
+        #mobCtlToggle {
+          display: inline-flex; align-items: center; gap: 4px;
+          position: fixed; top: max(8px, env(safe-area-inset-top)); right: 10px; z-index: 9;
+          padding: 6px 11px; min-height: 34px; border-radius: 999px;
+          border: 1px solid var(--line); background: var(--panel); color: var(--ink);
+          font-size: 12px; font-weight: 600; backdrop-filter: blur(14px); cursor: pointer;
+          box-shadow: var(--shadow);
+        }
+        #mobCtlToggle[aria-expanded="true"] { background: var(--chip-on); color: var(--bg); border-color: transparent; }
+        #controls {
+          top: calc(max(8px, env(safe-area-inset-top)) + 44px); right: 10px; left: 10px; width: auto;
+          max-height: calc(100dvh - 120px); overflow-y: auto;
+          display: none;
+        }
+        #controls.mob-open { display: block; }
+        #planes {
+          left: 10px; right: 10px; transform: none; max-width: none;
+          bottom: max(10px, env(safe-area-inset-bottom));
+          flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto;
+          padding: 4px 2px; scrollbar-width: none; -webkit-overflow-scrolling: touch;
+        }
+        #planes::-webkit-scrollbar { display: none; }
+        .pchip { flex-shrink: 0; padding: 5px 10px; font-size: 11.5px; min-height: 34px; }
+        #detail {
+          top: auto; left: 8px; right: 8px; bottom: max(8px, env(safe-area-inset-bottom));
+          width: auto; height: 54dvh; max-height: 460px; border-left: 0;
+          border: 1px solid var(--line); border-radius: 16px;
+          transform: translateY(112%);
+        }
+        #detail.open { transform: translateY(0); }
       }
       @media (prefers-reduced-motion: reduce) {
         #detail { transition: none; }
@@ -219,6 +250,7 @@
 
     <div class="hud" id="hint">拖动旋转 · 滚轮 / 双指缩放 · 点击节点查看血缘</div>
 
+    <button class="hud" id="mobCtlToggle" type="button" aria-expanded="false">⚙ 控制</button>
     <aside class="hud" id="controls" aria-label="视图控制">
       <h2>检索与视角</h2>
       <input id="search" type="search" placeholder="搜索元素名…" autocomplete="off" />
@@ -1215,8 +1247,9 @@
         }
 
         /* ---------- 相机：自研轨道控制（拖拽 / 滚轮 / 双指） ---------- */
-        var camGoal = { theta: 0.7, phi: 0.94, radius: 95, target: new THREE.Vector3(0, 1, 0) };
-        var cam = { theta: 0.7, phi: 0.94, radius: 95, target: new THREE.Vector3(0, 1, 0) };
+        var initRad = window.innerWidth < window.innerHeight ? 168 : 95;
+        var camGoal = { theta: 0.7, phi: 0.94, radius: initRad, target: new THREE.Vector3(0, 1, 0) };
+        var cam = { theta: 0.7, phi: 0.94, radius: initRad, target: new THREE.Vector3(0, 1, 0) };
         var autoRotate = !reduced;
         var lastInteract = 0;
         function flyTo(target, radius, theta, phi) {
@@ -1402,11 +1435,23 @@
           pulsesOn = !pulsesOn;
           tglPulse.setAttribute("aria-pressed", String(pulsesOn));
         });
+        var mobCtlBtn = document.getElementById("mobCtlToggle");
+        var controlsEl = document.getElementById("controls");
+        if (mobCtlBtn && controlsEl) {
+          mobCtlBtn.addEventListener("click", function () {
+            var open = controlsEl.classList.toggle("mob-open");
+            mobCtlBtn.setAttribute("aria-expanded", String(open));
+          });
+        }
         document.querySelectorAll("[data-view]").forEach(function (b) {
           b.addEventListener("click", function () {
             var v = b.getAttribute("data-view");
-            if (v === "all") flyTo(new THREE.Vector3(0, 1, 0), 95, 0.7, 0.94);
+            if (v === "all") flyTo(new THREE.Vector3(0, 1, 0), initRad, 0.7, 0.94);
             else flyToPlane(v);
+            if (controlsEl && mobCtlBtn) {
+              controlsEl.classList.remove("mob-open");
+              mobCtlBtn.setAttribute("aria-expanded", "false");
+            }
           });
         });
         var searchInput = document.getElementById("search");

@@ -40,8 +40,8 @@
   }
 
   #stage {
-    position: fixed; inset: 0; width: 100vw; height: 100vh;
-    cursor: grab; display: block;
+    position: fixed; inset: 0; width: 100vw; height: 100vh; height: 100dvh;
+    cursor: grab; display: block; touch-action: none;
   }
   #stage:active { cursor: grabbing; }
 
@@ -346,15 +346,154 @@
   body.embed-mode .hud-bottom { bottom: 10px; left: 10px; right: 10px; }
   body.embed-mode .inspector { top: 64px; bottom: 56px; width: 300px; }
 
+  .mobile-bar, .mobile-sheet, .mobile-bottom-dock { display: none; }
+
   @media (max-width: 980px) {
-    .plane-dock { display: none; }
-    .brand-card { max-width: 340px; }
-    .inspector { width: 300px; }
+    .hud-top, .plane-dock, .hud-bottom { display: none !important; }
+    .mobile-bar {
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+      position: fixed; top: max(8px, env(safe-area-inset-top)); left: 10px; right: 10px;
+      z-index: 26; padding: 7px 10px; border-radius: 13px;
+      background: rgba(8, 13, 27, 0.86);
+      backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border-glass);
+      box-shadow: 0 10px 28px rgba(0,0,0,0.45);
+    }
+    .mob-brand {
+      display: flex; align-items: center; gap: 6px; min-width: 0;
+      font-size: 13px; font-weight: 700; color: #f0f6ff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .mob-actions { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
+    .mob-btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-height: 32px; padding: 4px 9px; border-radius: 8px;
+      border: 1px solid rgba(148,179,255,0.22);
+      background: rgba(255,255,255,0.06); color: #dce8ff;
+      font-size: 11.5px; font-weight: 600; text-decoration: none; white-space: nowrap;
+      cursor: pointer;
+    }
+    .mob-btn.active {
+      background: linear-gradient(135deg, #7be8ff, #2ee6a6);
+      color: #04101d; border-color: transparent;
+    }
+    .mob-btn.micro { color: #7be8ff; border-color: rgba(123,232,255,0.36); }
+
+    .mobile-sheet {
+      display: block;
+      position: fixed; left: 10px; right: 10px;
+      top: calc(max(8px, env(safe-area-inset-top)) + 54px);
+      max-height: calc(100dvh - 140px); overflow-y: auto;
+      z-index: 27; padding: 12px; border-radius: 14px;
+      background: rgba(8, 13, 27, 0.94);
+      backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--border-bright);
+      box-shadow: 0 22px 54px rgba(0,0,0,0.65);
+      transform: translateY(-16px); opacity: 0; pointer-events: none;
+      transition: transform .2s ease, opacity .18s ease;
+    }
+    .mobile-sheet.open { transform: translateY(0); opacity: 1; pointer-events: auto; }
+    .mob-sec-label {
+      font-size: 10px; text-transform: uppercase; letter-spacing: 0.1em;
+      color: var(--text-dim); font-weight: 700; margin: 10px 0 6px;
+    }
+    .mob-sec-label:first-child { margin-top: 0; }
+    .mob-row { display: flex; flex-wrap: wrap; gap: 6px; }
+    .mob-search {
+      width: 100%; padding: 8px 10px; border-radius: 9px;
+      border: 1px solid rgba(148,179,255,0.24);
+      background: rgba(4, 8, 20, 0.8); color: #fff; font-size: 13px; outline: none;
+    }
+
+    .mobile-bottom-dock {
+      display: flex; align-items: center; gap: 6px;
+      position: fixed; left: 10px; right: 10px;
+      bottom: max(10px, env(safe-area-inset-bottom));
+      z-index: 24; padding: 6px 8px; border-radius: 13px;
+      background: rgba(8, 13, 27, 0.84);
+      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border-glass);
+      overflow-x: auto; scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+    .mobile-bottom-dock::-webkit-scrollbar { display: none; }
+    .mob-chip {
+      display: inline-flex; align-items: center; gap: 5px; flex-shrink: 0;
+      padding: 6px 10px; border-radius: 999px;
+      border: 1px solid rgba(148,179,255,0.18);
+      background: rgba(255,255,255,0.05); color: #d8e4ff;
+      font-size: 11.5px; font-weight: 500; white-space: nowrap; cursor: pointer;
+    }
+    .mob-chip.active {
+      background: rgba(46, 230, 166, 0.22); border-color: var(--emerald); color: #ffffff; font-weight: 700;
+    }
+    .mob-chip .sw { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+
+    /* Bottom-sheet inspector on mobile */
+    .inspector {
+      left: 8px; right: 8px; top: auto; bottom: max(8px, env(safe-area-inset-bottom));
+      width: auto; height: 54dvh; max-height: 460px;
+      border-radius: 18px;
+      transform: translateY(110%);
+    }
+    .inspector.open { transform: translateY(0); }
+
+    body.embed-mode .mobile-bar { top: 8px; }
+    body.embed-mode .mobile-bar .mob-brand,
+    body.embed-mode .mobile-bar .mob-hide-embed { display: none; }
   }
 </style>
 </head>
 <body>
 <canvas id="stage"></canvas>
+
+<!-- Mobile Native-Feel Compact Header, Sheet & Bottom Dock -->
+<div class="mobile-bar" id="mobileBar">
+  <div class="mob-brand"><span class="pulse-dot"></span><span id="mobBrandTxt">3D 缘起莲华</span></div>
+  <div class="mob-actions">
+    <a class="mob-btn micro mob-hide-embed" id="mobMicroBtn" href="/lotus/micro/">🔬 715</a>
+    <button class="mob-btn" id="mobLangBtn" type="button">EN</button>
+    <button class="mob-btn" id="mobSheetBtn" type="button">⚙ 控制</button>
+    <a class="mob-btn mob-hide-embed" id="mobBackBtn" href="/zh/">← 官网</a>
+    <a class="mob-btn" id="mobFsBtn" href="/lotus/" target="_top" style="display:none;">⛶ 全屏</a>
+  </div>
+</div>
+
+<div class="mobile-sheet" id="mobileSheet" aria-label="移动端视图控制">
+  <div class="mob-sec-label" id="mobSecSearch">搜索与视角</div>
+  <input id="mobSearchInput" class="mob-search" type="search" placeholder="搜索: PreBatch / Monarch / Z3..." />
+  <div class="mob-row" style="margin-top:8px;">
+    <button class="mob-btn active" data-mob-cam="lotus">🌸 莲华</button>
+    <button class="mob-btn" data-mob-cam="top">⭕ 俯瞰</button>
+    <button class="mob-btn" data-mob-cam="side">🧬 剖面</button>
+    <button class="mob-btn" data-mob-cam="core">💎 内核</button>
+  </div>
+  <div class="mob-sec-label" id="mobSecToggles">显示与门禁滤镜</div>
+  <div class="mob-row">
+    <button class="mob-btn active" id="mobAutoRot">⟳ 公转</button>
+    <button class="mob-btn active" id="mobPulses">⚡ 脉冲</button>
+    <button class="mob-btn active" id="mobPetals">🪷 花瓣</button>
+    <button class="mob-btn active" id="mobLabels">Aa 标签</button>
+    <button class="mob-btn" id="mobBp">🛡 仅背压</button>
+    <button class="mob-btn" id="mobReset">↺ 重置</button>
+  </div>
+  <div class="mob-sec-label" id="mobSecDom">业务切片聚光灯 · 360° 穿透</div>
+  <div class="mob-row" id="mobDomRow">
+    <button class="mob-btn active" data-mob-dom="all">全部</button>
+    <button class="mob-btn" data-mob-dom="salary">SalaryPlan</button>
+    <button class="mob-btn" data-mob-dom="quota">Quota</button>
+    <button class="mob-btn" data-mob-dom="prebatch">PreBatch</button>
+    <button class="mob-btn" data-mob-dom="purchase">Purchase</button>
+    <button class="mob-btn" data-mob-dom="recharge">Recharge</button>
+    <button class="mob-btn" data-mob-dom="reminder">Reminder</button>
+    <button class="mob-btn" data-mob-dom="core">治理内核</button>
+  </div>
+  <div class="mob-sec-label" id="mobSecStats">appssv-v2 实测指标</div>
+  <div style="font-size:11px;line-height:1.6;color:var(--text-muted);font-family:'SF Mono',Menlo,monospace;">
+    86 真源 · 535 Scala (90.6% 生成 / 9.43% 手写) · 102 套件 / 1,001 用例 · 8/8 公理 · 4/4 KPI PASS
+  </div>
+</div>
+
+<div class="mobile-bottom-dock" id="mobileBottomDock" aria-label="六瓣快速切换"></div>
 
 <!-- Top HUD -->
 <div class="hud-top">
@@ -747,11 +886,24 @@ const GRAPH = {"meta": {"repo": "appssv-v2 @ 2a9d100", "toolchain": "metarch-tru
   });
 
   // =========================================================================
-  // 2. 3D CAMERA & SMOOTH INTERPOLATION
+  // 2. 3D CAMERA & SMOOTH INTERPOLATION (Desktop & Portrait Mobile Aware)
   // =========================================================================
+  function isMobileView() { return W <= 980; }
+  function defaultCamForViewport() {
+    if (IS_EMBED) {
+      const m = W < 640;
+      return { yaw: 0.44, pitch: 0.86, dist: m ? 1580 : 1130, panX: 0, panY: m ? 8 : 16 };
+    }
+    if (isMobileView()) {
+      const aspectBoost = Math.max(1, (H / Math.max(1, W)) * 0.88);
+      return { yaw: 0.44, pitch: 0.92, dist: Math.round(1340 * aspectBoost), panX: 0, panY: 6 };
+    }
+    return { yaw: 0.44, pitch: 0.84, dist: 1290, panX: 88, panY: 22 };
+  }
+  const initCam = defaultCamForViewport();
   const cam = {
-    yaw: 0.44, pitch: 0.84, dist: IS_EMBED ? 1130 : 1290, panX: IS_EMBED ? 0 : 88, panY: IS_EMBED ? 16 : 22,
-    tYaw: 0.44, tPitch: 0.84, tDist: IS_EMBED ? 1130 : 1290, tPanX: IS_EMBED ? 0 : 88, tPanY: IS_EMBED ? 16 : 22,
+    yaw: initCam.yaw, pitch: initCam.pitch, dist: initCam.dist, panX: initCam.panX, panY: initCam.panY,
+    tYaw: initCam.yaw, tPitch: initCam.pitch, tDist: initCam.dist, tPanX: initCam.panX, tPanY: initCam.panY,
   };
 
   const state = {
@@ -1216,10 +1368,14 @@ const GRAPH = {"meta": {"repo": "appssv-v2 @ 2a9d100", "toolchain": "metarch-tru
       const bw = tw + 8;
       const bh = fontPx + 5;
 
-      // Keep clear of top-left brand card & left dock unless hovered/selected
+      // Keep clear of top-left brand card & left dock on desktop; on mobile keep clear of 56px top/bottom bars
       if (!isHovered && !isSelected) {
-        if (!IS_EMBED && bx < 248 && by < H - 70) return;
-        if (!IS_EMBED && bx < 415 && by < 215) return;
+        if (isMobileView()) {
+          if (by < 64 || by + bh > H - 66) return;
+        } else {
+          if (!IS_EMBED && bx < 248 && by < H - 70) return;
+          if (!IS_EMBED && bx < 415 && by < 215) return;
+        }
         let collides = false;
         for (let i = 0; i < placedBoxes.length; i++) {
           const o = placedBoxes[i];
@@ -1339,8 +1495,75 @@ const GRAPH = {"meta": {"repo": "appssv-v2 @ 2a9d100", "toolchain": "metarch-tru
 
   canvas.addEventListener("wheel", e => {
     e.preventDefault();
-    cam.tDist = Math.max(460, Math.min(1950, cam.tDist * (1 + e.deltaY * 0.0011)));
+    cam.tDist = Math.max(460, Math.min(2600, cam.tDist * (1 + e.deltaY * 0.0011)));
   }, { passive: false });
+
+  // Native Touch Controls: 1-finger 360° orbit, 2-finger pinch zoom, tap to inspect node!
+  let touchMode = null;
+  let tStartX = 0, tStartY = 0, tMoved = 0, tPinchDist = 0;
+  canvas.addEventListener("touchstart", e => {
+    if (e.touches.length === 1) {
+      touchMode = "orbit";
+      dragging = true;
+      tStartX = lastX = e.touches[0].clientX;
+      tStartY = lastY = e.touches[0].clientY;
+      tMoved = 0;
+    } else if (e.touches.length === 2) {
+      touchMode = "pinch";
+      dragging = true;
+      tPinchDist = Math.hypot(
+        e.touches[0].clientX - e.touches[1].clientX,
+        e.touches[0].clientY - e.touches[1].clientY
+      );
+      tMoved = 99;
+    }
+  }, { passive: true });
+
+  canvas.addEventListener("touchmove", e => {
+    if (!touchMode) return;
+    e.preventDefault();
+    if (touchMode === "orbit" && e.touches.length === 1) {
+      const tx = e.touches[0].clientX, ty = e.touches[0].clientY;
+      const dx = tx - lastX, dy = ty - lastY;
+      tMoved += Math.hypot(dx, dy);
+      lastX = tx; lastY = ty;
+      cam.tYaw += dx * 0.0068;
+      cam.tPitch = Math.max(-1.18, Math.min(1.38, cam.tPitch + dy * 0.0062));
+    } else if (e.touches.length === 2) {
+      const d = Math.hypot(
+        e.touches[0].clientX - e.touches[1].clientX,
+        e.touches[0].clientY - e.touches[1].clientY
+      );
+      if (tPinchDist > 0) {
+        cam.tDist = Math.max(480, Math.min(3400, cam.tDist * (tPinchDist / d)));
+      }
+      tPinchDist = d;
+    }
+  }, { passive: false });
+
+  canvas.addEventListener("touchend", e => {
+    if (touchMode === "orbit" && tMoved < 10 && e.changedTouches.length === 1) {
+      const t = e.changedTouches[0];
+      // Generous touch hit-radius (+12px) for fingers!
+      let hit = null, bestD = 9999;
+      for (let i = screenNodes.length - 1; i >= 0; i--) {
+        const n = screenNodes[i].n;
+        const d = Math.hypot(t.clientX - n._sx, t.clientY - n._sy);
+        if (d <= n._sr + 12 && d < bestD) { bestD = d; hit = n; }
+      }
+      if (hit) {
+        document.getElementById("mobileSheet").classList.remove("open");
+        document.getElementById("mobSheetBtn").classList.remove("active");
+        selectNode(hit.id);
+      } else if (state.selectedId) {
+        closeInspector();
+      }
+    }
+    if (e.touches.length === 0) {
+      touchMode = null;
+      dragging = false;
+    }
+  }, { passive: true });
 
   // =========================================================================
   // 6. INSPECTOR DRAWER & UI CONTROLS
@@ -1559,16 +1782,135 @@ const GRAPH = {"meta": {"repo": "appssv-v2 @ 2a9d100", "toolchain": "metarch-tru
       const p = planeById[el.dataset.plane];
       if (p) el.querySelector(".plane-name").textContent = `${T.petalPrefix(p.index)}${planeName(p)}`;
     });
+    // Sync mobile UI language
+    const mb = document.getElementById("mobBrandTxt");
+    if (mb) mb.textContent = LANG === "en" ? "3D Neural Lotus" : "3D 缘起莲华";
+    const ml = document.getElementById("mobLangBtn");
+    if (ml) ml.textContent = T.langBtn;
+    const ms = document.getElementById("mobSheetBtn");
+    if (ms) ms.textContent = LANG === "en" ? "⚙ View" : "⚙ 控制";
+    const mBack = document.getElementById("mobBackBtn");
+    if (mBack) { mBack.textContent = T.back; mBack.href = T.backHref; }
+    const mFs = document.getElementById("mobFsBtn");
+    if (mFs) {
+      mFs.style.display = IS_EMBED ? "inline-flex" : "none";
+      mFs.textContent = LANG === "en" ? "⛶ Full" : "⛶ 全屏";
+      mFs.href = LANG === "en" ? "/lotus/?lang=en" : "/lotus/";
+    }
+    renderMobileBottomDock();
     if (state.selectedId) selectNode(state.selectedId, false);
   }
+
+  // Mobile bottom quick-switch strip (All + 6 Planes)
+  const mobileBottomDock = document.getElementById("mobileBottomDock");
+  function renderMobileBottomDock() {
+    if (!mobileBottomDock) return;
+    const allBtn = `<button type="button" class="mob-chip ${!state.activePlane && state.activeDomain === "all" ? "active" : ""}" data-mob-plane="all">${LANG === "en" ? "🌸 All" : "🌸 全景"}</button>`;
+    const pBtns = GRAPH.planes.map(p =>
+      `<button type="button" class="mob-chip ${state.activePlane === p.id ? "active" : ""}" data-mob-plane="${p.id}"><span class="sw" style="background:${p.color};"></span>${LANG === "en" ? p.en.split(" ")[0] : p.name.replace("面", "")}</button>`
+    ).join("");
+    mobileBottomDock.innerHTML = allBtn + pBtns;
+    mobileBottomDock.querySelectorAll("[data-mob-plane]").forEach(btn => {
+      btn.onclick = () => {
+        const pid = btn.dataset.mobPlane;
+        if (pid === "all" || state.activePlane === pid) {
+          state.activePlane = null;
+          state.activeDomain = "all";
+          const dc = defaultCamForViewport();
+          cam.tPitch = dc.pitch; cam.tDist = dc.dist; cam.tPanX = dc.panX; cam.tPanY = dc.panY;
+        } else {
+          state.activePlane = pid;
+          state.activeDomain = "all";
+          const p = planeById[pid];
+          const theta = (p.index / GRAPH.planes.length) * Math.PI * 2 - Math.PI / 2;
+          cam.tYaw = -theta + Math.PI / 2;
+          cam.tPitch = 0.56;
+          cam.tDist = 1120;
+          cam.tPanX = 0; cam.tPanY = 10;
+          state.autoRotate = false;
+          document.getElementById("btnAutoRotate").classList.remove("active");
+          document.getElementById("mobAutoRot").classList.remove("active");
+        }
+        renderMobileBottomDock();
+      };
+    });
+  }
+
+  // Mobile controls wiring
+  const mobSheet = document.getElementById("mobileSheet");
+  const mobSheetBtn = document.getElementById("mobSheetBtn");
+  mobSheetBtn.onclick = () => {
+    const open = mobSheet.classList.toggle("open");
+    mobSheetBtn.classList.toggle("active", open);
+    if (open) closeInspector();
+  };
+  document.getElementById("mobLangBtn").onclick = () => {
+    LANG = LANG === "en" ? "zh" : "en";
+    applyLanguage();
+  };
+  const mobSearch = document.getElementById("mobSearchInput");
+  mobSearch.addEventListener("input", () => {
+    state.searchQuery = mobSearch.value;
+    searchInput.value = mobSearch.value;
+    if (state.searchQuery.trim()) {
+      const q = state.searchQuery.trim().toLowerCase();
+      const first = GRAPH.nodes.find(n => `${n.label} ${n.en}`.toLowerCase().includes(q));
+      if (first) {
+        const pl = planeById[first.plane];
+        const theta = (pl.index / GRAPH.planes.length) * Math.PI * 2 - Math.PI / 2;
+        cam.tYaw = -theta + Math.PI / 2;
+      }
+    }
+  });
+  document.querySelectorAll("[data-mob-cam]").forEach(btn => {
+    btn.onclick = () => {
+      document.querySelectorAll("[data-mob-cam]").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      const mode = btn.dataset.mobCam;
+      const dc = defaultCamForViewport();
+      cam.tPanX = 0; cam.tPanY = 8;
+      if (mode === "lotus") { cam.tPitch = dc.pitch; cam.tDist = dc.dist; }
+      else if (mode === "top") { cam.tPitch = 1.38; cam.tDist = Math.round(dc.dist * 1.04); }
+      else if (mode === "side") { cam.tPitch = 0.16; cam.tDist = Math.round(dc.dist * 0.92); }
+      else if (mode === "core") { cam.tPitch = 0.68; cam.tDist = 860; }
+      mobSheet.classList.remove("open");
+      mobSheetBtn.classList.remove("active");
+    };
+  });
+  const bindMobToggle = (mobId, deskId, key) => {
+    const mEl = document.getElementById(mobId);
+    const dEl = document.getElementById(deskId);
+    mEl.onclick = () => {
+      state[key] = !state[key];
+      mEl.classList.toggle("active", state[key]);
+      if (dEl) dEl.classList.toggle("active", state[key]);
+    };
+  };
+  bindMobToggle("mobAutoRot", "btnAutoRotate", "autoRotate");
+  bindMobToggle("mobPulses", "btnPulses", "showPulses");
+  bindMobToggle("mobPetals", "btnPetals", "showPetals");
+  bindMobToggle("mobLabels", "btnLabels", "showLabels");
+  bindMobToggle("mobBp", "btnBackpressure", "backpressureOnly");
+  document.querySelectorAll("[data-mob-dom]").forEach(btn => {
+    btn.onclick = () => {
+      state.activeDomain = btn.dataset.mobDom;
+      state.activePlane = null;
+      document.querySelectorAll("[data-mob-dom]").forEach(b => b.classList.toggle("active", b.dataset.mobDom === state.activeDomain));
+      updateDomainChips();
+      renderMobileBottomDock();
+      mobSheet.classList.remove("open");
+      mobSheetBtn.classList.remove("active");
+    };
+  });
+
   document.getElementById("btnLang").onclick = () => {
     LANG = LANG === "en" ? "zh" : "en";
     applyLanguage();
   };
   applyLanguage();
 
-  // Reset Button
-  document.getElementById("btnReset").onclick = () => {
+  // Reset Button (Desktop + Mobile)
+  function resetAll() {
     state.activePlane = null;
     state.activeDomain = "all";
     state.searchQuery = "";
@@ -1576,14 +1918,24 @@ const GRAPH = {"meta": {"repo": "appssv-v2 @ 2a9d100", "toolchain": "metarch-tru
     state.autoRotate = true;
     state.enabledEdgeTypes = { shapes: true, derives: true, verifies: true, audits: true, intra: true };
     searchInput.value = "";
+    mobSearch.value = "";
     closeInspector();
     updateDomainChips();
+    renderMobileBottomDock();
+    mobSheet.classList.remove("open");
+    mobSheetBtn.classList.remove("active");
     planeList.querySelectorAll(".plane-item").forEach(el => el.classList.remove("active"));
     document.querySelectorAll(".leg-item").forEach(el => el.classList.remove("dim"));
     document.getElementById("btnBackpressure").classList.remove("active");
+    document.getElementById("mobBp").classList.remove("active");
     document.getElementById("btnAutoRotate").classList.add("active");
-    cam.tYaw = 0.44; cam.tPitch = 0.84; cam.tDist = IS_EMBED ? 1130 : 1290; cam.tPanX = IS_EMBED ? 0 : 88; cam.tPanY = IS_EMBED ? 16 : 22;
-  };
+    document.getElementById("mobAutoRot").classList.add("active");
+    document.querySelectorAll("[data-mob-dom]").forEach(b => b.classList.toggle("active", b.dataset.mobDom === "all"));
+    const dc = defaultCamForViewport();
+    cam.tYaw = dc.yaw; cam.tPitch = dc.pitch; cam.tDist = dc.dist; cam.tPanX = dc.panX; cam.tPanY = dc.panY;
+  }
+  document.getElementById("btnReset").onclick = resetAll;
+  document.getElementById("mobReset").onclick = resetAll;
 })();
 </script>
 </body>
