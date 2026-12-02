@@ -29,7 +29,7 @@
     <header class="page-hero">
       <p class="over">Hands-on · zero to full loop</p>
       <h1>The guide: <span class="accent">run the whole thing</span></h1>
-      <p class="thesis">Start with the <strong>co-arising 2.0.0 Quick Start</strong> (<code>init-v2</code> → <code>check-v2 --strict</code> → <code>tasks-v2</code>), or follow the three v1 levels: L1 Counter, L2 bank generation and formal workshop prerequisites, and L3 MCP/Skills collaboration (31 tools). <strong>A local generation command is not a formal service acceptance run.</strong></p>
+      <p class="thesis">Start with the <strong>co-arising 2.1.0 single-track Quick Start</strong> (<code>init-v2 --target scala-cqrs-play-service-v2</code> → <code>check-v2 --strict</code> → <code>tasks-v2</code>; 24 v2 CLI commands and 6 pure v2 MCP tools). To replay the historical v1 exercises below (L1 Counter, L2 bank v1 convenience generation, or v1 graph MCP), first check out the frozen archive in <code>metarch-truthsrc</code>: <code>git checkout v1-legacy-lts</code>. <strong>A local generation command is not a formal service acceptance run.</strong></p>
     </header>
 
     <section id="env">
@@ -65,17 +65,18 @@ git clone https://github.com/co-arising/metarch-truthsrc.git
 export TRUTHSRC_CLI="$TRUTHSRC_WORKSPACE/metarch-truthsrc/bin/truthsrc.js"
 node "$TRUTHSRC_CLI" --help</code></pre>
       <p class="small">Run from your own exercise parent directory; the checkout directory must not exist. Keep the same shell: the absolute CLI path survives directory changes. No npm runtime installation is needed.</p>
-      <div class="callout teal" id="v2-quickstart"><b>CO-ARISING 2.0.0 QUICK START (5 MIN · Z3 + NODE ≥ 22.13)</b><p>Scaffold an orthogonal v2 project, prove EARS specs with Z3 (<code>--strict</code>), generate code + SHA-256 locked tests, run live verification, audit 100% file coverage, and inspect the derived task queue (<a href="/status/#F-32" data-fact="F-32">F-32</a>). Full PRD-to-running guide (with MCP, Skills, Hooks &amp; AGY Workflow): <a href="/articles/co-arising-v2-ga-prd-to-running-guide-20261126/">co-arising 2.0 GA Complete Guide</a>.</p></div>
+      <div class="callout teal" id="v2-quickstart"><b>CO-ARISING 2.1.0 QUICK START (5 MIN · Z3 + NODE ≥ 22.13 · WORKS DIRECTLY ON <code>main</code>)</b><p>Scaffold an orthogonal Scala/Play v2 single-stack project, prove EARS specs with Z3 (<code>--strict</code>), generate 60-family production code + SHA-256 locked tests, run live verification, audit 100% file coverage, and inspect the derived task queue (<a href="/status/#F-32" data-fact="F-32">F-32</a>). Full PRD-to-running guide (with MCP, Skills, Hooks &amp; AGY Workflow): <a href="/articles/co-arising-v2-ga-prd-to-running-guide-20261126/">co-arising 2.0/2.1 GA Complete Guide</a>.</p></div>
       <pre class="code" data-example="v2-quickstart" data-example-kind="shell" data-grammar="bash"><code>: "${TRUTHSRC_CLI:?Complete the tool setup above first}"
-node "$TRUTHSRC_CLI" init-v2 my-v2-app --format human
+node "$TRUTHSRC_CLI" init-v2 my-v2-app --target scala-cqrs-play-service-v2 --package example.myv2 --format human
 cd my-v2-app
 node "$TRUTHSRC_CLI" check-v2 --root . --strict --format human
 node "$TRUTHSRC_CLI" tasks-v2 --root . --format human</code></pre>
     </section>
 
     <section id="l1">
-      <div class="sec-head"><span class="no">02</span><h2>L1 · Counter: generate once, then change once</h2></div>
-      <p>After preparing the tool above, remain in the exercise parent directory. <code>counter-lab</code> must not exist. Every command names its project and a separate generated-output directory.</p>
+      <div class="sec-head"><span class="no">02</span><h2>L1 · Counter (v1 archive lab): generate once, then change once</h2></div>
+      <div class="callout"><b>V1 ARCHIVE BRANCH NOTICE (EFFECTIVE 2026-12-01)</b><p><code>metarch-truthsrc</code> <code>main</code> is now single-track v2 (24 v2/EARS CLI commands). This L1 Counter lab and the L2 v1 convenience path below use legacy v1 commands (<code>init</code>, <code>generate-project</code>, <code>verify-project</code>, <code>validate</code>, <code>roundtrip</code>, <code>graph</code>). Before running them, switch your tool checkout to the read-only frozen archive: <code>git -C "$TRUTHSRC_WORKSPACE/metarch-truthsrc" checkout v1-legacy-lts</code>. For new projects, use the <a href="#v2-quickstart">v2.1.0 Quick Start</a> above.</p></div>
+      <p>After preparing the tool above and switching to <code>v1-legacy-lts</code>, remain in the exercise parent directory. <code>counter-lab</code> must not exist. Every command names its project and a separate generated-output directory.</p>
       <pre class="code" data-example="counter-first"><code>node "$TRUTHSRC_CLI" init counter-lab --format human
 cd counter-lab
 node "$TRUTHSRC_CLI" generate-project --project truthsrc.project.json --out generated --plan --format human
@@ -194,8 +195,8 @@ node "$BANK/tools/bank-workshop.mjs" doctor --through code \
   --java-home "$JAVA_HOME_BANK" --format human</code></pre>
       <p><strong>Doctor is preflight, not acceptance.</strong> A subsequent <code>verify</code> must create a fresh run in a never-used direct child of the bank’s <code>target/</code>, with an existing parent and a canonical absolute path. Do not reuse an old run. Doctor without <code>--run</code> does not check that parent. Report/view and independent session start/status/stop use the run’s <strong>sealed supply</strong>; session commands reject archive/runtime-supply overrides. A later fix needs new execution evidence, not a relabelled report.</p>
 
-      <h3 id="bank-convenience">Convenience generation — not the workshop recipe</h3>
-      <p>The existing local path validates, generates into <code>generated/current/</code>, compiles handwritten production sources with the generated project, and verifies anchors. Its first generation may fetch SHA-256-pinned engines from Maven Central. It does not establish that the formal supplies above are present, and it does not start or accept the service.</p>
+      <h3 id="bank-convenience">Convenience generation (v1 archive recipe) — not the workshop recipe</h3>
+      <p>This v1 local path requires the adjacent <code>metarch-truthsrc</code> checkout on <code>v1-legacy-lts</code>; it validates, generates into <code>generated/current/</code>, compiles handwritten production sources with the generated project, and verifies anchors. To run the v2 pilot directly on <code>main</code> (<code>v2.1.0</code>: <code>npm run v2:compile</code> / <code>v2:verify</code> / <code>v2:audit-coverage</code> / <code>v2:tck</code>), see <a href="/articles/co-arising-v2-ga-prd-to-running-guide-20261126/#section-3">Section 3 of the v2 GA Complete Guide</a>. Its first generation may fetch SHA-256-pinned engines from Maven Central. It does not establish that the formal supplies above are present, and it does not start or accept the service.</p>
       <pre class="code" data-example="bank-convenience"><code>: "${TRUTHSRC_WORKSPACE:?Complete the source setup first}"
 cd "$TRUTHSRC_WORKSPACE"
 git clone https://github.com/co-arising/bank-wealth-demo.git
@@ -214,8 +215,8 @@ cd ../.. &amp;&amp; node "$TRUTHSRC_CLI" verify-project \
     </section>
 
     <section id="l3">
-      <div class="sec-head"><span class="no">04</span><h2>L3 · Optional graph collaboration through MCP</h2></div>
-      <p class="sec-sub">MCP is optional, not a prerequisite for the CLI loop. In <strong>v2.0.0</strong>, <code>truthsrc mcp</code> ships <strong>31 tools</strong>: 26 v1 graph tools <span class="badge verified" title="F-16">F-16</span> plus 5 v2 tools (<code>v2_compile</code>, <code>v2_query_graph</code>, <code>v2_tasks</code>, <code>v2_context_pack</code>, <code>v2_verify</code>) <a class="badge verified" href="/status/#F-32" data-fact="F-32">F-32</a>.</p>
+      <div class="sec-head"><span class="no">04</span><h2>L3 · Optional graph &amp; loop collaboration through MCP</h2></div>
+      <p class="sec-sub">MCP is optional, not a prerequisite for the CLI loop. On <strong>v2.1.0</strong> <code>main</code>, <code>truthsrc mcp</code> ships <strong>6 pure v2 tools</strong> (<code>v2_compile</code>, <code>v2_query_graph</code>, <code>v2_tasks</code>, <code>v2_context_pack</code>, <code>v2_verify</code>, <code>v2_view</code>) <a class="badge verified" href="/status/#F-32" data-fact="F-32">F-32</a>. The 26 legacy v1 read-only graph tools <span class="badge verified" title="F-16">F-16</span> are preserved on <code>v1-legacy-lts</code> (the <code>SipInstallmentFailed</code> v1 graph exercise below requires <code>v1-legacy-lts</code>).</p>
 
       <h3>Register the server</h3>
       <pre class="code"><code># from any directory (path to your metarch-truthsrc checkout)
@@ -232,7 +233,7 @@ cp -r /absolute/path/to/metarch-truthsrc/skills/truthsrc .claude/skills/</code><
         <div class="step-item"><div><h4>Watch the discipline work</h4><p class="meta">describe → expand → blast_radius, following next_actions</p><p>The agent should report nodes actually reached, traversal limits and missing modeled connections. The website’s 55-node snapshot result contains aggregates, commands, events and slices—not read models or pipelines <a href="/status/#F-21" data-fact="F-21">F-21</a>. Review those dependencies separately before drafting a proposal against the appropriate author inputs.</p></div></div>
         <div class="step-item"><div><h4>Apply the editing contract</h4><p class="meta">agents draft; humans approve; gates check</p><p>A human approves the business expectation and editing scope. Validate and roundtrip check their specified contracts; neither approves business meaning. Preview update actions with <code>generate-project --project truthsrc.project.json --out generated/current --update --plan</code>, then run the relevant behavioral checks and anchor verification. The plan is not a textual diff.</p></div></div>
       </div>
-      <p class="small">Also shipped in v2.0.0: cross-platform skills <code>coarising_distill</code> (PRD → truth) &amp; <code>coarising_cloze_worker</code> (locked-oracle TDD) in <code>skills/</code>, one-command Claude Code write-guard hooks (<code>truthsrc init-hooks --root .</code>), Antigravity parallel pipeline <code>workflows/coarising_cloze_pipeline.py</code>, VS Code grammar (<code>editor/ears-vscode/</code>), and zero-dep LSP (<code>truthsrc lsp-ears</code>). See the <a href="/articles/co-arising-v2-ga-prd-to-running-guide-20261126/#section-4">complete AI Agent wiring guide</a>.</p>
+      <p class="small">Also shipped in v2.1.0: cross-platform skills <code>coarising_distill</code> (PRD → truth), <code>coarising_cloze_worker</code> (locked-oracle TDD), <code>coarising_saga_monarch</code> (Saga &amp; Monarch orchestration), <code>coarising_extern_integrate</code> (counterparty extern contracts), and <code>coarising_reverse_distill</code> (legacy reverse distillation) in <code>skills/</code>; plus one-command Claude Code write-guard hooks (<code>truthsrc init-hooks --root .</code>), Antigravity parallel pipeline <code>workflows/coarising_cloze_pipeline.py</code>, VS Code grammar (<code>editor/ears-vscode/</code>), and zero-dep LSP (<code>truthsrc lsp-ears</code>). See the <a href="/articles/co-arising-v2-ga-prd-to-running-guide-20261126/#section-4">complete AI Agent wiring guide</a>.</p>
     </section>
 
     <section id="redlines">

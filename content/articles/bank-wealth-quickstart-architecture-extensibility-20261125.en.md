@@ -7,6 +7,8 @@ This end-to-end engineering handbook connects four core threads across [`bank-we
 3. **Extending New Code Generators**: Pinpoint the exact seam in the truth pipeline to hook a new target language/framework, list the seven mandatory contract obligations, and specify **the six-piece material pack that enables an AI Agent to infer and deliver a new code generator reliably**.
 4. **Bridging to the Next Big Story**: Show how this deterministic downstream architecture connects cleanly with the upstream [co-arising EARS 1.0 Technical Specification](https://co-arising.github.io/articles/co-arising-ears-spec-20261123/) to form a complete "mathematically verified upstream + deterministic onion-architecture downstream" loop.
 
+> **2026-12-01 Version Alignment & Reproduction Notice (Important)**: `metarch-truthsrc` `main` is now single-track `v2.1.0` (24 v2/EARS CLI commands, 6 pure v2 MCP tools, 60-family Scala/Play target internalized under `lib/v2/targets/scala-play/`). The **v1 14-product pipeline and legacy CLI commands (`validate` / `roundtrip` / `graph` / `generate-project` / `verify-project`) documented in Sections 2–4 below are permanently frozen on read-only branch & tag `v1-legacy-lts`**. To replay the v1 Quick Start verbatim, run **`git -C metarch-truthsrc checkout v1-legacy-lts`** right after cloning. For the latest `v2.1.0` single-track workflow (EARS + Z3 + `init-v2` + `scala-cqrs-play-service-v2`), jump directly to the [co-arising 2.0/2.1 GA Complete Guide](https://co-arising.github.io/articles/co-arising-v2-ga-prd-to-running-guide-20261126/).
+>
 > **Honest Scope Notice**: `bank-wealth-demo` is a **local teaching and architectural verification demo** using an embedded Mock TA simulator and fixed local demo credentials. It moves no real money and makes no production banking claim. For dated acceptance records and open public-delivery items, always consult the [status ledger](https://co-arising.github.io/status/).
 
 ## 1. Why Start with bank-wealth-demo: One Complete Verifiable Engineering Loop
@@ -29,7 +31,7 @@ In conventional software delivery, requirements docs, domain models, service cod
   [5. Build, Unit Tests & Docker Demo]   sbt Compile/compile test (370 sources 0 errors · 24/24 tests) + 5 live playbooks
 ```
 
-A key recent milestone is **automatic derivation of technical bindings**: authors no longer hand-write verbose low-level JSON binding boilerplate. The former 8 files (2,100+ lines) under `bindings/implementation/*.json` are now derived automatically in memory by [`lib/project/derive-bindings.mjs`](https://github.com/co-arising/metarch-truthsrc/blob/main/lib/project/derive-bindings.mjs) inside [`metarch-truthsrc`](https://github.com/co-arising/metarch-truthsrc) — leaving [`bank-wealth-demo/truthsrc.project.json`](https://github.com/co-arising/bank-wealth-demo/blob/main/truthsrc.project.json) focused solely on the truth tree, exact decimal types, runtime pins, and external handwritten roots.
+A key recent milestone is **automatic derivation of technical bindings**: authors no longer hand-write verbose low-level JSON binding boilerplate. The former 8 files (2,100+ lines) under `bindings/implementation/*.json` are now derived automatically in memory by [`lib/project/derive-bindings.mjs`](https://github.com/co-arising/metarch-truthsrc/blob/v1-legacy-lts/lib/project/derive-bindings.mjs) inside [`metarch-truthsrc`](https://github.com/co-arising/metarch-truthsrc) — leaving [`bank-wealth-demo/truthsrc.project.json`](https://github.com/co-arising/bank-wealth-demo/blob/main/truthsrc.project.json) focused solely on the truth tree, exact decimal types, runtime pins, and external handwritten roots.
 
 ## 2. Quick Start: From Truth Tree to Generated Code, Line-Back Anchors, and Live Docker Walkthroughs
 
@@ -48,6 +50,8 @@ Clone both repositories into a shared parent workspace:
 ```bash
 export CO_ARISING_WS="$PWD"
 git clone https://github.com/co-arising/metarch-truthsrc.git
+# Section 2 replays the archived v1 pipeline — check out the read-only freeze v1-legacy-lts first (for v2.1.0 main, see the GA Complete Guide)
+git -C metarch-truthsrc checkout v1-legacy-lts
 git clone https://github.com/co-arising/bank-wealth-demo.git
 export TRUTHSRC_CLI="$CO_ARISING_WS/metarch-truthsrc/bin/truthsrc.js"
 cd "$CO_ARISING_WS/bank-wealth-demo"
@@ -154,7 +158,7 @@ Open **`http://127.0.0.1:19000/bank/v1`** (open two tabs to operate Customer and
 
 ## 3. Inside the Generated Onion Architecture: Layers, Artifact Types, and Dependency Inversion
 
-The `scala-cqrs-play-service` generator does not dump flat files into one package. It emits a disciplined **Onion Architecture (Hexagonal Ports & Adapters) + Classic CQRS/ES** topology guarded by four static conformance gates in [`lib/conformance/audit.mjs`](https://github.com/co-arising/metarch-truthsrc/blob/main/lib/conformance/audit.mjs).
+The `scala-cqrs-play-service` generator does not dump flat files into one package. It emits a disciplined **Onion Architecture (Hexagonal Ports & Adapters) + Classic CQRS/ES** topology guarded by four static conformance gates in [`lib/conformance/audit.mjs`](https://github.com/co-arising/metarch-truthsrc/blob/v1-legacy-lts/lib/conformance/audit.mjs).
 
 ### 3.1 The Four Concentric Layers and the Composition Root
 
@@ -217,7 +221,7 @@ Mapped directly from the 161 generated files and 36 handwritten files in `bank-w
 
 ### 3.3 Dependency Direction and Automated Architectural Gates
 
-Onion architecture here is not slideware — it is mechanically audited by [`lib/conformance/audit.mjs`](https://github.com/co-arising/metarch-truthsrc/blob/main/lib/conformance/audit.mjs):
+Onion architecture here is not slideware — it is mechanically audited by [`lib/conformance/audit.mjs`](https://github.com/co-arising/metarch-truthsrc/blob/v1-legacy-lts/lib/conformance/audit.mjs):
 
 - **Strict inward direction**: `modules` → `infrastructure` & `interfaces` → `application` → `domain`.
 - **Domain purity gate (Gate 1 `domain-dip` & `domain-purity`)**: Scans every file under `domain/**` and flags a P0 violation if any `akka.`, `play.`, `.application.`, `.infrastructure.`, or `.interfaces.` reference appears, or if imperative escapes (`throw`, `require(`, `return`, `null`, `Future.failed`, `new *Exception`) leak into domain logic.
@@ -253,6 +257,8 @@ Dependency Inversion (DIP) works across **three concrete injection paths** — w
 | Physical handwritten isolation (`unmanagedSourceDirectories`) | **Open/Closed Principle & Explicit Ownership** | Eliminates brittle manual-block merging; truth edits regenerate all 161 files cleanly while preserving all 36 handwritten files and catching contract breaks at compile time. |
 
 ## 4. Extending New Code Generators: Integration Seam, Contract Obligations, and AI Agent Specification
+
+> **v2.1.0 Single-Track Extension Seam (Updated 2026-12-01)**: On `metarch-truthsrc` `main`, new target-language generators should consume **`canonical-v2.json` (`co-arising.canonical/v2`)**, implement the [`lib/v2/codegen/interface.mjs`](https://github.com/co-arising/metarch-truthsrc/blob/main/lib/v2/codegen/interface.mjs) plugin contract, and follow the internalized Scala/Play target structure under [`lib/v2/targets/scala-play/`](https://github.com/co-arising/metarch-truthsrc/tree/main/lib/v2/targets/scala-play) and [`generators/scala-cqrs-play-service-v2/generate.mjs`](https://github.com/co-arising/metarch-truthsrc/blob/main/generators/scala-cqrs-play-service-v2/generate.mjs) (see [Extending metarch-truthsrc with a New Code Generator](https://co-arising.github.io/articles/metarch-truthsrc-extending-code-generator-20261126/)). Sections 4.1–4.4 below preserve the complete v1 14-product reference (frozen on `v1-legacy-lts`); the six-piece AI-agent material pack and four-layer anti-hardcoding gates remain directly applicable in v2.1.0.
 
 If you want to build a new generator targeting **Java Spring Boot**, **Kotlin/Ktor**, **Go**, **Rust**, or **TypeScript/NestJS** from the same truth tree, where do you hook in and what must you provide?
 
@@ -294,13 +300,13 @@ By entering at this seam, every new target generator inherits YAML parsing, loss
 
 Under `metarch-truthsrc`'s fail-closed discipline, any new generator under `generators/<target-name>/` must satisfy seven explicit obligations:
 
-1. **Manifest & Minimal Footprint Obligation (`generator.json`)**: Follow [`generators/scala-cqrs-play-service/generator.json`](https://github.com/co-arising/metarch-truthsrc/blob/main/generators/scala-cqrs-play-service/generator.json) to declare exact consumed `products`, versions, `producers`, `artifactKinds`, and `options`. The runtime strict Proxy immediately rejects any undeclared product access (`PRODUCT_UNDECLARED`).
+1. **Manifest & Minimal Footprint Obligation (`generator.json`)**: Follow [`generators/scala-cqrs-play-service/generator.json`](https://github.com/co-arising/metarch-truthsrc/blob/v1-legacy-lts/generators/scala-cqrs-play-service/generator.json) to declare exact consumed `products`, versions, `producers`, `artifactKinds`, and `options`. The runtime strict Proxy immediately rejects any undeclared product access (`PRODUCT_UNDECLARED`).
 2. **Pure Derivation & Fail-Closed Validation Obligation**: Every emitter family must provide `checkInput(input)` and throw coded diagnostics for invalid identifiers, unbound contexts, or unsupported semantic constructs — **never silently skip a guard or emit `// TODO` stubs**.
-3. **Byte-Exact Determinism & Golden Parity Obligation**: Register each family via [`emitter/registry.mjs`](https://github.com/co-arising/metarch-truthsrc/blob/main/emitter/registry.mjs) with `id`, `familyNumber`, `inputSchema`, `goldenRoot`, `fixtureDir`, `checkInput`, `renderAll`, and `runNegatives`. Double-run output must be byte-identical and match the golden spec tree with zero drift.
+3. **Byte-Exact Determinism & Golden Parity Obligation**: Register each family via [`emitter/registry.mjs`](https://github.com/co-arising/metarch-truthsrc/blob/v1-legacy-lts/emitter/registry.mjs) with `id`, `familyNumber`, `inputSchema`, `goldenRoot`, `fixtureDir`, `checkInput`, `renderAll`, and `runNegatives`. Double-run output must be byte-identical and match the golden spec tree with zero drift.
 4. **Full Provenance, Code Mapping & Dependency Obligation**: Every emitted entry must carry real `knowledgeIds` (`source:<doc>#<pointer>`), exact UTF-8 byte-span `codeMappings`, and file-level `deps` so `truthsrc verify-project` (12/12) and Explorer bidirectional navigation stay unbroken.
 5. **Orthogonal Layout & Parameterized Runtime Obligation**: Resolve paths through [`lib/layout/layout-strategy.mjs`](https://github.com/co-arising/metarch-truthsrc/blob/main/lib/layout/layout-strategy.mjs) and runtime coordinates through [`lib/runtime-profile.mjs`](https://github.com/co-arising/metarch-truthsrc/blob/main/lib/runtime-profile.mjs); zero business identifiers or hardcoded runtime organization literals are permitted.
 6. **Physical Handwritten Boundary & Composition Root Obligation**: Separate generated outputs from handwritten adapters at the filesystem/module level (never via brittle comment blocks), wiring handwritten implementations back via interfaces and a DI composition root.
-7. **Four-Layer Anti-Hardcoding Gate Obligation**: Pass [`tools/lint.mjs`](https://github.com/co-arising/metarch-truthsrc/blob/main/tools/lint.mjs), broad lexical audit, non-bank unit generation ([`non-bank-unified-generation.test.mjs`](https://github.com/co-arising/metarch-truthsrc/blob/main/test/non-bank-unified-generation.test.mjs)), and full end-to-end compilation & test execution on a zero-bank-vocabulary domain.
+7. **Four-Layer Anti-Hardcoding Gate Obligation**: Pass [`tools/lint.mjs`](https://github.com/co-arising/metarch-truthsrc/blob/main/tools/lint.mjs), broad lexical audit, non-bank unit generation ([`non-bank-unified-generation.test.mjs`](https://github.com/co-arising/metarch-truthsrc/blob/v1-legacy-lts/test/non-bank-unified-generation.test.mjs)), and full end-to-end compilation & test execution on a zero-bank-vocabulary domain.
 
 ### 4.3 The Six-Piece Material Pack Required for AI Agent Generator Inference
 
@@ -309,7 +315,7 @@ When delegating a new code generator to an AI Agent (Claude Code, Antigravity, C
 | # | Material | Contents | Why Agents Drift Without It |
 |---|---|---|---|
 | **01** | **Golden Reference Application** | A minimal, compiling target-stack app authored in a **non-bank domain** (e.g., `order` or `inventory`) covering 1 aggregate, VOs, exact decimals, invariant rules, event fold, repository port/impl, read-side projection, DI composition root, and 1 passing test. | Without a compiling golden tree, Agents oscillate across idioms and library versions. The golden tree IS the executable family spec (F3). |
-| **02** | **Machine-Readable Conformance Contract** | Modeled on [`classic-cqrs-contract.json`](https://github.com/co-arising/metarch-truthsrc/blob/main/lib/conformance/classic-cqrs-contract.json): allowed top-level layers, forbidden cross-layer import regexes (DIP), per-artifact filename suffixes, required base types, and forbidden constructs. | Converts architectural review into an instant automated gate the Agent can run after every single family. |
+| **02** | **Machine-Readable Conformance Contract** | Modeled on [`classic-cqrs-contract.json`](https://github.com/co-arising/metarch-truthsrc/blob/v1-legacy-lts/lib/conformance/classic-cqrs-contract.json): allowed top-level layers, forbidden cross-layer import regexes (DIP), per-artifact filename suffixes, required base types, and forbidden constructs. | Converts architectural review into an instant automated gate the Agent can run after every single family. |
 | **03** | **Semantic-to-Target Mapping Spec** | Exact mappings for `primitive / exact / record / optional / sequence / map`, `domain-decision@4` guard ASTs, `domain-folds@6` fold statements, `exact-value-codecs`, plus an **explicit unsupported-feature rejection list**. | Eliminates guesswork and defines exact `fail-closed` boundaries instead of approximate codegen. |
 | **04** | **Target Runtime Profile Spec** | Target base traits/interfaces, error container (`Result<T, E>`, `(T, error)`, `Either`), serializer library, DI container conventions, and parameterizable runtime coordinates (`organization` / `packagePrefix` / `version`). | Prevents scattering hardcoded internal package prefixes or versions across dozens of templates. |
 | **05** | **Dual-Domain Compiled Fixtures + Local Compiler Sandbox** | Compiled product JSON fixtures from at least two distinct domains (e.g., `bank` + `commerce`) plus local offline access to the target compiler and test runner (`mvn test` / `go test ./...` / `cargo test` / `tsc --noEmit`). | A single domain hides hardcoded routing and formatting assumptions; dual domains + a real compiler expose every implicit coupling immediately. |
@@ -361,10 +367,10 @@ When upstream **Controlled EARS 1.0 + single-hop SMT verification** meets downst
 
 - **Bank Wealth Teaching & Verification Repo**: [`co-arising/bank-wealth-demo`](https://github.com/co-arising/bank-wealth-demo) (Docker quick-start script & playbooks in [`docs/DEMO-QUICK-START.md`](https://github.com/co-arising/bank-wealth-demo/blob/main/docs/DEMO-QUICK-START.md))
 - **Truth Compiler, Knowledge Graph & Unified Code Generator**: [`co-arising/metarch-truthsrc`](https://github.com/co-arising/metarch-truthsrc)
-  - Automatic technical binding derivation: [`lib/project/derive-bindings.mjs`](https://github.com/co-arising/metarch-truthsrc/blob/main/lib/project/derive-bindings.mjs)
+  - Automatic technical binding derivation: [`lib/project/derive-bindings.mjs`](https://github.com/co-arising/metarch-truthsrc/blob/v1-legacy-lts/lib/project/derive-bindings.mjs)
   - Orthogonal layout strategy (single-module / multi-module): [`lib/layout/layout-strategy.mjs`](https://github.com/co-arising/metarch-truthsrc/blob/main/lib/layout/layout-strategy.mjs)
-  - Onion Architecture & DIP static auditor: [`lib/conformance/audit.mjs`](https://github.com/co-arising/metarch-truthsrc/blob/main/lib/conformance/audit.mjs) & [`classic-cqrs-contract.json`](https://github.com/co-arising/metarch-truthsrc/blob/main/lib/conformance/classic-cqrs-contract.json)
-  - Unified emitter registry & anti-hardcoding lint gate: [`emitter/registry.mjs`](https://github.com/co-arising/metarch-truthsrc/blob/main/emitter/registry.mjs) & [`tools/lint.mjs`](https://github.com/co-arising/metarch-truthsrc/blob/main/tools/lint.mjs)
+  - Onion Architecture & DIP static auditor: [`lib/conformance/audit.mjs`](https://github.com/co-arising/metarch-truthsrc/blob/v1-legacy-lts/lib/conformance/audit.mjs) & [`classic-cqrs-contract.json`](https://github.com/co-arising/metarch-truthsrc/blob/v1-legacy-lts/lib/conformance/classic-cqrs-contract.json)
+  - Unified emitter registry & anti-hardcoding lint gate: [`emitter/registry.mjs`](https://github.com/co-arising/metarch-truthsrc/blob/v1-legacy-lts/emitter/registry.mjs) & [`tools/lint.mjs`](https://github.com/co-arising/metarch-truthsrc/blob/main/tools/lint.mjs)
 - **Open-Source Runtime Engines**: [`MadPolaris/saga-core`](https://github.com/MadPolaris/saga-core), [`MadPolaris/monarch-core`](https://github.com/MadPolaris/monarch-core), [`MadPolaris/monarch-persistence`](https://github.com/MadPolaris/monarch-persistence)
 - **Interactive Explorer & Status Ledger**: [Explorer Graph & Code View](https://co-arising.github.io/explorer/?view=code#code) · [Hands-On Guide](https://co-arising.github.io/guide/) · [Facts & Status Ledger](https://co-arising.github.io/status/)
 - **Next Big Story (Design Specification)**: [co-arising EARS 1.0 Technical Specification (v1.2 Bilingual Edition)](https://co-arising.github.io/articles/co-arising-ears-spec-20261123/)

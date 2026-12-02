@@ -1,16 +1,16 @@
 {
   "schemaVersion": "co-arising.site-facts-lock/v1",
   "cohort": {
-    "truthsrcCommit": "df54bbbb88592228288e6e12d7faf2b381828ba3",
-    "truthsrcShort": "df54bbb",
-    "bankCommit": "7b5de446675a2732aeca8dd50860cc986836e785",
-    "bankShort": "7b5de44",
+    "truthsrcCommit": "2d181b477dc2f6966d6a37bfd025b65e156bfe9e",
+    "truthsrcShort": "2d181b4",
+    "bankCommit": "d07216f843aacefb5c5414c41e0107120cc1c9c0",
+    "bankShort": "d07216f",
     "explorerSnapshot": "3ab67b13897a1d54c0086638480fc962b76e8921fe9f492dd9920627cf305957",
     "explorerSnapshotShort": "3ab67b13",
-    "capturedDate": "2026-11-28"
+    "capturedDate": "2026-12-01"
   },
   "capabilities": {
-    "version": "2.0.0",
+    "version": "2.1.0",
     "runtimeDependencies": 0,
     "nodeEngine": ">=22.13.0",
     "cliCommands": [
@@ -19,48 +19,28 @@
       "audit-system-lineage-v2",
       "check-spec",
       "check-v2",
-      "compact-author",
-      "compact-yaml",
-      "compile",
-      "compile-execution",
-      "compile-products",
-      "compile-project",
-      "compile-sagas",
       "compile-v2",
       "context-pack-v2",
-      "decompose",
       "emit-tests",
       "emit-tests-v2",
       "event-matrix-v2",
       "export-capabilities",
-      "export-metarch",
-      "generate",
-      "generate-products",
-      "generate-project",
       "generate-v2",
-      "graph",
       "guard-write",
-      "init",
-      "init-generator",
       "init-hooks",
       "init-v2",
       "lsp-ears",
       "mcp",
-      "migrate-author",
+      "mock-externs-v2",
       "project-spec",
-      "query-project",
-      "roundtrip",
       "run-tck-v2",
-      "status-project",
+      "scorecard-v2",
       "tasks-v2",
-      "validate",
-      "verify-project",
       "verify-v2",
-      "view-project",
       "view-v2"
     ],
-    "mcpTotal": 32,
-    "mcpV1": 26,
+    "mcpTotal": 6,
+    "mcpV1": 0,
     "mcpV2": 6,
     "v2McpTools": [
       "v2_compile",
@@ -74,6 +54,8 @@
       "bootstrap-from-description",
       "coarising_cloze_worker",
       "coarising_distill",
+      "coarising_extern_integrate",
+      "coarising_reverse_distill",
       "coarising_saga_monarch",
       "extract-from-code",
       "extract-from-data",
@@ -87,7 +69,7 @@
       "three-phase-reconcile",
       "transactional-outbox"
     ],
-    "errorCodeCount": 161,
+    "errorCodeCount": 190,
     "targetArtifactCatalogs": [
       {
         "id": "scala-cqrs-play-service:2",
@@ -166,38 +148,46 @@
         "catalogSha256": "156b224f36141e33507879d5f35a5e8be2d572fe431781d6b9ff315812abf068"
       }
     ],
-    "surfaceSha256": "2c2a456db8614beb6e997b8a19a07ece7e6dfc511ce04accca062e9505b7fd6b"
+    "surfaceSha256": "cef1cd16e0c51f95250d639c00fda5f7ab4cd97751e64b99e196fc89ceea62e3"
   },
   "pilot": {
-    "governedFiles": 190,
+    "governedFiles": 198,
     "coverageRatio": 1,
     "countsByTier": {
-      "D1": 28,
-      "D2": 27,
-      "S1": 74,
-      "S2": 59,
+      "D1": 26,
+      "D2": 31,
+      "S1": 76,
+      "S2": 63,
       "S3": 2
     },
     "countsByEvidence": {
-      "E1": 55,
-      "E2": 74,
-      "E3": 59,
+      "E1": 57,
+      "E2": 76,
+      "E3": 63,
       "E4": 2
     },
     "tsSuites": 6,
-    "scalaSuites": 6,
-    "lockedFiles": 17,
-    "onionCheckedFiles": 127,
+    "scalaSuites": 7,
+    "lockedFiles": 18,
+    "onionCheckedFiles": 134,
     "onionViolations": 0,
     "sbtRuntimeFilesCount": 73,
-    "mutationTs": null,
-    "mutationScala": null,
+    "mutationTs": {
+      "total": 12,
+      "killed": 12,
+      "killRate": 100
+    },
+    "mutationScala": {
+      "total": 7,
+      "killed": 7,
+      "killRate": 100
+    },
     "tckPassed": 8,
     "graphNodes": 88,
     "graphKinds": 18,
     "graphEdges": 87,
     "clozeSlots": 3,
-    "evidenceSha256": "05263713d15232679876e63e58f8ceeff50b9fe7f105e653bf2e8d16d1fa642c"
+    "evidenceSha256": "803996cf8a41252313f1fb07ead4acea634e96bdbe089ed9fde8c062c3ae96b5"
   },
   "explorer": {
     "activeSnapshot": "3ab67b13897a1d54c0086638480fc962b76e8921fe9f492dd9920627cf305957",
@@ -206,5 +196,5 @@
     "totalFiles": 197,
     "workshopBytes": 1135392
   },
-  "generatedAt": "2026-11-29T08:06:43.083Z"
+  "generatedAt": "2026-12-02T06:13:49.526Z"
 }

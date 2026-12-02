@@ -87,7 +87,7 @@ Shown below for **Claude Code** (**Antigravity (AGY)** is natively compatible as
 node "$TRUTHSRC_CLI" init-v2 my-prd-lab --system demo --context core --target typescript --package example.core --format human
 cd my-prd-lab
 
-# 2. Register truthsrc MCP (32 tools incl. v2_compile / v2_tasks / v2_context_pack / v2_verify / v2_view)
+# 2. Register truthsrc MCP (6 pure v2 tools: v2_compile / v2_query_graph / v2_tasks / v2_context_pack / v2_verify / v2_view)
 claude mcp add truthsrc -- node "$TRUTHSRC_CLI" mcp
 
 # 3. Copy the two official Skills (PRD distillation + isolated cloze TDD)

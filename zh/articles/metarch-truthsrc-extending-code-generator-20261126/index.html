@@ -49,7 +49,9 @@
         </div>
       </aside>
       <article id="article-body" class="article-body"><blockquote>
-<p><strong>适用版本与口径说明</strong>：本文基于 <a href="https://github.com/co-arising/metarch-truthsrc"><code>metarch-truthsrc</code></a> <strong>0.5.0</strong>（Node ≥ 22.13.0，零 npm 运行时依赖，内置 <code>node:sqlite</code>）源码与 <a href="https://github.com/co-arising/bank-wealth-demo"><code>bank-wealth-demo</code></a> 参考仓核对撰写。站上 <a href="https://co-arising.github.io/zh/pipeline/">流水线页面</a> 介绍的是六阶段职责分工，<a href="https://co-arising.github.io/zh/articles/bank-wealth-quickstart-architecture-extensibility-20261125/">bank-wealth-demo 实战全景指南</a> 拆解了参考生成的 Scala 洋葱架构与 AI Agent 物料规范；<strong>本文聚焦于落盘产物级的管线剖析与源码级接入步骤</strong>——当你决定把同一份领域真源编译到 Rust、Go、TypeScript 或 Java 等全新目标技术栈时，究竟在哪一步分叉、要写哪些文件、接哪一行代码、避开哪些源码里的隐藏坑。</p>
+<p><strong>适用版本与口径说明（2026-12-01 v2.1.0 单轨演进提示）</strong>：
+- <strong>v2.1.0 单轨主干（<code>main</code> @ <code>2d181b4</code>）</strong>：若你正在基于最新 <code>main</code> 扩展新语言/框架目标（例如 Rust/Axum 或 Go/Gin），请直接面向纯 v2 目标插件接口 <a href="https://github.com/co-arising/metarch-truthsrc/blob/main/lib/v2/codegen/interface.mjs"><code>lib/v2/codegen/interface.mjs</code></a> 消费 <code>canonical-v2.json</code>，参考现役插件 <a href="https://github.com/co-arising/metarch-truthsrc/tree/main/lib/v2/targets/scala-play"><code>lib/v2/targets/scala-play/</code></a>（Scala/Play 60 族）与 <a href="https://github.com/co-arising/metarch-truthsrc/tree/main/lib/v2/codegen"><code>lib/v2/codegen/</code></a>（TypeScript/Scala 核）。
+- <strong>本文主体范围（v1 <code>0.5.0</code> 架构参考）</strong>：下文拆解的是 <code>metarch-truthsrc</code> <strong>0.5.0</strong> 时代的 <code>truthsrc.project.json</code> + 21 种产品注册表 + <code>generators/</code> 扩展机制，该套源码已只读封存于 <a href="https://github.com/co-arising/metarch-truthsrc/tree/v1-legacy-lts"><code>v1-legacy-lts</code></a> 分支/标签（<code>83d6c90</code>）。文中所有历史源码链接均已指向 <code>v1-legacy-lts</code>，若需在本地复演 0.5.0 步骤请先执行 <code>git checkout v1-legacy-lts</code>。站上 <a href="https://co-arising.github.io/zh/pipeline/">流水线页面</a> 介绍六阶段职责分工，<a href="https://co-arising.github.io/zh/articles/bank-wealth-quickstart-architecture-extensibility-20261125/">bank-wealth-demo 实战全景指南</a> 拆解参考生成的 Scala 洋葱架构与 AI Agent 物料规范。</p>
 </blockquote>
 <h2 id="section-1">一、全链路产物地图：新代码生成器究竟在哪一步分叉？</h2>
 <p>在动手写第一行生成器代码之前，必须先看清 <code>truthsrc</code> 从作者 YAML 真源树到目标工程的<strong>完整磁盘产物链路</strong>。记住一条铁律（见 <a href="https://github.com/co-arising/metarch-truthsrc/blob/main/SCHEMA.md"><code>SCHEMA.md</code></a>）：</p>
@@ -91,7 +93,7 @@
 <li><strong>Knowledge 图谱需要为新语言重写吗？不需要。</strong>
    <code>.truthsrc/knowledge.sqlite</code> 是单份 <code>canonical.json</code> 的纯缓存投影（可随时删除重建），节点 payload 按 JSON Pointer 直接取自 <code>canonical.json</code>。语义产物在图里仅作为 <code>semantic-product</code> 节点并通过 <code>compiles-to</code> 边关联作溯源；<code>generate-project</code> 只要拿到完整干净的 <code>compilation</code>，图构建、双向回锚与 Explorer 导出便天然复用。</li>
 <li><strong>变化检测与构建模型是什么？全量推导、增量写回。</strong>
-   <code>truthsrc</code> 没有 watch 守护进程。每次执行 <code>compile-project</code> / <code>generate-project</code> 时，<a href="https://github.com/co-arising/metarch-truthsrc/blob/main/lib/project/cli.mjs"><code>lib/project/cli.mjs</code></a> 中的 <code>captureProject()</code> 会把项目清单、整棵 YAML 树、显式技术绑定文档以及工具自身源码全部计算 SHA-256 抓拍，落盘前再用 <code>assertUnchanged()</code> 复核（任意输入中途变化直接报错 <code>PROJECT_CHANGED</code>）。推导始终全量重算；落盘时带上 <code>--update</code> 则只重写内容变化的文件，未变文件保持不动，手写隔离区永不触碰。</li>
+   <code>truthsrc</code> 没有 watch 守护进程。每次执行 <code>compile-project</code> / <code>generate-project</code> 时，<a href="https://github.com/co-arising/metarch-truthsrc/blob/v1-legacy-lts/lib/project/cli.mjs"><code>lib/project/cli.mjs</code></a> 中的 <code>captureProject()</code> 会把项目清单、整棵 YAML 树、显式技术绑定文档以及工具自身源码全部计算 SHA-256 抓拍，落盘前再用 <code>assertUnchanged()</code> 复核（任意输入中途变化直接报错 <code>PROJECT_CHANGED</code>）。推导始终全量重算；落盘时带上 <code>--update</code> 则只重写内容变化的文件，未变文件保持不动，手写隔离区永不触碰。</li>
 <li><strong>代码生成器的真实输入是什么？不是原始 YAML，而是类型化编译产物。</strong>
    生成器绝不应自己去重新解析 YAML 或猜测 <code>canonical.json</code> 的松散结构——它消费的是经过 <code>compileProductSet()</code> 验证后的<strong>版本化语义产物集（<code>truthsrc.semantic-product-set/v1</code>）</strong>。</li>
 </ol>
@@ -108,8 +110,8 @@
 <tbody>
 <tr>
 <td><strong>典型示例</strong></td>
-<td><a href="https://github.com/co-arising/metarch-truthsrc/tree/main/generators/_template"><code>generators/_template/</code></a></td>
-<td><a href="https://github.com/co-arising/metarch-truthsrc/tree/main/generators/product-design-review"><code>generators/product-design-review/</code></a>（最小非 Scala 范本）、<a href="https://github.com/co-arising/metarch-truthsrc/tree/main/generators/scala-cqrs-play-service"><code>generators/scala-cqrs-play-service/</code></a>（完整服务范本）</td>
+<td><a href="https://github.com/co-arising/metarch-truthsrc/tree/v1-legacy-lts/generators/_template"><code>generators/_template/</code></a></td>
+<td><a href="https://github.com/co-arising/metarch-truthsrc/tree/v1-legacy-lts/generators/product-design-review"><code>generators/product-design-review/</code></a>（最小非 Scala 范本）、<a href="https://github.com/co-arising/metarch-truthsrc/tree/v1-legacy-lts/generators/scala-cqrs-play-service"><code>generators/scala-cqrs-play-service/</code></a>（完整服务范本）</td>
 </tr>
 <tr>
 <td><strong>清单声明</strong></td>
@@ -119,7 +121,7 @@
 <tr>
 <td><strong>输入形态</strong></td>
 <td>直接读取原始 <code>canonical</code> 对象</td>
-<td>通过 <a href="https://github.com/co-arising/metarch-truthsrc/blob/main/src/core/product-plan.mjs"><code>src/core/product-plan.mjs</code></a> 的 <code>planProductSet()</code> 接收深拷贝冻结的 <code>products</code>（带 Proxy 防越界读取未声明产品）与 <code>options</code></td>
+<td>通过 <a href="https://github.com/co-arising/metarch-truthsrc/blob/v1-legacy-lts/src/core/product-plan.mjs"><code>src/core/product-plan.mjs</code></a> 的 <code>planProductSet()</code> 接收深拷贝冻结的 <code>products</code>（带 Proxy 防越界读取未声明产品）与 <code>options</code></td>
 </tr>
 <tr>
 <td><strong>CLI 入口</strong></td>
@@ -138,9 +140,9 @@
 </tr>
 </tbody>
 </table></div>
-<p><strong>工程结论</strong>：如果你只是想把聚合列表导出成 Markdown 文档，fork <code>generators/_template/</code> 即可；但只要你的目标是构建一个接入 <code>truthsrc.project.json</code>、<code>generate-project</code>、双向回锚与 <code>verify-project</code> 的<strong>正式代码生成器</strong>，请直接以 <a href="https://github.com/co-arising/metarch-truthsrc/tree/main/generators/product-design-review"><code>generators/product-design-review/</code></a>（仅有 15 行 <code>generator.json</code>、9 行 <code>generate.mjs</code> 和 64 行 <code>produce.mjs</code>）作为最小骨架蓝图，再按复杂度参照 <code>scala-cqrs-play-service</code> 拆分多子生产器（<code>producers[]</code>）。</p>
+<p><strong>工程结论</strong>：如果你只是想把聚合列表导出成 Markdown 文档，fork <code>generators/_template/</code> 即可；但只要你的目标是构建一个接入 <code>truthsrc.project.json</code>、<code>generate-project</code>、双向回锚与 <code>verify-project</code> 的<strong>正式代码生成器</strong>，请直接以 <a href="https://github.com/co-arising/metarch-truthsrc/tree/v1-legacy-lts/generators/product-design-review"><code>generators/product-design-review/</code></a>（仅有 15 行 <code>generator.json</code>、9 行 <code>generate.mjs</code> 和 64 行 <code>produce.mjs</code>）作为最小骨架蓝图，再按复杂度参照 <code>scala-cqrs-play-service</code> 拆分多子生产器（<code>producers[]</code>）。</p>
 <h2 id="section-3">三、输入总表与 21 种产品注册表：哪些直接复用，哪些需要扩展？</h2>
-<p>在项目级入口下，命令行只接收一份清单：<code>--project truthsrc.project.json</code>。它在 <a href="https://github.com/co-arising/metarch-truthsrc/blob/main/lib/project/derive.mjs"><code>lib/project/derive.mjs</code></a> 中被划分为 <code>CONFIG_INPUTS</code> 与 <code>CONFIG_IO</code> 四大输入组：</p>
+<p>在项目级入口下，命令行只接收一份清单：<code>--project truthsrc.project.json</code>。它在 <a href="https://github.com/co-arising/metarch-truthsrc/blob/v1-legacy-lts/lib/project/derive.mjs"><code>lib/project/derive.mjs</code></a> 中被划分为 <code>CONFIG_INPUTS</code> 与 <code>CONFIG_IO</code> 四大输入组：</p>
 <div class="article-table" tabindex="0" role="region" aria-label="表格：输入组 / 字段 / 职责说明"><table>
 <thead>
 <tr>
@@ -163,7 +165,7 @@
 <tr>
 <td><strong>技术绑定</strong></td>
 <td><code>documents</code>、<code>assemblies</code>、<code>roles</code></td>
-<td>为技术类产品提供运行时绑定文档与角色映射。注：对于 <code>sagaBinding</code>、<code>runtimeBinding</code>、<code>executionBinding</code>，<a href="https://github.com/co-arising/metarch-truthsrc/blob/main/lib/project/derive-bindings.mjs"><code>lib/project/derive-bindings.mjs</code></a> 现已支持<strong>约定优于配置的自动推导</strong>（当前 <a href="https://github.com/co-arising/bank-wealth-demo/blob/main/truthsrc.project.json"><code>bank-wealth-demo/truthsrc.project.json</code></a> 中这三项已精简为空数组/空对象）；而当你接入自定义运行时（例如 Rust 的自定义工作流或持久化引擎）时，仍可通过显式 <code>documents</code>/<code>assemblies</code>/<code>roles</code> 传入技术绑定，或为新栈补齐自动推导逻辑</td>
+<td>为技术类产品提供运行时绑定文档与角色映射。注：对于 <code>sagaBinding</code>、<code>runtimeBinding</code>、<code>executionBinding</code>，<a href="https://github.com/co-arising/metarch-truthsrc/blob/v1-legacy-lts/lib/project/derive-bindings.mjs"><code>lib/project/derive-bindings.mjs</code></a> 现已支持<strong>约定优于配置的自动推导</strong>（当前 <a href="https://github.com/co-arising/bank-wealth-demo/blob/main/truthsrc.project.json"><code>bank-wealth-demo/truthsrc.project.json</code></a> 中这三项已精简为空数组/空对象）；而当你接入自定义运行时（例如 Rust 的自定义工作流或持久化引擎）时，仍可通过显式 <code>documents</code>/<code>assemblies</code>/<code>roles</code> 传入技术绑定，或为新栈补齐自动推导逻辑</td>
 </tr>
 <tr>
 <td><strong>生成器与选项</strong></td>
@@ -173,7 +175,7 @@
 </tbody>
 </table></div>
 <h3 id="section-3-1">21 种已注册产品：语言无关层直接复用，架构特化层按需扩展</h3>
-<p><a href="https://github.com/co-arising/metarch-truthsrc/blob/main/lib/products/registry.mjs"><code>lib/products/registry.mjs</code></a> 与 <code>lib/project/derive.mjs</code> 共注册了 <strong>21 种</strong>语义产品（14 种 <code>DERIVED</code> 自动派生产品 + 7 种 <code>TECHNICAL_PRODUCTS</code> 技术绑定产品；此外注册表还保留了 <code>classic-architecture@1..5</code> 系列脚手架产品）：</p>
+<p><a href="https://github.com/co-arising/metarch-truthsrc/blob/v1-legacy-lts/lib/products/registry.mjs"><code>lib/products/registry.mjs</code></a> 与 <code>lib/project/derive.mjs</code> 共注册了 <strong>21 种</strong>语义产品（14 种 <code>DERIVED</code> 自动派生产品 + 7 种 <code>TECHNICAL_PRODUCTS</code> 技术绑定产品；此外注册表还保留了 <code>classic-architecture@1..5</code> 系列脚手架产品）：</p>
 <div class="article-table" tabindex="0" role="region" aria-label="表格：分类 / 产品 ID（及当前主版本） / 跨语言复用策略（以新建 Rust 洋葱架构生成器为例）"><table>
 <thead>
 <tr>
@@ -217,7 +219,7 @@
 </li>
 </ul>
 <h3 id="section-4-1">唯一必须改动的核心接线点：<code>registeredProductProducer</code></h3>
-<p>当项目在 <code>truthsrc.project.json</code> 里写 <code>"generator": "rust-onion-service"</code> 时，<a href="https://github.com/co-arising/metarch-truthsrc/blob/main/lib/project/cli.mjs"><code>lib/project/cli.mjs</code></a> 会定位到 <code>generators/rust-onion-service/</code>，并交给 <a href="https://github.com/co-arising/metarch-truthsrc/blob/main/lib/products/generate-cli.mjs"><code>lib/products/generate-cli.mjs</code></a> 中的 <code>registeredProductProducer()</code> 准入检查：</p>
+<p>当项目在 <code>truthsrc.project.json</code> 里写 <code>"generator": "rust-onion-service"</code> 时，<a href="https://github.com/co-arising/metarch-truthsrc/blob/v1-legacy-lts/lib/project/cli.mjs"><code>lib/project/cli.mjs</code></a> 会定位到 <code>generators/rust-onion-service/</code>，并交给 <a href="https://github.com/co-arising/metarch-truthsrc/blob/v1-legacy-lts/lib/products/generate-cli.mjs"><code>lib/products/generate-cli.mjs</code></a> 中的 <code>registeredProductProducer()</code> 准入检查：</p>
 <pre class="code"><code class="language-javascript">// lib/products/generate-cli.mjs（唯一核心接线点）
 import { generate as generateRustOnion } from '../../generators/rust-onion-service/generate.mjs';
 
@@ -325,7 +327,7 @@ export function registeredProductProducer(generatorDir) {
 </code></pre>
 <p>注意 <code>options</code> 数组的语义：<code>planProductSet()</code> 会执行 <code>object(o, m.options, at('options'))</code>，要求 <code>truthsrc.project.json</code> 中的 <code>options</code> 对象<strong>不多不少正好包含</strong>这些顶层键。</p>
 <h3 id="section-5-3">第 3 步：实现 <code>generate.mjs</code> 与满足 8 字段契约的 <code>produce()</code></h3>
-<p>入口文件非常精炼——复用核心编排器 <a href="https://github.com/co-arising/metarch-truthsrc/blob/main/src/core/product-plan.mjs"><code>planProductSet</code></a>：</p>
+<p>入口文件非常精炼——复用核心编排器 <a href="https://github.com/co-arising/metarch-truthsrc/blob/v1-legacy-lts/src/core/product-plan.mjs"><code>planProductSet</code></a>：</p>
 <pre class="code"><code class="language-javascript">// generators/rust-onion-service/generate.mjs
 import { planProductSet } from '../../src/core/product-plan.mjs';
 import { fail } from '../../lib/products/request.mjs';
@@ -382,16 +384,16 @@ export function generate({ compilation, manifest, options }) {
 <h3 id="section-5-4">第 4 步：接入注册表，并处理 2 处容易漏掉的源码接缝</h3>
 <p>完成生成器目录并把它加入 <code>lib/products/generate-cli.mjs</code> 的 <code>registeredProductProducer()</code> 表后，务必检查以下两处与语言特性相关的真实源码接缝：</p>
 <h4>接缝 A：<code>lib/project/provenance-annotations.mjs</code> 的文件后缀白名单</h4>
-<p>在 <a href="https://github.com/co-arising/metarch-truthsrc/blob/main/lib/project/provenance-annotations.mjs"><code>lib/project/provenance-annotations.mjs</code></a> 中，核心在 <code>applyEntries()</code> 写盘前会自动给源码加盖 <code>// @generated by truthsrc ...</code>、<code>// @knowledge-release ...</code> 与顺序无关的 <code>// @knowledge &lt;stableId&gt;@&lt;elementHash16&gt;</code> 头，并自动平移所有 <code>codeMappings</code> 的 UTF-8 字节偏移量。但当前的后缀判断函数只认两种后缀：</p>
+<p>在 <a href="https://github.com/co-arising/metarch-truthsrc/blob/v1-legacy-lts/lib/project/provenance-annotations.mjs"><code>lib/project/provenance-annotations.mjs</code></a> 中，核心在 <code>applyEntries()</code> 写盘前会自动给源码加盖 <code>// @generated by truthsrc ...</code>、<code>// @knowledge-release ...</code> 与顺序无关的 <code>// @knowledge &lt;stableId&gt;@&lt;elementHash16&gt;</code> 头，并自动平移所有 <code>codeMappings</code> 的 UTF-8 字节偏移量。但当前的后缀判断函数只认两种后缀：</p>
 <pre class="code"><code class="language-javascript">// lib/project/provenance-annotations.mjs:140-142
 function supportsSlashHeader(filePath) {
   return filePath.endsWith('.scala') || filePath.endsWith('.proto');
 }
 </code></pre>
-<p>这意味着，如果你新生成的是 <code>.rs</code>、<code>.go</code>、<code>.ts</code> 或 <code>.java</code> 文件，<strong>默认不会被自动加盖统一溯源头</strong>！建议做法是把该函数扩展为语言注释前缀表（例如 <code>.rs</code>/<code>.go</code>/<code>.ts</code>/<code>.java</code>/<code>.scala</code>/<code>.proto</code> 用 <code>//</code>，<code>.py</code>/<code>.toml</code> 用 <code>#</code>），并同步在测试里验证 <code>codeMappings</code> 字节偏移在加盖头部后仍然通过 <a href="https://github.com/co-arising/metarch-truthsrc/blob/main/src/core/code-mappings.mjs"><code>src/core/code-mappings.mjs</code></a> 的 <code>validateCodeMappings()</code>。</p>
+<p>这意味着，如果你新生成的是 <code>.rs</code>、<code>.go</code>、<code>.ts</code> 或 <code>.java</code> 文件，<strong>默认不会被自动加盖统一溯源头</strong>！建议做法是把该函数扩展为语言注释前缀表（例如 <code>.rs</code>/<code>.go</code>/<code>.ts</code>/<code>.java</code>/<code>.scala</code>/<code>.proto</code> 用 <code>//</code>，<code>.py</code>/<code>.toml</code> 用 <code>#</code>），并同步在测试里验证 <code>codeMappings</code> 字节偏移在加盖头部后仍然通过 <a href="https://github.com/co-arising/metarch-truthsrc/blob/v1-legacy-lts/src/core/code-mappings.mjs"><code>src/core/code-mappings.mjs</code></a> 的 <code>validateCodeMappings()</code>。</p>
 <h4>接缝 B：手写实现区的边界与 <code>implementationProducers</code></h4>
 <ul>
-<li><strong>若只需隔离手写代码目录（推荐起点）</strong>：在 <code>options</code> 中声明手写路径（如 <code>handwrittenRoots</code>），确保输出目录与手写目录完全不相交，并在生成的 <code>Cargo.toml</code>（Workspace members）里引用该外部 crate；如需要在生成文件内部留口子，遵循 <a href="https://github.com/co-arising/metarch-truthsrc/blob/main/generators/README.md"><code>generators/README.md</code></a> 约定的 Protected Regions（<code>// ==== BEGIN MANUAL ====</code> / <code>// ==== END MANUAL ====</code> 与 <code>AI_PROMPT</code> 块），核心的 <code>applyEntries()</code> 会自动保护这些区域在 <code>--update</code> 重生成时不丢失。</li>
+<li><strong>若只需隔离手写代码目录（推荐起点）</strong>：在 <code>options</code> 中声明手写路径（如 <code>handwrittenRoots</code>），确保输出目录与手写目录完全不相交，并在生成的 <code>Cargo.toml</code>（Workspace members）里引用该外部 crate；如需要在生成文件内部留口子，遵循 <a href="https://github.com/co-arising/metarch-truthsrc/blob/v1-legacy-lts/generators/README.md"><code>generators/README.md</code></a> 约定的 Protected Regions（<code>// ==== BEGIN MANUAL ====</code> / <code>// ==== END MANUAL ====</code> 与 <code>AI_PROMPT</code> 块），核心的 <code>applyEntries()</code> 会自动保护这些区域在 <code>--update</code> 重生成时不丢失。</li>
 <li><strong>若需把特定手写实现纳入双向哈希证明</strong>：才需要像 <code>scala-cqrs-play-application</code>、<code>scala-cqrs-module-seams</code>、<code>scala-cqrs-saga-monarch</code> 那样，在 <code>lib/products/generate-cli.mjs</code> 的 <code>implementationProducers</code> Map 中注册 <code>resolveImplementations</code> 回调。</li>
 </ul>
 <h3 id="section-5-5">第 5 步：测试放置与四道质量门禁</h3>
@@ -420,7 +422,7 @@ function supportsSlashHeader(filePath) {
 <h3 id="section-6-1">避坑清单（来自 <code>metarch-truthsrc</code> 真实源码）</h3>
 <ol>
 <li><strong>绝不在 <code>lib/</code> 下新建目标语言目录</strong>：不要建 <code>lib/rust-target/</code> 或 <code>lib/go-target/</code>；目标语言映射与布局全部留在 <code>generators/&lt;name&gt;/</code>。</li>
-<li><strong>绝不把非 JVM 生成器塞进 <code>planCompiledProducts</code> 的 Maven JAR 白名单</strong>：<a href="https://github.com/co-arising/metarch-truthsrc/blob/main/lib/products/generate-cli.mjs"><code>lib/products/generate-cli.mjs</code></a> 第 125–139 行写死了 7 个 Scala 应用/服务生成器，强制要求 <code>options.runtimeArtifact.repository</code> 指向本地 <code>file:///</code> Maven 仓库并按 SHA-256 校验 <code>saga-core</code> 与 <code>monarch</code> 的 JAR。Rust/Go/TS 生成器<strong>绝不要</strong>加入那张名单；若需锁定第三方运行时依赖，应在自己的生成器中校验 <code>Cargo.lock</code> / <code>go.sum</code> / <code>package-lock.json</code> 哈希，或在纯零依赖领域层完全省去运行时 pin。</li>
+<li><strong>绝不把非 JVM 生成器塞进 <code>planCompiledProducts</code> 的 Maven JAR 白名单</strong>：<a href="https://github.com/co-arising/metarch-truthsrc/blob/v1-legacy-lts/lib/products/generate-cli.mjs"><code>lib/products/generate-cli.mjs</code></a> 第 125–139 行写死了 7 个 Scala 应用/服务生成器，强制要求 <code>options.runtimeArtifact.repository</code> 指向本地 <code>file:///</code> Maven 仓库并按 SHA-256 校验 <code>saga-core</code> 与 <code>monarch</code> 的 JAR。Rust/Go/TS 生成器<strong>绝不要</strong>加入那张名单；若需锁定第三方运行时依赖，应在自己的生成器中校验 <code>Cargo.lock</code> / <code>go.sum</code> / <code>package-lock.json</code> 哈希，或在纯零依赖领域层完全省去运行时 pin。</li>
 <li><strong>不要绕过编译产物去重解析 <code>canonical.json</code></strong>：消费已编译的 <code>domain-decision@4</code>、<code>domain-folds@6</code>、<code>exact-value-types@1</code> 等产物，才能确保新生成器与既有 Scala 生成器对守卫顺序、类型引用、精度标度拥有 100% 相同的语义解释。</li>
 <li><strong>不要把测试夹具里的明文密钥或本地绝对路径写进模板</strong>：目标配置模板（如数据库连接串、HTTP Secret）必须通过环境变量占位符注入；任何路径表达式（参考 <code>scala-cqrs-play-service/generate.mjs</code> 中的 <code>portableBuildSbt()</code>）必须保持相对可移植。</li>
 <li><strong>不要顺手把静态注册表改成“扫描目录自动 dynamic import”</strong>：<code>registeredProductProducer</code> 的静态表是安全边界（防不可信路径注入与版本漂移），是否开放外部动态插件是独立的架构决策，不要在新增单个生成器时夹带修改。</li>
@@ -437,12 +439,12 @@ function supportsSlashHeader(filePath) {
 </ol>
 <h2 id="section-7">七、参考源码与延伸阅读</h2>
 <ul>
-<li><strong>核心工具仓</strong>：<a href="https://github.com/co-arising/metarch-truthsrc"><code>co-arising/metarch-truthsrc</code></a>（<a href="https://github.com/co-arising/metarch-truthsrc/blob/main/SCHEMA.md">SCHEMA.md</a> · <a href="https://github.com/co-arising/metarch-truthsrc/blob/main/CODEGEN.md">CODEGEN.md</a> · <a href="https://github.com/co-arising/metarch-truthsrc/blob/main/generators/README.md">generators/README.md</a>）</li>
+<li><strong>核心工具仓</strong>：<a href="https://github.com/co-arising/metarch-truthsrc"><code>co-arising/metarch-truthsrc</code></a>（<a href="https://github.com/co-arising/metarch-truthsrc/blob/main/SCHEMA.md">SCHEMA.md</a> · <a href="https://github.com/co-arising/metarch-truthsrc/blob/main/CODEGEN.md">CODEGEN.md</a> · <a href="https://github.com/co-arising/metarch-truthsrc/blob/v1-legacy-lts/generators/README.md">generators/README.md</a>）</li>
 <li><strong>关键源码入口</strong>：<ul>
-<li>项目管线与抓拍门禁：<a href="https://github.com/co-arising/metarch-truthsrc/blob/main/lib/project/cli.mjs"><code>lib/project/cli.mjs</code></a> · <a href="https://github.com/co-arising/metarch-truthsrc/blob/main/lib/project/derive.mjs"><code>lib/project/derive.mjs</code></a> · <a href="https://github.com/co-arising/metarch-truthsrc/blob/main/lib/project/derive-bindings.mjs"><code>lib/project/derive-bindings.mjs</code></a></li>
-<li>产品注册与生成器准入：<a href="https://github.com/co-arising/metarch-truthsrc/blob/main/lib/products/registry.mjs"><code>lib/products/registry.mjs</code></a> · <a href="https://github.com/co-arising/metarch-truthsrc/blob/main/lib/products/generate-cli.mjs"><code>lib/products/generate-cli.mjs</code></a></li>
-<li>正式计划编排、写盘与精确回锚：<a href="https://github.com/co-arising/metarch-truthsrc/blob/main/src/core/product-plan.mjs"><code>src/core/product-plan.mjs</code></a> · <a href="https://github.com/co-arising/metarch-truthsrc/blob/main/src/core/generate.mjs"><code>src/core/generate.mjs</code></a> · <a href="https://github.com/co-arising/metarch-truthsrc/blob/main/src/core/code-mappings.mjs"><code>src/core/code-mappings.mjs</code></a> · <a href="https://github.com/co-arising/metarch-truthsrc/blob/main/lib/project/provenance-annotations.mjs"><code>lib/project/provenance-annotations.mjs</code></a></li>
-<li>最小与完整参考生成器：<a href="https://github.com/co-arising/metarch-truthsrc/tree/main/generators/product-design-review"><code>generators/product-design-review/</code></a> · <a href="https://github.com/co-arising/metarch-truthsrc/tree/main/generators/scala-cqrs-play-service"><code>generators/scala-cqrs-play-service/</code></a> · <a href="https://github.com/co-arising/metarch-truthsrc/blob/main/tools/lint.mjs"><code>tools/lint.mjs</code></a></li>
+<li>项目管线与抓拍门禁：<a href="https://github.com/co-arising/metarch-truthsrc/blob/v1-legacy-lts/lib/project/cli.mjs"><code>lib/project/cli.mjs</code></a> · <a href="https://github.com/co-arising/metarch-truthsrc/blob/v1-legacy-lts/lib/project/derive.mjs"><code>lib/project/derive.mjs</code></a> · <a href="https://github.com/co-arising/metarch-truthsrc/blob/v1-legacy-lts/lib/project/derive-bindings.mjs"><code>lib/project/derive-bindings.mjs</code></a></li>
+<li>产品注册与生成器准入：<a href="https://github.com/co-arising/metarch-truthsrc/blob/v1-legacy-lts/lib/products/registry.mjs"><code>lib/products/registry.mjs</code></a> · <a href="https://github.com/co-arising/metarch-truthsrc/blob/v1-legacy-lts/lib/products/generate-cli.mjs"><code>lib/products/generate-cli.mjs</code></a></li>
+<li>正式计划编排、写盘与精确回锚：<a href="https://github.com/co-arising/metarch-truthsrc/blob/v1-legacy-lts/src/core/product-plan.mjs"><code>src/core/product-plan.mjs</code></a> · <a href="https://github.com/co-arising/metarch-truthsrc/blob/v1-legacy-lts/src/core/generate.mjs"><code>src/core/generate.mjs</code></a> · <a href="https://github.com/co-arising/metarch-truthsrc/blob/v1-legacy-lts/src/core/code-mappings.mjs"><code>src/core/code-mappings.mjs</code></a> · <a href="https://github.com/co-arising/metarch-truthsrc/blob/v1-legacy-lts/lib/project/provenance-annotations.mjs"><code>lib/project/provenance-annotations.mjs</code></a></li>
+<li>最小与完整参考生成器：<a href="https://github.com/co-arising/metarch-truthsrc/tree/v1-legacy-lts/generators/product-design-review"><code>generators/product-design-review/</code></a> · <a href="https://github.com/co-arising/metarch-truthsrc/tree/v1-legacy-lts/generators/scala-cqrs-play-service"><code>generators/scala-cqrs-play-service/</code></a> · <a href="https://github.com/co-arising/metarch-truthsrc/blob/main/tools/lint.mjs"><code>tools/lint.mjs</code></a></li>
 </ul>
 </li>
 <li><strong>参考示例项目</strong>：<a href="https://github.com/co-arising/bank-wealth-demo"><code>co-arising/bank-wealth-demo</code></a>（<a href="https://github.com/co-arising/bank-wealth-demo/blob/main/truthsrc.project.json"><code>truthsrc.project.json</code></a>）</li>

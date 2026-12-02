@@ -1,6 +1,6 @@
-# co-arising 2.0 GA Complete Guide: Core Features, End-to-End PRD-to-Production Scala/Play Flow, and Quick Start (CLI + MCP + Skills)
+# co-arising 2.0/2.1 GA Complete Guide: Core Features, End-to-End PRD-to-Production Scala/Play Flow, and Quick Start (CLI + MCP + Skills)
 
-**Published: 2026-11-26 (Synced 2026-11-28 to latest `main`; synced 2026-11-29 to `v2.1.0` — Monarch 0.3.0 durable pipeline bridge + GL-24/25/26 closeout)** · Release scope: `@madpolaris/truthsrc` `v2.1.0` (`main` @ `362433a`, incl. Waves 1–9, Scala single-stack mode & the v2.1 Monarch bridge; GA baseline `v2.0.0` @ `df54bbb` preserved as tag `v2.0.0`) · `bank-wealth-demo` `v2.0.0` (`3e3522a`, original v1 baseline preserved as tag `v1.0.0-baseline`)
+**Published: 2026-11-26 (Synced 2026-11-28 to latest `main`; synced 2026-11-29 to `v2.1.0` Monarch 0.3.0 bridge; synced 2026-12-01 to single-track v2 slimming: 156 JS/MJS files, 24 v2 CLI commands, 6 pure v2 MCP tools, v1 archived on `v1-legacy-lts`)** · Release scope: `@madpolaris/truthsrc` `v2.1.0` (`main` @ `2d181b4`, incl. Waves 1–9, Scala single-stack mode, v2.1 Monarch bridge & Phase 1/2 single-track slimming; read-only v1 archive `v1-legacy-lts` @ `83d6c90`; GA baseline `v2.0.0` @ `df54bbb`) · `bank-wealth-demo` `v2.1.0` pilot (original v1 baseline preserved as tag `v1.0.0-baseline`)
 
 If you have an unstructured product requirements document (PRD) and want AI agents to turn it into a **mathematically unambiguous, drift-proof, architecturally sound, production-grade `--target scala-cqrs-play-service-v2` Scala / Play CQRS service** ready for `sbt` build and deployment, this guide walks you through the entire co-arising 2.0.0 loop.
 
@@ -54,18 +54,18 @@ For teams shipping production Scala / Play Framework services, co-arising 2.0 su
 
 Most spec-driven approaches govern only 30% of core logic while leaving 70% of glue code, adapters, and scripts in an ungoverned gray zone. v2 introduces a complete ledger separating **Problem Space (D1/D2 → E1)** from **Solution Space (S1/S2/S3 → E2/E3/E4)**:
 
-- **`audit-coverage-v2`** requires **100% of governed files** (**190 / 190** in the latest `bank-wealth-demo` pilot) to carry explicit governance ownership with zero unclassified files and zero architectural violations;
+- **`audit-coverage-v2`** requires **100% of governed files** (**198 / 198** in the latest `bank-wealth-demo` `v2.1.0` pilot) to carry explicit governance ownership with zero unclassified files and zero architectural violations;
 - **`audit-system-lineage-v2`** runs SQLite recursive cross-subdomain field lineage, PII taint, and cycle gates;
 - For S1 infrastructure adapters, the toolchain ships **4 chaos TCK suites** (`three-phase-reconcile`, `transactional-outbox`, `saga-compensation`, `idempotent-consumer`) with a **Scala/JVM runner** to test duplicate deliveries, reordering, and partial-failure crashes.
 
-### 6. The Last-Mile Kit: Derived Queue + 32 MCP Tools + Skills + Hooks + Atlas/LSP
+### 6. The Last-Mile Kit: Derived Queue + 6 Pure v2 MCP Tools + Skills + Hooks + Atlas/LSP
 
-To make the loop practical in everyday engineering, 2.0.0 ships the complete last-mile workflow:
+To make the loop practical in everyday engineering, v2.1.0 ships the focused last-mile workflow:
 
 - **`tasks-v2` derived task queue**: Instead of drifting manual `TODO.md` files, task states (`PENDING`, `STALE_SPEC_CHANGED`, `GREEN_NEEDS_REVIEW`, `DONE`) are derived deterministically from `canonical-v2.json` hashes and SQLite verification provenance;
-- **32 MCP tools**: Adds **6 v2 tools** (`v2_compile`, `v2_query_graph`, `v2_tasks`, `v2_context_pack`, `v2_verify`, `v2_view`) alongside the 26 v1 graph tools;
-- **Cross-platform Skills**: Ships `coarising_distill` (PRD → truth source), `coarising_cloze_worker` (isolated `@cloze` TDD worker incl. Roadshow & failure attribution protocol), and `coarising_saga_monarch` (cross-aggregate Saga orchestration) for both Antigravity and Claude Code;
-- **Physical write-guard Hooks + Offline Atlas + LSP**: One-command Claude Code `PreToolUse`/`Stop` hook installation, AGY `workflows/coarising_cloze_pipeline.py` parallel fan-out template, `view-v2` offline workbench, `atlas-v2` / `event-matrix-v2` 11-diagram offline architecture atlas, and zero-dependency `truthsrc lsp-ears` + VS Code TextMate extension.
+- **6 pure v2 MCP tools**: On single-track `main`, `truthsrc mcp` focuses exclusively on the **6 core v2 tools** (`v2_compile`, `v2_query_graph`, `v2_tasks`, `v2_context_pack`, `v2_verify`, `v2_view`); the 26 legacy v1 graph tools are frozen on `v1-legacy-lts`;
+- **Cross-platform Skills**: Ships `coarising_distill` (PRD → truth source), `coarising_cloze_worker` (isolated `@cloze` TDD worker incl. Roadshow & failure attribution protocol), `coarising_saga_monarch` (cross-aggregate Saga/Monarch orchestration), `coarising_extern_integrate` (counterparty extern contracts), and `coarising_reverse_distill` (legacy reverse distillation) for both Antigravity and Claude Code;
+- **Physical write-guard Hooks + Offline Atlas + Scorecard + LSP**: One-command Claude Code `PreToolUse`/`Stop` hook installation, AGY `workflows/coarising_cloze_pipeline.py` parallel fan-out template, `view-v2` offline workbench, `atlas-v2` / `event-matrix-v2` offline architecture atlas, `scorecard-v2` quality-control KPI gate, `mock-externs-v2` counterparty fixture server, and zero-dependency `truthsrc lsp-ears` + VS Code TextMate extension.
 
 ---
 
@@ -137,31 +137,30 @@ In three commands, you have verified:
 3. `scala-cqrs-play-service-v2` production codegen, `generated-scaffold/build.sbt`, `handwritten/scala/.../*Impl.scala` isolation skeletons, and SHA-256 locked ScalaTest oracles;
 4. SQLite knowledge-graph persistence and derived `tasks-v2` queue computation.
 
-### 3. Run the Real `bank-wealth-demo` v2.0.0 Pilot
+### 3. Run the Real `bank-wealth-demo` v2.1.0 Pilot
 
-To explore a full banking pilot featuring **3 domain slices (`CreditBalance`, `FundQuota`, `FundOrder`) + 2 application stories (`cash-fund-purchase.story.ears` / `ta-bridge-settlement.integration.ears`) + `scala-cqrs-play-service-v2` live `sbt -batch stage` & Play 2.8.18 HTTP roadshow + S1 chaos TCK + mutation kills**, run `bank-wealth-demo`:
+To explore a full banking pilot featuring **3 domain slices (`CreditBalance`, `FundQuota`, `FundOrder`) + 2 application stories (`cash-fund-purchase.story.ears` / `ta-bridge-settlement.integration.ears`) + `scala-cqrs-play-service-v2` live `sbt -batch stage` & Play 2.8.18 HTTP roadshow + ReadSide TCK + S1 chaos TCK + mutation kills**, run `bank-wealth-demo` directly on `metarch-truthsrc` `main`:
 
 ```bash
 cd "$COARISING_WS"
 git clone https://github.com/co-arising/bank-wealth-demo.git
 cd bank-wealth-demo
 
-# 1. Confirm the frozen v1 truth tree remains 100% intact (160 YAML atoms)
-npm run validate
-
-# 2. Run the v2 pilot: compile + Z3 proof + tamper-checked live suites & mutation gate
+# 1. Run the v2 pilot: compile + Z3 proof + tamper-checked live suites (6 TS + 7 Scala) & mutation gate
 npm run v2:compile
 npm run v2:verify
 
-# 3. 100% full-coverage governance audit (190 / 190 files, 0 gray zone, 0 arch violations)
+# 2. 100% full-coverage governance audit (198 / 198 files, 0 gray zone, 0 arch violations)
 npm run v2:audit-coverage
 
-# 4. S1 chaos TCK (8 / 8) and end-to-end mutation-kill suite (5 / 5)
+# 3. S1 chaos TCK (8 / 8) and end-to-end mutation-kill suite (5 / 5)
 npm run v2:tck
 npm run test:v2
 
-# 5. Inspect the derived task queue for v2-pilot
+# 4. Inspect the derived task queue for v2-pilot
 node "$TRUTHSRC_CLI" tasks-v2 --root v2-pilot --format human
+
+# (Optional) To also validate the frozen v1 truth tree (npm run validate), check out v1-legacy-lts in metarch-truthsrc
 ```
 
 ---
@@ -170,7 +169,7 @@ node "$TRUTHSRC_CLI" tasks-v2 --root v2-pilot --format human
 
 co-arising 2.0 gives **Antigravity (AGY)** and **Claude Code** a clean separation of concerns: **MCP handles deterministic reads, compilation, and verification; Skills encode engineering discipline; Hooks and Workflows enforce physical write boundaries and parallel orchestration**.
 
-### 1. Register `truthsrc mcp` (32 Tools: 26 v1 + 6 v2)
+### 1. Register `truthsrc mcp` (6 Pure v2 Tools)
 
 In Claude Code:
 
@@ -191,7 +190,7 @@ Or in Antigravity / standard MCP client configuration:
 }
 ```
 
-The six v2 MCP tools (32 total alongside the 26 v1 tools):
+The six core v2 MCP tools on `main` (the 26 legacy v1 graph tools are archived on `v1-legacy-lts`):
 
 | MCP Tool | Responsibility | Typical Usage |
 | :--- | :--- | :--- |
@@ -446,14 +445,14 @@ Running `coarising-cloze-worker` (or AGY `run_workflow`):
 
 ### Step 5: Full-Coverage Audit, `sbt` Staging & Adversary Verification
 
-Finally, `audit-coverage-v2`, `run-tck-v2`, and `sbt -batch stage` confirm in the latest `bank-wealth-demo` pilot: **190 / 190** governed files (0 gray zone, 0 architecture or Onion DIP violations), zero-error `sbt -batch stage` across 8 `.proto` + 130 Scala files and live Play 2.8.18 HTTP roadshow checks (`/health` 200, unauth 401, wrong role 403, invalid payload 400, authorized purchase & ReadSide query 200), 8/8 S1 chaos TCK passes on the TA adapter, and mutation tests proving that any mutant attempting blind refund on `UNKNOWN` is immediately killed by the locked oracles.
+Finally, `audit-coverage-v2`, `run-tck-v2`, and `sbt -batch stage` confirm in the latest `bank-wealth-demo` `v2.1.0` pilot: **198 / 198** governed files (0 gray zone, 0 architecture or Onion DIP violations), zero-error `sbt -batch stage` across 8 `.proto` + Scala files and live Play 2.8.18 HTTP roadshow checks (`/health` 200, unauth 401, wrong role 403, invalid payload 400, authorized purchase & ReadSide query 200), 8/8 S1 chaos TCK passes on the TA adapter, and mutation tests proving that any mutant attempting blind refund on `UNKNOWN` is immediately killed by the locked oracles.
 
 ---
 
 ## 6. Relationship with v1 and Honest Evidence Boundaries
 
-- **Coexistence without breaking changes**: The original v1 architecture and frozen 160-atom `bank-wealth-demo` truth tree remain intact and tagged as **`v1.0.0-baseline`**. Inside `metarch-truthsrc` `v2.1.0`, every v1 command (`validate`, `roundtrip`, `graph`, `generate-project`, `verify-project`) and all 26 v1 MCP tools continue to work unchanged, and `scala-cqrs-play-service-v2` is itself a strict superset of `scala-cqrs-play-service@1`.
-- **Explicit evidence scope**: The `bank-wealth-demo` v2 pilot ([Status F-33](/status/#F-33)) verifies orthogonal EARS compilation, strict Z3 proofs, `scala-cqrs-play-service:2` + TypeScript pilot suites, real `sbt -batch stage` & local Play 2.8.18 HTTP roadshow, 190/190 file-coverage auditing, S1 chaos TCK, and mutation kills. It **does not replace** the separate 2026-11-12 v1 full-service multi-JVM recovery run ([F-24](/status/#F-24)–[F-28](/status/#F-28)). All quantitative claims and reproduction commands remain tracked on the [Status & Ledger page](/status/#F-32).
+- **Single-track `main` + frozen `v1-legacy-lts` archive**: The original v1 architecture and frozen 160-atom `bank-wealth-demo` truth tree remain intact and tagged as **`v1.0.0-baseline`**. In `metarch-truthsrc` `v2.1.0` (`2026-12-01` single-track slimming, PR #11/#12), `main` focuses exclusively on the 24 v2/EARS CLI commands, 6 pure v2 MCP tools, and the internalized 60-family `scala-cqrs-play-service-v2` target (`lib/v2/targets/scala-play/`); all legacy v1 commands (`validate`, `roundtrip`, `graph`, `generate-project`, `verify-project`) and 26 v1 MCP tools are permanently archived on read-only branch & tag **`v1-legacy-lts`** (`83d6c90`).
+- **Explicit evidence scope**: The `bank-wealth-demo` v2 pilot ([Status F-33](/status/#F-33)) verifies orthogonal EARS compilation, strict Z3 proofs, `scala-cqrs-play-service:2` + TypeScript pilot suites (`6 TS + 7 Scala`), real `sbt -batch stage` & local Play 2.8.18 HTTP roadshow, `198/198` file-coverage auditing, S1 chaos TCK, and 100% mutation kills. It **does not replace** the separate 2026-11-12 v1 full-service multi-JVM recovery run ([F-24](/status/#F-24)–[F-28](/status/#F-28)). All quantitative claims and reproduction commands remain tracked on the [Status & Ledger page](/status/#F-32).
 - **Further reading**:
   - [co-arising 2.0 Long-Term Architecture Blueprint (ADR)](/articles/co-arising-v2-ears-native-architecture-20261126/)
   - [Hands-on Guide (v1 Counter & v2 Quick Entry)](/guide/)

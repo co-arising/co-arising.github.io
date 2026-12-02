@@ -1,6 +1,6 @@
-# co-arising 2.0 GA 完整指南：核心特色、从 PRD 到 Scala/Play 生产级服务全流程与立刻上手（CLI + MCP + Skills）
+# co-arising 2.0/2.1 GA 完整指南：核心特色、从 PRD 到 Scala/Play 生产级服务全流程与立刻上手（CLI + MCP + Skills）
 
-**发布日期：2026-11-26（2026-11-28 同步至最新主干（Wave-9 全量合入）；2026-11-29 同步至 `v2.1.0`（Monarch 0.3.0 持久流水线桥接 + GL-24/25/26 收口））** · 对应版本：`@madpolaris/truthsrc` `v2.1.0`（`main` @ `362433a`，含 Waves 1–9 扫雷与加固、Scala 单栈模式与 v2.1 Monarch 桥接；GA 基线 `v2.0.0` @ `df54bbb` 已保留为 tag `v2.0.0`） · `bank-wealth-demo` `v2.0.0`（`3e3522a`，原始 v1 基线已保留为 tag `v1.0.0-baseline`）
+**发布日期：2026-11-26（2026-11-28 同步 Wave-9 全量合入；2026-11-29 同步 `v2.1.0` Monarch 0.3.0 持久流水线桥接；2026-12-01 同步主干去双轨瘦身：156 文件 / 24 个纯 v2 CLI / 6 个纯 v2 MCP，v1 遗产完整冻结于 `v1-legacy-lts`）** · 对应版本：`@madpolaris/truthsrc` `v2.1.0`（`main` @ `2d181b4`，含 Waves 1–9、Scala 单栈模式、v2.1 Monarch 桥接与 Phase 1/2 去双轨减脂；v1 只读冻结线 `v1-legacy-lts` @ `83d6c90`；GA 基线 `v2.0.0` @ `df54bbb`） · `bank-wealth-demo` `v2.1.0` 试点（原始 v1 基线保留为 tag `v1.0.0-baseline`）
 
 如果你手里正拿着一份充满模糊自然语言的业务 PRD，想让 AI Agent 帮你落地成**数学上无歧义、业务规则不漂移、架构分层不退化、可直接通过 `sbt` 编译部署的 `--target scala-cqrs-play-service-v2` 生产级 Scala / Play CQRS 服务**——这篇文章就是为你写的。
 
@@ -54,18 +54,18 @@ v2 编译器内置 **Path-to-Layer 门禁**与**四道领域边界闸门**：领
 
 许多“规约驱动”方案的盲区在于只管住了 30% 的核心规则，剩下 70% 的胶水代码、适配器和脚本沦为无人治理的灰区。v2 引入了**问题空间（D1/D2 → E1）**与**解空间（S1/S2/S3 → E2/E3/E4）**的二维分类账：
 
-- **`audit-coverage-v2`** 强制仓库内 **100% 的受控文件**（在 `bank-wealth-demo` 最新试点中为 **190 / 190**）都归属明确分区，零未归类灰区、零架构违规；
+- **`audit-coverage-v2`** 强制仓库内 **100% 的受控文件**（在 `bank-wealth-demo` 最新 `v2.1.0` 试点中为 **198 / 198**）都归属明确分区，零未归类灰区、零架构违规；
 - **`audit-system-lineage-v2`** 基于 SQLite 递归校验跨子域字段血缘、PII 污点传播与环路门禁；
 - 针对 S1 基础设施适配器，工具链内置 **4 套混沌 TCK 测试套件**（`three-phase-reconcile`、`transactional-outbox`、`saga-compensation`、`idempotent-consumer`）及 **Scala/JVM 运行器**，用乱序、重复投递、半成功崩溃等对抗用例检验真实适配器。
 
-### 6. 最后一公里闭环：派生任务队列 + 32 个 MCP 工具 + Skills + Hooks + Atlas/LSP
+### 6. 最后一公里闭环：派生任务队列 + 6 个纯 v2 MCP 工具 + Skills + Hooks + Atlas/LSP
 
-为了让团队在日常研发中真正用顺手，2.0.0 补齐了最后两公里的工程设施：
+为了让团队在日常研发中真正用顺手，v2.1.0 收敛并补齐了最后两公里的工程设施：
 
 - **`tasks-v2` 派生任务队列**：不靠容易漂移的人工 `TODO.md`，直接从 `canonical-v2.json` 哈希与 SQLite 溯源记录实时计算每个 `@cloze` 槽位的状态（`PENDING`、`STALE_SPEC_CHANGED`、`GREEN_NEEDS_REVIEW`、`DONE`）；
-- **32 个 MCP 工具**：在 v1 的 26 个图谱查询工具之上，新增 **6 个 v2 核心工具**（`v2_compile`、`v2_query_graph`、`v2_tasks`、`v2_context_pack`、`v2_verify`、`v2_view`）；
-- **跨平台 Skills**：内置 `coarising_distill`（PRD → 真源蒸馏）、`coarising_cloze_worker`（单槽位隔离区 TDD 工人，含 Roadshow 与失败归因协议）与 `coarising_saga_monarch`（跨聚合 Saga 编排），原生兼容 Antigravity 与 Claude Code；
-- **物理防越界 Hooks + 全景图谱 + 编辑器 LSP**：一键安装 Claude Code `PreToolUse` / `Stop` 钩子、AGY `workflows/coarising_cloze_pipeline.py` 并行编排模板、`view-v2` 离线工作坊、`atlas-v2` / `event-matrix-v2` 离线架构全景图谱，以及零依赖 `truthsrc lsp-ears` + VS Code 语法高亮插件。
+- **6 个纯 v2 MCP 工具**：`main` 去双轨瘦身后，`truthsrc mcp` 专注暴露 **6 个核心 v2 工具**（`v2_compile`、`v2_query_graph`、`v2_tasks`、`v2_context_pack`、`v2_verify`、`v2_view`）；旧版 26 个 v1 图谱工具已完整归档在 `v1-legacy-lts`；
+- **跨平台 Skills**：内置 `coarising_distill`（PRD → 真源蒸馏）、`coarising_cloze_worker`（单槽位隔离区 TDD 工人，含 Roadshow 与失败归因协议）、`coarising_saga_monarch`（跨聚合 Saga/Monarch 编排）、`coarising_extern_integrate`（外部契约与对手方联调）与 `coarising_reverse_distill`（存量系统逆向蒸馏），原生兼容 Antigravity 与 Claude Code；
+- **物理防越界 Hooks + 全景图谱 + 质量计分卡 + 编辑器 LSP**：一键安装 Claude Code `PreToolUse` / `Stop` 钩子、AGY `workflows/coarising_cloze_pipeline.py` 并行编排模板、`view-v2` 离线工作坊、`atlas-v2` / `event-matrix-v2` 离线架构全景图谱、`scorecard-v2` 质量门禁计分卡、`mock-externs-v2` 独立对手方 Mock 服务器，以及零依赖 `truthsrc lsp-ears` + VS Code 语法高亮插件。
 
 ---
 
@@ -137,31 +137,30 @@ node "$TRUTHSRC_CLI" tasks-v2 --root . --format human
 3. `scala-cqrs-play-service-v2` 生产级代码、`generated-scaffold/build.sbt`、`handwritten/scala/.../*Impl.scala` 隔离区骨架与 SHA-256 锁定 ScalaTest 预言机生成；
 4. SQLite 知识图谱落盘与 `tasks-v2` 任务状态派生。
 
-### 3. 运行真实的 `bank-wealth-demo` v2.0.0 银行试点
+### 3. 运行真实的 `bank-wealth-demo` v2.1.0 银行试点
 
-如果你想看一个包含 **3 个领域切片（`CreditBalance`、`FundQuota`、`FundOrder`）+ 2 个应用层编排故事（`cash-fund-purchase.story.ears` / `ta-bridge-settlement.integration.ears`）+ `scala-cqrs-play-service-v2` 真实 `sbt -batch stage` 与 Play 2.8.18 实测接口 + S1 混沌 TCK + 变异体击杀** 的完整案例，可以直接跑 `bank-wealth-demo`：
+如果你想看一个包含 **3 个领域切片（`CreditBalance`、`FundQuota`、`FundOrder`）+ 2 个应用层编排故事（`cash-fund-purchase.story.ears` / `ta-bridge-settlement.integration.ears`）+ `scala-cqrs-play-service-v2` 真实 `sbt -batch stage` 与 Play 2.8.18 实测接口 + ReadSide TCK + S1 混沌 TCK + 变异体击杀** 的完整案例，可以直接在 `metarch-truthsrc` `main` 上跑 `bank-wealth-demo`：
 
 ```bash
 cd "$COARISING_WS"
 git clone https://github.com/co-arising/bank-wealth-demo.git
 cd bank-wealth-demo
 
-# 1. 验证冻结的 v1 真源树依然 100% 无损（160 个 YAML 原子）
-npm run validate
-
-# 2. 运行 v2 试点：编译 + Z3 证明 + 防篡改实测与变异体门禁
+# 1. 运行 v2 试点：编译 + Z3 证明 + 防篡改实测（6 TS + 7 Scala 套件）与变异体门禁
 npm run v2:compile
 npm run v2:verify
 
-# 3. 100% 全覆盖审计（190 / 190 文件，0 灰区，0 架构违规）
+# 2. 100% 全覆盖审计（198 / 198 文件，0 灰区，0 架构违规）
 npm run v2:audit-coverage
 
-# 4. S1 混沌 TCK（8 / 8）与端到端变异体击杀测试（5 / 5）
+# 3. S1 混沌 TCK（8 / 8）与端到端变异体击杀测试（5 / 5）
 npm run v2:tck
 npm run test:v2
 
-# 5. 查看 v2 试点的派生任务队列
+# 4. 查看 v2 试点的派生任务队列
 node "$TRUTHSRC_CLI" tasks-v2 --root v2-pilot --format human
+
+# （可选）如需同时校验旧版冻结的 v1 真源树（npm run validate），请先将 metarch-truthsrc 切至 v1-legacy-lts
 ```
 
 ---
@@ -170,7 +169,7 @@ node "$TRUTHSRC_CLI" tasks-v2 --root v2-pilot --format human
 
 co-arising 2.0 为 **Antigravity（AGY）** 和 **Claude Code** 设计了统一的能力分层：**MCP 负责确定性读取、编译与验证；Skills 负责方法论与协作纪律；Hooks / Workflow 负责物理写隔离与多槽位并行调度**。
 
-### 1. 注册 `truthsrc mcp` 服务器（32 个工具：26 v1 + 6 v2）
+### 1. 注册 `truthsrc mcp` 服务器（6 个纯 v2 工具）
 
 在 Claude Code 中直接命令行注册：
 
@@ -191,7 +190,7 @@ claude mcp add truthsrc -- node /absolute/path/to/metarch-truthsrc/bin/truthsrc.
 }
 ```
 
-v2 新增的 6 个核心 MCP 工具（连同 26 个 v1 工具共 32 个）：
+主干 `main` 提供的 6 个核心 v2 MCP 工具（历史 v1 的 26 个图谱工具已归档至 `v1-legacy-lts`）：
 
 | MCP 工具 | 职责 | 典型调用时机 |
 | :--- | :--- | :--- |
@@ -446,14 +445,14 @@ Agent 自动生成三张 **A/B 业务澄清卡**请业务负责人拍板。业�
 
 ### Step 5：全仓审计、`sbt` 实测起服与对抗回归
 
-最后运行 `audit-coverage-v2`、`run-tck-v2` 与 `sbt -batch stage`：在 `bank-wealth-demo` 最新试点中，**190 / 190** 文件全部纳入显式治理分区（0 灰区、0 架构与洋葱 DIP 越界），`sbt -batch stage` 零报错编译 8 个 `.proto` + 130 个 Scala 源文件并跑通真实 Play 2.8.18 HTTP 接口（`/health` 200、未认证 401、越权 403、非法入参 400、合法申购与读侧查询 200），TA 外部适配器通过 8/8 混沌 TCK，变异体门禁证实若有人在隔离区偷偷把 `UNKNOWN` 当成失败直接退款，锁定预言机将 100% 击杀该错误实现。
+最后运行 `audit-coverage-v2`、`run-tck-v2` 与 `sbt -batch stage`：在 `bank-wealth-demo` 最新 `v2.1.0` 试点中，**198 / 198** 文件全部纳入显式治理分区（0 灰区、0 架构与洋葱 DIP 越界），`sbt -batch stage` 零报错编译 8 个 `.proto` + Scala 源文件并跑通真实 Play 2.8.18 HTTP 接口（`/health` 200、未认证 401、越权 403、非法入参 400、合法申购与读侧查询 200），TA 外部适配器通过 8/8 混沌 TCK，变异体门禁证实若有人在隔离区偷偷把 `UNKNOWN` 当成失败直接退款，锁定预言机将 100% 击杀该错误实现。
 
 ---
 
 ## 六、与 v1 的关系及诚实边界
 
-- **平滑共存，零破坏兼容**：原始 v1 架构与 `bank-wealth-demo` 160 原子真源树已完整保留并打上 **`v1.0.0-baseline`** 标签；在 `metarch-truthsrc` `v2.1.0` 中，所有 v1 命令（`validate`、`roundtrip`、`graph`、`generate-project`、`verify-project`）与 26 个 v1 MCP 工具继续原样可用，`scala-cqrs-play-service-v2` 本身也是 `scala-cqrs-play-service@1` 的严格超集。
-- **诚实边界声明**：`bank-wealth-demo` v2 试点（[状态页 F-33](/zh/status/#F-33)）验证的是正交 EARS 真源编译、Z3 严格证明、`scala-cqrs-play-service:2` + TypeScript 试点实测、真实 `sbt -batch stage` 与 Play 2.8.18 本地 HTTP Roadshow、190/190 覆盖率审计、混沌 TCK 与变异体击杀；它**不替代** v1 在 2026-11-12 记录的独立全服务多 JVM 恢复验收（[F-24](/zh/status/#F-24)–[F-28](/zh/status/#F-28)）。所有量化事实与复现命令均登记在[状态与台账](/zh/status/#F-32)。
+- **单轨 `main` + 只读冻结线 `v1-legacy-lts`**：原始 v1 架构与 `bank-wealth-demo` 160 原子真源树已完整保留并打上 **`v1.0.0-baseline`** 标签；在 `metarch-truthsrc` `v2.1.0`（2026-12-01 完成 Phase 1/2 去双轨瘦身，PR #11/#12）中，主干 `main` 专注保留 24 个 v2/EARS CLI 命令、6 个纯 v2 MCP 工具与内化后的 60-family `scala-cqrs-play-service-v2`（`lib/v2/targets/scala-play/`），所有历史 v1 命令（`validate`、`roundtrip`、`graph`、`generate-project`、`verify-project`）与 26 个 v1 MCP 工具已完整只读冻结在 **`v1-legacy-lts`**（`83d6c90`）分支与标签。
+- **诚实边界声明**：`bank-wealth-demo` v2 试点（[状态页 F-33](/zh/status/#F-33)）验证的是正交 EARS 真源编译、Z3 严格证明、`scala-cqrs-play-service:2` + TypeScript 试点实测（`6 TS + 7 Scala`）、真实 `sbt -batch stage` 与 Play 2.8.18 本地 HTTP Roadshow、`198/198` 覆盖率审计、混沌 TCK 与 100% 变异体击杀；它**不替代** v1 在 2026-11-12 记录的独立全服务多 JVM 恢复验收（[F-24](/zh/status/#F-24)–[F-28](/zh/status/#F-28)）。所有量化事实与复现命令均登记在[状态与台账](/zh/status/#F-32)。
 - **延伸阅读**：
   - [co-arising 2.0 长期架构蓝图（ADR）](/zh/articles/co-arising-v2-ears-native-architecture-20261126/)
   - [开始使用指南（含 v1 Counter 与 v2 快速入口）](/zh/guide/)

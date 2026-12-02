@@ -56,6 +56,7 @@
 <li><strong>衔接下一个大故事</strong>：说明这套下游确定性生成体系如何与上游的<a href="https://co-arising.github.io/zh/articles/co-arising-ears-spec-20261123/">《co-arising EARS 1.0 技术规格说明书》</a>拼装成“数学验证上游 + 确定性洋葱架构下游”的完整闭环。</li>
 </ol>
 <blockquote>
+<p><strong>2026-12-01 版本对齐与复现说明（重要）</strong>：<code>metarch-truthsrc</code> 主干 <code>main</code> 已完成 <code>v2.1.0</code> 单轨瘦身（24 个 v2/EARS 命令、6 个 v2 MCP 工具，60-family Scala/Play 目标代码收拢于 <code>lib/v2/targets/scala-play/</code>），而本文第 2–4 节记录的 <strong>v1 十四产物流水线与传统 CLI（<code>validate</code> / <code>roundtrip</code> / <code>graph</code> / <code>generate-project</code> / <code>verify-project</code>）已完整只读冻结在 <code>v1-legacy-lts</code> 分支与标签</strong>。复演本文 v1 Quick Start 时，请在克隆 <code>metarch-truthsrc</code> 后执行 <strong><code>git -C metarch-truthsrc checkout v1-legacy-lts</code></strong>；若要直接体验最新 <code>v2.1.0</code> 主干（EARS + Z3 + <code>init-v2</code> + <code>scala-cqrs-play-service-v2</code>），请直达<a href="https://co-arising.github.io/zh/articles/co-arising-v2-ga-prd-to-running-guide-20261126/">《co-arising 2.0/2.1 GA 完整指南》</a>。</p>
 <p><strong>诚实边界说明</strong>：<code>bank-wealth-demo</code> 是一个<strong>本地教学与架构验证示例</strong>，使用内置 Mock TA 模拟器与固定本地演示凭据，不移动真实资金，不代表生产级银行认证；关于历史采集、移址技术验收与尚未关闭的公开交付事项，请始终以<a href="https://co-arising.github.io/zh/status/">状态台账</a>为准。</p>
 </blockquote>
 <h2 id="section-1">1. 为什么从 bank-wealth-demo 入手：一条完整可验证的工程闭环</h2>
@@ -74,7 +75,7 @@
                 ▼  truthsrc verify-project（12 项一致性检查 + 5,090 个回锚位置 / 629 个精确字节 Span）
   [5. 编译、单测与 Docker 运行时试玩]    sbt Compile/compile test（370 源文件 0 错误 · 24/24 单测）+ 浏览器五大剧本
 </code></pre>
-<p>值得特别注意的是最新一次架构收敛：<strong>作者不再需要手写冗长的低层 JSON 绑定文件</strong>。早期的 <code>bindings/implementation/*.json</code>（8 个文件、超 2,100 行样板配置）已由 <a href="https://github.com/co-arising/metarch-truthsrc"><code>metarch-truthsrc</code></a> 中的 <a href="https://github.com/co-arising/metarch-truthsrc/blob/main/lib/project/derive-bindings.mjs"><code>lib/project/derive-bindings.mjs</code></a> 实现全自动推导——如今 <a href="https://github.com/co-arising/bank-wealth-demo/blob/main/truthsrc.project.json"><code>bank-wealth-demo/truthsrc.project.json</code></a> 只需声明真源路径、精确十进制类型、运行时坐标与手写源码根目录即可。</p>
+<p>值得特别注意的是最新一次架构收敛：<strong>作者不再需要手写冗长的低层 JSON 绑定文件</strong>。早期的 <code>bindings/implementation/*.json</code>（8 个文件、超 2,100 行样板配置）已由 <a href="https://github.com/co-arising/metarch-truthsrc"><code>metarch-truthsrc</code></a> 中的 <a href="https://github.com/co-arising/metarch-truthsrc/blob/v1-legacy-lts/lib/project/derive-bindings.mjs"><code>lib/project/derive-bindings.mjs</code></a> 实现全自动推导——如今 <a href="https://github.com/co-arising/bank-wealth-demo/blob/main/truthsrc.project.json"><code>bank-wealth-demo/truthsrc.project.json</code></a> 只需声明真源路径、精确十进制类型、运行时坐标与手写源码根目录即可。</p>
 <h2 id="section-2">2. Quick Start：从真源、生成代码、回锚到 Docker 运行时试玩</h2>
 <h3 id="section-2-1">2.1 环境准备与仓库就位</h3>
 <div class="article-table" tabindex="0" role="region" aria-label="表格：组件 / 要求 / 作用"><table>
@@ -116,6 +117,8 @@
 <p>在同一工作区父目录检出两个仓库：</p>
 <pre class="code"><code class="language-bash">export CO_ARISING_WS="$PWD"
 git clone https://github.com/co-arising/metarch-truthsrc.git
+# 本文第 2 节为 v1 流水线复演，请先切出只读冻结线 v1-legacy-lts（v2.1.0 主干请见 GA 完整指南）
+git -C metarch-truthsrc checkout v1-legacy-lts
 git clone https://github.com/co-arising/bank-wealth-demo.git
 export TRUTHSRC_CLI="$CO_ARISING_WS/metarch-truthsrc/bin/truthsrc.js"
 cd "$CO_ARISING_WS/bank-wealth-demo"
@@ -230,7 +233,7 @@ npm run demo:start
 </tbody>
 </table></div>
 <h2 id="section-3">3. 生成代码的洋葱架构全景：分层、Artifact Type 与依赖倒置</h2>
-<p><code>metarch-truthsrc</code> 当前的 <code>scala-cqrs-play-service</code> 生成器不是把所有类平铺在一个包里，而是严格按照 <strong>洋葱架构（Onion Architecture / Hexagonal Ports &amp; Adapters）+ 经典 CQRS/ES</strong> 拓扑生成代码，并由 <a href="https://github.com/co-arising/metarch-truthsrc/blob/main/lib/conformance/audit.mjs"><code>lib/conformance/audit.mjs</code></a> 中的四道静态一致性闸门守护。</p>
+<p><code>metarch-truthsrc</code> 当前的 <code>scala-cqrs-play-service</code> 生成器不是把所有类平铺在一个包里，而是严格按照 <strong>洋葱架构（Onion Architecture / Hexagonal Ports &amp; Adapters）+ 经典 CQRS/ES</strong> 拓扑生成代码，并由 <a href="https://github.com/co-arising/metarch-truthsrc/blob/v1-legacy-lts/lib/conformance/audit.mjs"><code>lib/conformance/audit.mjs</code></a> 中的四道静态一致性闸门守护。</p>
 <h3 id="section-3-1">3.1 四层洋葱同心圆与组合根全景</h3>
 <pre class="code"><code class="language-text">  ┌───────────────────────────────────────────────────────────────────────────────────┐
   │  第 5 层 · modules（组合根 Composition Root — 唯一把接口与实现连线的装配层）       │
@@ -422,7 +425,7 @@ npm run demo:start
 </tbody>
 </table></div>
 <h3 id="section-3-3">3.3 依赖方向与静态门禁：外层如何依赖内层</h3>
-<p>洋葱架构不是画在 PPT 里的口号，而是由 <a href="https://github.com/co-arising/metarch-truthsrc/blob/main/lib/conformance/audit.mjs"><code>lib/conformance/audit.mjs</code></a> 在每次构建中做静态代码审计的硬门禁：</p>
+<p>洋葱架构不是画在 PPT 里的口号，而是由 <a href="https://github.com/co-arising/metarch-truthsrc/blob/v1-legacy-lts/lib/conformance/audit.mjs"><code>lib/conformance/audit.mjs</code></a> 在每次构建中做静态代码审计的硬门禁：</p>
 <ul>
 <li><strong>向内唯一依赖</strong>：<code>modules</code> → <code>infrastructure</code> &amp; <code>interfaces</code> → <code>application</code> → <code>domain</code>。</li>
 <li><strong>Domain 层零污染闸门（Gate 1 <code>domain-dip</code> &amp; <code>domain-purity</code>）</strong>：扫描 <code>domain/**</code> 下全部 Scala 文件，只要出现 <code>akka.</code>、<code>play.</code>、<code>.application.</code>、<code>.infrastructure.</code>、<code>.interfaces.</code> 任一引用，或出现 <code>throw</code>、<code>require(</code>、<code>return</code>、<code>null</code>、<code>Future.failed</code>、<code>new *Exception</code>，审计直接报 P0 违规。</li>
@@ -494,6 +497,9 @@ npm run demo:start
 </tbody>
 </table></div>
 <h2 id="section-4">4. 扩展新代码生成器指南：切入点、契约义务与 AI Agent 物料规范</h2>
+<blockquote>
+<p><strong>v2.1.0 主干扩展切入点更新（2026-12-01）</strong>：在单轨 <code>main</code> 上，推荐的新语言/新框架生成器直接从 <strong><code>canonical-v2.json</code>（<code>co-arising.canonical/v2</code>）</strong> 切入，实现 <a href="https://github.com/co-arising/metarch-truthsrc/blob/main/lib/v2/codegen/interface.mjs"><code>lib/v2/codegen/interface.mjs</code></a> 插件接口，并参照内置 Scala/Play 目标 <a href="https://github.com/co-arising/metarch-truthsrc/tree/main/lib/v2/targets/scala-play"><code>lib/v2/targets/scala-play/</code></a> 与 <a href="https://github.com/co-arising/metarch-truthsrc/blob/main/generators/scala-cqrs-play-service-v2/generate.mjs"><code>generators/scala-cqrs-play-service-v2/generate.mjs</code></a> 组织代码（详见<a href="https://co-arising.github.io/zh/articles/metarch-truthsrc-extending-code-generator-20261126/">《在 metarch-truthsrc 中扩展全新代码生成器指南》</a>）。下文 4.1–4.4 保留的是 v1 十四产物契约层（归档于 <code>v1-legacy-lts</code>）的完整设计参考，其中的六件套 AI Agent 物料与四层反硬编码门禁思想在 v2.1.0 中依然完全适用。</p>
+</blockquote>
 <p>如果你想基于 <code>co-arising</code> 的同一套业务真源，扩展出 <strong>Java Spring Boot</strong>、<strong>Kotlin/Ktor</strong>、<strong>Go</strong>、<strong>Rust</strong> 或 <strong>TypeScript/NestJS</strong> 的代码生成器，应该从哪里下手？</p>
 <h3 id="section-4-1">4.1 精确切入点：从 14 个编译语义产物切入，而非解析原始 YAML</h3>
 <p><strong>切忌直接解析 <code>truth/</code> 目录下的原始 YAML 文件！</strong> 原始 YAML 包含结构展开微语法、多文件归属与跨文件引用。<code>metarch-truthsrc</code> 已经把前端编译做成了语言无关的稳定契约层——新代码生成器的<strong>唯一正确切入点</strong>是 <code>compileProductSet</code> 产出的 <strong>14 个强类型、已通过静态语义校验的编译产物（Compiled Semantic Product Set）</strong>：</p>
@@ -527,13 +533,13 @@ npm run demo:start
 <h3 id="section-4-2">4.2 新代码生成器必须履行的七项工程义务</h3>
 <p>在 <code>metarch-truthsrc</code> 的工程纪律下，任何新注册的代码生成器（<code>generators/&lt;target-name&gt;/</code>）都不是随意的字符串模板脚本，而必须履行以下七项硬性义务：</p>
 <ol>
-<li><strong>显式 Manifest 与最小产物声明义务（<code>generator.json</code>）</strong>：参考 <a href="https://github.com/co-arising/metarch-truthsrc/blob/main/generators/scala-cqrs-play-service/generator.json"><code>generators/scala-cqrs-play-service/generator.json</code></a>，声明每个子 Producer 消费的精确 <code>products</code> 列表与版本、产出的 <code>artifactKinds</code> 及允许的 <code>options</code>。运行时严格 Proxy 会<strong>当场拦截</strong>任何未声明产品的越权读取（<code>PRODUCT_UNDECLARED</code>）。</li>
+<li><strong>显式 Manifest 与最小产物声明义务（<code>generator.json</code>）</strong>：参考 <a href="https://github.com/co-arising/metarch-truthsrc/blob/v1-legacy-lts/generators/scala-cqrs-play-service/generator.json"><code>generators/scala-cqrs-play-service/generator.json</code></a>，声明每个子 Producer 消费的精确 <code>products</code> 列表与版本、产出的 <code>artifactKinds</code> 及允许的 <code>options</code>。运行时严格 Proxy 会<strong>当场拦截</strong>任何未声明产品的越权读取（<code>PRODUCT_UNDECLARED</code>）。</li>
 <li><strong>纯函数推导与 Fail-Closed 校验义务</strong>：每个 Emitter Family 必须实现 <code>checkInput(input)</code>，对不合法标识符、未知类型、未绑定上下文或目标语言尚未支持的语义特性抛出带错误码的诊断，<strong>严禁静默降级、跳过规则或生成 <code>// TODO</code> 占位实现</strong>。</li>
-<li><strong>字节级双跑确定性与黄金对账义务</strong>：通过 <a href="https://github.com/co-arising/metarch-truthsrc/blob/main/emitter/registry.mjs"><code>emitter/registry.mjs</code></a> 注册 <code>id</code>、<code>familyNumber</code>、<code>inputSchema</code>、<code>goldenRoot</code>、<code>fixtureDir</code>、<code>checkInput</code>、<code>renderAll</code> 及 <code>runNegatives</code>（负例拒绝电池）。连跑两次必须逐字节完全一致，且与 <code>goldenRoot</code> 黄金样本零差异。</li>
+<li><strong>字节级双跑确定性与黄金对账义务</strong>：通过 <a href="https://github.com/co-arising/metarch-truthsrc/blob/v1-legacy-lts/emitter/registry.mjs"><code>emitter/registry.mjs</code></a> 注册 <code>id</code>、<code>familyNumber</code>、<code>inputSchema</code>、<code>goldenRoot</code>、<code>fixtureDir</code>、<code>checkInput</code>、<code>renderAll</code> 及 <code>runNegatives</code>（负例拒绝电池）。连跑两次必须逐字节完全一致，且与 <code>goldenRoot</code> 黄金样本零差异。</li>
 <li><strong>全链路回锚与依赖边义务</strong>：每个生成条目必须携带真实 <code>knowledgeIds</code>（<code>source:&lt;doc&gt;#&lt;pointer&gt;</code>）、精确 UTF-8 字节区间 <code>codeMappings</code> 与模块间文件依赖 <code>deps</code>，确保 <code>truthsrc verify-project</code> 12 项检查与 Explorer 双向点击 100% 通过。</li>
 <li><strong>布局正交与运行时参数化义务</strong>：目录与包路径必须通过 <a href="https://github.com/co-arising/metarch-truthsrc/blob/main/lib/layout/layout-strategy.mjs"><code>lib/layout/layout-strategy.mjs</code></a> 解析；目标框架坐标与包前缀必须通过 <a href="https://github.com/co-arising/metarch-truthsrc/blob/main/lib/runtime-profile.mjs"><code>lib/runtime-profile.mjs</code></a> 参数化，严禁在生成器中写死任何业务词（如 <code>bankwealth</code>/<code>FundOrder</code>）或单一公司包名。</li>
 <li><strong>清晰手写隔离边界与组合根义务</strong>：明确生成代码与手写实现的物理目录隔离机制（如 Java/Maven 的 <code>target/generated-sources</code> 或独立模块、Go 的 <code>gen/</code> 包与 <code>internal/</code> 实现），严禁让手写逻辑混入生成文件。</li>
-<li><strong>反硬编码四层门禁义务</strong>：必须接入 <a href="https://github.com/co-arising/metarch-truthsrc/blob/main/tools/lint.mjs"><code>tools/lint.mjs</code></a> 静态扫描 + 异域双盲单测（如 <a href="https://github.com/co-arising/metarch-truthsrc/blob/main/test/non-bank-unified-generation.test.mjs"><code>non-bank-unified-generation.test.mjs</code></a>）+ 真实非银行领域项目全链路生成并过目标编译器与单测。</li>
+<li><strong>反硬编码四层门禁义务</strong>：必须接入 <a href="https://github.com/co-arising/metarch-truthsrc/blob/main/tools/lint.mjs"><code>tools/lint.mjs</code></a> 静态扫描 + 异域双盲单测（如 <a href="https://github.com/co-arising/metarch-truthsrc/blob/v1-legacy-lts/test/non-bank-unified-generation.test.mjs"><code>non-bank-unified-generation.test.mjs</code></a>）+ 真实非银行领域项目全链路生成并过目标编译器与单测。</li>
 </ol>
 <h3 id="section-4-3">4.3 交给 AI Agent 推理新生成器的“六件套物料包”</h3>
 <p>在 AI Agent 时代，写一个新语言/新框架代码生成器最容易翻车的原因，不是 Agent 不会写模板，而是<strong>架构风格与语义边界没有事先钉死</strong>，导致 Agent 自由发挥、漂移和暗藏业务硬编码。</p>
@@ -557,7 +563,7 @@ npm run demo:start
 <tr>
 <td><strong>02</strong></td>
 <td><strong>洋葱架构一致性契约（Conformance Contract JSON）</strong></td>
-<td>参照 <a href="https://github.com/co-arising/metarch-truthsrc/blob/main/lib/conformance/classic-cqrs-contract.json"><code>classic-cqrs-contract.json</code></a>，机读声明允许的顶层包、禁止的跨层依赖正则（DIP）、每种 artifact 的文件后缀、必选基类与禁用语法（如禁用 <code>throw</code>/反射）。</td>
+<td>参照 <a href="https://github.com/co-arising/metarch-truthsrc/blob/v1-legacy-lts/lib/conformance/classic-cqrs-contract.json"><code>classic-cqrs-contract.json</code></a>，机读声明允许的顶层包、禁止的跨层依赖正则（DIP）、每种 artifact 的文件后缀、必选基类与禁用语法（如禁用 <code>throw</code>/反射）。</td>
 <td>把“架构审阅”变成秒级自动门禁，Agent 每写完一族就能自测拓扑与纯净度，不靠人工逐行 Code Review。</td>
 </tr>
 <tr>
@@ -630,10 +636,10 @@ npm run demo:start
 <ul>
 <li><strong>银行财富教学与架构验证仓库</strong>：<a href="https://github.com/co-arising/bank-wealth-demo"><code>co-arising/bank-wealth-demo</code></a>（Docker 快速启动脚本与剧本见 <a href="https://github.com/co-arising/bank-wealth-demo/blob/main/docs/DEMO-QUICK-START.md"><code>docs/DEMO-QUICK-START.md</code></a>）</li>
 <li><strong>真源编译器、知识图谱与统一代码生成器</strong>：<a href="https://github.com/co-arising/metarch-truthsrc"><code>co-arising/metarch-truthsrc</code></a><ul>
-<li>自动技术绑定推导：<a href="https://github.com/co-arising/metarch-truthsrc/blob/main/lib/project/derive-bindings.mjs"><code>lib/project/derive-bindings.mjs</code></a></li>
+<li>自动技术绑定推导：<a href="https://github.com/co-arising/metarch-truthsrc/blob/v1-legacy-lts/lib/project/derive-bindings.mjs"><code>lib/project/derive-bindings.mjs</code></a></li>
 <li>正交布局策略（单模块 / 多模块）：<a href="https://github.com/co-arising/metarch-truthsrc/blob/main/lib/layout/layout-strategy.mjs"><code>lib/layout/layout-strategy.mjs</code></a></li>
-<li>洋葱架构与 DIP 静态审计器：<a href="https://github.com/co-arising/metarch-truthsrc/blob/main/lib/conformance/audit.mjs"><code>lib/conformance/audit.mjs</code></a> &amp; <a href="https://github.com/co-arising/metarch-truthsrc/blob/main/lib/conformance/classic-cqrs-contract.json"><code>classic-cqrs-contract.json</code></a></li>
-<li>统一 Emitter 注册表与反硬编码门禁：<a href="https://github.com/co-arising/metarch-truthsrc/blob/main/emitter/registry.mjs"><code>emitter/registry.mjs</code></a> &amp; <a href="https://github.com/co-arising/metarch-truthsrc/blob/main/tools/lint.mjs"><code>tools/lint.mjs</code></a></li>
+<li>洋葱架构与 DIP 静态审计器：<a href="https://github.com/co-arising/metarch-truthsrc/blob/v1-legacy-lts/lib/conformance/audit.mjs"><code>lib/conformance/audit.mjs</code></a> &amp; <a href="https://github.com/co-arising/metarch-truthsrc/blob/v1-legacy-lts/lib/conformance/classic-cqrs-contract.json"><code>classic-cqrs-contract.json</code></a></li>
+<li>统一 Emitter 注册表与反硬编码门禁：<a href="https://github.com/co-arising/metarch-truthsrc/blob/v1-legacy-lts/emitter/registry.mjs"><code>emitter/registry.mjs</code></a> &amp; <a href="https://github.com/co-arising/metarch-truthsrc/blob/main/tools/lint.mjs"><code>tools/lint.mjs</code></a></li>
 </ul>
 </li>
 <li><strong>开源运行时引擎家族</strong>：<a href="https://github.com/MadPolaris/saga-core"><code>MadPolaris/saga-core</code></a>、<a href="https://github.com/MadPolaris/monarch-core"><code>MadPolaris/monarch-core</code></a>、<a href="https://github.com/MadPolaris/monarch-persistence"><code>MadPolaris/monarch-persistence</code></a></li>

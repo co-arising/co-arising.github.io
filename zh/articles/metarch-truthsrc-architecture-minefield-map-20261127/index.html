@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>metarch-truthsrc 战略架构地图与地下暗道排雷手册（v2.0.0 源码级全解） — co-arising</title>
-  <meta name="description" content="从宏观编译主干到六大战区源码目录、14 条跨文件隐蔽耦合「地下暗道」、八波 36 处实锤清零战报（SPEC-S13..S31），以及一套可直接落地的探针排雷法与 Wave-9 诚实边界雷达（与 metarch-truthsrc@ab207e7 提交哈希机读绑定）。" />
+  <title>metarch-truthsrc 战略架构地图与地下暗道排雷手册（v2.1.0 单轨演进全解） — co-arising</title>
+  <meta name="description" content="从宏观编译主干到六大战区源码目录、14 条跨文件隐蔽耦合「地下暗道」（附 PR #11/#12 去双轨瘦身清零进展）、八波 36 处实锤清零战报（SPEC-S13..S31），以及一套可直接落地的探针排雷法与 Wave-9 诚实边界雷达（与 metarch-truthsrc@2d181b4 提交哈希机读绑定）。" />
   <meta property="og:type" content="article" />
-  <meta property="og:title" content="metarch-truthsrc 战略架构地图与地下暗道排雷手册（v2.0.0 源码级全解）" />
-  <meta property="og:description" content="从宏观编译主干到六大战区源码目录、14 条跨文件隐蔽耦合「地下暗道」、八波 36 处实锤清零战报（SPEC-S13..S31），以及一套可直接落地的探针排雷法与 Wave-9 诚实边界雷达（与 metarch-truthsrc@ab207e7 提交哈希机读绑定）。" />
+  <meta property="og:title" content="metarch-truthsrc 战略架构地图与地下暗道排雷手册（v2.1.0 单轨演进全解）" />
+  <meta property="og:description" content="从宏观编译主干到六大战区源码目录、14 条跨文件隐蔽耦合「地下暗道」（附 PR #11/#12 去双轨瘦身清零进展）、八波 36 处实锤清零战报（SPEC-S13..S31），以及一套可直接落地的探针排雷法与 Wave-9 诚实边界雷达（与 metarch-truthsrc@2d181b4 提交哈希机读绑定）。" />
   <meta property="og:url" content="https://co-arising.github.io/zh/articles/metarch-truthsrc-architecture-minefield-map-20261127/" />
   <meta property="og:image" content="https://co-arising.github.io/assets/img/og-image.png" />
   <meta property="og:site_name" content="co-arising" />
@@ -33,11 +33,11 @@
     <header class="article-hero">
       <nav class="article-breadcrumb" aria-label="面包屑"><a href="/zh/">首页</a> / <a href="/zh/articles/">文章</a> / <span aria-current="page">工程实践</span></nav>
       <p class="article-meta"><span>工程实践</span> · <time datetime="2026-11-27">2026-11-27</time> · 中文原文</p>
-      <h1>metarch-truthsrc 战略架构地图与地下暗道排雷手册（v2.0.0 源码级全解）</h1>
-      <p class="article-deck">从宏观编译主干到六大战区源码目录、14 条跨文件隐蔽耦合「地下暗道」、八波 36 处实锤清零战报（SPEC-S13..S31），以及一套可直接落地的探针排雷法与 Wave-9 诚实边界雷达（与 metarch-truthsrc@ab207e7 提交哈希机读绑定）。</p>
+      <h1>metarch-truthsrc 战略架构地图与地下暗道排雷手册（v2.1.0 单轨演进全解）</h1>
+      <p class="article-deck">从宏观编译主干到六大战区源码目录、14 条跨文件隐蔽耦合「地下暗道」（附 PR #11/#12 去双轨瘦身清零进展）、八波 36 处实锤清零战报（SPEC-S13..S31），以及一套可直接落地的探针排雷法与 Wave-9 诚实边界雷达（与 metarch-truthsrc@2d181b4 提交哈希机读绑定）。</p>
       <div class="article-actions"><a href="/content/articles/metarch-truthsrc-architecture-minefield-map-20261127.md" download="metarch-truthsrc-architecture-minefield-map-20261127.md">下载原始 Markdown</a> · <a href="#article-body">阅读全文</a> · <a href="/articles/metarch-truthsrc-architecture-minefield-map-20261127/">Read in English</a> · <a class="action-discord" href="https://discord.gg/PwYrRpJu75">加入 Discord 社区 <span aria-hidden="true">↗</span></a></div>
     </header>
-    <aside class="editorial-note" aria-label="editorial distinction"><p>本文整理自公开分享对话，保留原文观点、引文与来源链接。所引外部数据和结论未在本次发布中独立核验，宜结合原始来源阅读。</p><p>本文通过 artifact-maps.lock.json 与 metarch-truthsrc v2.0.0（提交 df54bbb，bank-wealth-demo @ 51d9dcaf）精确绑定，记录当前模块拓扑、14 条跨文件隐蔽耦合暗道、八波 36 项已实锤修复（SPEC-S13..S31）及 Wave-9 诚实边界雷达；正式产品验收基线请以状态页（F-32–F-35）为准。</p><p><a href="/zh/status/">当前已交付能力与证据请以状态页为准</a>。发布说明不改写下方原文观点。</p></aside>
+    <aside class="editorial-note" aria-label="editorial distinction"><p>本文整理自公开分享对话，保留原文观点、引文与来源链接。所引外部数据和结论未在本次发布中独立核验，宜结合原始来源阅读。</p><p>本文通过 artifact-maps.lock.json 与 metarch-truthsrc v2.0.0（提交 2d181b4，bank-wealth-demo @ d07216f）精确绑定，记录当前模块拓扑、14 条跨文件隐蔽耦合暗道、八波 36 项已实锤修复（SPEC-S13..S31）及 Wave-9 诚实边界雷达；正式产品验收基线请以状态页（F-32–F-35）为准。</p><p><a href="/zh/status/">当前已交付能力与证据请以状态页为准</a>。发布说明不改写下方原文观点。</p></aside>
     <div class="article-layout">
       <aside class="article-sidebar">
         <details class="article-toc" open="open"><summary>阅读目录</summary><nav aria-label="文章目录"><ol><li><a href="#section-1"><span class="toc-number">01</span> 战略俯瞰（Level 0）：整座城池的宏观地形图</a></li><li><a href="#section-2"><span class="toc-number">02</span> 战区与目录地图（Level 1）：六大模块与源码索引</a></li><li><a href="#section-3"><span class="toc-number">03</span> 核心数据流与状态机（Level 2）：一条规则如何穿越全链路？</a></li><li><a href="#section-4"><span class="toc-number">04</span> 地下暗道图（Level 3）：14 条最容易踩爆的跨文件隐蔽耦合</a></li><li><a href="#section-5"><span class="toc-number">05</span> 实战复盘（Level 4A）：九波「按图排雷」战报（SPEC-S13..S31 + Wave-9 回归套件）</a></li><li><a href="#section-6"><span class="toc-number">06</span> 下一波排雷手册（Level 4B）：四步探针法与剩余诚实边界雷达</a></li></ol></nav></details>
@@ -49,19 +49,22 @@
         </div>
       </aside>
       <article id="article-body" class="article-body"><blockquote>
-<p><strong>文档定位与源码基线</strong>：本文对照 <a href="https://github.com/co-arising/metarch-truthsrc"><code>metarch-truthsrc</code></a> <strong>v2.0.0</strong>（锁定提交 <a href="https://github.com/co-arising/metarch-truthsrc/commit/df54bbbb88592228288e6e12d7faf2b381828ba3"><code>df54bbb</code></a>，<code>bank-wealth-demo</code> @ <code>7b5de44</code>）全部核心源码撰写，是一份<strong>从粗到细、从宏观主干到源码接缝</strong>的工程作战地图。与介绍设计理念的 <a href="https://co-arising.github.io/zh/articles/co-arising-v2-ears-native-architecture-20261126/">co-arising 2.0 长期架构蓝图</a> 以及面向用户的 <a href="https://co-arising.github.io/zh/articles/co-arising-v2-ga-prd-to-running-guide-20261126/">GA 完整指南</a> 不同，本文把整个编译器切开，标注<strong>模块边界、数据流向、14 条跨文件隐蔽耦合（地下暗道）</strong>，以及一套已被九波实证的<strong>探针排雷法、86 项已清零缺陷（Wave-1..8 共 36 项锁入 <code>SPEC-S13..S31</code>；Wave-9 共 50 项锁入 <code>test:wave9</code> 回归套件与 Play 黑盒 E2E）与剩余诚实靶点（M32 / M34 / M35）</strong>，并通过 <code>artifact-maps.lock.json</code> 与仓库提交哈希机读绑定。</p>
+<p><strong>文档定位与源码基线</strong>：本文最初对照 <code>metarch-truthsrc</code> v2.0.0（<code>df54bbb</code>）撰写，现已同步锚定至 <strong>v2.1.0 单轨主干</strong>（锁定提交 <a href="https://github.com/co-arising/metarch-truthsrc/commit/2d181b477dc2f6966d6a37bfd025b65e156bfe9e"><code>2d181b4</code></a>，<code>bank-wealth-demo</code> @ <code>d07216f</code>），并通过 <code>artifact-maps.lock.json</code> 与仓库提交哈希机读绑定。</p>
+<p><strong>2026-12-01 · PR #11 / #12 去双轨减脂演进注记</strong>：在完成九波 86 项实锤排雷后，<code>metarch-truthsrc</code> 已于 <strong>PR #11 + PR #12</strong> 执行结构性减脂——全仓从 1,008 份 JS/MJS（215,142 LOC）精简至 <strong>156 份（76,475 LOC，文件 -84.5% / 代码行 -64.5%）</strong>，<code>appssv-v2</code>（521 脚手架 + 166 锁定测试）逐字节零漂移：
+- <strong>v1 遗产层只读封存</strong>：原 <code>emitter/</code>、<code>generators/</code>、<code>lib/project/</code>、<code>src/core/</code> 与 26 个 v1 MCP 工具已整体归档至只读冻结分支/标签 <a href="https://github.com/co-arising/metarch-truthsrc/tree/v1-legacy-lts"><code>v1-legacy-lts</code></a>（<code>83d6c90</code>）；<code>main</code> 现仅保留 <strong>24 条 v2/EARS CLI 命令、6 个纯 v2 MCP 工具与 190 条错误码</strong>；
+- <strong>暗道治理成果</strong>：原 v1/v2 双轨交界处的桥接暗道已随去双轨结构性清零，Scala/Play 60 族生成器由原 <code>lib/v2/bridge/v1-strict-*.mjs</code> 彻底迁入独立插件目录 <a href="https://github.com/co-arising/metarch-truthsrc/tree/main/lib/v2/targets/scala-play"><code>lib/v2/targets/scala-play/</code></a>（并通过 <a href="https://github.com/co-arising/metarch-truthsrc/blob/main/lib/v2/codegen/interface.mjs"><code>lib/v2/codegen/interface.mjs</code></a> 承接 <code>canonical-v2.json</code>）。下文保留完整的 v2.0.0 历史解剖与九波排雷方法论作为工程复盘参考，涉及 v1 遗产文件的源码链接已自动指向 <code>v1-legacy-lts</code>。</p>
 </blockquote>
-<div class="co-kpi-strip" role="region" aria-label="metarch-truthsrc v2.0.0 源码规模与排雷基线">
-<div><div class="kpi-num">34.5k + 14.1k</div><div class="kpi-label">v2 主干与 EARS/Play 生成器 34.5k+ LOC + 1.0 精选 24 家族发射器 14,125 LOC</div></div>
-<div><div class="kpi-num">44 / 32 / 159</div><div class="kpi-label">surface-registry 锁定的 44 个 CLI 命令、32 个 MCP 工具与 159 个诊断错误码</div></div>
-<div><div class="kpi-num red">14 条暗道</div><div class="kpi-label">横跨类型系统、1.0/2.0 桥接、测试预言机与门禁断层的隐蔽耦合拓扑</div></div>
-<div><div class="kpi-num">九波 86 雷清零</div><div class="kpi-label">Waves 1–8（36 @ 2f4d33d..ab207e7，SPEC-S13..S31）+ Wave-9（50 @ 114cd92..64ade76，test:wave9 + Play E2E）</div></div>
+<div class="co-kpi-strip" role="region" aria-label="metarch-truthsrc v2.1.0 源码规模与排雷基线">
+<div><div class="kpi-num">156 / 76.5k</div><div class="kpi-label">PR #11/#12 瘦身后主干：156 份 JS/MJS（76,475 LOC，减脂 -64.5%），v1 封存于 v1-legacy-lts</div></div>
+<div><div class="kpi-num">24 / 6 / 190</div><div class="kpi-label">surface-registry 锁定的 24 条 v2 CLI 命令、6 个纯 v2 MCP 工具与 190 个诊断错误码</div></div>
+<div><div class="kpi-num red">14 条暗道</div><div class="kpi-label">原跨地层耦合拓扑（v1/v2 桥接暗道已随去双轨归零，Play 目标插件化至 lib/v2/targets/scala-play/）</div></div>
+<div><div class="kpi-num">九波 86 雷清零</div><div class="kpi-label">Waves 1–8（36 项）+ Wave-9（50 项锁入 test:wave9 50/50 + Play 黑盒 E2E）+ appssv-v2 零漂移</div></div>
 </div>
 
 <h2 id="section-1">一、战略俯瞰（Level 0）：整座城池的宏观地形图</h2>
 <p>想在 <code>metarch-truthsrc</code> 里精准排雷，先要破除一个常见错觉：<strong>它不是一个“读 YAML 填模板”的脚手架工具，而是一座叠加了两个历史地层的五段式领域编译器</strong>。</p>
 <ul>
-<li><strong>地层一（v1 严格治理遗产层，<code>emitter/families/</code>）</strong>：24 个经过 <a href="https://github.com/co-arising/metarch-truthsrc/blob/main/emitter/parity.mjs"><code>emitter/parity.mjs</code></a> 金文件锁死的 Scala CQRS/Play 确定性代码发射器（值对象、聚合协议、Akka 持久化、Protobuf 编解码、Play 运行时等）。</li>
+<li><strong>地层一（v1 严格治理遗产层，<code>emitter/families/</code>）</strong>：24 个经过 <a href="https://github.com/co-arising/metarch-truthsrc/blob/v1-legacy-lts/emitter/parity.mjs"><code>emitter/parity.mjs</code></a> 金文件锁死的 Scala CQRS/Play 确定性代码发射器（值对象、聚合协议、Akka 持久化、Protobuf 编解码、Play 运行时等）。</li>
 <li><strong>地层二（v2 EARS-Native 主干层，<code>lib/ears/</code> + <code>lib/v2/</code>）</strong>：正交 YAML 结构加载器、EARS 1.0 词法/语法/绑定/Z3 SMT 求解器、DMN First-Hit 见证合成器、<code>Canonical Model v2</code>、本地 SQLite 知识图谱、TS/Scala 双栈与 Scala 单栈生成器、锁定 BDD 测试发射器、变异测试与防作弊门禁。</li>
 </ul>
 <p><strong>绝大多数真实 Bug 并不藏在某个函数内部的算法里，而是藏在“地层交界处”与“同一语义被多个下游独立翻译”的接缝上。</strong>下面这张战略地形图标出了从真源到运行时的六大主战区，以及红色虚线标注的四大高危断层带：</p>
@@ -249,21 +252,21 @@
 </tr>
 <tr>
 <td><strong>D · 生成与桥接</strong></td>
-<td><a href="https://github.com/co-arising/metarch-truthsrc/blob/main/lib/v2/bridge/v1-strict-scala.mjs"><code>lib/v2/bridge/v1-strict-scala.mjs</code></a> / <a href="https://github.com/co-arising/metarch-truthsrc/blob/main/lib/v2/bridge/ears-simplify.mjs"><code>ears-simplify.mjs</code></a></td>
+<td><a href="https://github.com/co-arising/metarch-truthsrc/blob/main/lib/v2/targets/scala-play/scala-domain.mjs"><code>lib/v2/bridge/v1-strict-scala.mjs</code></a> / <a href="https://github.com/co-arising/metarch-truthsrc/blob/main/lib/v2/targets/scala-play/ears-simplify.mjs"><code>ears-simplify.mjs</code></a></td>
 <td style="text-align: right;">1,231 / 298</td>
 <td>Block A 领域核心桥接：驱动 1.0 <code>#1/#2/#3/#45</code> 家族 + EARS NNF 表达式化简 + <code>@cloze</code> 槽位骨架</td>
 <td>输出 <code>domain/values</code>、<code>entities</code>、<code>invariants</code>、<code>Computations</code>、<code>*Impl.scala</code></td>
 </tr>
 <tr>
 <td><strong>D · 生成与桥接</strong></td>
-<td><a href="https://github.com/co-arising/metarch-truthsrc/blob/main/lib/v2/bridge/v1-strict-block-cd.mjs"><code>lib/v2/bridge/v1-strict-block-cd.mjs</code></a></td>
+<td><a href="https://github.com/co-arising/metarch-truthsrc/blob/main/lib/v2/targets/scala-play/block-cd.mjs"><code>lib/v2/bridge/v1-strict-block-cd.mjs</code></a></td>
 <td style="text-align: right;">1,354</td>
 <td>Block C/D 总调度：驱动 1.0 协议/聚合/仓储/Protobuf/序列化/Play 运行时/sbt 脚手架 + Authz PEP/DI</td>
 <td>内部调用 <code>readside</code>、<code>policy</code>、<code>api-auth</code>、<code>orchestration</code> 四个子桥接器</td>
 </tr>
 <tr>
 <td><strong>D · 生成与桥接</strong></td>
-<td><a href="https://github.com/co-arising/metarch-truthsrc/blob/main/lib/v2/bridge/v1-strict-readside.mjs"><code>v1-strict-readside.mjs</code></a> / <a href="https://github.com/co-arising/metarch-truthsrc/blob/main/lib/v2/bridge/v1-strict-api-auth.mjs"><code>v1-strict-api-auth.mjs</code></a> / <a href="https://github.com/co-arising/metarch-truthsrc/blob/main/lib/v2/bridge/v1-strict-policy.mjs"><code>v1-strict-policy.mjs</code></a> / <a href="https://github.com/co-arising/metarch-truthsrc/blob/main/lib/v2/bridge/v1-strict-orchestration.mjs"><code>v1-strict-orchestration.mjs</code></a></td>
+<td><a href="https://github.com/co-arising/metarch-truthsrc/blob/main/lib/v2/targets/scala-play/readside.mjs"><code>v1-strict-readside.mjs</code></a> / <a href="https://github.com/co-arising/metarch-truthsrc/blob/main/lib/v2/targets/scala-play/api-auth.mjs"><code>v1-strict-api-auth.mjs</code></a> / <a href="https://github.com/co-arising/metarch-truthsrc/blob/main/lib/v2/targets/scala-play/policy.mjs"><code>v1-strict-policy.mjs</code></a> / <a href="https://github.com/co-arising/metarch-truthsrc/blob/main/lib/v2/targets/scala-play/orchestration.mjs"><code>v1-strict-orchestration.mjs</code></a></td>
 <td style="text-align: right;">709 / 576 / 569 / 702</td>
 <td>Play 完整垂直切面四件套：CQRS 读侧投影+JDBC、auth-core Play 控制器+<code>ServerSnapshotProvider</code>、事件 PolicyMachine、Saga/Effect/ToolGate</td>
 <td><strong>Play <code>sbt stage</code> 编译错误的最高发区</strong></td>
@@ -510,11 +513,11 @@
 </ul>
 </li>
 <li><strong>T02 · ReadSide 集合编解码的 <code>SPEC-S10</code> 双轨约束</strong>：<ul>
-<li><a href="https://github.com/co-arising/metarch-truthsrc/blob/main/lib/v2/bridge/v1-strict-readside.mjs"><code>v1-strict-readside.mjs</code></a> 在生成 ScalikeJDBC 读写代码时，对于原始类型序列（如 <code>Vector[String]</code>）必须保留 <code>Json.stringify(Json.toJson(row.topics))</code> 与 <code>Json.parse(...).as[Vector[String]]</code>（受 <code>SPEC-S10</code> 锁定）；而当元素嵌套了 <code>ExactType</code> 或 <code>ValueObject</code>（无自动隐式 Play <code>Format</code>）时，必须通过 <code>typeUsesNominal</code> 分流到递归 <code>jsEncodeExpr</code> / <code>jsDecodeExpr</code>。</li>
+<li><a href="https://github.com/co-arising/metarch-truthsrc/blob/main/lib/v2/targets/scala-play/readside.mjs"><code>v1-strict-readside.mjs</code></a> 在生成 ScalikeJDBC 读写代码时，对于原始类型序列（如 <code>Vector[String]</code>）必须保留 <code>Json.stringify(Json.toJson(row.topics))</code> 与 <code>Json.parse(...).as[Vector[String]]</code>（受 <code>SPEC-S10</code> 锁定）；而当元素嵌套了 <code>ExactType</code> 或 <code>ValueObject</code>（无自动隐式 Play <code>Format</code>）时，必须通过 <code>typeUsesNominal</code> 分流到递归 <code>jsEncodeExpr</code> / <code>jsDecodeExpr</code>。</li>
 </ul>
 </li>
 <li><strong>T03 · <code>aliases</code> 必须恒含 <code>'state'</code> 的四处隐式假设</strong>：<ul>
-<li>当 YAML 给聚合手写自定义 <code>aliases: [bal]</code> 而未显式列出 <code>'state'</code> 时，<a href="https://github.com/co-arising/metarch-truthsrc/blob/main/lib/v2/bridge/v1-strict-scala.mjs"><code>v1-strict-scala.mjs</code></a> 和 <a href="https://github.com/co-arising/metarch-truthsrc/blob/main/lib/v2/test-emitter/witness-materialize.mjs"><code>witness-materialize.mjs</code></a> 在展开 <code>state.field</code> 时会误把它当成嵌套记录成员，拼出 <code>state.copy(state = state.state.copy(...))</code>（Bug #7）。因此所有读取 <code>agg.aliases</code> 的位置都必须强归一化为 <code>new Set(['state', ...])</code>。</li>
+<li>当 YAML 给聚合手写自定义 <code>aliases: [bal]</code> 而未显式列出 <code>'state'</code> 时，<a href="https://github.com/co-arising/metarch-truthsrc/blob/main/lib/v2/targets/scala-play/scala-domain.mjs"><code>v1-strict-scala.mjs</code></a> 和 <a href="https://github.com/co-arising/metarch-truthsrc/blob/main/lib/v2/test-emitter/witness-materialize.mjs"><code>witness-materialize.mjs</code></a> 在展开 <code>state.field</code> 时会误把它当成嵌套记录成员，拼出 <code>state.copy(state = state.state.copy(...))</code>（Bug #7）。因此所有读取 <code>agg.aliases</code> 的位置都必须强归一化为 <code>new Set(['state', ...])</code>。</li>
 </ul>
 </li>
 </ol>
@@ -526,8 +529,8 @@
 </ul>
 </li>
 <li><strong>T05 · 1.0 <code>emitter/families/</code> 24 家族金文件红线</strong>：<ul>
-<li><a href="https://github.com/co-arising/metarch-truthsrc/blob/main/emitter/parity.mjs"><code>emitter/parity.mjs</code></a> 锁死了全部 24 个 1.0 家族的正例字节输出与 <code>runNegatives</code> 负例契约（例如 <code>proto-converter.mjs</code> 明确断言 <code>valueObjects.length === 0</code> 必须抛错）。</li>
-<li><strong>工程红线</strong>：遇到 v2 特有的退化形态（如全项目零 VO/ExactType），绝不能通过放宽 1.0 家族断言来迁就，而要在 <a href="https://github.com/co-arising/metarch-truthsrc/blob/main/lib/v2/bridge/v1-strict-block-cd.mjs"><code>v1-strict-block-cd.mjs</code></a> 的 2.0 桥接层发射兜底实现，保住 1.0 <code>24/24 allGreen</code>。</li>
+<li><a href="https://github.com/co-arising/metarch-truthsrc/blob/v1-legacy-lts/emitter/parity.mjs"><code>emitter/parity.mjs</code></a> 锁死了全部 24 个 1.0 家族的正例字节输出与 <code>runNegatives</code> 负例契约（例如 <code>proto-converter.mjs</code> 明确断言 <code>valueObjects.length === 0</code> 必须抛错）。</li>
+<li><strong>工程红线</strong>：遇到 v2 特有的退化形态（如全项目零 VO/ExactType），绝不能通过放宽 1.0 家族断言来迁就，而要在 <a href="https://github.com/co-arising/metarch-truthsrc/blob/main/lib/v2/targets/scala-play/block-cd.mjs"><code>v1-strict-block-cd.mjs</code></a> 的 2.0 桥接层发射兜底实现，保住 1.0 <code>24/24 allGreen</code>。</li>
 </ul>
 </li>
 <li><strong>T06 · 混合 L1+L2 聚合的 <code>RuleParams</code> 统一与 <code>SPEC-S4</code> 零 <code>Noop</code> 铁律</strong>：<ul>
@@ -548,11 +551,11 @@
 </ul>
 </li>
 <li><strong>T09 · 事件字段解析双口径</strong>：<ul>
-<li>聚合事件可以显式声明 <code>fields:</code>，也可以由命令参数与数据血缘自动推导。若 <a href="https://github.com/co-arising/metarch-truthsrc/blob/main/lib/v2/bridge/v1-strict-scala.mjs"><code>v1-strict-scala.mjs</code></a> 用 <code>resolveCanonicalEventFields(agg, ev)</code> 产出 <code>case class</code>，而测试发射器只读 <code>ev.fields</code>，<code>[POSTCOND]</code> 测试就会与真实事件构造器签名错位（Bug #6）。</li>
+<li>聚合事件可以显式声明 <code>fields:</code>，也可以由命令参数与数据血缘自动推导。若 <a href="https://github.com/co-arising/metarch-truthsrc/blob/main/lib/v2/targets/scala-play/scala-domain.mjs"><code>v1-strict-scala.mjs</code></a> 用 <code>resolveCanonicalEventFields(agg, ev)</code> 产出 <code>case class</code>，而测试发射器只读 <code>ev.fields</code>，<code>[POSTCOND]</code> 测试就会与真实事件构造器签名错位（Bug #6）。</li>
 </ul>
 </li>
 <li><strong>T10 · 5 层 Authz PEP/PDP 的四端镜像暗道</strong>：
-    - <code>onion-routes.mjs</code> 派生路由后，<a href="https://github.com/co-arising/metarch-truthsrc/blob/main/lib/v2/codegen/onion-ts.mjs"><code>onion-ts.mjs</code></a>、<a href="https://github.com/co-arising/metarch-truthsrc/blob/main/lib/v2/codegen/onion-scala.mjs"><code>onion-scala.mjs</code></a>、<a href="https://github.com/co-arising/metarch-truthsrc/blob/main/lib/v2/bridge/v1-strict-api-auth.mjs"><code>v1-strict-api-auth.mjs</code></a>（真实 Play 控制器）与 <a href="https://github.com/co-arising/metarch-truthsrc/blob/main/lib/v2/test-emitter/interfaces-http.mjs"><code>interfaces-http.mjs</code></a>（HTTP 预言机）必须逐项对齐：
+    - <code>onion-routes.mjs</code> 派生路由后，<a href="https://github.com/co-arising/metarch-truthsrc/blob/main/lib/v2/codegen/onion-ts.mjs"><code>onion-ts.mjs</code></a>、<a href="https://github.com/co-arising/metarch-truthsrc/blob/main/lib/v2/codegen/onion-scala.mjs"><code>onion-scala.mjs</code></a>、<a href="https://github.com/co-arising/metarch-truthsrc/blob/main/lib/v2/targets/scala-play/api-auth.mjs"><code>v1-strict-api-auth.mjs</code></a>（真实 Play 控制器）与 <a href="https://github.com/co-arising/metarch-truthsrc/blob/main/lib/v2/test-emitter/interfaces-http.mjs"><code>interfaces-http.mjs</code></a>（HTTP 预言机）必须逐项对齐：
       - 首条路由是 <code>public</code> 时，401/403 测试必须挑第一条非 <code>public</code> 路由；
       - <code>external-pdp</code> 与 <code>resource-policy</code> 两种模式都必须向测试注入 allow-PDP；
       - <code>GET</code> 路由在 <code>AUTHZ_*</code> 用例中必须拼装 query string；
@@ -1007,7 +1010,7 @@
       <div class="article-card" lang="zh-CN">
       <p class="article-meta"><span>工程实践</span> · <time datetime="2026-11-27">2026-11-27</time></p>
       <h3><a href="/zh/articles/play-cqrs-artifact-type-map-20261127/">Play CQRS（scala-cqrs-play-service:2）Artifact Type 架构地图：洋葱分层、分解粘合与目标代码全景</a></h3>
-      <p class="article-deck">对照 metarch-truthsrc @ ab207e7（catalog 156b224f3614）与 bank-wealth-demo @ b5cadc0 的全景工程地图：拆解架构哲学、可点击交互式 SVG 架构图、按洋葱五层组织的可折叠目录，逐一剖析 60 族（含新增 #55–#60 PolicyMachine 族）/ 64 种 Artifact Type 中 Kernel 与 Glue 的职责分工、Guice DI 与 ApplicationBootstrap 粘合机制及未来 Rust/Axum 扩展契约。</p>
+      <p class="article-deck">对照 metarch-truthsrc @ 2d181b4（catalog 156b224f3614，插件化 lib/v2/targets/scala-play/）与 bank-wealth-demo @ d07216f 的全景工程地图：拆解架构哲学、可点击交互式 SVG 架构图、按洋葱五层组织的可折叠目录，逐一剖析 60 族 / 64 种 Artifact Type 中 Kernel 与 Glue 的职责分工、Guice DI 与 ApplicationBootstrap 粘合机制及未来 Rust/Axum 扩展契约。</p>
       <p class="small">中文原文</p>
     </div>
       <p><a href="/zh/articles/">返回文章索引</a></p>

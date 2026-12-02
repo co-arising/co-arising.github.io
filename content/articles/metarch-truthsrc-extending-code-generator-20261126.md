@@ -1,6 +1,8 @@
 # 如何在 metarch-truthsrc 中扩展一个全新的代码生成器：管线中间产物、契约边界与 Rust 实战蓝图
 
-> **适用版本与口径说明**：本文基于 [`metarch-truthsrc`](https://github.com/co-arising/metarch-truthsrc) **0.5.0**（Node ≥ 22.13.0，零 npm 运行时依赖，内置 `node:sqlite`）源码与 [`bank-wealth-demo`](https://github.com/co-arising/bank-wealth-demo) 参考仓核对撰写。站上 [流水线页面](https://co-arising.github.io/zh/pipeline/) 介绍的是六阶段职责分工，[bank-wealth-demo 实战全景指南](https://co-arising.github.io/zh/articles/bank-wealth-quickstart-architecture-extensibility-20261125/) 拆解了参考生成的 Scala 洋葱架构与 AI Agent 物料规范；**本文聚焦于落盘产物级的管线剖析与源码级接入步骤**——当你决定把同一份领域真源编译到 Rust、Go、TypeScript 或 Java 等全新目标技术栈时，究竟在哪一步分叉、要写哪些文件、接哪一行代码、避开哪些源码里的隐藏坑。
+> **适用版本与口径说明（2026-12-01 v2.1.0 单轨演进提示）**：
+> - **v2.1.0 单轨主干（`main` @ `2d181b4`）**：若你正在基于最新 `main` 扩展新语言/框架目标（例如 Rust/Axum 或 Go/Gin），请直接面向纯 v2 目标插件接口 [`lib/v2/codegen/interface.mjs`](https://github.com/co-arising/metarch-truthsrc/blob/main/lib/v2/codegen/interface.mjs) 消费 `canonical-v2.json`，参考现役插件 [`lib/v2/targets/scala-play/`](https://github.com/co-arising/metarch-truthsrc/tree/main/lib/v2/targets/scala-play)（Scala/Play 60 族）与 [`lib/v2/codegen/`](https://github.com/co-arising/metarch-truthsrc/tree/main/lib/v2/codegen)（TypeScript/Scala 核）。
+> - **本文主体范围（v1 `0.5.0` 架构参考）**：下文拆解的是 `metarch-truthsrc` **0.5.0** 时代的 `truthsrc.project.json` + 21 种产品注册表 + `generators/` 扩展机制，该套源码已只读封存于 [`v1-legacy-lts`](https://github.com/co-arising/metarch-truthsrc/tree/v1-legacy-lts) 分支/标签（`83d6c90`）。文中所有历史源码链接均已指向 `v1-legacy-lts`，若需在本地复演 0.5.0 步骤请先执行 `git checkout v1-legacy-lts`。站上 [流水线页面](https://co-arising.github.io/zh/pipeline/) 介绍六阶段职责分工，[bank-wealth-demo 实战全景指南](https://co-arising.github.io/zh/articles/bank-wealth-quickstart-architecture-extensibility-20261125/) 拆解参考生成的 Scala 洋葱架构与 AI Agent 物料规范。
 
 ## 一、全链路产物地图：新代码生成器究竟在哪一步分叉？
 
@@ -45,7 +47,7 @@
 1. **Knowledge 图谱需要为新语言重写吗？不需要。**
    `.truthsrc/knowledge.sqlite` 是单份 `canonical.json` 的纯缓存投影（可随时删除重建），节点 payload 按 JSON Pointer 直接取自 `canonical.json`。语义产物在图里仅作为 `semantic-product` 节点并通过 `compiles-to` 边关联作溯源；`generate-project` 只要拿到完整干净的 `compilation`，图构建、双向回锚与 Explorer 导出便天然复用。
 2. **变化检测与构建模型是什么？全量推导、增量写回。**
-   `truthsrc` 没有 watch 守护进程。每次执行 `compile-project` / `generate-project` 时，[`lib/project/cli.mjs`](https://github.com/co-arising/metarch-truthsrc/blob/main/lib/project/cli.mjs) 中的 `captureProject()` 会把项目清单、整棵 YAML 树、显式技术绑定文档以及工具自身源码全部计算 SHA-256 抓拍，落盘前再用 `assertUnchanged()` 复核（任意输入中途变化直接报错 `PROJECT_CHANGED`）。推导始终全量重算；落盘时带上 `--update` 则只重写内容变化的文件，未变文件保持不动，手写隔离区永不触碰。
+   `truthsrc` 没有 watch 守护进程。每次执行 `compile-project` / `generate-project` 时，[`lib/project/cli.mjs`](https://github.com/co-arising/metarch-truthsrc/blob/v1-legacy-lts/lib/project/cli.mjs) 中的 `captureProject()` 会把项目清单、整棵 YAML 树、显式技术绑定文档以及工具自身源码全部计算 SHA-256 抓拍，落盘前再用 `assertUnchanged()` 复核（任意输入中途变化直接报错 `PROJECT_CHANGED`）。推导始终全量重算；落盘时带上 `--update` 则只重写内容变化的文件，未变文件保持不动，手写隔离区永不触碰。
 3. **代码生成器的真实输入是什么？不是原始 YAML，而是类型化编译产物。**
    生成器绝不应自己去重新解析 YAML 或猜测 `canonical.json` 的松散结构——它消费的是经过 `compileProductSet()` 验证后的**版本化语义产物集（`truthsrc.semantic-product-set/v1`）**。
 
@@ -55,29 +57,29 @@
 
 | 维度 | 轻量级 / Legacy 插件契约（`generators/_template/`） | 正式产品生成器契约（`truthsrc.product-generator/v1`） |
 |---|---|---|
-| **典型示例** | [`generators/_template/`](https://github.com/co-arising/metarch-truthsrc/tree/main/generators/_template) | [`generators/product-design-review/`](https://github.com/co-arising/metarch-truthsrc/tree/main/generators/product-design-review)（最小非 Scala 范本）、[`generators/scala-cqrs-play-service/`](https://github.com/co-arising/metarch-truthsrc/tree/main/generators/scala-cqrs-play-service)（完整服务范本） |
+| **典型示例** | [`generators/_template/`](https://github.com/co-arising/metarch-truthsrc/tree/v1-legacy-lts/generators/_template) | [`generators/product-design-review/`](https://github.com/co-arising/metarch-truthsrc/tree/v1-legacy-lts/generators/product-design-review)（最小非 Scala 范本）、[`generators/scala-cqrs-play-service/`](https://github.com/co-arising/metarch-truthsrc/tree/v1-legacy-lts/generators/scala-cqrs-play-service)（完整服务范本） |
 | **清单声明** | `inputSchema: "truthsrc/v0.3"` + 宽松 `products: ["template"]` | `schemaVersion: "truthsrc.product-generator/v1"`，严格绑定 `products[]`（含 `id`、`version`、`payloadSchemaVersion`、`capabilities`）、`producers[]`、`artifactKinds[]`、`options[]` |
-| **输入形态** | 直接读取原始 `canonical` 对象 | 通过 [`src/core/product-plan.mjs`](https://github.com/co-arising/metarch-truthsrc/blob/main/src/core/product-plan.mjs) 的 `planProductSet()` 接收深拷贝冻结的 `products`（带 Proxy 防越界读取未声明产品）与 `options` |
+| **输入形态** | 直接读取原始 `canonical` 对象 | 通过 [`src/core/product-plan.mjs`](https://github.com/co-arising/metarch-truthsrc/blob/v1-legacy-lts/src/core/product-plan.mjs) 的 `planProductSet()` 接收深拷贝冻结的 `products`（带 Proxy 防越界读取未声明产品）与 `options` |
 | **CLI 入口** | `truthsrc generate --generator <dir>`（独立扫描） | `truthsrc generate-project --project truthsrc.project.json --out <dir>`（同时兼容 `generate-products`、`status-project`、`query-project`、`verify-project`） |
 | **核心门禁** | 基础双跑确定性与 `artifactKinds` 校验 | 全量重编译一致校验、每个 `producer` 独立双跑字节确定性门禁、`???` 占位符拦截、`deps` 闭环校验、`codeMappings` UTF-8 字节区间校验、四份 `.truthsrc/*.json` 证据落盘与 SQLite 图谱锚点发布 |
 | **适用场景** | 快速写一次性 Markdown 摘要、原型文档 | **所有目标语言/架构的正式代码生成器（Rust / Go / TypeScript / Java 等）** |
 
-**工程结论**：如果你只是想把聚合列表导出成 Markdown 文档，fork `generators/_template/` 即可；但只要你的目标是构建一个接入 `truthsrc.project.json`、`generate-project`、双向回锚与 `verify-project` 的**正式代码生成器**，请直接以 [`generators/product-design-review/`](https://github.com/co-arising/metarch-truthsrc/tree/main/generators/product-design-review)（仅有 15 行 `generator.json`、9 行 `generate.mjs` 和 64 行 `produce.mjs`）作为最小骨架蓝图，再按复杂度参照 `scala-cqrs-play-service` 拆分多子生产器（`producers[]`）。
+**工程结论**：如果你只是想把聚合列表导出成 Markdown 文档，fork `generators/_template/` 即可；但只要你的目标是构建一个接入 `truthsrc.project.json`、`generate-project`、双向回锚与 `verify-project` 的**正式代码生成器**，请直接以 [`generators/product-design-review/`](https://github.com/co-arising/metarch-truthsrc/tree/v1-legacy-lts/generators/product-design-review)（仅有 15 行 `generator.json`、9 行 `generate.mjs` 和 64 行 `produce.mjs`）作为最小骨架蓝图，再按复杂度参照 `scala-cqrs-play-service` 拆分多子生产器（`producers[]`）。
 
 ## 三、输入总表与 21 种产品注册表：哪些直接复用，哪些需要扩展？
 
-在项目级入口下，命令行只接收一份清单：`--project truthsrc.project.json`。它在 [`lib/project/derive.mjs`](https://github.com/co-arising/metarch-truthsrc/blob/main/lib/project/derive.mjs) 中被划分为 `CONFIG_INPUTS` 与 `CONFIG_IO` 四大输入组：
+在项目级入口下，命令行只接收一份清单：`--project truthsrc.project.json`。它在 [`lib/project/derive.mjs`](https://github.com/co-arising/metarch-truthsrc/blob/v1-legacy-lts/lib/project/derive.mjs) 中被划分为 `CONFIG_INPUTS` 与 `CONFIG_IO` 四大输入组：
 
 | 输入组 | 字段 | 职责说明 |
 |---|---|---|
 | **知识来源** | `tree`、`context`、`canonicalId` | 指定唯一真源树路径、当前有界上下文与规范文档标识 |
 | **产品与精确值类型** | `products`、`exactTypes`、`exactCodecs` | 点名要编译的语义产品及精确版本号，声明 `Money`、`AmountDecimal` 等精确数值类型与 wire/PO 编解码（如 `minor-units-text`） |
-| **技术绑定** | `documents`、`assemblies`、`roles` | 为技术类产品提供运行时绑定文档与角色映射。注：对于 `sagaBinding`、`runtimeBinding`、`executionBinding`，[`lib/project/derive-bindings.mjs`](https://github.com/co-arising/metarch-truthsrc/blob/main/lib/project/derive-bindings.mjs) 现已支持**约定优于配置的自动推导**（当前 [`bank-wealth-demo/truthsrc.project.json`](https://github.com/co-arising/bank-wealth-demo/blob/main/truthsrc.project.json) 中这三项已精简为空数组/空对象）；而当你接入自定义运行时（例如 Rust 的自定义工作流或持久化引擎）时，仍可通过显式 `documents`/`assemblies`/`roles` 传入技术绑定，或为新栈补齐自动推导逻辑 |
+| **技术绑定** | `documents`、`assemblies`、`roles` | 为技术类产品提供运行时绑定文档与角色映射。注：对于 `sagaBinding`、`runtimeBinding`、`executionBinding`，[`lib/project/derive-bindings.mjs`](https://github.com/co-arising/metarch-truthsrc/blob/v1-legacy-lts/lib/project/derive-bindings.mjs) 现已支持**约定优于配置的自动推导**（当前 [`bank-wealth-demo/truthsrc.project.json`](https://github.com/co-arising/bank-wealth-demo/blob/main/truthsrc.project.json) 中这三项已精简为空数组/空对象）；而当你接入自定义运行时（例如 Rust 的自定义工作流或持久化引擎）时，仍可通过显式 `documents`/`assemblies`/`roles` 传入技术绑定，或为新栈补齐自动推导逻辑 |
 | **生成器与选项** | `generator`、`options` | `generator` 指向 `generators/` 下的注册目录名；`options` 必须与 `generator.json` 的 `options[]` 声明完全对齐（多余或缺失字段都会在 `captureProject` 阶段 fail-closed 拦截） |
 
 ### 21 种已注册产品：语言无关层直接复用，架构特化层按需扩展
 
-[`lib/products/registry.mjs`](https://github.com/co-arising/metarch-truthsrc/blob/main/lib/products/registry.mjs) 与 `lib/project/derive.mjs` 共注册了 **21 种**语义产品（14 种 `DERIVED` 自动派生产品 + 7 种 `TECHNICAL_PRODUCTS` 技术绑定产品；此外注册表还保留了 `classic-architecture@1..5` 系列脚手架产品）：
+[`lib/products/registry.mjs`](https://github.com/co-arising/metarch-truthsrc/blob/v1-legacy-lts/lib/products/registry.mjs) 与 `lib/project/derive.mjs` 共注册了 **21 种**语义产品（14 种 `DERIVED` 自动派生产品 + 7 种 `TECHNICAL_PRODUCTS` 技术绑定产品；此外注册表还保留了 `classic-architecture@1..5` 系列脚手架产品）：
 
 | 分类 | 产品 ID（及当前主版本） | 跨语言复用策略（以新建 Rust 洋葱架构生成器为例） |
 |---|---|---|
@@ -98,7 +100,7 @@
 
 ### 唯一必须改动的核心接线点：`registeredProductProducer`
 
-当项目在 `truthsrc.project.json` 里写 `"generator": "rust-onion-service"` 时，[`lib/project/cli.mjs`](https://github.com/co-arising/metarch-truthsrc/blob/main/lib/project/cli.mjs) 会定位到 `generators/rust-onion-service/`，并交给 [`lib/products/generate-cli.mjs`](https://github.com/co-arising/metarch-truthsrc/blob/main/lib/products/generate-cli.mjs) 中的 `registeredProductProducer()` 准入检查：
+当项目在 `truthsrc.project.json` 里写 `"generator": "rust-onion-service"` 时，[`lib/project/cli.mjs`](https://github.com/co-arising/metarch-truthsrc/blob/v1-legacy-lts/lib/project/cli.mjs) 会定位到 `generators/rust-onion-service/`，并交给 [`lib/products/generate-cli.mjs`](https://github.com/co-arising/metarch-truthsrc/blob/v1-legacy-lts/lib/products/generate-cli.mjs) 中的 `registeredProductProducer()` 准入检查：
 
 ```javascript
 // lib/products/generate-cli.mjs（唯一核心接线点）
@@ -221,7 +223,7 @@ generators/rust-onion-service/
 
 ### 第 3 步：实现 `generate.mjs` 与满足 8 字段契约的 `produce()`
 
-入口文件非常精炼——复用核心编排器 [`planProductSet`](https://github.com/co-arising/metarch-truthsrc/blob/main/src/core/product-plan.mjs)：
+入口文件非常精炼——复用核心编排器 [`planProductSet`](https://github.com/co-arising/metarch-truthsrc/blob/v1-legacy-lts/src/core/product-plan.mjs)：
 
 ```javascript
 // generators/rust-onion-service/generate.mjs
@@ -285,7 +287,7 @@ export function generate({ compilation, manifest, options }) {
 
 #### 接缝 A：`lib/project/provenance-annotations.mjs` 的文件后缀白名单
 
-在 [`lib/project/provenance-annotations.mjs`](https://github.com/co-arising/metarch-truthsrc/blob/main/lib/project/provenance-annotations.mjs) 中，核心在 `applyEntries()` 写盘前会自动给源码加盖 `// @generated by truthsrc ...`、`// @knowledge-release ...` 与顺序无关的 `// @knowledge <stableId>@<elementHash16>` 头，并自动平移所有 `codeMappings` 的 UTF-8 字节偏移量。但当前的后缀判断函数只认两种后缀：
+在 [`lib/project/provenance-annotations.mjs`](https://github.com/co-arising/metarch-truthsrc/blob/v1-legacy-lts/lib/project/provenance-annotations.mjs) 中，核心在 `applyEntries()` 写盘前会自动给源码加盖 `// @generated by truthsrc ...`、`// @knowledge-release ...` 与顺序无关的 `// @knowledge <stableId>@<elementHash16>` 头，并自动平移所有 `codeMappings` 的 UTF-8 字节偏移量。但当前的后缀判断函数只认两种后缀：
 
 ```javascript
 // lib/project/provenance-annotations.mjs:140-142
@@ -294,11 +296,11 @@ function supportsSlashHeader(filePath) {
 }
 ```
 
-这意味着，如果你新生成的是 `.rs`、`.go`、`.ts` 或 `.java` 文件，**默认不会被自动加盖统一溯源头**！建议做法是把该函数扩展为语言注释前缀表（例如 `.rs`/`.go`/`.ts`/`.java`/`.scala`/`.proto` 用 `// `，`.py`/`.toml` 用 `# `），并同步在测试里验证 `codeMappings` 字节偏移在加盖头部后仍然通过 [`src/core/code-mappings.mjs`](https://github.com/co-arising/metarch-truthsrc/blob/main/src/core/code-mappings.mjs) 的 `validateCodeMappings()`。
+这意味着，如果你新生成的是 `.rs`、`.go`、`.ts` 或 `.java` 文件，**默认不会被自动加盖统一溯源头**！建议做法是把该函数扩展为语言注释前缀表（例如 `.rs`/`.go`/`.ts`/`.java`/`.scala`/`.proto` 用 `// `，`.py`/`.toml` 用 `# `），并同步在测试里验证 `codeMappings` 字节偏移在加盖头部后仍然通过 [`src/core/code-mappings.mjs`](https://github.com/co-arising/metarch-truthsrc/blob/v1-legacy-lts/src/core/code-mappings.mjs) 的 `validateCodeMappings()`。
 
 #### 接缝 B：手写实现区的边界与 `implementationProducers`
 
-- **若只需隔离手写代码目录（推荐起点）**：在 `options` 中声明手写路径（如 `handwrittenRoots`），确保输出目录与手写目录完全不相交，并在生成的 `Cargo.toml`（Workspace members）里引用该外部 crate；如需要在生成文件内部留口子，遵循 [`generators/README.md`](https://github.com/co-arising/metarch-truthsrc/blob/main/generators/README.md) 约定的 Protected Regions（`// ==== BEGIN MANUAL ====` / `// ==== END MANUAL ====` 与 `AI_PROMPT` 块），核心的 `applyEntries()` 会自动保护这些区域在 `--update` 重生成时不丢失。
+- **若只需隔离手写代码目录（推荐起点）**：在 `options` 中声明手写路径（如 `handwrittenRoots`），确保输出目录与手写目录完全不相交，并在生成的 `Cargo.toml`（Workspace members）里引用该外部 crate；如需要在生成文件内部留口子，遵循 [`generators/README.md`](https://github.com/co-arising/metarch-truthsrc/blob/v1-legacy-lts/generators/README.md) 约定的 Protected Regions（`// ==== BEGIN MANUAL ====` / `// ==== END MANUAL ====` 与 `AI_PROMPT` 块），核心的 `applyEntries()` 会自动保护这些区域在 `--update` 重生成时不丢失。
 - **若需把特定手写实现纳入双向哈希证明**：才需要像 `scala-cqrs-play-application`、`scala-cqrs-module-seams`、`scala-cqrs-saga-monarch` 那样，在 `lib/products/generate-cli.mjs` 的 `implementationProducers` Map 中注册 `resolveImplementations` 回调。
 
 ### 第 5 步：测试放置与四道质量门禁
@@ -322,7 +324,7 @@ function supportsSlashHeader(filePath) {
 ### 避坑清单（来自 `metarch-truthsrc` 真实源码）
 
 1. **绝不在 `lib/` 下新建目标语言目录**：不要建 `lib/rust-target/` 或 `lib/go-target/`；目标语言映射与布局全部留在 `generators/<name>/`。
-2. **绝不把非 JVM 生成器塞进 `planCompiledProducts` 的 Maven JAR 白名单**：[`lib/products/generate-cli.mjs`](https://github.com/co-arising/metarch-truthsrc/blob/main/lib/products/generate-cli.mjs) 第 125–139 行写死了 7 个 Scala 应用/服务生成器，强制要求 `options.runtimeArtifact.repository` 指向本地 `file:///` Maven 仓库并按 SHA-256 校验 `saga-core` 与 `monarch` 的 JAR。Rust/Go/TS 生成器**绝不要**加入那张名单；若需锁定第三方运行时依赖，应在自己的生成器中校验 `Cargo.lock` / `go.sum` / `package-lock.json` 哈希，或在纯零依赖领域层完全省去运行时 pin。
+2. **绝不把非 JVM 生成器塞进 `planCompiledProducts` 的 Maven JAR 白名单**：[`lib/products/generate-cli.mjs`](https://github.com/co-arising/metarch-truthsrc/blob/v1-legacy-lts/lib/products/generate-cli.mjs) 第 125–139 行写死了 7 个 Scala 应用/服务生成器，强制要求 `options.runtimeArtifact.repository` 指向本地 `file:///` Maven 仓库并按 SHA-256 校验 `saga-core` 与 `monarch` 的 JAR。Rust/Go/TS 生成器**绝不要**加入那张名单；若需锁定第三方运行时依赖，应在自己的生成器中校验 `Cargo.lock` / `go.sum` / `package-lock.json` 哈希，或在纯零依赖领域层完全省去运行时 pin。
 3. **不要绕过编译产物去重解析 `canonical.json`**：消费已编译的 `domain-decision@4`、`domain-folds@6`、`exact-value-types@1` 等产物，才能确保新生成器与既有 Scala 生成器对守卫顺序、类型引用、精度标度拥有 100% 相同的语义解释。
 4. **不要把测试夹具里的明文密钥或本地绝对路径写进模板**：目标配置模板（如数据库连接串、HTTP Secret）必须通过环境变量占位符注入；任何路径表达式（参考 `scala-cqrs-play-service/generate.mjs` 中的 `portableBuildSbt()`）必须保持相对可移植。
 5. **不要顺手把静态注册表改成“扫描目录自动 dynamic import”**：`registeredProductProducer` 的静态表是安全边界（防不可信路径注入与版本漂移），是否开放外部动态插件是独立的架构决策，不要在新增单个生成器时夹带修改。
@@ -340,12 +342,12 @@ function supportsSlashHeader(filePath) {
 
 ## 七、参考源码与延伸阅读
 
-- **核心工具仓**：[`co-arising/metarch-truthsrc`](https://github.com/co-arising/metarch-truthsrc)（[SCHEMA.md](https://github.com/co-arising/metarch-truthsrc/blob/main/SCHEMA.md) · [CODEGEN.md](https://github.com/co-arising/metarch-truthsrc/blob/main/CODEGEN.md) · [generators/README.md](https://github.com/co-arising/metarch-truthsrc/blob/main/generators/README.md)）
+- **核心工具仓**：[`co-arising/metarch-truthsrc`](https://github.com/co-arising/metarch-truthsrc)（[SCHEMA.md](https://github.com/co-arising/metarch-truthsrc/blob/main/SCHEMA.md) · [CODEGEN.md](https://github.com/co-arising/metarch-truthsrc/blob/main/CODEGEN.md) · [generators/README.md](https://github.com/co-arising/metarch-truthsrc/blob/v1-legacy-lts/generators/README.md)）
 - **关键源码入口**：
-  - 项目管线与抓拍门禁：[`lib/project/cli.mjs`](https://github.com/co-arising/metarch-truthsrc/blob/main/lib/project/cli.mjs) · [`lib/project/derive.mjs`](https://github.com/co-arising/metarch-truthsrc/blob/main/lib/project/derive.mjs) · [`lib/project/derive-bindings.mjs`](https://github.com/co-arising/metarch-truthsrc/blob/main/lib/project/derive-bindings.mjs)
-  - 产品注册与生成器准入：[`lib/products/registry.mjs`](https://github.com/co-arising/metarch-truthsrc/blob/main/lib/products/registry.mjs) · [`lib/products/generate-cli.mjs`](https://github.com/co-arising/metarch-truthsrc/blob/main/lib/products/generate-cli.mjs)
-  - 正式计划编排、写盘与精确回锚：[`src/core/product-plan.mjs`](https://github.com/co-arising/metarch-truthsrc/blob/main/src/core/product-plan.mjs) · [`src/core/generate.mjs`](https://github.com/co-arising/metarch-truthsrc/blob/main/src/core/generate.mjs) · [`src/core/code-mappings.mjs`](https://github.com/co-arising/metarch-truthsrc/blob/main/src/core/code-mappings.mjs) · [`lib/project/provenance-annotations.mjs`](https://github.com/co-arising/metarch-truthsrc/blob/main/lib/project/provenance-annotations.mjs)
-  - 最小与完整参考生成器：[`generators/product-design-review/`](https://github.com/co-arising/metarch-truthsrc/tree/main/generators/product-design-review) · [`generators/scala-cqrs-play-service/`](https://github.com/co-arising/metarch-truthsrc/tree/main/generators/scala-cqrs-play-service) · [`tools/lint.mjs`](https://github.com/co-arising/metarch-truthsrc/blob/main/tools/lint.mjs)
+  - 项目管线与抓拍门禁：[`lib/project/cli.mjs`](https://github.com/co-arising/metarch-truthsrc/blob/v1-legacy-lts/lib/project/cli.mjs) · [`lib/project/derive.mjs`](https://github.com/co-arising/metarch-truthsrc/blob/v1-legacy-lts/lib/project/derive.mjs) · [`lib/project/derive-bindings.mjs`](https://github.com/co-arising/metarch-truthsrc/blob/v1-legacy-lts/lib/project/derive-bindings.mjs)
+  - 产品注册与生成器准入：[`lib/products/registry.mjs`](https://github.com/co-arising/metarch-truthsrc/blob/v1-legacy-lts/lib/products/registry.mjs) · [`lib/products/generate-cli.mjs`](https://github.com/co-arising/metarch-truthsrc/blob/v1-legacy-lts/lib/products/generate-cli.mjs)
+  - 正式计划编排、写盘与精确回锚：[`src/core/product-plan.mjs`](https://github.com/co-arising/metarch-truthsrc/blob/v1-legacy-lts/src/core/product-plan.mjs) · [`src/core/generate.mjs`](https://github.com/co-arising/metarch-truthsrc/blob/v1-legacy-lts/src/core/generate.mjs) · [`src/core/code-mappings.mjs`](https://github.com/co-arising/metarch-truthsrc/blob/v1-legacy-lts/src/core/code-mappings.mjs) · [`lib/project/provenance-annotations.mjs`](https://github.com/co-arising/metarch-truthsrc/blob/v1-legacy-lts/lib/project/provenance-annotations.mjs)
+  - 最小与完整参考生成器：[`generators/product-design-review/`](https://github.com/co-arising/metarch-truthsrc/tree/v1-legacy-lts/generators/product-design-review) · [`generators/scala-cqrs-play-service/`](https://github.com/co-arising/metarch-truthsrc/tree/v1-legacy-lts/generators/scala-cqrs-play-service) · [`tools/lint.mjs`](https://github.com/co-arising/metarch-truthsrc/blob/main/tools/lint.mjs)
 - **参考示例项目**：[`co-arising/bank-wealth-demo`](https://github.com/co-arising/bank-wealth-demo)（[`truthsrc.project.json`](https://github.com/co-arising/bank-wealth-demo/blob/main/truthsrc.project.json)）
 - **站内关联阅读**：
   - [流水线：六阶段职责分工与回锚边界](https://co-arising.github.io/zh/pipeline/)

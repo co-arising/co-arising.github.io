@@ -1,10 +1,10 @@
 # Play CQRS（scala-cqrs-play-service:2）Artifact Type 架构地图：洋葱分层、分解粘合与目标代码全景
 
-> 版本锚定：`metarch-truthsrc` @ [`df54bbb`](https://github.com/co-arising/metarch-truthsrc)（`scala-cqrs-play-service:2` · `catalogSha256: 156b224f3614` · 60 族 / 14 生产者 / 64 种 `artifactKinds`） · `bank-wealth-demo` @ [`3e3522a9`](https://github.com/co-arising/bank-wealth-demo) · 本文受 `assets/data/artifact-maps.lock.json` 与 `sync-site-facts` 门禁受控同步（对应站点状态台账 `F-32` / `F-33`）。
+> 版本锚定：`metarch-truthsrc` @ [`2d181b4`](https://github.com/co-arising/metarch-truthsrc)（v2.1.0 单轨主干 · `scala-cqrs-play-service:2` · 插件目录 [`lib/v2/targets/scala-play/`](https://github.com/co-arising/metarch-truthsrc/tree/main/lib/v2/targets/scala-play) · `catalogSha256: 156b224f3614` · 60 族 / 14 生产者 / 64 种 `artifactKinds`） · `bank-wealth-demo` @ [`d07216f`](https://github.com/co-arising/bank-wealth-demo) · 本文受 `assets/data/artifact-maps.lock.json` 与 `sync-site-facts` 门禁受控同步（对应站点状态台账 `F-32` / `F-33`）。
 
 在大多数代码生成器里，“一个模型生成一份巨型 `Service.scala`”看似简单，但只要业务规则、持久化、权限、长流程和读模型同时演化，生成器很快就会退化成不可维护的字符串大杂烩——**AI 和人类改一处就会污染十处，洋葱架构的依赖边界也形同虚设**。
 
-`metarch-truthsrc` 的 [`scala-cqrs-play-service:2`](https://github.com/co-arising/metarch-truthsrc/tree/main/generators/scala-cqrs-play-service) 选择了相反的工程路径：**极度细粒度的正交分解（60 族统一产出 × 64 种 `artifactKinds`——在 v1/v2 原 54 族基础上新增 `#55`–`#60` 反应式策略族） + 严格向内依赖的洋葱边界 + 最后在基础设施最外缘通过 Guice DI 与 `ApplicationBootstrap` 重新粘合**。本文按“**架构哲学 → 可点击交互式全景图与粘合拓扑 → 从内到外五层逐一拆解（附样例代码与边界判断） → 端到端串联实例 → 升级同步与未来 Rust 扩展契约**”展开。
+`metarch-truthsrc` 的 [`scala-cqrs-play-service:2`](https://github.com/co-arising/metarch-truthsrc/tree/main/lib/v2/targets/scala-play)（PR #12 后由原 `generators/scala-cqrs-play-service` 迁移至纯 v2 目标插件目录 `lib/v2/targets/scala-play/`）选择了相反的工程路径：**极度细粒度的正交分解（60 族统一产出 × 64 种 `artifactKinds`——在 v1/v2 原 54 族基础上新增 `#55`–`#60` 反应式策略族） + 严格向内依赖的洋葱边界 + 最后在基础设施最外缘通过 Guice DI 与 `ApplicationBootstrap` 重新粘合**。本文按“**架构哲学 → 可点击交互式全景图与粘合拓扑 → 从内到外五层逐一拆解（附样例代码与边界判断） → 端到端串联实例 → 升级同步与未来 Rust 扩展契约**”展开。
 
 ---
 

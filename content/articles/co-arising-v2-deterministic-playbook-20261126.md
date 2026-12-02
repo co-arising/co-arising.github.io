@@ -87,7 +87,7 @@ node "$TRUTHSRC_CLI" --version
 node "$TRUTHSRC_CLI" init-v2 my-prd-lab --system demo --context core --target typescript --package example.core --format human
 cd my-prd-lab
 
-# 2. 注册 truthsrc MCP（提供 v2_compile / v2_tasks / v2_context_pack / v2_verify / v2_view 等 32 个工具）
+# 2. 注册 truthsrc MCP（提供 6 个纯 v2 工具：v2_compile / v2_query_graph / v2_tasks / v2_context_pack / v2_verify / v2_view）
 claude mcp add truthsrc -- node "$TRUTHSRC_CLI" mcp
 
 # 3. 拷贝两个官方 Skill（需求蒸馏 + 隔离区填槽）
