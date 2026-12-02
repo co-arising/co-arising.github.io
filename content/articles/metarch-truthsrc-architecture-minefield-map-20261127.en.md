@@ -1,6 +1,6 @@
 # metarch-truthsrc Strategic Architecture Map & Underground Tunnels Mine-Sweeping Manual (v2.1.0 Single-Track Evolution Atlas)
 
-> **Scope & Source Baseline**: Originally written against `metarch-truthsrc` v2.0.0 (`df54bbb`), this atlas is now pinned to **v2.1.0 single-track `main`** (commit [`2d181b4`](https://github.com/co-arising/metarch-truthsrc/commit/2d181b477dc2f6966d6a37bfd025b65e156bfe9e), `bank-wealth-demo` @ `d07216f`) and machine-locked via `artifact-maps.lock.json`.
+> **Scope & Source Baseline**: Originally written against `metarch-truthsrc` v2.0.0 (`df54bbb`), this atlas is now pinned to **v2.1.0 single-track `main`** (commit [`18fdf04`](https://github.com/co-arising/metarch-truthsrc/commit/18fdf04b8662a1330f1a3f37bfb1b9f20acb7ee1), `bank-wealth-demo` @ `d07216f`) and machine-locked via `artifact-maps.lock.json`.
 >
 > **2026-12-01 · Post-PR #11/#12 Single-Track Slimming Update**: Following the 9-wave / 86-bug mine-sweeping campaign, **PR #11 + PR #12** structurally slimmed `metarch-truthsrc` from 1,008 JS/MJS files (215,142 LOC) down to **156 files (76,475 LOC, -84.5% files / -64.5% LOC)** with **0 byte drift** on `appssv-v2` (521/521 scaffold files + 166/166 locked tests identical):
 > - **v1 Legacy Frozen Read-Only**: Legacy `emitter/`, `generators/`, `lib/project/`, `src/core/`, and the 26 v1 MCP tools are archived on read-only branch/tag [`v1-legacy-lts`](https://github.com/co-arising/metarch-truthsrc/tree/v1-legacy-lts) (`83d6c90`). `main` now ships **24 v2/EARS CLI commands, 6 pure v2 MCP tools, and 190 error codes**.

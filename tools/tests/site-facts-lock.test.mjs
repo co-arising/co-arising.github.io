@@ -16,10 +16,10 @@ test('assets/data/facts.lock.json is sanitized, matches current explorer pointer
 
   assert.equal(lock.schemaVersion, 'co-arising.site-facts-lock/v1');
   assert.equal(lock.cohort.explorerSnapshot, current.snapshot);
-  assert.ok(Array.isArray(lock.capabilities.cliCommands) && lock.capabilities.cliCommands.length >= 24);
-  assert.equal(lock.capabilities.mcpTotal, 6);
+  assert.ok(Array.isArray(lock.capabilities.cliCommands) && lock.capabilities.cliCommands.length >= 25);
+  assert.equal(lock.capabilities.mcpTotal, 7);
   assert.equal(lock.capabilities.mcpV1, 0);
-  assert.equal(lock.capabilities.mcpV2, 6);
+  assert.equal(lock.capabilities.mcpV2, 7);
   assert.equal(lock.pilot.governedFiles, 198);
   assert.equal(lock.pilot.coverageRatio, 1);
   assert.ok(Array.isArray(lock.capabilities.targetArtifactCatalogs) && lock.capabilities.targetArtifactCatalogs.length >= 1);

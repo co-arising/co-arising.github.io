@@ -1,8 +1,8 @@
 {
   "schemaVersion": "co-arising.site-facts-lock/v1",
   "cohort": {
-    "truthsrcCommit": "2d181b477dc2f6966d6a37bfd025b65e156bfe9e",
-    "truthsrcShort": "2d181b4",
+    "truthsrcCommit": "18fdf04b8662a1330f1a3f37bfb1b9f20acb7ee1",
+    "truthsrcShort": "18fdf04",
     "bankCommit": "d07216f843aacefb5c5414c41e0107120cc1c9c0",
     "bankShort": "d07216f",
     "explorerSnapshot": "3ab67b13897a1d54c0086638480fc962b76e8921fe9f492dd9920627cf305957",
@@ -29,6 +29,7 @@
       "guard-write",
       "init-hooks",
       "init-v2",
+      "locate-v2",
       "lsp-ears",
       "mcp",
       "mock-externs-v2",
@@ -39,12 +40,13 @@
       "verify-v2",
       "view-v2"
     ],
-    "mcpTotal": 6,
+    "mcpTotal": 7,
     "mcpV1": 0,
-    "mcpV2": 6,
+    "mcpV2": 7,
     "v2McpTools": [
       "v2_compile",
       "v2_context_pack",
+      "v2_locate",
       "v2_query_graph",
       "v2_tasks",
       "v2_verify",
@@ -69,7 +71,7 @@
       "three-phase-reconcile",
       "transactional-outbox"
     ],
-    "errorCodeCount": 190,
+    "errorCodeCount": 198,
     "targetArtifactCatalogs": [
       {
         "id": "scala-cqrs-play-service:2",
@@ -148,7 +150,7 @@
         "catalogSha256": "156b224f36141e33507879d5f35a5e8be2d572fe431781d6b9ff315812abf068"
       }
     ],
-    "surfaceSha256": "cef1cd16e0c51f95250d639c00fda5f7ab4cd97751e64b99e196fc89ceea62e3"
+    "surfaceSha256": "d490185736e0aa8bfc25790f559624629a1edc03b72feb493b4c8c1030a06fcc"
   },
   "pilot": {
     "governedFiles": 198,
@@ -196,5 +198,5 @@
     "totalFiles": 197,
     "workshopBytes": 1135392
   },
-  "generatedAt": "2026-12-02T06:13:49.526Z"
+  "generatedAt": "2026-12-02T07:24:14.989Z"
 }

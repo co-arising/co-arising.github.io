@@ -4,10 +4,10 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>co-arising 2.0/2.1 GA 完整指南：核心特色、从 PRD 到 Scala/Play 生产级服务全流程与立刻上手（CLI + MCP + Skills） — co-arising</title>
-  <meta name="description" content="全面介绍 co-arising 2.1.0 单轨主干（同步至 2d181b4，v1 只读封存于 v1-legacy-lts）的六大特色与七步闭环：从非结构化 PRD 出发，串联 coarising-distill、Z3 数学证明、--target scala-cqrs-play-service-v2 生产单栈生成、tasks-v2 派生队列、*Impl.scala 隔离区 @cloze TDD（6 个纯 v2 MCP 工具 + Hooks + AGY Workflow）与 100% 覆盖审计。" />
+  <meta name="description" content="全面介绍 co-arising 2.1.0 单轨主干（同步至 18fdf04，v1 只读封存于 v1-legacy-lts）的六大特色与七步闭环：从非结构化 PRD 出发，串联 coarising-distill（含 PRD 双向覆盖与 HTTP/SFTP/MQ 协议采集）、Z3 数学证明、--target scala-cqrs-play-service-v2 生产单栈生成、tasks-v2 派生队列、*Impl.scala 隔离区 @cloze TDD（7 个纯 v2 MCP 工具含 v2_locate + Hooks + AGY Workflow）、100% 覆盖审计与面向业务/朋友的 5 件套成品交付包。" />
   <meta property="og:type" content="article" />
   <meta property="og:title" content="co-arising 2.0/2.1 GA 完整指南：核心特色、从 PRD 到 Scala/Play 生产级服务全流程与立刻上手（CLI + MCP + Skills）" />
-  <meta property="og:description" content="全面介绍 co-arising 2.1.0 单轨主干（同步至 2d181b4，v1 只读封存于 v1-legacy-lts）的六大特色与七步闭环：从非结构化 PRD 出发，串联 coarising-distill、Z3 数学证明、--target scala-cqrs-play-service-v2 生产单栈生成、tasks-v2 派生队列、*Impl.scala 隔离区 @cloze TDD（6 个纯 v2 MCP 工具 + Hooks + AGY Workflow）与 100% 覆盖审计。" />
+  <meta property="og:description" content="全面介绍 co-arising 2.1.0 单轨主干（同步至 18fdf04，v1 只读封存于 v1-legacy-lts）的六大特色与七步闭环：从非结构化 PRD 出发，串联 coarising-distill（含 PRD 双向覆盖与 HTTP/SFTP/MQ 协议采集）、Z3 数学证明、--target scala-cqrs-play-service-v2 生产单栈生成、tasks-v2 派生队列、*Impl.scala 隔离区 @cloze TDD（7 个纯 v2 MCP 工具含 v2_locate + Hooks + AGY Workflow）、100% 覆盖审计与面向业务/朋友的 5 件套成品交付包。" />
   <meta property="og:url" content="https://co-arising.github.io/zh/articles/co-arising-v2-ga-prd-to-running-guide-20261126/" />
   <meta property="og:image" content="https://co-arising.github.io/assets/img/og-image.png" />
   <meta property="og:site_name" content="co-arising" />
@@ -34,7 +34,7 @@
       <nav class="article-breadcrumb" aria-label="面包屑"><a href="/zh/">首页</a> / <a href="/zh/articles/">文章</a> / <span aria-current="page">工程实践</span></nav>
       <p class="article-meta"><span>工程实践</span> · <time datetime="2026-11-26">2026-11-26</time> · 中文原文</p>
       <h1>co-arising 2.0/2.1 GA 完整指南：核心特色、从 PRD 到 Scala/Play 生产级服务全流程与立刻上手（CLI + MCP + Skills）</h1>
-      <p class="article-deck">全面介绍 co-arising 2.1.0 单轨主干（同步至 2d181b4，v1 只读封存于 v1-legacy-lts）的六大特色与七步闭环：从非结构化 PRD 出发，串联 coarising-distill、Z3 数学证明、--target scala-cqrs-play-service-v2 生产单栈生成、tasks-v2 派生队列、*Impl.scala 隔离区 @cloze TDD（6 个纯 v2 MCP 工具 + Hooks + AGY Workflow）与 100% 覆盖审计。</p>
+      <p class="article-deck">全面介绍 co-arising 2.1.0 单轨主干（同步至 18fdf04，v1 只读封存于 v1-legacy-lts）的六大特色与七步闭环：从非结构化 PRD 出发，串联 coarising-distill（含 PRD 双向覆盖与 HTTP/SFTP/MQ 协议采集）、Z3 数学证明、--target scala-cqrs-play-service-v2 生产单栈生成、tasks-v2 派生队列、*Impl.scala 隔离区 @cloze TDD（7 个纯 v2 MCP 工具含 v2_locate + Hooks + AGY Workflow）、100% 覆盖审计与面向业务/朋友的 5 件套成品交付包。</p>
       <div class="article-actions"><a href="/content/articles/co-arising-v2-ga-prd-to-running-guide-20261126.md" download="co-arising-v2-ga-prd-to-running-guide-20261126.md">下载原始 Markdown</a> · <a href="#article-body">阅读全文</a> · <a href="/articles/co-arising-v2-ga-prd-to-running-guide-20261126/">Read in English</a> · <a class="action-discord" href="https://discord.gg/PwYrRpJu75">加入 Discord 社区 <span aria-hidden="true">↗</span></a></div>
     </header>
     <aside class="editorial-note" aria-label="editorial distinction"><p>本文整理自公开分享对话，保留原文观点、引文与来源链接。所引外部数据和结论未在本次发布中独立核验，宜结合原始来源阅读。</p><p>本文对照 @madpolaris/truthsrc v2.0.0 与 bank-wealth-demo v2-pilot 源码及实测结果编写；v2 试点验证（F-32–F-34）与 2026-11-12 的 v1 独立全服务验收（F-24–F-28）口径分开，详见状态页。</p><p><a href="/zh/status/">当前已交付能力与证据请以状态页为准</a>。发布说明不改写下方原文观点。</p></aside>
@@ -48,7 +48,7 @@
           <a class="sidebar-community-btn" href="https://discord.gg/PwYrRpJu75">加入 Discord 社区 <span aria-hidden="true">↗</span></a>
         </div>
       </aside>
-      <article id="article-body" class="article-body"><p><strong>发布日期：2026-11-26（2026-11-28 同步 Wave-9 全量合入；2026-11-29 同步 <code>v2.1.0</code> Monarch 0.3.0 持久流水线桥接；2026-12-01 同步主干去双轨瘦身：156 文件 / 24 个纯 v2 CLI / 6 个纯 v2 MCP，v1 遗产完整冻结于 <code>v1-legacy-lts</code>）</strong> · 对应版本：<code>@madpolaris/truthsrc</code> <code>v2.1.0</code>（<code>main</code> @ <code>2d181b4</code>，含 Waves 1–9、Scala 单栈模式、v2.1 Monarch 桥接与 Phase 1/2 去双轨减脂；v1 只读冻结线 <code>v1-legacy-lts</code> @ <code>83d6c90</code>；GA 基线 <code>v2.0.0</code> @ <code>df54bbb</code>） · <code>bank-wealth-demo</code> <code>v2.1.0</code> 试点（原始 v1 基线保留为 tag <code>v1.0.0-baseline</code>）</p>
+      <article id="article-body" class="article-body"><p><strong>发布日期：2026-11-26（2026-11-28 同步 Wave-9 全量合入；2026-11-29 同步 <code>v2.1.0</code> Monarch 0.3.0 持久流水线桥接；2026-12-01 同步主干去双轨瘦身：156 文件 / 25 个纯 v2 CLI / 7 个纯 v2 MCP（含 <code>v2_locate</code>），v1 遗产完整冻结于 <code>v1-legacy-lts</code>）</strong> · 对应版本：<code>@madpolaris/truthsrc</code> <code>v2.1.0</code>（<code>main</code> @ <code>18fdf04</code>，含 Waves 1–9、Scala 单栈模式、v2.1 Monarch 桥接与 Phase 1/2 去双轨减脂；v1 只读冻结线 <code>v1-legacy-lts</code> @ <code>83d6c90</code>；GA 基线 <code>v2.0.0</code> @ <code>df54bbb</code>） · <code>bank-wealth-demo</code> <code>v2.1.0</code> 试点（原始 v1 基线保留为 tag <code>v1.0.0-baseline</code>）</p>
 <p>如果你手里正拿着一份充满模糊自然语言的业务 PRD，想让 AI Agent 帮你落地成<strong>数学上无歧义、业务规则不漂移、架构分层不退化、可直接通过 <code>sbt</code> 编译部署的 <code>--target scala-cqrs-play-service-v2</code> 生产级 Scala / Play CQRS 服务</strong>——这篇文章就是为你写的。</p>
 <p>co-arising 2.0.0 正式发布（GA）并完成 Waves 1–8 生产级加固之后，整个工具链不再停留在“模型图谱 + 代码骨架”的 v1 阶段，而是打通了<strong>需求蒸馏 → EARS 唯一行为真源 → Z3 编译期数学证明 → 60-family <code>scala-cqrs-play-service-v2</code> 确定性生成与 <code>*Impl.scala</code> 隔离区 AI <code>@cloze</code> TDD → 100% 全覆盖审计与 JVM 混沌 TCK</strong> 的完整闭环。本文将依次介绍：</p>
 <ol>
@@ -505,6 +505,26 @@ open atlas.html
 </ol>
 <h3 id="section-5-5">Step 5：全仓审计、<code>sbt</code> 实测起服与对抗回归</h3>
 <p>最后运行 <code>audit-coverage-v2</code>、<code>run-tck-v2</code> 与 <code>sbt -batch stage</code>：在 <code>bank-wealth-demo</code> 最新 <code>v2.1.0</code> 试点中，<strong>198 / 198</strong> 文件全部纳入显式治理分区（0 灰区、0 架构与洋葱 DIP 越界），<code>sbt -batch stage</code> 零报错编译 8 个 <code>.proto</code> + Scala 源文件并跑通真实 Play 2.8.18 HTTP 接口（<code>/health</code> 200、未认证 401、越权 403、非法入参 400、合法申购与读侧查询 200），TA 外部适配器通过 8/8 混沌 TCK，变异体门禁证实若有人在隔离区偷偷把 <code>UNKNOWN</code> 当成失败直接退款，锁定预言机将 100% 击杀该错误实现。</p>
+<h3 id="section-5-6">Step 6：给业务 / 朋友看的成品交付包（跑完命令哪怕一头雾水，打开这些就秒懂）</h3>
+<p>哪怕团队成员或第一次体验的朋友完全看不懂终端日志，只要 Agent 按新版 <code>coarising-distill</code> 与 <code>coarising-cloze-worker</code> 执行完毕，就可以在两个节点直接交付<strong>可视化、人类一眼能看懂的成品包</strong>：</p>
+<ol>
+<li><strong>阶段一签字包（写代码前，先核对“AI 到底把我的 PRD 拆对没有”）</strong>：<ul>
+<li><code>signoff/prd-coverage.md</code>：<strong>PRD ↔ Truth 双向覆盖度报告</strong>（PRD 条款覆盖率 %、显式延期/不纳入项、无 PRD 依据的孤儿/镀金需求，以及未落入任何条款的<strong>原始 PRD 未归类原文行</strong>，10 秒肉眼排查是否漏拆半句话）；</li>
+<li><code>signoff/use-cases.md</code> + <code>signoff/story-map.csv</code>：全部<strong>用户故事（Role / Goal / So That）</strong>、用户旅程与 Mermaid 时序图；</li>
+<li><code>signoff/ac/*.md</code> + <code>signoff/tables/*.md</code>：由 <code>.ears</code> 100% 确定性投影的中英文<strong>验收标准（AC）</strong>与 DMN 决策表；</li>
+<li><code>signoff/atlas.html</code>：浏览器双击即开的 <strong>11 张交互式全景架构图</strong>；</li>
+<li><code>signoff/lineage.md</code>：入站鉴权 PEP 矩阵、字段血缘、PII/合规义务与分层测试策略。</li>
+</ul>
+</li>
+<li><strong>终局成品 Demo 包（代码生成 + 全套测试绿灯后，证明“交付真的靠谱”）</strong>：<ul>
+<li><code>workshop.html</code>（<code>truthsrc view-v2 --root . --out workshop.html</code>）：单文件离线<strong>交互式知识与代码工作坊</strong>——左侧浏览全量知识节点与关系边，右侧对照真源、5 层洋葱代码、锁定测试以及 <code>verify-v2</code> / 变异门禁 / Onion DIP / 独立盲审实证面板；</li>
+<li><code>truthsrc scorecard-v2 --root . --format human</code>：<strong>管理层 4 项硬 KPI 记分卡</strong>（生成代码占比、100% CI 有效测试执行率、100% 核心聚合公理覆盖率、手写隔离区 Scoverage + 变异击杀率）；</li>
+<li><code>truthsrc audit-coverage-v2 --root .</code>：<strong>100% 文件级治理账本</strong>（零灰区野代码）；</li>
+<li><code>truthsrc locate-v2 --root . --file &lt;任意源码路径&gt;:&lt;行号&gt; --format human</code>（或 MCP <code>v2_locate</code>）：<strong>任意源码行秒级反查</strong>——输入生成层或手写区任意一行代码，立刻输出对应的知识节点、精确的 <code>truth/</code> 真源文件路径与行号区间、以及 1 跳上下游图谱邻居（也支持从 <code>truth/</code> 某行正向反查全部下游代码）；</li>
+<li><strong>真服务 HTTP 活体演示</strong>：实跑 <code>GET /health</code>（200）、未认证（401）、越权角色（403）、非法入参（400）与授权成功（200）。</li>
+</ul>
+</li>
+</ol>
 <hr>
 <h2 id="section-6">六、与 v1 的关系及诚实边界</h2>
 <ul>

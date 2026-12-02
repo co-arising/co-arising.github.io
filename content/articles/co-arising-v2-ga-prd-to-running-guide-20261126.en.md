@@ -1,6 +1,6 @@
 # co-arising 2.0/2.1 GA Complete Guide: Core Features, End-to-End PRD-to-Production Scala/Play Flow, and Quick Start (CLI + MCP + Skills)
 
-**Published: 2026-11-26 (Synced 2026-11-28 to latest `main`; synced 2026-11-29 to `v2.1.0` Monarch 0.3.0 bridge; synced 2026-12-01 to single-track v2 slimming: 156 JS/MJS files, 24 v2 CLI commands, 6 pure v2 MCP tools, v1 archived on `v1-legacy-lts`)** · Release scope: `@madpolaris/truthsrc` `v2.1.0` (`main` @ `2d181b4`, incl. Waves 1–9, Scala single-stack mode, v2.1 Monarch bridge & Phase 1/2 single-track slimming; read-only v1 archive `v1-legacy-lts` @ `83d6c90`; GA baseline `v2.0.0` @ `df54bbb`) · `bank-wealth-demo` `v2.1.0` pilot (original v1 baseline preserved as tag `v1.0.0-baseline`)
+**Published: 2026-11-26 (Synced 2026-11-28 to latest `main`; synced 2026-11-29 to `v2.1.0` Monarch 0.3.0 bridge; synced 2026-12-01 to single-track v2 slimming: 156 JS/MJS files, 25 v2 CLI commands, 7 pure v2 MCP tools (incl. `v2_locate`), v1 archived on `v1-legacy-lts`)** · Release scope: `@madpolaris/truthsrc` `v2.1.0` (`main` @ `18fdf04`, incl. Waves 1–9, Scala single-stack mode, v2.1 Monarch bridge & Phase 1/2 single-track slimming; read-only v1 archive `v1-legacy-lts` @ `83d6c90`; GA baseline `v2.0.0` @ `df54bbb`) · `bank-wealth-demo` `v2.1.0` pilot (original v1 baseline preserved as tag `v1.0.0-baseline`)
 
 If you have an unstructured product requirements document (PRD) and want AI agents to turn it into a **mathematically unambiguous, drift-proof, architecturally sound, production-grade `--target scala-cqrs-play-service-v2` Scala / Play CQRS service** ready for `sbt` build and deployment, this guide walks you through the entire co-arising 2.0.0 loop.
 
@@ -446,6 +446,23 @@ Running `coarising-cloze-worker` (or AGY `run_workflow`):
 ### Step 5: Full-Coverage Audit, `sbt` Staging & Adversary Verification
 
 Finally, `audit-coverage-v2`, `run-tck-v2`, and `sbt -batch stage` confirm in the latest `bank-wealth-demo` `v2.1.0` pilot: **198 / 198** governed files (0 gray zone, 0 architecture or Onion DIP violations), zero-error `sbt -batch stage` across 8 `.proto` + Scala files and live Play 2.8.18 HTTP roadshow checks (`/health` 200, unauth 401, wrong role 403, invalid payload 400, authorized purchase & ReadSide query 200), 8/8 S1 chaos TCK passes on the TA adapter, and mutation tests proving that any mutant attempting blind refund on `UNKNOWN` is immediately killed by the locked oracles.
+
+### Step 6: Human-Friendly Demo & Signoff Showcase (What Stakeholders Actually Open & Inspect)
+
+Even if a first-time user or product stakeholder feels overwhelmed by raw CLI output, the updated `coarising-distill` and `coarising-cloze-worker` skills always deliver **two concrete, open-and-inspect packages**:
+
+1. **Mid-Flight Business Signoff Pack (Before Writing Code — Verify the PRD Was Distilled Faithfully)**:
+   - `signoff/prd-coverage.md`: **Bidirectional PRD ↔ Truth Coverage Matrix** (forward coverage %, deferred/out-of-scope items, orphan stories without PRD justification, SHA-256 drift status, plus a list of **unmapped substantive PRD lines** for a 10-second human spot check);
+   - `signoff/use-cases.md` + `signoff/story-map.csv`: User Stories (Role / Goal / So That), User Journeys, and Mermaid sequence diagrams;
+   - `signoff/ac/*.md` + `signoff/tables/*.md`: Deterministic bilingual Acceptance Criteria (Style E) & DMN decision tables (Style B);
+   - `signoff/atlas.html`: Double-click offline HTML viewer with all **11 interactive Problem/Solution-Space diagrams**;
+   - `signoff/lineage.md`: Authz PEP matrix, field lineage, PII/compliance obligations, and layered test strategy.
+2. **Final Delivery & Evidence Demo Pack (After Codegen & Full Test Strategy Pass)**:
+   - `workshop.html` (`truthsrc view-v2 --root . --out workshop.html`): Self-contained offline **visual workbench** connecting every knowledge node & edge to truth declarations, 5-layer Onion code, locked tests, and `verify-v2` / Mutation / Onion DIP / Blind-Review receipts;
+   - `truthsrc scorecard-v2 --root . --format human`: **4-KPI Executive Scorecard** (generated code ratio, 100% CI test execution, 100% aggregate axiom coverage, handwritten Scoverage + mutation kill rate);
+   - `truthsrc audit-coverage-v2 --root .`: **100% file-level governance ledger** (zero gray-zone code);
+   - `truthsrc locate-v2 --root . --file <any-source-file>:<line> --format human` (or MCP `v2_locate`): **Instant arbitrary `file:line` reverse lookup** — point to any line in any generated or handwritten file and jump straight to its Knowledge Node(s), exact `truth/` file & line range, governance record, and 1-hop graph neighbors (or trace forward from any `truth/` line to downstream code);
+   - **Live HTTP Smoke Proof**: Real `GET /health` (200), unauthenticated (401), wrong role (403), invalid payload (400), and authorized happy path (200).
 
 ---
 

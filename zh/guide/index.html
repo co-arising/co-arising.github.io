@@ -216,7 +216,7 @@ cd ../.. &amp;&amp; node "$TRUTHSRC_CLI" verify-project \
 
     <section id="l3">
       <div class="sec-head"><span class="no">04</span><h2>L3 · 可选：通过 MCP 协作查询图谱与驱动闭环</h2></div>
-      <p class="sec-sub">MCP 是可选入口，不是 CLI 闭环的前置。在 <strong>v2.1.0</strong> 主干（<code>main</code>）中，<code>truthsrc mcp</code> 已收敛为 <strong>6 个纯 v2 核心工具</strong>（<code>v2_compile</code>、<code>v2_query_graph</code>、<code>v2_tasks</code>、<code>v2_context_pack</code>、<code>v2_verify</code>、<code>v2_view</code>）<a class="badge verified" href="/zh/status/#F-32" data-fact="F-32">F-32</a>；传统 26 个 v1 只读图谱工具 <span class="badge verified" title="F-16">F-16</span> 完整冻结在 <code>v1-legacy-lts</code>（下方 <code>SipInstallmentFailed</code> v1 图谱练习需在 <code>v1-legacy-lts</code> 上运行）。</p>
+      <p class="sec-sub">MCP 是可选入口，不是 CLI 闭环的前置。在 <strong>v2.1.0</strong> 主干（<code>main</code>）中，<code>truthsrc mcp</code> 已收敛为 <strong>7 个纯 v2 核心工具</strong>（<code>v2_compile</code>、<code>v2_query_graph</code>、<code>v2_tasks</code>、<code>v2_context_pack</code>、<code>v2_verify</code>、<code>v2_view</code>、<code>v2_locate</code>）<a class="badge verified" href="/zh/status/#F-32" data-fact="F-32">F-32</a>；传统 26 个 v1 只读图谱工具 <span class="badge verified" title="F-16">F-16</span> 完整冻结在 <code>v1-legacy-lts</code>（下方 <code>SipInstallmentFailed</code> v1 图谱练习需在 <code>v1-legacy-lts</code> 上运行）。</p>
 
       <h3>注册服务器</h3>
       <pre class="code"><code># 在任意目录执行（路径指向你的 metarch-truthsrc 检出）

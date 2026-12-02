@@ -1,6 +1,6 @@
 # metarch-truthsrc 战略架构地图与地下暗道排雷手册（v2.1.0 单轨演进全解）
 
-> **文档定位与源码基线**：本文最初对照 `metarch-truthsrc` v2.0.0（`df54bbb`）撰写，现已同步锚定至 **v2.1.0 单轨主干**（锁定提交 [`2d181b4`](https://github.com/co-arising/metarch-truthsrc/commit/2d181b477dc2f6966d6a37bfd025b65e156bfe9e)，`bank-wealth-demo` @ `d07216f`），并通过 `artifact-maps.lock.json` 与仓库提交哈希机读绑定。
+> **文档定位与源码基线**：本文最初对照 `metarch-truthsrc` v2.0.0（`df54bbb`）撰写，现已同步锚定至 **v2.1.0 单轨主干**（锁定提交 [`18fdf04`](https://github.com/co-arising/metarch-truthsrc/commit/18fdf04b8662a1330f1a3f37bfb1b9f20acb7ee1)，`bank-wealth-demo` @ `d07216f`），并通过 `artifact-maps.lock.json` 与仓库提交哈希机读绑定。
 >
 > **2026-12-01 · PR #11 / #12 去双轨减脂演进注记**：在完成九波 86 项实锤排雷后，`metarch-truthsrc` 已于 **PR #11 + PR #12** 执行结构性减脂——全仓从 1,008 份 JS/MJS（215,142 LOC）精简至 **156 份（76,475 LOC，文件 -84.5% / 代码行 -64.5%）**，`appssv-v2`（521 脚手架 + 166 锁定测试）逐字节零漂移：
 > - **v1 遗产层只读封存**：原 `emitter/`、`generators/`、`lib/project/`、`src/core/` 与 26 个 v1 MCP 工具已整体归档至只读冻结分支/标签 [`v1-legacy-lts`](https://github.com/co-arising/metarch-truthsrc/tree/v1-legacy-lts)（`83d6c90`）；`main` 现仅保留 **24 条 v2/EARS CLI 命令、6 个纯 v2 MCP 工具与 190 条错误码**；

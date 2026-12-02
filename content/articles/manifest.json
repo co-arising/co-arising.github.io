@@ -111,13 +111,13 @@
     {
       "slug": "co-arising-v2-ga-prd-to-running-guide-20261126",
       "title": "co-arising 2.0/2.1 GA 完整指南：核心特色、从 PRD 到 Scala/Play 生产级服务全流程与立刻上手（CLI + MCP + Skills）",
-      "deck": "全面介绍 co-arising 2.1.0 单轨主干（同步至 2d181b4，v1 只读封存于 v1-legacy-lts）的六大特色与七步闭环：从非结构化 PRD 出发，串联 coarising-distill、Z3 数学证明、--target scala-cqrs-play-service-v2 生产单栈生成、tasks-v2 派生队列、*Impl.scala 隔离区 @cloze TDD（6 个纯 v2 MCP 工具 + Hooks + AGY Workflow）与 100% 覆盖审计。",
+      "deck": "全面介绍 co-arising 2.1.0 单轨主干（同步至 18fdf04，v1 只读封存于 v1-legacy-lts）的六大特色与七步闭环：从非结构化 PRD 出发，串联 coarising-distill（含 PRD 双向覆盖与 HTTP/SFTP/MQ 协议采集）、Z3 数学证明、--target scala-cqrs-play-service-v2 生产单栈生成、tasks-v2 派生队列、*Impl.scala 隔离区 @cloze TDD（7 个纯 v2 MCP 工具含 v2_locate + Hooks + AGY Workflow）、100% 覆盖审计与面向业务/朋友的 5 件套成品交付包。",
       "category": "工程实践",
       "date": "2026-11-26",
       "source": "co-arising-v2-ga-prd-to-running-guide-20261126.md",
       "related": "co-arising-v2-ears-native-architecture-20261126",
       "title_en": "co-arising 2.0/2.1 GA Complete Guide: Core Features, End-to-End PRD-to-Production Scala/Play Flow, and Quick Start (CLI + MCP + Skills)",
-      "deck_en": "A complete guide to co-arising 2.1.0 single-track main (synced to 2d181b4, v1 frozen on v1-legacy-lts): six core capabilities, the 7-step flow from a raw PRD to a production --target scala-cqrs-play-service-v2 service via coarising-distill, Z3 strict proofs, tasks-v2 derived queues, *Impl.scala locked-oracle @cloze TDD (6 pure v2 MCP tools + Hooks + AGY Workflow), and a 5-minute Quick Start.",
+      "deck_en": "A complete guide to co-arising 2.1.0 single-track main (synced to 18fdf04, v1 frozen on v1-legacy-lts): six core capabilities, the 7-step flow from a raw PRD to a production --target scala-cqrs-play-service-v2 service via coarising-distill (with PRD bidirectional coverage & HTTP/SFTP/MQ protocol grounding), Z3 strict proofs, tasks-v2 derived queues, *Impl.scala locked-oracle @cloze TDD (7 pure v2 MCP tools incl. v2_locate + Hooks + AGY Workflow), and the human-friendly 5-item Demo & Signoff Showcase.",
       "source_en": "co-arising-v2-ga-prd-to-running-guide-20261126.en.md"
     },
     {

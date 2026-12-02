@@ -1,6 +1,6 @@
 # co-arising 2.0/2.1 GA 完整指南：核心特色、从 PRD 到 Scala/Play 生产级服务全流程与立刻上手（CLI + MCP + Skills）
 
-**发布日期：2026-11-26（2026-11-28 同步 Wave-9 全量合入；2026-11-29 同步 `v2.1.0` Monarch 0.3.0 持久流水线桥接；2026-12-01 同步主干去双轨瘦身：156 文件 / 24 个纯 v2 CLI / 6 个纯 v2 MCP，v1 遗产完整冻结于 `v1-legacy-lts`）** · 对应版本：`@madpolaris/truthsrc` `v2.1.0`（`main` @ `2d181b4`，含 Waves 1–9、Scala 单栈模式、v2.1 Monarch 桥接与 Phase 1/2 去双轨减脂；v1 只读冻结线 `v1-legacy-lts` @ `83d6c90`；GA 基线 `v2.0.0` @ `df54bbb`） · `bank-wealth-demo` `v2.1.0` 试点（原始 v1 基线保留为 tag `v1.0.0-baseline`）
+**发布日期：2026-11-26（2026-11-28 同步 Wave-9 全量合入；2026-11-29 同步 `v2.1.0` Monarch 0.3.0 持久流水线桥接；2026-12-01 同步主干去双轨瘦身：156 文件 / 25 个纯 v2 CLI / 7 个纯 v2 MCP（含 `v2_locate`），v1 遗产完整冻结于 `v1-legacy-lts`）** · 对应版本：`@madpolaris/truthsrc` `v2.1.0`（`main` @ `18fdf04`，含 Waves 1–9、Scala 单栈模式、v2.1 Monarch 桥接与 Phase 1/2 去双轨减脂；v1 只读冻结线 `v1-legacy-lts` @ `83d6c90`；GA 基线 `v2.0.0` @ `df54bbb`） · `bank-wealth-demo` `v2.1.0` 试点（原始 v1 基线保留为 tag `v1.0.0-baseline`）
 
 如果你手里正拿着一份充满模糊自然语言的业务 PRD，想让 AI Agent 帮你落地成**数学上无歧义、业务规则不漂移、架构分层不退化、可直接通过 `sbt` 编译部署的 `--target scala-cqrs-play-service-v2` 生产级 Scala / Play CQRS 服务**——这篇文章就是为你写的。
 
@@ -446,6 +446,23 @@ Agent 自动生成三张 **A/B 业务澄清卡**请业务负责人拍板。业�
 ### Step 5：全仓审计、`sbt` 实测起服与对抗回归
 
 最后运行 `audit-coverage-v2`、`run-tck-v2` 与 `sbt -batch stage`：在 `bank-wealth-demo` 最新 `v2.1.0` 试点中，**198 / 198** 文件全部纳入显式治理分区（0 灰区、0 架构与洋葱 DIP 越界），`sbt -batch stage` 零报错编译 8 个 `.proto` + Scala 源文件并跑通真实 Play 2.8.18 HTTP 接口（`/health` 200、未认证 401、越权 403、非法入参 400、合法申购与读侧查询 200），TA 外部适配器通过 8/8 混沌 TCK，变异体门禁证实若有人在隔离区偷偷把 `UNKNOWN` 当成失败直接退款，锁定预言机将 100% 击杀该错误实现。
+
+### Step 6：给业务 / 朋友看的成品交付包（跑完命令哪怕一头雾水，打开这些就秒懂）
+
+哪怕团队成员或第一次体验的朋友完全看不懂终端日志，只要 Agent 按新版 `coarising-distill` 与 `coarising-cloze-worker` 执行完毕，就可以在两个节点直接交付**可视化、人类一眼能看懂的成品包**：
+
+1. **阶段一签字包（写代码前，先核对“AI 到底把我的 PRD 拆对没有”）**：
+   - `signoff/prd-coverage.md`：**PRD ↔ Truth 双向覆盖度报告**（PRD 条款覆盖率 %、显式延期/不纳入项、无 PRD 依据的孤儿/镀金需求，以及未落入任何条款的**原始 PRD 未归类原文行**，10 秒肉眼排查是否漏拆半句话）；
+   - `signoff/use-cases.md` + `signoff/story-map.csv`：全部**用户故事（Role / Goal / So That）**、用户旅程与 Mermaid 时序图；
+   - `signoff/ac/*.md` + `signoff/tables/*.md`：由 `.ears` 100% 确定性投影的中英文**验收标准（AC）**与 DMN 决策表；
+   - `signoff/atlas.html`：浏览器双击即开的 **11 张交互式全景架构图**；
+   - `signoff/lineage.md`：入站鉴权 PEP 矩阵、字段血缘、PII/合规义务与分层测试策略。
+2. **终局成品 Demo 包（代码生成 + 全套测试绿灯后，证明“交付真的靠谱”）**：
+   - `workshop.html`（`truthsrc view-v2 --root . --out workshop.html`）：单文件离线**交互式知识与代码工作坊**——左侧浏览全量知识节点与关系边，右侧对照真源、5 层洋葱代码、锁定测试以及 `verify-v2` / 变异门禁 / Onion DIP / 独立盲审实证面板；
+   - `truthsrc scorecard-v2 --root . --format human`：**管理层 4 项硬 KPI 记分卡**（生成代码占比、100% CI 有效测试执行率、100% 核心聚合公理覆盖率、手写隔离区 Scoverage + 变异击杀率）；
+   - `truthsrc audit-coverage-v2 --root .`：**100% 文件级治理账本**（零灰区野代码）；
+   - `truthsrc locate-v2 --root . --file <任意源码路径>:<行号> --format human`（或 MCP `v2_locate`）：**任意源码行秒级反查**——输入生成层或手写区任意一行代码，立刻输出对应的知识节点、精确的 `truth/` 真源文件路径与行号区间、以及 1 跳上下游图谱邻居（也支持从 `truth/` 某行正向反查全部下游代码）；
+   - **真服务 HTTP 活体演示**：实跑 `GET /health`（200）、未认证（401）、越权角色（403）、非法入参（400）与授权成功（200）。
 
 ---
 
