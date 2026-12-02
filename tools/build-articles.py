@@ -50,6 +50,7 @@ MINEFIELD_MAP_SLUG = "metarch-truthsrc-architecture-minefield-map-20261127"
 BUG_TAXONOMY_SLUG = "metarch-truthsrc-artifact-bug-taxonomy-20261128"
 ANTI_SLOP_SLUG = "dexter-horthy-12-factor-factories-anti-slop-20261129"
 EXEC_QUALITY_SLUG = "executive-software-quality-control-20261201"
+ARCH_QUALITY_SURVEY_SLUG = "ai-agentic-architecture-quality-control-20261201"
 NESTED_TOC_SLUGS = frozenset({PLAY_CQRS_MAP_SLUG})
 # Initial publication fixture; future valid manifest slugs stay in /zh/articles/.
 OWNED_OUTPUTS = (
@@ -87,6 +88,8 @@ OWNED_OUTPUTS = (
     f"articles/{ANTI_SLOP_SLUG}/index.html",
     f"zh/articles/{EXEC_QUALITY_SLUG}/index.html",
     f"articles/{EXEC_QUALITY_SLUG}/index.html",
+    f"zh/articles/{ARCH_QUALITY_SURVEY_SLUG}/index.html",
+    f"articles/{ARCH_QUALITY_SURVEY_SLUG}/index.html",
 )
 EDITORIAL = "本文整理自公开分享对话，保留原文观点、引文与来源链接。所引外部数据和结论未在本次发布中独立核验，宜结合原始来源阅读。"
 STRATEGY_NOTE = "本文是战略思考与工程路线建议，不是 co-arising 已交付能力清单；文中比例、竞争定位及拟议工具接口不构成实测或可用性承诺。"
@@ -123,6 +126,8 @@ ANTI_SLOP_NOTE = "本文为技术观察文章，基于 Dexter Horthy（Factory�
 ANTI_SLOP_NOTE_EN = "This technical observation synthesizes Dexter Horthy's (Factory) public AI Engineer CODE 2026 talk transcript and slopmanifesto.com, mapped against 79 empirically verified metarch-truthsrc defects; external benchmark figures reflect their original cited sources."
 EXEC_QUALITY_NOTE = "本文为技术观察与治理评估文章，基于 appssv-v2（f259626 → 2a9d100）与 metarch-truthsrc（f90fc1a → 85c4e33）截至 2026-12-01 的实测代码行数、CI 全量运行、Scoverage/双变异门禁、Docker 真库 E2E 与 truthsrc scorecard-v2 输出整理；文中多切片累计成本曲线为架构经济学示意模型。"
 EXEC_QUALITY_NOTE_EN = "This technical observation and governance assessment is grounded in empirical measurements of appssv-v2 (f259626 → 2a9d100) and metarch-truthsrc (f90fc1a → 85c4e33) as of 2026-12-01, including full CI runs, Scoverage/dual mutation gates, live Docker real-DB E2E, and truthsrc scorecard-v2 outputs; the multi-slice cost curve is an illustrative unit-economics model."
+ARCH_QUALITY_SURVEY_NOTE = "本文为行业综述与架构调研文章（截至 2026-12-01），综合 Martin Fowler 2026 系列文献、经典微服务测试策略与 AI Engineer CODE 2026 全部 50 场演讲，并结合 appssv-v2@ce44a31 与 metarch-truthsrc@40964ea 实证基线盘点 66+ 产物家族覆盖情况；文中 G1–G10 缺口与 30/60/90 天路线图属于拟议演进方向，不代表已交付承诺。"
+ARCH_QUALITY_SURVEY_NOTE_EN = "This industry survey and architectural assessment (as of 2026-12-01) synthesizes Martin Fowler's 2026 essays, classic microservice testing strategies, and all 50 AI Engineer CODE 2026 talks against live baselines appssv-v2@ce44a31 and metarch-truthsrc@40964ea; open gaps G1–G10 and the 30/60/90-day roadmap represent proposed engineering directions rather than shipped delivery commitments."
 NAV = (
     ("/", "Home", "首页"),
     ("/why-co-arising/", "Why co-arising", "为何 co-arising"),
@@ -594,6 +599,8 @@ def detail_page(item, related, source, locale="zh"):
         note += f"<p>{ANTI_SLOP_NOTE if zh else ANTI_SLOP_NOTE_EN}</p>"
     if item["slug"] == EXEC_QUALITY_SLUG:
         note += f"<p>{EXEC_QUALITY_NOTE if zh else EXEC_QUALITY_NOTE_EN}</p>"
+    if item["slug"] == ARCH_QUALITY_SURVEY_SLUG:
+        note += f"<p>{ARCH_QUALITY_SURVEY_NOTE if zh else ARCH_QUALITY_SURVEY_NOTE_EN}</p>"
     category = item["category"] if zh else CATEGORY_EN[item["category"]]
     counterpart_route = detail_route(item["slug"], "en" if zh else "zh")
     switch_label = "Read in English" if zh else "中文原文"

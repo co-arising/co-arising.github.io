@@ -61,6 +61,8 @@ HASHES = {
     "dexter-horthy-12-factor-factories-anti-slop-20261129.en.md": "6b51ae1c9edbad8a9a39a6dccfeb0fa0b7dee0a8e003067e097be5d23775f1eb",
     "executive-software-quality-control-20261201.md": "b9a8ecc1964c8a8603579f329d320bcc5a0e3d3f29f9415a6891966de2bbcdbf",
     "executive-software-quality-control-20261201.en.md": "51260e9db4535d1f9b91930680bf0d139970999f1e1b652803647f23f563d74c",
+    "ai-agentic-architecture-quality-control-20261201.md": "7fc6776633e584b789e9e1a20b764d1447cc96ce1a3ea8f7817a731162e9a4aa",
+    "ai-agentic-architecture-quality-control-20261201.en.md": "3398b95c0248d528edc22d7985ff0b646d24ef75f97e0c436ca81ddf75a69093",
 }
 
 

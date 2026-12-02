@@ -191,6 +191,18 @@
       "title_en": "From Test Strategy to Software Quality Control: An Executive & Investor Assessment of Deterministic Engineering",
       "deck_en": "Grounded in empirical telemetry from appssv-v2 (f259626 → 2a9d100) and metarch-truthsrc (f90fc1a → 85c4e33), this executive brief translates deterministic compilation into six auditable operating controls and documents the live closure of all five due-diligence exposures (W1–W5) with a 4/4 PASS scorecard-v2 gate.",
       "source_en": "executive-software-quality-control-20261201.en.md"
+    },
+    {
+      "slug": "ai-agentic-architecture-quality-control-20261201",
+      "title": "AI 写代码极快，长期项目为什么越来越容易烂尾？——2026 硅谷质量控制全景、Martin Fowler 微服务测试重构与 66+ 产物家族覆盖图",
+      "deck": "用大白话讲透截至 2026 年 12 月 1 日硅谷解决与未解的代码架构难题：结合 Martin Fowler / Thoughtworks 2026 系列、AI Engineer CODE 2026 全部 50 场演讲与经典微服务测试五层策略，用四张清晰架构图逐一拆解 66+ 类产物家族该用什么测试手段覆盖，诚实剖析 MDD 历史老坑与 co-arising 2.0 的破局出路。",
+      "category": "行业综述",
+      "date": "2026-12-01",
+      "source": "ai-agentic-architecture-quality-control-20261201.md",
+      "related": "executive-software-quality-control-20261201",
+      "title_en": "AI Writes Code Faster Than Ever — Why Do Long-Lived Systems Still Rot? A Dec 2026 Silicon Valley Quality-Control Survey, Martin Fowler's Microservice Testing Reimagined, and the 66+ Artifact Coverage Map",
+      "deck_en": "A plain-language yet empirically grounded survey of what Silicon Valley solved and left unsolved by Dec 1, 2026: uniting Martin Fowler's 2026 essays, all 50 AI Engineer CODE 2026 talks, and classic microservice testing across four dedicated SVG diagrams covering all 66+ artifact types by family, plus an unvarnished reckoning with MDD history and co-arising 2.0's six strategic exits.",
+      "source_en": "ai-agentic-architecture-quality-control-20261201.en.md"
     }
   ]
 }
