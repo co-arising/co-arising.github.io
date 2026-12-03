@@ -63,6 +63,8 @@ HASHES = {
     "executive-software-quality-control-20261201.en.md": "51260e9db4535d1f9b91930680bf0d139970999f1e1b652803647f23f563d74c",
     "ai-agentic-architecture-quality-control-20261201.md": "7fc6776633e584b789e9e1a20b764d1447cc96ce1a3ea8f7817a731162e9a4aa",
     "ai-agentic-architecture-quality-control-20261201.en.md": "3398b95c0248d528edc22d7985ff0b646d24ef75f97e0c436ca81ddf75a69093",
+    "timed-box-brownfield-strangler-modernization-20261202.md": "e7efcff3b4cb130aa49fa49c3e480f556c75e9a1938dca3527426e533a0e173f",
+    "timed-box-brownfield-strangler-modernization-20261202.en.md": "cf11079cc8755d84bad2f5e7bdb0203580e30adfabafd3725b002be487305ef2",
 }
 
 
