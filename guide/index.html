@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Hands-on guide — co-arising</title>
-  <meta name="description" content="The Node-only Counter loop, an independently expected rule-change exercise, generated-source review, separate bank acceptance prerequisites, and optional MCP collaboration." />
+  <title>Hands-on guide (Greenfield &amp; Brownfield) — co-arising</title>
+  <meta name="description" content="Two hands-on tracks — Greenfield from PRD and Brownfield Strangler Fig modernization — plus environment setup, MCP/Skills/Hooks wiring, the v1 Counter reverse-query lab, and bank verification prerequisites." />
   <meta property="og:type" content="website" />
   <meta property="og:image" content="https://co-arising.github.io/assets/img/og-image.png" />
   <meta property="og:site_name" content="co-arising" />
@@ -27,55 +27,204 @@
 
   <main id="main-content" class="wrap">
     <header class="page-hero">
-      <p class="over">Hands-on · zero to full loop</p>
-      <h1>The guide: <span class="accent">run the whole thing</span></h1>
-      <p class="thesis">Start with the <strong>co-arising 2.1.0 single-track Quick Start</strong> (<code>init-v2 --target scala-cqrs-play-service-v2</code> → <code>check-v2 --strict</code> → <code>tasks-v2</code>; 24 v2 CLI commands and 6 pure v2 MCP tools). To replay the historical v1 exercises below (L1 Counter, L2 bank v1 convenience generation, or v1 graph MCP), first check out the frozen archive in <code>metarch-truthsrc</code>: <code>git checkout v1-legacy-lts</code>. <strong>A local generation command is not a formal service acceptance run.</strong></p>
+      <p class="over">Hands-on guide · Greenfield &amp; Brownfield</p>
+      <h1>Pick your real-world track, <span class="accent">run the deterministic loop</span></h1>
+      <p class="thesis">Whether you are starting from a fresh PRD (<strong>Greenfield</strong>) or modernizing a years-old service with sparse tests and tangled state (<strong>Brownfield</strong>), the same <strong>co-arising 2.1.0</strong> deterministic toolchain gets you moving: prove specs mathematically before code, generate skeletons and locked tests, and keep AI inside explicit handwritten boundaries. <strong>A local generation command is not a formal service acceptance run.</strong></p>
+      <div class="page-outline" aria-label="On this page">
+        <a class="btn ghost" href="#tracks">Greenfield / Brownfield tracks</a>
+        <a class="btn ghost" href="#env">Environment &amp; install</a>
+        <a class="btn ghost" href="#l3">AI Agent · MCP / Skills</a>
+        <a class="btn ghost" href="#l1">v1 Counter reverse-query</a>
+        <a class="btn ghost" href="#l2">Bank example &amp; prerequisites</a>
+        <a class="btn ghost" href="#redlines">Red lines</a>
+      </div>
     </header>
 
-    <section id="env">
-      <div class="sec-head"><span class="no">00</span><h2>Environment — choose the scope first</h2></div>
-      <p class="sec-sub">The Node-only tutorial and bank source scope need <strong>Node ≥ 22.13.0</strong> (<code>node:sqlite</code>) <a class="badge verified" href="/status/#F-13" data-fact="F-13">F-13</a>. Compiling generated Scala needs a JVM and sbt. <strong>Formal anchors/code/service verification additionally needs explicit matched materials</strong>; formal code/service is scoped to native Darwin x64 / JDK11 <a class="badge verified" href="/status/#F-28" data-fact="F-28">F-28</a>. Read <a href="#bank-prerequisites">the prerequisites</a> before treating any command as an acceptance path.</p>
+    <section id="tracks">
+      <div class="sec-head"><span class="no">01</span><h2>Two hands-on tracks: Greenfield vs. Brownfield</h2></div>
+      <p class="sec-sub">Switch to the track that matches your repository today. Both tracks share the same Node ≥ 22.13 toolchain (see <a href="#install">Get the toolchain</a> below); only the entry point differs — scaffolding from zero/PRD versus freezing legacy debt and strangling slice-by-slice.</p>
 
-      <h3>Path A · native Node</h3>
-      <pre class="code"><code># macOS (Homebrew)
-brew install node@22
+      <div class="guide-tracks" data-guide-tabs>
+        <div class="guide-tablist" role="tablist" aria-label="Choose hands-on track">
+          <button class="guide-tab" id="tab-greenfield" type="button" role="tab" aria-selected="true" aria-controls="track-greenfield" tabindex="0">
+            <span class="guide-tab-kicker">TRACK A · GREENFIELD</span>
+            <span class="guide-tab-title">New service from scratch or PRD</span>
+            <span class="guide-tab-desc">5-min scaffold → pre-code math proof → deterministic code &amp; locked tests → fenced adapters only.</span>
+          </button>
+          <button class="guide-tab" id="tab-brownfield" type="button" role="tab" aria-selected="false" aria-controls="track-brownfield" tabindex="-1">
+            <span class="guide-tab-kicker">TRACK B · BROWNFIELD</span>
+            <span class="guide-tab-title">Legacy modernization (Strangler Fig)</span>
+            <span class="guide-tab-desc">Zero big-bang rewrite: freeze legacy debt baseline → ratchet down → extract core slices into proved specs.</span>
+          </button>
+        </div>
 
-# or with nvm
-nvm install 22
-node --version   # must print v22.13.0 or newer</code></pre>
+        <div class="guide-tabpanel" id="track-greenfield" role="tabpanel" aria-labelledby="tab-greenfield">
+          <div class="guide-track-head">
+            <h3>Greenfield · From empty directory or PRD to a deterministic service</h3>
+            <span class="guide-track-badge">co-arising 2.1.0 · works directly on main</span>
+          </div>
+          <div class="guide-summary-strip">
+            <div class="guide-summary-cell">
+              <strong>Best for</strong>
+              <span>New backend services, clean bounded contexts, or shipping a fresh PRD fast without AI drift piling up.</span>
+            </div>
+            <div class="guide-summary-cell">
+              <strong>Core command loop</strong>
+              <span><code>init-v2</code> → <code>check-v2 --strict</code> → <code>compile-v2</code> → <code>generate-v2</code> → <code>emit-tests-v2</code> → <code>tasks-v2</code></span>
+            </div>
+            <div class="guide-summary-cell">
+              <strong>Published field runs</strong>
+              <span><a href="/articles/co-arising-v2-examhub-roadshow-guide-20261203/">ExamHub 161-req PRD roadshow</a> · <a href="/articles/co-arising-v2-ga-prd-to-running-guide-20261126/">v2 GA PRD-to-running guide</a></span>
+            </div>
+          </div>
 
-      <h3>Path B · Docker for Node-only work</h3>
-      <pre class="code"><code>docker run --rm -it -v "$PWD":/work -w /work node:22 bash</code></pre>
-      <p class="small">This container is an option for Node work, not a substitute for the accepted native bank code/service environment.</p>
-
-      <h3>Convenience Scala compilation · JVM + sbt</h3>
-      <pre class="code"><code># macOS
-brew install openjdk@11 sbt
-
-# or the Docker variant for JVM work
-docker run --rm -it -v "$PWD":/work -w /work sbtscala/scala-sbt:eclipse-temurin-11.0.24_9_1.10.11_2.13.14 bash</code></pre>
-    </section>
-
-    <section id="install">
-      <div class="sec-head"><span class="no">01</span><h2>Get the toolchain</h2></div>
-      <p class="sec-sub">npm publication is still pending (<a class="badge deferred" href="/status/#DEF-03">DEF-03</a>); a source checkout is the entry point shown here. Zero npm <em>runtime</em> dependencies does not include the bank workshop’s frozen compiler, third-party dependencies or runtime supply. A checkout alone is not the complete paired acceptance candidate (<a href="/status/#DEF-15">DEF-15</a>).</p>
-      <p class="small">Separately reviewed on 2026-11-12: the matched <strong>CLI package 0.5.0</strong> passed package-pin verification, functional offline installation, actual prefix relocation and the Counter <strong>0→2</strong> update, with <strong>40 command observations</strong> <a class="badge verified" href="/status/#F-29" data-fact="F-29">F-29</a>. This is distinct from engines <strong>0.3.0</strong> <a class="badge verified" href="/status/#F-23" data-fact="F-23">F-23</a>, public package delivery and human newcomer acceptance. Repeated update’s zero writes means generated-source files only, not graph/evidence writes. See the <a href="/docs/bank-technical-20261112.md">evidence summary</a>.</p>
-      <pre class="code" data-example="install-source"><code>export TRUTHSRC_WORKSPACE="$PWD"
-git clone https://github.com/co-arising/metarch-truthsrc.git
-export TRUTHSRC_CLI="$TRUTHSRC_WORKSPACE/metarch-truthsrc/bin/truthsrc.js"
-node "$TRUTHSRC_CLI" --help</code></pre>
-      <p class="small">Run from your own exercise parent directory; the checkout directory must not exist. Keep the same shell: the absolute CLI path survives directory changes. No npm runtime installation is needed.</p>
-      <div class="callout teal" id="v2-quickstart"><b>CO-ARISING 2.1.0 QUICK START (5 MIN · Z3 + NODE ≥ 22.13 · WORKS DIRECTLY ON <code>main</code>)</b><p>Scaffold an orthogonal Scala/Play v2 single-stack project, prove EARS specs with Z3 (<code>--strict</code>), generate 60-family production code + SHA-256 locked tests, run live verification, audit 100% file coverage, and inspect the derived task queue (<a href="/status/#F-32" data-fact="F-32">F-32</a>). Full PRD-to-running guide (with MCP, Skills, Hooks &amp; AGY Workflow): <a href="/articles/co-arising-v2-ga-prd-to-running-guide-20261126/">co-arising 2.0/2.1 GA Complete Guide</a>.</p></div>
-      <pre class="code" data-example="v2-quickstart" data-example-kind="shell" data-grammar="bash"><code>: "${TRUTHSRC_CLI:?Complete the tool setup above first}"
+          <div class="callout teal" id="v2-quickstart"><b>CO-ARISING 2.1.0 QUICK START (5 MIN · BUILT-IN MATH CHECK + NODE ≥ 22.13 · WORKS DIRECTLY ON <code>main</code>)</b><p>Scaffold an orthogonal Scala/Play v2 single-stack project, prove EARS specs mathematically (<code>--strict</code>), generate 60-family production code + SHA-256 locked tests, run live verification, audit 100% file coverage, and inspect the derived task queue (<a href="/status/#F-32" data-fact="F-32">F-32</a>). Full PRD-to-running guide (with MCP, Skills, Hooks &amp; parallel orchestration): <a href="/articles/co-arising-v2-ga-prd-to-running-guide-20261126/">co-arising 2.0/2.1 GA Complete Guide</a>.</p></div>
+          <pre class="code" data-example="v2-quickstart" data-example-kind="shell" data-grammar="bash"><code>: "${TRUTHSRC_CLI:?Complete the tool setup above first}"
 node "$TRUTHSRC_CLI" init-v2 my-v2-app --target scala-cqrs-play-service-v2 --package example.myv2 --format human
 cd my-v2-app
 node "$TRUTHSRC_CLI" check-v2 --root . --strict --format human
 node "$TRUTHSRC_CLI" tasks-v2 --root . --format human</code></pre>
+
+          <div class="steps">
+            <div class="step-item"><div><h4>Distill your PRD into orthogonal truth specs</h4><p class="meta">Ring 0 · humans own meaning, AI drafts with <code>coarising_distill</code></p><p>Split requirements into four razor-thin files: core rules in <code>.ears</code>, data shapes in <code>structures/*.yaml</code>, cross-step flows in <code>.story.ears</code>, and external side-effect boundaries in <code>effects/*.yaml</code>. Every rule stays readable by both humans and agents.</p></div></div>
+            <div class="step-item"><div><h4>Prove rules mathematically before writing code</h4><p class="meta"><code>check-v2 --root . --strict</code> · catches guard conflicts &amp; gaps in seconds</p><p>The built-in math solver checks overlapping guards, missing branches, and invariant violations before a single line of production code exists — stopping ambiguous requirements before they burn tokens.</p></div></div>
+            <div class="step-item"><div><h4>Compile deterministically into code + SHA-256 locked tests</h4><p class="meta"><code>compile-v2</code> → <code>generate-v2</code> → <code>emit-tests-v2</code></p><p>Roughly 90% of boilerplate, protocol wiring, and black-box acceptance tests are generated at zero token cost and sealed with tamper-evident hashes so agents cannot weaken assertions to fake green.</p></div></div>
+            <div class="step-item"><div><h4>Implement only fenced adapters and close the gates</h4><p class="meta"><code>tasks-v2</code> → <code>verify-v2</code> → <code>audit-coverage-v2</code></p><p>Follow the derived queue from <code>tasks-v2</code> to implement only the isolated <code>handwritten/</code> adapters, then pass locked black-box tests and 100% file coverage auditing.</p></div></div>
+          </div>
+
+          <pre class="code"><code># Full Greenfield loop (inside my-v2-app right after init-v2 above)
+node "$TRUTHSRC_CLI" compile-v2 --root . --format human
+node "$TRUTHSRC_CLI" generate-v2 --root . --format human
+node "$TRUTHSRC_CLI" emit-tests-v2 --root . --format human
+node "$TRUTHSRC_CLI" verify-v2 --root . --format human
+node "$TRUTHSRC_CLI" audit-coverage-v2 --root . --format human</code></pre>
+        </div>
+
+        <div class="guide-tabpanel" id="track-brownfield" role="tabpanel" aria-labelledby="tab-brownfield">
+          <div class="guide-track-head">
+            <h3>Brownfield · Strangle legacy debt without a big-bang rewrite</h3>
+            <span class="guide-track-badge amber">Strangler Fig · incremental adoption</span>
+          </div>
+          <div class="guide-summary-strip">
+            <div class="guide-summary-cell">
+              <strong>Best for</strong>
+              <span>Production repositories with sparse tests, rules scattered across services/actors, and high regression risk whenever AI touches them.</span>
+            </div>
+            <div class="guide-summary-cell">
+              <strong>Core strategy</strong>
+              <span>Freeze legacy debt into a one-way ratchet (old debt only shrinks, zero new violations), then extract one painful slice at a time into proved specs.</span>
+            </div>
+            <div class="guide-summary-cell">
+              <strong>Published field run</strong>
+              <span><a href="/articles/timed-box-brownfield-strangler-modernization-20261202/">Timed-Box report: 113 → 0 debt cleared, 7 latent production bugs exposed by math proofs</a></span>
+            </div>
+          </div>
+
+          <div class="callout"><b>Why blind “AI refactoring” hurts legacy systems most</b><p>Without a frozen baseline and locked black-box oracles, agents silently drop edge cases or soften existing tests to pass CI. Brownfield engineering starts by <strong>locking down a one-way debt ratchet first, then strangling one slice at a time</strong>.</p></div>
+
+          <div class="steps">
+            <div class="step-item"><div><h4>Snapshot &amp; freeze legacy debt into a one-way ratchet</h4><p class="meta">Zero feature freeze · adopt directly in the existing repo root</p><p>Run <code>adopt-v2</code> to inventory existing architecture and testability debt into a baseline, then gate local work with <code>check-v2 --baseline</code>: existing debt is paid down incrementally while any new layer violation fails immediately.</p></div></div>
+            <div class="step-item"><div><h4>Reverse-distill the riskiest core slice into <code>.ears</code></h4><p class="meta">Skill <code>coarising_reverse_distill</code> + <code>check-v2 --strict</code></p><p>Never rewrite everything at once. Pick the single aggregate causing the most incidents (e.g., balance deduction, session renewal, two-phase redemption), distill its scattered <code>if/match</code> logic into declarative <code>.ears</code> rules, and let the math solver surface gaps — in Timed-Box this immediately exposed 7 years-old production bugs including negative-deduction credit inflation, infinite expired-JWT renewal, and concurrent double-spend.</p></div></div>
+            <div class="step-item"><div><h4>Strangle in place: generate proved core + locked tests</h4><p class="meta"><code>compile-v2</code> → <code>generate-v2</code> → <code>emit-tests-v2</code></p><p>Generate the pure domain rule core and SHA-256 locked black-box tests for that slice, then have your existing Controller or Actor delegate decision logic to it — keeping live HTTP routes, database schemas, and callers 100% intact.</p></div></div>
+            <div class="step-item"><div><h4>Ratchet debt to zero and graduate services on your schedule</h4><p class="meta"><code>verify-v2</code> + <code>audit-coverage-v2</code> + baseline tightening</p><p>Tighten the baseline after each migrated slice and keep coverage and smoke suites green. Once core domains stand on proved specs and locked tests, stay in a clean modular monolith or extract independent microservices with confidence.</p></div></div>
+          </div>
+
+          <pre class="code"><code># Brownfield Strangler Fig cadence (run at your existing repo root)
+# 1) Snapshot and freeze legacy architecture/testability debt (one-way ratchet)
+node "$TRUTHSRC_CLI" adopt-v2 --root . --format human
+node "$TRUTHSRC_CLI" check-v2 --root . --baseline --format human
+
+# 2) Reverse-distill the highest-risk slice into truth/*.ears and prove strictly
+node "$TRUTHSRC_CLI" check-v2 --root . --strict --format human
+
+# 3) Compile &amp; generate the pure rule core + SHA-256 locked tests and wire in place
+node "$TRUTHSRC_CLI" compile-v2 --root . --format human
+node "$TRUTHSRC_CLI" generate-v2 --root . --format human
+node "$TRUTHSRC_CLI" emit-tests-v2 --root . --format human
+node "$TRUTHSRC_CLI" verify-v2 --root . --format human
+node "$TRUTHSRC_CLI" audit-coverage-v2 --root . --format human</code></pre>
+          <p class="small">Deep dive: <a href="/articles/timed-box-brownfield-strangler-modernization-20261202/">From 113 Debt Items to 3.4% Handwritten Code: Strangling a Real Play/Akka Legacy System</a> (covering Stage 1 monolith cleanup, Stage 2 four-microservice graduation, and live Mongo/PG four-JVM runs).</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="env">
+      <div class="sec-head"><span class="no">02</span><h2>Environment — choose the scope first</h2></div>
+      <p class="sec-sub">The Node-only tutorial, spec proofs, and bank source scope need <strong>Node ≥ 22.13.0</strong> (built-in <code>node:sqlite</code>) <a class="badge verified" href="/status/#F-13" data-fact="F-13">F-13</a>. Compiling generated Scala needs a JVM and sbt. <strong>Formal anchors/code/service verification additionally needs explicit matched materials</strong>; formal code/service is scoped to native Darwin x64 / JDK11 <a class="badge verified" href="/status/#F-28" data-fact="F-28">F-28</a>. Read <a href="#bank-prerequisites">the prerequisites</a> before treating any command as an acceptance path.</p>
+
+      <div class="guide-env-grid">
+        <div class="guide-env-card">
+          <h3>Path A · Native Node (recommended)</h3>
+          <pre class="code"><code># macOS (Homebrew)
+brew install node@22
+
+# or with nvm
+nvm install 22
+node --version   # must be ≥ v22.13.0</code></pre>
+          <p class="small">Covers all spec proofs, compilation, generation, and local graph queries.</p>
+        </div>
+        <div class="guide-env-card">
+          <h3>Path B · Docker (Node-only)</h3>
+          <pre class="code"><code>docker run --rm -it \
+  -v "$PWD":/work -w /work \
+  node:22 bash</code></pre>
+          <p class="small">An option for Node work, not a substitute for the accepted native bank code/service environment.</p>
+        </div>
+        <div class="guide-env-card">
+          <h3>Convenience Scala · JVM + sbt</h3>
+          <pre class="code"><code># macOS
+brew install openjdk@11 sbt
+
+# or the Docker variant for JVM work
+docker run --rm -it -v "$PWD":/work -w /work \
+  sbtscala/scala-sbt:eclipse-temurin-11.0.24_9_1.10.11_2.13.14 bash</code></pre>
+          <p class="small">Needed when compiling and running generated Scala/Play services and locked tests.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="install">
+      <div class="sec-head"><span class="no">03</span><h2>Get the toolchain</h2></div>
+      <p class="sec-sub">npm publication is still pending (<a class="badge deferred" href="/status/#DEF-03">DEF-03</a>); a source checkout is the entry point shown here, with <strong>zero npm runtime dependencies</strong>. Zero npm <em>runtime</em> dependencies does not include the bank workshop’s frozen compiler, third-party dependencies or runtime supply. A checkout alone is not the complete paired acceptance candidate (<a href="/status/#DEF-15">DEF-15</a>).</p>
+      <pre class="code" data-example="install-source"><code>export TRUTHSRC_WORKSPACE="$PWD"
+git clone https://github.com/co-arising/metarch-truthsrc.git
+export TRUTHSRC_CLI="$TRUTHSRC_WORKSPACE/metarch-truthsrc/bin/truthsrc.js"
+node "$TRUTHSRC_CLI" --help</code></pre>
+      <p class="small">Run from your own exercise parent directory; the checkout directory must not exist. Keep the same shell: the absolute CLI path survives directory changes.</p>
+      <p class="small">Separately reviewed on 2026-11-12: the matched <strong>CLI package 0.5.0</strong> passed package-pin verification, functional offline installation, actual prefix relocation and the Counter <strong>0→2</strong> update, with <strong>40 command observations</strong> <a class="badge verified" href="/status/#F-29" data-fact="F-29">F-29</a>. This is distinct from engines <strong>0.3.0</strong> <a class="badge verified" href="/status/#F-23" data-fact="F-23">F-23</a>, public package delivery and human newcomer acceptance. Repeated update’s zero writes means generated-source files only, not graph/evidence writes. See the <a href="/docs/bank-technical-20261112.md">evidence summary</a>.</p>
+    </section>
+
+    <section id="l3">
+      <div class="sec-head"><span class="no">04</span><h2>AI Agent wiring: MCP, Skills &amp; write-guard Hooks</h2></div>
+      <p class="sec-sub">MCP is optional, not a prerequisite for the CLI loop. On <strong>v2.1.0</strong> <code>main</code>, <code>truthsrc mcp</code> ships <strong>7 pure v2 tools</strong> (<code>v2_compile</code>, <code>v2_query_graph</code>, <code>v2_tasks</code>, <code>v2_context_pack</code>, <code>v2_verify</code>, <code>v2_view</code>, <code>v2_locate</code>) <a class="badge verified" href="/status/#F-32" data-fact="F-32">F-32</a>. The 26 legacy v1 read-only graph tools <span class="badge verified" title="F-16">F-16</span> are preserved on <code>v1-legacy-lts</code> (the <code>SipInstallmentFailed</code> v1 graph exercise below requires <code>v1-legacy-lts</code>).</p>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="eyebrow">1 · Register the MCP server</div>
+          <pre class="code"><code># from any directory (path to your metarch-truthsrc checkout)
+claude mcp add truthsrc -- node /absolute/path/to/metarch-truthsrc/bin/truthsrc.js mcp</code></pre>
+          <p class="small">Lets Claude Code, Cursor, or Antigravity query exact truth graphs, context packs, and derived tasks instead of blind grep.</p>
+        </div>
+        <div class="card">
+          <div class="eyebrow">2 · Install skills &amp; write-guard hooks</div>
+          <pre class="code"><code>mkdir -p .claude/skills
+cp -r /absolute/path/to/metarch-truthsrc/skills/truthsrc .claude/skills/</code></pre>
+          <p class="small">Run <code>node "$TRUTHSRC_CLI" init-hooks --root .</code> in a v2 repo to physically block edits to <code>generated-scaffold/</code> or locked tests.</p>
+        </div>
+      </div>
+
+      <h3>The exercise: plan an incremental change by blast radius</h3>
+      <div class="steps">
+        <div class="step-item"><div><h4>Give the agent a requirement</h4><p class="meta">in Claude Code, inside bank-wealth-demo</p><p>Try: <em>“We need to change what happens when an SIP installment fails. Before proposing anything, query the truth graph for the blast radius of <code>SipInstallmentFailed</code> and report which slices, read models and pipelines are affected.”</em></p></div></div>
+        <div class="step-item"><div><h4>Watch the discipline work</h4><p class="meta">describe → expand → blast_radius, following next_actions</p><p>The agent should report nodes actually reached, traversal limits and missing modeled connections. The website’s 55-node snapshot result contains aggregates, commands, events and slices—not read models or pipelines <a href="/status/#F-21" data-fact="F-21">F-21</a>. Review those dependencies separately before drafting a proposal against the appropriate author inputs.</p></div></div>
+        <div class="step-item"><div><h4>Apply the editing contract</h4><p class="meta">agents draft; humans approve; gates check</p><p>A human approves the business expectation and editing scope. Validate and roundtrip check their specified contracts; neither approves business meaning. Preview update actions with <code>generate-project --project truthsrc.project.json --out generated/current --update --plan</code>, then run the relevant behavioral checks and anchor verification. The plan is not a textual diff.</p></div></div>
+      </div>
+      <p class="small">Also shipped in v2.1.0: cross-platform skills <code>coarising_distill</code> (PRD → truth), <code>coarising_cloze_worker</code> (locked-oracle TDD), <code>coarising_saga_monarch</code> (Saga &amp; Monarch orchestration), <code>coarising_extern_integrate</code> (counterparty extern contracts), and <code>coarising_reverse_distill</code> (legacy reverse distillation) in <code>skills/</code>; plus one-command Claude Code write-guard hooks (<code>truthsrc init-hooks --root .</code>), Antigravity parallel pipeline <code>workflows/coarising_cloze_pipeline.py</code>, VS Code grammar (<code>editor/ears-vscode/</code>), and zero-dep LSP (<code>truthsrc lsp-ears</code>). See the <a href="/articles/co-arising-v2-ga-prd-to-running-guide-20261126/#section-4">complete AI Agent wiring guide</a>.</p>
     </section>
 
     <section id="l1">
-      <div class="sec-head"><span class="no">02</span><h2>L1 · Counter (v1 archive lab): generate once, then change once</h2></div>
-      <div class="callout"><b>V1 ARCHIVE BRANCH NOTICE (EFFECTIVE 2026-12-01)</b><p><code>metarch-truthsrc</code> <code>main</code> is now single-track v2 (24 v2/EARS CLI commands). This L1 Counter lab and the L2 v1 convenience path below use legacy v1 commands (<code>init</code>, <code>generate-project</code>, <code>verify-project</code>, <code>validate</code>, <code>roundtrip</code>, <code>graph</code>). Before running them, switch your tool checkout to the read-only frozen archive: <code>git -C "$TRUTHSRC_WORKSPACE/metarch-truthsrc" checkout v1-legacy-lts</code>. For new projects, use the <a href="#v2-quickstart">v2.1.0 Quick Start</a> above.</p></div>
+      <div class="sec-head"><span class="no">05</span><h2>L1 · Counter (v1 archive lab): generate once, then change once</h2></div>
+      <div class="callout"><b>V1 ARCHIVE BRANCH NOTICE (EFFECTIVE 2026-12-01)</b><p><code>metarch-truthsrc</code> <code>main</code> is now single-track v2. This L1 Counter lab and the L2 v1 convenience path below use legacy v1 commands (<code>init</code>, <code>generate-project</code>, <code>verify-project</code>, <code>validate</code>, <code>roundtrip</code>, <code>graph</code>). Before running them, switch your tool checkout to the read-only frozen archive: <code>git -C "$TRUTHSRC_WORKSPACE/metarch-truthsrc" checkout v1-legacy-lts</code>. For new projects, use the <a href="#v2-quickstart">Greenfield v2.1.0 Quick Start</a> above.</p></div>
       <p>After preparing the tool above and switching to <code>v1-legacy-lts</code>, remain in the exercise parent directory. <code>counter-lab</code> must not exist. Every command names its project and a separate generated-output directory.</p>
       <pre class="code" data-example="counter-first"><code>node "$TRUTHSRC_CLI" init counter-lab --format human
 cd counter-lab
@@ -121,37 +270,39 @@ node "$TRUTHSRC_CLI" generate-project --project truthsrc.project.json --out gene
     </section>
 
     <section id="change-rule">
-      <div class="sec-head"><span class="no">02b</span><h2>Optional · change a business rule, not just a default</h2></div>
+      <div class="sec-head"><span class="no">05b</span><h2>Optional (v1 archive) · change a business rule, not just a default</h2></div>
       <p>Continue inside your own <code>counter-lab</code> after the <strong>0→2 loop</strong>. No bank edits, original scaffold edits, JVM, database or MCP are needed. The approved toy requirement is: <strong>SetCount accepts 0 through 100 inclusive</strong>, with a nonempty id. Changing the initial default does not impose this command limit.</p>
-      <h3>Agree on the boundary before changing the rule</h3>
-      <p>Write these independent cases first; do not generate expected answers from the new predicate. Use id <code>toy-counter</code> and old count <code>2</code> for all four. A human approves the business expectation and scope; a test cannot grant that approval.</p>
-      <div class="tbl-wrap"><table>
-        <thead><tr><th>Requested count</th><th>Expected decision</th><th>Expected event / state</th></tr></thead>
-        <tbody>
-          <tr><td>-1</td><td>reject · NEGATIVE_COUNT</td><td>No event; old state unchanged.</td></tr>
-          <tr><td>0</td><td>continue</td><td>CountSet(count=0); next count 0.</td></tr>
-          <tr><td>100</td><td>continue</td><td>CountSet(count=100); next count 100.</td></tr>
-          <tr><td>101</td><td>reject · NEGATIVE_COUNT</td><td>No event; old state unchanged.</td></tr>
-        </tbody>
-      </table></div>
-      <p>Save the <a href="/tools/verify-counter-change.mjs">Node-only Counter check</a> outside the author tree. Set <code>COUNTER_CHECK</code> to that file’s absolute path; keep <code>TRUTHSRC_CLI</code> from setup. It needs the complete package’s documented <code>lib/domain-products</code> oracles. Run it <em>before</em> the edit: the original rule should fail the new <code>101</code> expectation.</p>
-      <pre class="code" data-example="counter-range-check" data-example-kind="shell" data-grammar="bash"><code>: "${COUNTER_CHECK:?Set COUNTER_CHECK to the saved verify-counter-change.mjs absolute path}"
+      <details>
+        <summary>Expand full rule-change steps &amp; independent oracle verification (4 boundary cases + fragment)</summary>
+        <h3>Agree on the boundary before changing the rule</h3>
+        <p>Write these independent cases first; do not generate expected answers from the new predicate. Use id <code>toy-counter</code> and old count <code>2</code> for all four. A human approves the business expectation and scope; a test cannot grant that approval.</p>
+        <div class="tbl-wrap"><table>
+          <thead><tr><th>Requested count</th><th>Expected decision</th><th>Expected event / state</th></tr></thead>
+          <tbody>
+            <tr><td>-1</td><td>reject · NEGATIVE_COUNT</td><td>No event; old state unchanged.</td></tr>
+            <tr><td>0</td><td>continue</td><td>CountSet(count=0); next count 0.</td></tr>
+            <tr><td>100</td><td>continue</td><td>CountSet(count=100); next count 100.</td></tr>
+            <tr><td>101</td><td>reject · NEGATIVE_COUNT</td><td>No event; old state unchanged.</td></tr>
+          </tbody>
+        </table></div>
+        <p>Save the <a href="/tools/verify-counter-change.mjs">Node-only Counter check</a> outside the author tree. Set <code>COUNTER_CHECK</code> to that file’s absolute path; keep <code>TRUTHSRC_CLI</code> from setup. It needs the complete package’s documented <code>lib/domain-products</code> oracles. Run it <em>before</em> the edit: the original rule should fail the new <code>101</code> expectation.</p>
+        <pre class="code" data-example="counter-range-check" data-example-kind="shell" data-grammar="bash"><code>: "${COUNTER_CHECK:?Set COUNTER_CHECK to the saved verify-counter-change.mjs absolute path}"
 : "${TRUTHSRC_CLI:?Complete the CLI setup first}"
 node "$COUNTER_CHECK" --project "$PWD/truthsrc.project.json"</code></pre>
-      <h3>Edit the existing guard, preserving its identity</h3>
-      <p>In <code>truth/example/contexts/example/aggregates/counter/slices/set-count.slice.yaml</code>, find <code>payload.guards</code>’ existing <code>ref: nonnegative-count</code> row. Change <strong>only</strong> its <code>cond</code> from <code>param.count &gt;= 0</code> to the condition below. Keep the preceding <code>nonempty-id</code> guard, order, <code>ref</code>, <code>errCode</code> and <code>onFail</code>. Do not append a competing second range rule or patch generated Scala.</p>
-      <p>This is the replacement JSON member fragment, not a complete slice/YAML file.</p>
-      <pre class="code" data-example="counter-range-guard" data-example-kind="author"><code>{
+        <h3>Edit the existing guard, preserving its identity</h3>
+        <p>In <code>truth/example/contexts/example/aggregates/counter/slices/set-count.slice.yaml</code>, find <code>payload.guards</code>’ existing <code>ref: nonnegative-count</code> row. Change <strong>only</strong> its <code>cond</code> from <code>param.count &gt;= 0</code> to the condition below. Keep the preceding <code>nonempty-id</code> guard, order, <code>ref</code>, <code>errCode</code> and <code>onFail</code>. Do not append a competing second range rule or patch generated Scala.</p>
+        <p>This is the replacement JSON member fragment, not a complete slice/YAML file.</p>
+        <pre class="code" data-example="counter-range-guard" data-example-kind="author"><code>{
   "kind": "invariantRef",
   "ref": "nonnegative-count",
   "errCode": "NEGATIVE_COUNT",
   "cond": "param.count &gt;= 0 &amp;&amp; param.count &lt;= 100",
   "onFail": "reject"
 }</code></pre>
-      <p class="small">Reusing this guard deliberately reuses <code>NEGATIVE_COUNT</code> for <em>both</em> -1 and 101, despite its historical name. That is this toy exercise’s error policy, not a recommendation for production API wording. Changing identity/error policy needs its own explicit decision. Zero remains valid.</p>
-      <h3>Check the author inputs, preview, update, then fully verify</h3>
-      <p>All commands below run in <code>counter-lab</code>. Only the toy author edit is manual; generation writes <code>generated/</code> and the project’s derived knowledge/evidence. The update plan lists actions, not a text diff.</p>
-      <pre class="code" data-example="counter-range-update" data-example-kind="shell" data-grammar="bash"><code>node "$TRUTHSRC_CLI" validate --tree truth/example
+        <p class="small">Reusing this guard deliberately reuses <code>NEGATIVE_COUNT</code> for <em>both</em> -1 and 101, despite its historical name. That is this toy exercise’s error policy, not a recommendation for production API wording. Changing identity/error policy needs its own explicit decision. Zero remains valid.</p>
+        <h3>Check the author inputs, preview, update, then fully verify</h3>
+        <p>All commands below run in <code>counter-lab</code>. Only the toy author edit is manual; generation writes <code>generated/</code> and the project’s derived knowledge/evidence. The update plan lists actions, not a text diff.</p>
+        <pre class="code" data-example="counter-range-update" data-example-kind="shell" data-grammar="bash"><code>node "$TRUTHSRC_CLI" validate --tree truth/example
 node "$TRUTHSRC_CLI" roundtrip --tree truth/example
 node "$TRUTHSRC_CLI" status-project --project truthsrc.project.json --out generated --format human
 node "$TRUTHSRC_CLI" generate-project --project truthsrc.project.json --out generated --update --plan --format human
@@ -159,15 +310,16 @@ node "$TRUTHSRC_CLI" generate-project --project truthsrc.project.json --out gene
 node "$TRUTHSRC_CLI" verify-project --project truthsrc.project.json --out generated --format human
 node "$TRUTHSRC_CLI" query-project --project truthsrc.project.json --out generated --knowledge SetCount --format human
 node "$COUNTER_CHECK" --project "$PWD/truthsrc.project.json"</code></pre>
-      <p>Now all four cases should pass. The script calls the <strong>public <code>compile-project</code> CLI</strong> to freshly admit the actual modified rule (that command takes <code>--project</code>, not <code>--out</code>). It evaluates those products using the <em>same installed package’s</em> decision, binding and fold oracles, with fixed expected answers. It is not a separately rewritten JavaScript range test. Replay deliberately gets state/event only, not command inputs.</p>
-      <div class="callout"><b>WHAT THIS CHECK DOES NOT PROVE</b><p>Supported here: Counter decision @4 and dependencies/folds @6 at tool <code>cb860b5c</code>, package 0.5.0. Missing package modules, rejected syntax or different profiles must stop the exercise; no fallback arithmetic or fake success. The result is <strong>admitted-product behavior only</strong>, not execution of generated Scala, an HTTP service or bank acceptance. Generated verification cases are not automatically independent business tests.</p></div>
-      <h3>Close the loop in both directions, and read the real code</h3>
-      <p>Follow the forward <code>SetCount</code> query above to current verified locations. Open the actual generated rule and event handler: review the inclusive comparisons, retained reject code, payload binding and event-only assignment. Repeat <a href="#counter-reverse-query">the earlier byte-span-to-line reverse query</a> against the <em>new</em> verified bytes, back to the author declaration. Never reuse an old guessed line number. <code>verify-project</code> checks source/anchor consistency, not execution; target-runtime claims still require separately run generated-code behavioral tests with independently approved expectations.</p>
-      <p>After review, repeat update if desired: zero <em>generated-source</em> writes indicates idempotent synchronization, not zero evidence writes. If ownership, MANUAL boundaries, inputs or output bytes conflict, stop and preserve them. Inspect status and the real diff; use a new explicitly owned exercise directory if needed, never delete output/SQLite/ledgers to force green.</p>
+        <p>Now all four cases should pass. The script calls the <strong>public <code>compile-project</code> CLI</strong> to freshly admit the actual modified rule (that command takes <code>--project</code>, not <code>--out</code>). It evaluates those products using the <em>same installed package’s</em> decision, binding and fold oracles, with fixed expected answers. It is not a separately rewritten JavaScript range test. Replay deliberately gets state/event only, not command inputs.</p>
+        <div class="callout"><b>WHAT THIS CHECK DOES NOT PROVE</b><p>Supported here: Counter decision @4 and dependencies/folds @6 at tool <code>cb860b5c</code>, package 0.5.0. Missing package modules, rejected syntax or different profiles must stop the exercise; no fallback arithmetic or fake success. The result is <strong>admitted-product behavior only</strong>, not execution of generated Scala, an HTTP service or bank acceptance. Generated verification cases are not automatically independent business tests.</p></div>
+        <h3>Close the loop in both directions, and read the real code</h3>
+        <p>Follow the forward <code>SetCount</code> query above to current verified locations. Open the actual generated rule and event handler: review the inclusive comparisons, retained reject code, payload binding and event-only assignment. Repeat <a href="#counter-reverse-query">the earlier byte-span-to-line reverse query</a> against the <em>new</em> verified bytes, back to the author declaration. Never reuse an old guessed line number. <code>verify-project</code> checks source/anchor consistency, not execution; target-runtime claims still require separately run generated-code behavioral tests with independently approved expectations.</p>
+        <p>After review, repeat update if desired: zero <em>generated-source</em> writes indicates idempotent synchronization, not zero evidence writes. If ownership, MANUAL boundaries, inputs or output bytes conflict, stop and preserve them. Inspect status and the real diff; use a new explicitly owned exercise directory if needed, never delete output/SQLite/ledgers to force green.</p>
+      </details>
     </section>
 
     <section id="l2">
-      <div class="sec-head"><span class="no">03</span><h2>L2 · Bank generation and formal workshop scopes</h2></div>
+      <div class="sec-head"><span class="no">06</span><h2>L2 · Bank generation and formal workshop scopes</h2></div>
       <div class="callout red" id="bank-prerequisites"><b>PREREQUISITES — NOT AN INSTALLATION SHORTCUT</b><p><strong>Node-only source checks, convenience generation and formal workshop acceptance are different entry points.</strong> The convenient <code>npm run project</code> may obtain engines, but formal anchors/code/service requires <strong>both</strong> an explicit clean1134 archive and an already prepared runtime-supply directory. The matched CLI, complete paired source materials and archive have no confirmed public delivery channel (<a href="/status/#DEF-15">DEF-15</a>). Do not treat this page as a one-command public reproduction.</p></div>
       <div class="tbl-wrap"><table>
         <thead><tr><th>Formal scope</th><th>Required inputs and environment</th></tr></thead>
@@ -182,18 +334,21 @@ node "$COUNTER_CHECK" --project "$PWD/truthsrc.project.json"</code></pre>
 
       <h3 id="workshop-preflight">Preflight only — set your own real paths first</h3>
       <p>Run from your own bank checkout root with its matched adjacent tool checkout. Set <code>BANK</code> to that checkout’s absolute path. For code scope, also set <code>ARCHIVE</code>, <code>RUNTIME_SUPPLY</code> and <code>JAVA_HOME_BANK</code> to <strong>existing, absolute local paths</strong> described above. These are required variables, not download locations or supplied files.</p>
-      <p class="small">Source preflight has no archive/runtime flags.</p>
-      <pre class="code"><code>: "${BANK:?Set BANK to your own bank checkout absolute path}"
+      <details>
+        <summary>View source / code preflight doctor commands</summary>
+        <p class="small">Source preflight has no archive/runtime flags.</p>
+        <pre class="code"><code>: "${BANK:?Set BANK to your own bank checkout absolute path}"
 node "$BANK/tools/bank-workshop.mjs" doctor --through source --format human</code></pre>
-      <p class="small">Code preflight explicitly selects both supplies and the installed JDK.</p>
-      <pre class="code"><code>: "${BANK:?Set BANK to your own bank checkout absolute path}"
+        <p class="small">Code preflight explicitly selects both supplies and the installed JDK.</p>
+        <pre class="code"><code>: "${BANK:?Set BANK to your own bank checkout absolute path}"
 : "${ARCHIVE:?Set ARCHIVE to the existing clean1134 archive absolute path}"
 : "${RUNTIME_SUPPLY:?Set RUNTIME_SUPPLY to the prepared 0.3.0 supply directory absolute path}"
 : "${JAVA_HOME_BANK:?Set JAVA_HOME_BANK to the installed x64 JDK11 absolute path}"
 node "$BANK/tools/bank-workshop.mjs" doctor --through code \
   --archive "$ARCHIVE" --runtime-supply "$RUNTIME_SUPPLY" \
   --java-home "$JAVA_HOME_BANK" --format human</code></pre>
-      <p><strong>Doctor is preflight, not acceptance.</strong> A subsequent <code>verify</code> must create a fresh run in a never-used direct child of the bank’s <code>target/</code>, with an existing parent and a canonical absolute path. Do not reuse an old run. Doctor without <code>--run</code> does not check that parent. Report/view and independent session start/status/stop use the run’s <strong>sealed supply</strong>; session commands reject archive/runtime-supply overrides. A later fix needs new execution evidence, not a relabelled report.</p>
+        <p><strong>Doctor is preflight, not acceptance.</strong> A subsequent <code>verify</code> must create a fresh run in a never-used direct child of the bank’s <code>target/</code>, with an existing parent and a canonical absolute path. Do not reuse an old run. Doctor without <code>--run</code> does not check that parent. Report/view and independent session start/status/stop use the run’s <strong>sealed supply</strong>; session commands reject archive/runtime-supply overrides. A later fix needs new execution evidence, not a relabelled report.</p>
+      </details>
 
       <h3 id="bank-convenience">Convenience generation (v1 archive recipe) — not the workshop recipe</h3>
       <p>This v1 local path requires the adjacent <code>metarch-truthsrc</code> checkout on <code>v1-legacy-lts</code>; it validates, generates into <code>generated/current/</code>, compiles handwritten production sources with the generated project, and verifies anchors. To run the v2 pilot directly on <code>main</code> (<code>v2.1.0</code>: <code>npm run v2:compile</code> / <code>v2:verify</code> / <code>v2:audit-coverage</code> / <code>v2:tck</code>), see <a href="/articles/co-arising-v2-ga-prd-to-running-guide-20261126/#section-3">Section 3 of the v2 GA Complete Guide</a>. Its first generation may fetch SHA-256-pinned engines from Maven Central. It does not establish that the formal supplies above are present, and it does not start or accept the service.</p>
@@ -214,30 +369,8 @@ cd ../.. &amp;&amp; node "$TRUTHSRC_CLI" verify-project \
       <div class="callout teal"><b>CURRENT TECHNICAL EVIDENCE, NOT YOUR RUN’S RESULT</b><p><code>bank030-relocated-20261112-02</code> passed and rechecked source / anchors / code / service on 2026-11-12 <a class="badge verified" href="/status/#F-24" data-fact="F-24">F-24</a>, including real database/HTTP and automated browser observations <a class="badge verified" href="/status/#F-26" data-fact="F-26">F-26</a>. The old P23/service02 failure stays historical (<a href="/status/#DEF-06">DEF-06</a>). Independent experience remains open: session03 did not reach readiness, cleanup was not a pass, and the later fix candidate is unexecuted (<a href="/status/#DEF-07">DEF-07</a>). Public materials (<a href="/status/#DEF-15">DEF-15</a>) and human acceptance (<a href="/status/#DEF-16">DEF-16</a>) are not signed off by that technical result. See <a href="/bank-demo/#technical-acceptance">the bank’s scoped results and remaining boundaries</a>.</p></div>
     </section>
 
-    <section id="l3">
-      <div class="sec-head"><span class="no">04</span><h2>L3 · Optional graph &amp; loop collaboration through MCP</h2></div>
-      <p class="sec-sub">MCP is optional, not a prerequisite for the CLI loop. On <strong>v2.1.0</strong> <code>main</code>, <code>truthsrc mcp</code> ships <strong>7 pure v2 tools</strong> (<code>v2_compile</code>, <code>v2_query_graph</code>, <code>v2_tasks</code>, <code>v2_context_pack</code>, <code>v2_verify</code>, <code>v2_view</code>, <code>v2_locate</code>) <a class="badge verified" href="/status/#F-32" data-fact="F-32">F-32</a>. The 26 legacy v1 read-only graph tools <span class="badge verified" title="F-16">F-16</span> are preserved on <code>v1-legacy-lts</code> (the <code>SipInstallmentFailed</code> v1 graph exercise below requires <code>v1-legacy-lts</code>).</p>
-
-      <h3>Register the server</h3>
-      <pre class="code"><code># from any directory (path to your metarch-truthsrc checkout)
-claude mcp add truthsrc -- node /absolute/path/to/metarch-truthsrc/bin/truthsrc.js mcp</code></pre>
-
-      <h3>Install the query skill</h3>
-      <p style="max-width:52em">The toolchain ships a skill that teaches an agent the query discipline (budgeted graph walks, following <code>next_actions</code>, over-report semantics of blast_radius). Copy it into your project:</p>
-      <pre class="code"><code>mkdir -p .claude/skills
-cp -r /absolute/path/to/metarch-truthsrc/skills/truthsrc .claude/skills/</code></pre>
-
-      <h3>The exercise: plan an incremental change by blast radius</h3>
-      <div class="steps">
-        <div class="step-item"><div><h4>Give the agent a requirement</h4><p class="meta">in Claude Code, inside bank-wealth-demo</p><p>Try: <em>“We need to change what happens when an SIP installment fails. Before proposing anything, query the truth graph for the blast radius of <code>SipInstallmentFailed</code> and report which slices, read models and pipelines are affected.”</em></p></div></div>
-        <div class="step-item"><div><h4>Watch the discipline work</h4><p class="meta">describe → expand → blast_radius, following next_actions</p><p>The agent should report nodes actually reached, traversal limits and missing modeled connections. The website’s 55-node snapshot result contains aggregates, commands, events and slices—not read models or pipelines <a href="/status/#F-21" data-fact="F-21">F-21</a>. Review those dependencies separately before drafting a proposal against the appropriate author inputs.</p></div></div>
-        <div class="step-item"><div><h4>Apply the editing contract</h4><p class="meta">agents draft; humans approve; gates check</p><p>A human approves the business expectation and editing scope. Validate and roundtrip check their specified contracts; neither approves business meaning. Preview update actions with <code>generate-project --project truthsrc.project.json --out generated/current --update --plan</code>, then run the relevant behavioral checks and anchor verification. The plan is not a textual diff.</p></div></div>
-      </div>
-      <p class="small">Also shipped in v2.1.0: cross-platform skills <code>coarising_distill</code> (PRD → truth), <code>coarising_cloze_worker</code> (locked-oracle TDD), <code>coarising_saga_monarch</code> (Saga &amp; Monarch orchestration), <code>coarising_extern_integrate</code> (counterparty extern contracts), and <code>coarising_reverse_distill</code> (legacy reverse distillation) in <code>skills/</code>; plus one-command Claude Code write-guard hooks (<code>truthsrc init-hooks --root .</code>), Antigravity parallel pipeline <code>workflows/coarising_cloze_pipeline.py</code>, VS Code grammar (<code>editor/ears-vscode/</code>), and zero-dep LSP (<code>truthsrc lsp-ears</code>). See the <a href="/articles/co-arising-v2-ga-prd-to-running-guide-20261126/#section-4">complete AI Agent wiring guide</a>.</p>
-    </section>
-
     <section id="redlines">
-      <div class="sec-head"><span class="no">05</span><h2>Red lines &amp; recovery</h2></div>
+      <div class="sec-head"><span class="no">07</span><h2>Red lines &amp; recovery</h2></div>
       <div class="callout red"><b>NEVER</b><p><strong>Do not patch derived artifacts or force past failed gates.</strong> Business meaning belongs in the author tree; technical choices in bindings; parsing/generation defects in the shared toolchain; external effects in supported handwritten implementations. Preserve conflicts and failed evidence. A graphstore cache and the project knowledge/anchor database are different assets: one graph command cannot recover every kind of evidence. Do not delete SQLite files indiscriminately.</p></div>
       <p class="small">Stuck? The toolchain README has a diagnostics section; the <a href="/status/#facts">facts page</a> tells you exactly which claims are verified on which date — if your numbers differ from ours, trust your terminal.</p>
     </section>

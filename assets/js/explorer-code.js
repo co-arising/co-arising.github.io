@@ -284,10 +284,20 @@
   function showKnowledge(state) {
     if (!snapshot) return;
     let html = "<h3>" + esc(t.knowledge) + "</h3>";
+    let inlinePreview = null;
     if (loadedFile && loadedFile.file.role === "generated") {
       const result = snapshot.reverse(loadedFile.file.id, loadedFile.ranges, state.line);
       html += "<p class='small'>" + esc(state.line && result.precision !== "span" ? t.noMatch : result.precision === "span" ? t.span : t.selectLine) + "</p>";
       const identities = [...new Set(result.locations.map((loc) => loc.identity))];
+      if (state.line && result.precision === "span" && identities.length) {
+        const ranked = [...identities].sort((a, b) => identityRank(a) - identityRank(b));
+        const topId = snapshot.maps.identities.get(ranked[0]);
+        const src = topId?.sources?.find((s) => snapshot.maps.files.get(s.fileId)?.state === "published" && s.startLine);
+        if (topId && src) {
+          inlinePreview = { identity: topId, source: src, file: snapshot.maps.files.get(src.fileId), line: state.line };
+          html += "<div class='xp-inline-knowledge' id='xp-inline-knowledge'><p class='small'>" + esc(zh ? "正在加载对应知识块源码…" : "Loading linked knowledge block…") + "</p></div>";
+        }
+      }
       html += identities.length ? "<details open><summary>" + esc(t.reveal) + " (" + identities.length + ")</summary>" + identities.map((id) => identityHTML(id, false, true)).join("") + "</details>" : "<p>" + esc(t.none) + "</p>";
       if (state.knowledge && !identities.includes(state.knowledge)) html += "<details><summary>" + esc(zh ? "导航来源（不匹配此行）" : "Navigation origin (not a match for this line)") + "</summary>" + identityHTML(state.knowledge, true, true) + "</details>";
     } else if (state.knowledge) html += identityHTML(state.knowledge, true, true);
@@ -298,6 +308,28 @@
       html += "<p class='small'>" + esc(t.authorNote) + "</p>" + identities.map((identity) => identityHTML(identity.id, false, true)).join("");
     }
     knowledgeBox.innerHTML = html;
+    if (inlinePreview) {
+      const targetLine = inlinePreview.line;
+      const targetFileId = loadedFile.file.id;
+      snapshot.loadFile(inlinePreview.source.fileId).then((srcLoaded) => {
+        const box = el("xp-inline-knowledge");
+        if (!box || !loadedFile || loadedFile.file.id !== targetFileId || api.route(location.href).line !== targetLine) return;
+        const allLines = srcLoaded.text.split("\n");
+        const start = Math.max(1, inlinePreview.source.startLine);
+        const end = Math.min(allLines.length, inlinePreview.source.endLine || start);
+        const rows = allLines.slice(start - 1, end).map((raw, idx) => {
+          const ln = start + idx;
+          return "<div class='xp-ik-line'><span class='xp-ik-no'>" + ln + "</span><code>" + esc(raw.endsWith("\r") ? raw.slice(0, -1) : raw) + "</code></div>";
+        }).join("");
+        box.innerHTML = "<div class='xp-ik-head'><strong>" + esc(inlinePreview.identity.name) + "</strong><span>" + esc(basename(inlinePreview.file.path) + ":" + start + "–" + end) + "</span></div><div class='xp-ik-code'>" + rows + "</div>";
+      }).catch(() => {});
+    }
+  }
+  function identityRank(id) {
+    if (id.startsWith("rule:") || id.startsWith("axiom:")) return 0;
+    if (id.startsWith("cmd:") || id.startsWith("event:") || id.startsWith("fold:") || id.startsWith("authz:") || id.startsWith("port:")) return 1;
+    if (id.startsWith("behavior:") || id.startsWith("story:")) return 2;
+    return 3;
   }
   function verificationLabel() {
     const ev = snapshot?.manifest?.evidence;
@@ -327,9 +359,17 @@
     const end = state.end ?? state.line;
     const valid = state.line === undefined || Number.isSafeInteger(state.line) && state.line > 0 && state.line <= lines.length && Number.isSafeInteger(end) && end >= state.line && end <= lines.length;
     if (!valid) throw new Error("Invalid source line range");
+    const anchoredLines = new Set();
+    if (loadedFile.file.role === "generated" && snapshot?.byFile) {
+      for (const loc of snapshot.byFile.get(loadedFile.file.id) || []) {
+        if (loc.precision === "span" && loc.span) {
+          for (const ln of api.spanLines(loadedFile.ranges, loc.span)) anchoredLines.add(ln);
+        }
+      }
+    }
     viewer.innerHTML = "<div class='xp-source-lines'>" + lines.map((line, i) => {
-      const n = i + 1, selected = state.line && n >= state.line && n <= end;
-      return "<div class='xp-source-line" + (selected ? " selected" : "") + "' id='xp-line-" + n + "'><a data-xp-route class='xp-line-number' href='" + esc(url(codeRoute(loadedFile.file.id, state.knowledge, n))) + "' aria-label='" + esc(t.line + " " + n) + "'>" + n + "</a><code>" + esc(line.endsWith("\r") ? line.slice(0, -1) : line) + "</code></div>";
+      const n = i + 1, selected = state.line && n >= state.line && n <= end, anchored = anchoredLines.has(n);
+      return "<div class='xp-source-line" + (selected ? " selected" : "") + (anchored ? " anchored" : "") + "' id='xp-line-" + n + "'><a data-xp-route class='xp-line-number' href='" + esc(url(codeRoute(loadedFile.file.id, state.knowledge, n))) + "' aria-label='" + esc(t.line + " " + n) + "'>" + n + "</a><code>" + esc(line.endsWith("\r") ? line.slice(0, -1) : line) + "</code></div>";
     }).join("") + "</div>";
     message.textContent = loadedFile.file.role === "author" ? t.authorNote : loadedFile.file.role === "handwritten" ? t.handwrittenNote : t.selectLine;
     if (state.line) scrollWithin(viewer, el("xp-line-" + state.line), true);
@@ -447,6 +487,7 @@
       el("xp-code-scope").textContent = snapshot.manifest.counts.publishedFiles + " / " + snapshot.manifest.counts.files + " " + t.count + " · " + snapshot.manifest.counts.withheldFiles + " " + t.withheld;
       el("xp-tour").disabled = !(snapshot.maps.nodes.get("command:ReserveFunds") || snapshot.maps.nodes.get("cmd:CreditBalance.ReserveFunds"))?.identities.length;
       fileTree();
+      initBidiSpotlight();
       // Graph readiness depends on manifest/index, never a source download.
       renderRoute();
       return loaded;
@@ -456,6 +497,215 @@
       return { state: "error", error };
     }
   })();
+
+  function initBidiSpotlight() {
+    const bidiSection = el("bidi");
+    const codePane = el("xp-bidi-code"), specPane = el("xp-bidi-spec");
+    const chipsBox = el("xp-bidi-chips"), bridgeBox = el("xp-bidi-bridge");
+    const codePathEl = el("xp-bidi-code-path"), specPathEl = el("xp-bidi-spec-path");
+    const openFullBtn = el("xp-bidi-open-full");
+    if (!bidiSection || !codePane || !specPane || !snapshot) return;
+
+    const findTarget = (suffix) => snapshot.index.files.find((f) => f.state === "published" && f.role === "generated" && f.path.endsWith(suffix));
+    const fallbackFile = snapshot.index.files.find((f) => f.state === "published" && f.role === "generated" && (snapshot.byFile.get(f.id) || []).some((l) => l.precision === "span"));
+    const targets = {
+      scala: findTarget("CreditBalanceRules.scala") || fallbackFile,
+      ts: findTarget("credit-balance.behavior.ts") || fallbackFile,
+    };
+    const targetButtons = [...bidiSection.querySelectorAll("[data-bidi-target]")];
+    let currentKey = targets.scala ? "scala" : "ts";
+    let currentCodeLoaded = null, currentSpecLoaded = null, currentMappings = [], activeMapping = null;
+    const specCache = new Map();
+
+    async function getSpecLoaded(fileId) {
+      if (!specCache.has(fileId)) specCache.set(fileId, await snapshot.loadFile(fileId));
+      return specCache.get(fileId);
+    }
+
+    function refineClauseRange(specLoaded, identity, rawStart, rawEnd) {
+      if (!specLoaded || !specLoaded.file.path.endsWith(".ears")) return { start: rawStart, end: rawEnd };
+      const hashIdx = identity.id.indexOf("#");
+      if (hashIdx < 0) return { start: rawStart, end: rawEnd };
+      const tag = "[" + identity.id.slice(hashIdx + 1) + "]";
+      const lines = specLoaded.text.split("\n");
+      const from = Math.max(1, rawStart);
+      const to = Math.min(lines.length, Math.max(rawEnd, rawStart));
+      let hit = -1;
+      for (let ln = from; ln <= to; ln++) {
+        if (lines[ln - 1].includes(tag)) { hit = ln; break; }
+      }
+      if (hit < 0) {
+        for (let ln = 1; ln <= lines.length; ln++) {
+          if (lines[ln - 1].includes(tag)) { hit = ln; break; }
+        }
+      }
+      if (hit < 0) return { start: rawStart, end: rawEnd };
+      let end = hit;
+      for (let ln = hit + 1; ln <= lines.length; ln++) {
+        const trimmed = lines[ln - 1].trim();
+        if (!trimmed || /^\[[A-Za-z0-9_-]+\]/.test(trimmed) || /^[a-z]+:$/.test(trimmed)) break;
+        end = ln;
+      }
+      return { start: hit, end };
+    }
+
+    async function buildMappings(codeLoaded) {
+      const locs = snapshot.byFile.get(codeLoaded.file.id) || [];
+      const rows = [];
+      for (const loc of locs) {
+        if (loc.precision !== "span" || !loc.span) continue;
+        const identity = snapshot.maps.identities.get(loc.identity);
+        if (!identity) continue;
+        const lines = api.spanLines(codeLoaded.ranges, loc.span);
+        if (!lines.length) continue;
+        const src = identity.sources.find((s) => snapshot.maps.files.get(s.fileId)?.state === "published" && s.startLine);
+        if (!src) continue;
+        const specLoaded = await getSpecLoaded(src.fileId);
+        const clause = refineClauseRange(specLoaded, identity, src.startLine, src.endLine || src.startLine);
+        rows.push({
+          loc,
+          identity,
+          codeStart: lines[0],
+          codeEnd: lines.at(-1),
+          codeSpanLen: lines.at(-1) - lines[0] + 1,
+          source: src,
+          sourceFile: snapshot.maps.files.get(src.fileId),
+          specStart: clause.start,
+          specEnd: clause.end,
+          rank: identityRank(identity.id),
+        });
+      }
+      rows.sort((a, b) => a.rank - b.rank || a.codeStart - b.codeStart || a.codeSpanLen - b.codeSpanLen);
+      return rows;
+    }
+
+    function renderCodePane() {
+      if (!currentCodeLoaded) return;
+      const lines = currentCodeLoaded.text.split("\n");
+      const anchored = new Set();
+      for (const m of currentMappings) {
+        for (let ln = m.codeStart; ln <= m.codeEnd; ln++) anchored.add(ln);
+      }
+      codePathEl.textContent = currentCodeLoaded.file.path;
+      codePathEl.title = currentCodeLoaded.file.path;
+      codePane.innerHTML = "<div class='xp-bidi-lines'>" + lines.map((raw, idx) => {
+        const ln = idx + 1;
+        const isSel = activeMapping && ln >= activeMapping.codeStart && ln <= activeMapping.codeEnd;
+        const isAnc = anchored.has(ln);
+        return "<button type='button' class='xp-bidi-line" + (isSel ? " selected" : "") + (isAnc ? " anchored" : "") + "' data-bidi-code-line='" + ln + "'><span class='xp-bidi-no'>" + ln + "</span><code>" + esc(raw.endsWith("\r") ? raw.slice(0, -1) : raw) + "</code></button>";
+      }).join("") + "</div>";
+      if (activeMapping) scrollWithin(codePane, codePane.querySelector("[data-bidi-code-line='" + activeMapping.codeStart + "']"), true);
+    }
+
+    function renderSpecPane() {
+      if (!currentSpecLoaded) return;
+      const lines = currentSpecLoaded.text.split("\n");
+      const anchored = new Set();
+      for (const m of currentMappings) {
+        if (m.sourceFile.id !== currentSpecLoaded.file.id) continue;
+        for (let ln = m.specStart; ln <= m.specEnd; ln++) anchored.add(ln);
+      }
+      specPathEl.textContent = currentSpecLoaded.file.path;
+      specPathEl.title = currentSpecLoaded.file.path;
+      specPane.innerHTML = "<div class='xp-bidi-lines'>" + lines.map((raw, idx) => {
+        const ln = idx + 1;
+        const isSel = activeMapping && activeMapping.sourceFile.id === currentSpecLoaded.file.id && ln >= activeMapping.specStart && ln <= activeMapping.specEnd;
+        const isAnc = anchored.has(ln);
+        return "<button type='button' class='xp-bidi-line" + (isSel ? " selected" : "") + (isAnc ? " anchored" : "") + "' data-bidi-spec-line='" + ln + "'><span class='xp-bidi-no'>" + ln + "</span><code>" + esc(raw.endsWith("\r") ? raw.slice(0, -1) : raw) + "</code></button>";
+      }).join("") + "</div>";
+      if (activeMapping) scrollWithin(specPane, specPane.querySelector("[data-bidi-spec-line='" + activeMapping.specStart + "']"), true);
+    }
+
+    function renderChips() {
+      const seenNames = new Set();
+      const picks = [];
+      for (const m of currentMappings) {
+        if (seenNames.has(m.identity.name)) continue;
+        seenNames.add(m.identity.name);
+        picks.push(m);
+        if (picks.length >= 6) break;
+      }
+      chipsBox.innerHTML = picks.map((m) => {
+        const active = activeMapping && activeMapping.identity.id === m.identity.id;
+        return "<button type='button' class='xp-bidi-chip" + (active ? " active" : "") + "' data-bidi-id='" + esc(m.identity.id) + "'>" + esc(m.identity.name) + "</button>";
+      }).join("");
+    }
+
+    function updateBridge() {
+      if (!activeMapping) {
+        bridgeBox.textContent = zh ? "点击任意带标记的代码行或知识行查看双向对应。" : "Click any marked code or spec line to inspect the bidirectional link.";
+        openFullBtn.disabled = true;
+        return;
+      }
+      const cName = basename(currentCodeLoaded.file.path);
+      const sName = basename(activeMapping.sourceFile.path);
+      const cRange = activeMapping.codeStart === activeMapping.codeEnd ? "L" + activeMapping.codeStart : "L" + activeMapping.codeStart + "–L" + activeMapping.codeEnd;
+      const sRange = activeMapping.specStart === activeMapping.specEnd ? "L" + activeMapping.specStart : "L" + activeMapping.specStart + "–L" + activeMapping.specEnd;
+      bridgeBox.innerHTML = "<strong>" + esc(cName + " : " + cRange) + "</strong> <span class='xp-bidi-arrow'>⇄</span> <strong>" + esc(sName + " : " + sRange) + "</strong> <span class='xp-bidi-id'><code>" + esc(activeMapping.identity.id) + "</code></span>";
+      openFullBtn.disabled = false;
+    }
+
+    async function selectMapping(m) {
+      if (!m) return;
+      activeMapping = m;
+      currentSpecLoaded = await getSpecLoaded(m.sourceFile.id);
+      renderCodePane();
+      renderSpecPane();
+      renderChips();
+      updateBridge();
+    }
+
+    async function loadTarget(key) {
+      const file = targets[key];
+      if (!file) return;
+      currentKey = key;
+      targetButtons.forEach((btn) => {
+        const on = btn.dataset.bidiTarget === key;
+        btn.classList.toggle("active", on);
+        btn.setAttribute("aria-pressed", String(on));
+      });
+      bridgeBox.textContent = t.loadingFile;
+      currentCodeLoaded = await snapshot.loadFile(file.id);
+      currentMappings = await buildMappings(currentCodeLoaded);
+      const preferred = currentMappings.find((m) => m.identity.id.includes("BAL_INSUFFICIENT_FUNDS"))
+        || currentMappings.find((m) => m.rank === 0)
+        || currentMappings[0];
+      if (preferred) await selectMapping(preferred);
+      else { activeMapping = null; renderCodePane(); updateBridge(); }
+    }
+
+    targetButtons.forEach((btn) => btn.addEventListener("click", () => { loadTarget(btn.dataset.bidiTarget); }));
+    chipsBox.addEventListener("click", (event) => {
+      const btn = event.target.closest("[data-bidi-id]");
+      if (!btn) return;
+      const found = currentMappings.find((m) => m.identity.id === btn.dataset.bidiId);
+      if (found) selectMapping(found);
+    });
+    codePane.addEventListener("click", (event) => {
+      const btn = event.target.closest("[data-bidi-code-line]");
+      if (!btn) return;
+      const ln = Number(btn.dataset.bidiCodeLine);
+      const hits = currentMappings.filter((m) => ln >= m.codeStart && ln <= m.codeEnd);
+      if (!hits.length) return;
+      hits.sort((a, b) => a.rank - b.rank || a.codeSpanLen - b.codeSpanLen);
+      selectMapping(hits[0]);
+    });
+    specPane.addEventListener("click", (event) => {
+      const btn = event.target.closest("[data-bidi-spec-line]");
+      if (!btn || !currentSpecLoaded) return;
+      const ln = Number(btn.dataset.bidiSpecLine);
+      const hits = currentMappings.filter((m) => m.sourceFile.id === currentSpecLoaded.file.id && ln >= m.specStart && ln <= m.specEnd);
+      if (!hits.length) return;
+      hits.sort((a, b) => a.rank - b.rank || (a.specEnd - a.specStart) - (b.specEnd - b.specStart));
+      selectMapping(hits[0]);
+    });
+    openFullBtn.addEventListener("click", () => {
+      if (!currentCodeLoaded || !activeMapping) return;
+      navigate(codeRoute(currentCodeLoaded.file.id, activeMapping.identity.id, activeMapping.codeStart, activeMapping.codeEnd));
+    });
+
+    loadTarget(currentKey).catch(() => {});
+  }
   root.ExplorerCode = Object.freeze({ ready, renderAnchors, nodeURL: (id) => url({ view: "graph", node: id, file: null, line: null, end: null, knowledge: null }),
     scope: () => snapshot ? verificationLabel() + " · " + snapshot.manifest.id : null });
 })(globalThis);

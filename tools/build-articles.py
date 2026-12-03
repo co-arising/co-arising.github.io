@@ -533,11 +533,11 @@ def cover(locale):
 def list_page(items, locale):
     zh = locale == "zh"
     title = "技术观察" if zh else "Insights"
-    deck = ("持续整理值得阅读的技术文章、工程实战手册与语言设计规范：覆盖 bank-wealth-demo 端到端实战与洋葱架构、受控 EARS + SMT 规约验证，以及 AI Coding 范式演进。" if zh else
-            "A growing bilingual collection of hands-on handbooks, design specifications and technical surveys — covering the bank-wealth-demo Quick Start and Onion Architecture, controlled EARS + SMT verification, and the AI coding paradigm shift.")
+    deck = ("持续整理海内外 AI 智能体工程一线观察、真实 PRD 与棕地现代化实战复盘、以及写前规约验证与确定性护栏手册。" if zh else
+            "Bilingual field reports, hands-on deterministic engineering guides, and global AI-agent engineering surveys — from greenfield PRDs and brownfield modernization to spec proofs and anti-slop harnesses.")
     ordered = list(reversed(items))
     content = f'''    <header class="insights-hero">
-      <p class="over">{"工程实践 · 设计规范 · 行业演进" if zh else "Engineering practice · design specs · industry evolution"}</p>
+      <p class="over">{"一线复盘 · 确定性护栏 · 行业观察" if zh else "Field reports · deterministic harnesses · industry surveys"}</p>
       <h1 id="insights-title" class="insights-title">{esc(title)}</h1>
       <p class="insights-deck">{esc(deck)}</p>
       <p class="page-outline"><a href="#articles">{"阅读文章" if zh else "Read the articles"}</a> · <a href="#editorial-context">{"发布说明" if zh else "Editorial context"}</a></p>
@@ -546,8 +546,8 @@ def list_page(items, locale):
     <aside class="insights-community" aria-label="{"加入 Discord 社区" if zh else "Join the Discord community"}">
       <div class="insights-community-copy">
         <p class="article-community-kicker">{"Co-arising Discord 社区" if zh else "Co-arising Discord Community"}</p>
-        <p class="article-community-title">{"对文章内容、EARS 规约或真源建模有想法？" if zh else "Questions on these articles, EARS specs, or truth-source modeling?"}</p>
-        <p>{"加入 Discord 社区，与作者和开发者一起讨论 DDD、SMT 形式化验证与 AI Agent 工程实践。" if zh else "Join the Discord community to discuss DDD, SMT formal verification, and agentic engineering with the authors and peers."}</p>
+        <p class="article-community-title">{"对 AI 确定性工程、规约验证或实战案例有想法？" if zh else "Thoughts on deterministic AI workflows, spec proofs, or these field reports?"}</p>
+        <p>{"加入 Discord 社区，与作者和一线工程师一起拆解 Agent 护栏、写前规约查错、棕地改造与真实项目落地。" if zh else "Join the Discord community to trade notes on agent harnesses, pre-code spec checks, brownfield modernization, and real-world engineering with maintainers and peers."}</p>
       </div>
       <a class="article-community-cta" href="{DISCORD_URL}">{"加入 Discord 社区" if zh else "Join the Discord community"} <span aria-hidden="true">↗</span></a>
     </aside>
@@ -643,7 +643,7 @@ def detail_page(item, related, source, locale="zh"):
       <div class="article-community-copy">
         <p class="article-community-kicker">{"Co-arising Discord 社区" if zh else "Co-arising Discord Community"}</p>
         <p class="article-community-title">{"读完这篇，想进一步交流或提出质疑？" if zh else "Want to discuss this further or share feedback?"}</p>
-        <p>{"加入 co-arising Discord 社区，直接与作者及同行探讨 DDD、EARS/SMT 验证与 AI 时代代码生成实践。" if zh else "Join the co-arising Discord community to talk DDD, EARS/SMT verification, and deterministic code generation with the maintainers and peers."}</p>
+        <p>{"加入 co-arising Discord 社区，直接与作者及同行探讨 AI 确定性工程、规约验证、Agent 护栏与真实系统落地。" if zh else "Join the co-arising Discord community to talk deterministic AI engineering, spec proofs, agent harnesses, and real-world systems with maintainers and peers."}</p>
       </div>
       <a class="article-community-cta" href="{DISCORD_URL}">{"加入 Discord 社区" if zh else "Join the Discord community"} <span aria-hidden="true">↗</span></a>
     </aside>

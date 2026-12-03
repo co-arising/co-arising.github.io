@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>真源树语言 — co-arising</title>
-  <meta name="description" content="从 Counter 学习 truthsrc：守卫、事件绑定、同时计算的状态折叠、当前表达式支持边界，以及完整保留五个守卫的银行切片。" />
+  <title>可执行规约语言（v2.1）— co-arising</title>
+  <meta name="description" content="co-arising 2.1 正交规约语言：23 行真实银行核心规则、结构 YAML、应用故事与技术绑定护栏——产品看得懂、数学能证明、编译器直接生成代码与锁定测试。" />
   <meta property="og:type" content="website" />
   <meta property="og:image" content="https://co-arising.github.io/assets/img/og-image.png" />
   <meta property="og:site_name" content="co-arising" />
@@ -27,70 +27,207 @@
 
   <main id="main-content" class="wrap">
     <header class="page-hero">
-      <p class="over">真源语言 · 从一条规则到状态</p>
-      <h1>说清规则，追溯<span class="accent">变化</span></h1>
-      <p class="thesis">从 Counter 开始：守卫决定命令能否继续，绑定提供事件载荷，状态折叠把事件变成新状态。业务声明只有一棵作者树；技术绑定与手写实现各负其责。图谱与绿灯都不能代替人对业务规则达成共识。</p>
-      <p><a href="#counter-example">最小 Counter</a> · <a href="#fold">折叠如何工作</a> · <a href="#slice">真实银行切片</a> · <a href="#expression-reference">表达式参考</a> · <a href="#relations">关系注册表</a></p>
+      <p class="over">co-arising 2.1 · 正交可执行规约语言</p>
+      <h1>写给人和机器共读的<span class="accent">可执行规约</span></h1>
+      <p class="thesis">自然语言 PRD 容易暗藏矛盾，手写 Prompt 聊几轮就会漂移。co-arising 2.1 用三层正交的轻量文件把业务规则写清楚：<strong>结构归 YAML、行为归受控 EARS、集成与护栏归绑定</strong>——23 行规则就能让业务拍板、由数学求解器写前查错，并确定性生成 85%+ 生产代码与锁定测试。</p>
+      <p class="page-outline"><a href="#fold">23 行真实核心规约</a> · <a href="#orthogonal">三层正交结构</a> · <a href="#application">应用故事与外部契约</a> · <a href="#bindings">技术绑定与护栏</a> · <a href="#gates">校验闸门</a> · <a href="#relations">图谱血缘与 v1 归档</a></p>
     </header>
 
-    <section id="counter-example">
-      <div class="sec-head"><span class="no">01</span><h2>Counter：一条因果链，三种视角</h2></div>
-      <h3>1 · 业务解释</h3>
-      <p>从 <code>count = 0</code> 开始，请求 <code>SetCount(id="counter-1", count=2)</code>。id 非空、count 非负，两条守卫都通过。绑定将参数放入 <code>CountSet</code>；应用这个事件后，id 为 <code>counter-1</code>，count 为 <code>2</code>。负数请求被拒绝，不产生事件。这是赋值，不是累加。</p>
-      <h3>2 · 当前作者输入</h3>
-      <p>下列 JSON 数组片段来自 <a href="https://github.com/co-arising/metarch-truthsrc/blob/cb860b5c1f8f038eb073c95cd83b724424c89cc6/scaffold/unified-project/truth/example/contexts/example/aggregates/counter/slices/set-count.slice.yaml">cb860b5c 随包提供的 Counter 切片</a>，仅重排了格式，<strong>不是完整 YAML 文件或项目</strong>。放回原位置并保留周围类型声明；<a href="/zh/guide/#l1">指南中的公共 <code>init</code></a> 会创建完整项目。</p>
-      <p><code>payload.guards</code>——按顺序读取命令参数与当前状态。</p>
-      <pre class="code" data-example="counter-guards" data-example-kind="author"><code>[
-  {"kind":"invariantRef","ref":"nonempty-id","errCode":"EMPTY_ID","cond":"param.id.nonEmpty","onFail":"reject"},
-  {"kind":"invariantRef","ref":"nonnegative-count","errCode":"NEGATIVE_COUNT","cond":"param.count &gt;= 0","onFail":"reject"}
-]</code></pre>
-      <p><code>events.CountSet.bindings</code>——填充事件，而不是修改状态。</p>
-      <pre class="code" data-example="counter-bindings" data-example-kind="author"><code>[
-  {"slot":"id","expr":"param.id"},
-  {"slot":"count","expr":"param.count"}
-]</code></pre>
-      <p><code>events.CountSet.foldAssignments</code>——重放读已记录的事件，不读原命令。</p>
-      <pre class="code" data-example="counter-folds" data-example-kind="author"><code>[
-  {"slot":"id","expr":"event.id"},
-  {"slot":"count","expr":"event.count"}
-]</code></pre>
-      <h3>3 · 展开语义——IR，不是作者输入</h3>
-      <p>下方是已接纳 <code>domain-folds@6</code> 中 count 赋值的 <code>update</code> 子树。完整产品还含目标、类型、来源与依赖。不要把这段 IR 粘进 <code>expr</code>。</p>
-      <pre class="code" data-example="counter-fold-ir" data-example-kind="compiled-fragment" data-grammar="json"><code>{
-  "op": "set",
-  "value": {
-    "op": "ref",
-    "ref": {"context":"example","kind":"event-slot","owner":["Counter","CountSet"],"id":"count"}
-  }
-}</code></pre>
-    </section>
-
     <section id="fold">
-      <div class="sec-head"><span class="no">02</span><h2>守卫、绑定、状态折叠：各负其责</h2></div>
-      <div class="card-grid cols-3">
-        <div class="card"><span class="tag">守卫</span><h3>命令可以继续吗？</h3><p>条件为真，继续下一条守卫。条件为<strong>假</strong>时，<code>onFail: reject</code> 携错误码终止；<code>succeed-empty</code> 成功终止且不产生事件。两者都不再执行后续守卫。失败策略不是条件本身的返回值。</p></div>
-        <div class="card"><span class="tag">绑定</span><h3>记录什么事实？</h3><p>发射绑定从已声明的命令/状态值，或显式接纳且固定版本的宿主输出，填充事件槽位。事件字段与状态字段不能混为一谈。</p></div>
-        <div class="card"><span class="tag">状态折叠</span><h3>事实如何改变状态？</h3><p>聚合状态只在事件应用中演进。重放只消费<strong>state + event</strong>；不能调用宿主、读取时钟/网络，或依赖原命令参数。</p></div>
+      <div class="sec-head"><span class="no">01</span><h2>23 行真实规约：一次资金预留，凭什么不会算错账？</h2></div>
+      <p class="sec-sub">直接取自 <code>bank-wealth-demo/v2-pilot</code> 真实运行的 <code>behaviors/domain/credit-balance-reserve.ears</code>（<a href="/zh/status/#F-33" data-fact="F-33">F-33</a>）。不需要任何框架样板代码，先看这 23 行到底写了什么：</p>
+      <pre class="code" data-example="v2-credit-balance-reserve" data-example-kind="author"><code>slice CreditBalance.ReserveFunds
+
+where:
+  positiveAmount  = amount &gt; 0.00                         as "预留资金金额为正"
+  sufficientFunds = ledger.availableAmount &gt;= amount      as "可用余额足以覆盖预留金额"
+  txNotReserved   = not (txId in ledger.reservedByTx)     as "该交易号尚未预留过资金"
+
+axioms:
+  [AX-BAL-1] ALWAYS ledger.availableAmount &gt;= 0.00
+  [AX-BAL-2] ALWAYS ledger.reservedTotal &gt;= 0.00
+
+rules:
+  [BAL_NON_POSITIVE_AMOUNT] IF not positiveAmount  THEN SHALL reject request with BAL_NON_POSITIVE_AMOUNT
+  [BAL_TX_ALREADY_RESERVED] IF not txNotReserved   THEN SHALL reject request with BAL_TX_ALREADY_RESERVED
+  [BAL_INSUFFICIENT_FUNDS]  IF not sufficientFunds THEN SHALL reject request with BAL_INSUFFICIENT_FUNDS
+
+  [BAL_FUNDS_RESERVED]      WHILE positiveAmount and txNotReserved and sufficientFunds
+                            WHEN ReserveFunds
+                            SHALL emit FundsReserved
+                            post:
+                              ledger.availableAmount'      = ledger.availableAmount - amount
+                              ledger.reservedTotal'        = ledger.reservedTotal + amount
+                              ledger.reservedByTx'[txId]   = amount</code></pre>
+
+      <div class="card-grid cols-2" style="margin-top:18px">
+        <div class="card"><span class="tag">where · 业务谓词</span><h3>把判断条件起成业务人话</h3><p>用 <code>as "..."</code> 给每个逻辑条件挂上业务中文说明，产品、研发与测试审的是同一份词表，彻底告别代码里散落的魔数和隐式判断。</p></div>
+        <div class="card"><span class="tag">axioms · 始终成立的底线</span><h3>交给数学证明死守的不变量</h3><p><code>ALWAYS ledger.availableAmount &gt;= 0.00</code> 不是注释，而是写代码前就会被数学求解器逐条检验的硬公理——一旦哪条状态更新可能把余额减成负数，编译期当场报错。</p></div>
+        <div class="card"><span class="tag">rules · 有序决策分支</span><h3>零歧义的拒绝与通过规则</h3><p>按 First-Hit 顺序声明每条拒绝错误码与通过条件。求解器会自动检查：是否存在两条规则同时命中却互相打架？是否漏掉了某个合法组合没处理？</p></div>
+        <div class="card"><span class="tag">post · 原子状态演进</span><h3>同时计算的下一状态方程</h3><p>带撇号的变量（如 <code>ledger.availableAmount'</code>）全部基于<strong>同一份事件前快照</strong>同时算出，不依赖书写顺序、不藏外部副作用，直接零 Token 编译为纯领域代码、事件折叠器与锁定测试。</p></div>
       </div>
-      <h3>同时计算，不是按行执行的脚本</h3>
-      <p>所有右值与更新基值都读取<strong>同一份不可变的事件前快照</strong>。先算出全部结果，再构成新状态。一条赋值删除 map 项，不会遮住另一条赋值读取的旧值。一个事件对每个目标只能赋值一次：不能靠书写顺序、最后写入获胜或中间状态读取表达逻辑。</p>
-      <p>例如 <code>state.pending[event.key]</code> 在类型化产品中得到的是<em>可选值</em>，接收类型必须容纳 optional；它不是无检查的取值。即便旧树预检接纳某个拼写，严格类型接纳仍可能拒绝。</p>
-      <div class="callout"><b>精确数值</b><p>Long/Int/Integer 在产品与 oracle 边界使用规范的有符号 64 位十进制字符串，不用 JS Number。精确金额需要声明名义类型、精度、小数位和单位；没有隐式币种、舍入或换算。单位、精度不符或溢出都失败；<code>money-apply</code> 是操作名，不是内建银行政策。宿主时钟与任意 Scala 不是重放表达式；严格产品中的 <code>literal:SYSTEM_NOW</code> 不是读时钟。</p></div>
     </section>
 
-    <section id="slice">
-      <div class="sec-head"><span class="no">03</span><h2>一个真实切片，原样未剪</h2></div>
-      <p class="sec-sub">来自 <code>truth/bank-wealth/…/credit-balance/slices/initialize-account.slice.yaml</code>：一条命令、五个守卫、一个事件、折叠与溯源。此原文不是独立项目，也不是一次新的银行验收。</p>
-      <h3>业务视角：身份、冲突，再到幂等</h3>
-      <ol>
-        <li><code>ACCOUNT_ID</code>：请求资源必须等于本聚合 id。</li>
-        <li><code>ACCOUNT_CURRENCY</code>：币种必须为 CNY，金额也必须携带同一币种。</li>
-        <li><code>ACCOUNT_INIT_CONFLICT</code>：尚未初始化则继续；初始化后，金额须与已记录值相同。不同金额在幂等守卫<strong>之前拒绝</strong>。</li>
-        <li><code>ACCOUNT_INIT_ONCE</code>：<code>!state.initialized</code> 为假表示 <strong>succeed-empty</strong>。匹配的重试不发第二个事件，后续守卫也不执行。</li>
-        <li><code>ACCOUNT_SEED_NONNEGATIVE</code>：首次种子金额须 <code>&gt;= 0.00</code>，允许零；不是更严格的 money-positive 谓词。</li>
-      </ol>
-      <h3>当前作者视角：原文件字节</h3>
-      <pre class="code" data-example="initialize-account-file" data-source-file="truth/bank-wealth/contexts/bankwealth/aggregates/credit-balance/slices/initialize-account.slice.yaml" data-source-sha256="fdb6f4e2690dd68c55f595ad6aa66c43cc55b77ed2b03d0124bc615060eb0ebf"><code># ═══ truthsrc atom — hand-editable; contract: SCHEMA.md ═══
+    <section id="orthogonal">
+      <div class="sec-head"><span class="no">02</span><h2>三层正交目录：结构、行为、绑定绝不混写</h2></div>
+      <p class="sec-sub">co-arising 2.1 单轨主干（<a href="/zh/status/#F-32" data-fact="F-32">F-32</a>）彻底淘汰了早期把 JSON 表达式塞进 YAML 的复杂写法，按职责切分为干净的三层目录：</p>
+      <pre class="code"><code>truth/&lt;system&gt;/contexts/&lt;context&gt;/
+├── structures/
+│   └── bankwealth.yaml                # 精确类型、值对象、聚合状态、读模型血缘、端口与权限
+├── behaviors/
+│   ├── domain/                        # 纯核心业务规则（零 IO · 数学证明 · 零 Token 生成）
+│   │   ├── credit-balance-reserve.ears
+│   │   ├── fund-quota-reserve.ears
+│   │   └── fund-order-confirm-ta-shares.ears
+│   └── application/                   # 应用用例编排与外部集成（对接安全 @cloze 手写隔离区）
+│       ├── cash-fund-purchase.story.ears
+│       └── ta-bridge-settlement.integration.ears
+└── bindings/
+    └── bankwealth-effects.yaml        # 架构跨层禁令 + 幂等/超时/重试/崩溃恢复契约</code></pre>
+
+      <h3>结构层示例：精确金额、读模型血缘与端口鉴权（<code>structures/bankwealth.yaml</code>）</h3>
+      <p>类型定义里绝不用浮点数算钱，也把读表字段来源和接口角色权限直接声明在结构层——编译器据此自动检查 PII、越权（IDOR）和字段血缘断裂：</p>
+      <pre class="code" data-example="v2-structures-excerpt" data-example-kind="author"><code>system: bank-wealth
+context: bankwealth
+
+exactTypes:
+  - name: Money
+    form: unit-decimal
+    scale: 2
+    amountField: amount
+    unitField: currency
+    units: ["CNY"]
+
+readModels:
+  - name: bank-order-view
+    sourceAggregate: FundOrder
+    fields:
+      - name: principal
+        type: PrincipalId
+        source: eventField:FundOrder.CashRequestSourceRecorded.principal
+      - name: paymentCompleted
+        type: Bool
+        source: derived:paymentOutcome-succeeded
+      - name: taFinalized
+        type: Bool
+        source: derived:taStatus-confirmed
+
+ports:
+  - name: BankCashSubmitPort
+    operations:
+      - name: submit
+        callerKind: human
+        authz:
+          mode: static-roles
+          scope: tenant
+          allowedRoles: [investor]
+        parameters:
+          - principal: PrincipalId
+          - clientRequestId: ClientRequestId
+          - fundCode: FundCode
+          - amount: Money
+        returns: BankCashAcknowledgement</code></pre>
+      <div class="callout"><b>第零规则</b><p><strong>业务规则只在 <code>truth/</code> 中编辑。</strong>编译生成的中间表示（<code>canonical-v2.json</code>）、本地 SQLite 图谱、生成代码脚手架与锁定测试都是确定性派生物，绝不通过手改生成区来“顺手修业务”。</p></div>
+    </section>
+
+    <section id="application">
+      <div class="sec-head"><span class="no">03</span><h2>应用故事：把幂等、防重与外部集成写进契约</h2></div>
+      <p class="sec-sub">真实系统不止有纯内存计算，还有鉴权、CSRF、第三方回调与幂等重入。<code>behaviors/application/*.story.ears</code> 用 <code>extern</code> 显式声明外部依赖，清晰界定哪些逻辑由编译器生成测试预言机、哪些实现放进受控的 <code>@cloze</code> 手写隔离槽：</p>
+      <pre class="code" data-example="v2-cash-fund-story" data-example-kind="author"><code>story CashFundPurchase layer application
+
+where:
+  validSubmit = amount.currency == "CNY" and amount.amount &gt; 0.00             as "提交金额为正数人民币"
+  extern sessionAuthenticated(principal)                                      as "客户会话已认证"
+  extern originAndCsrfValid                                                   as "来源与 CSRF 校验通过"
+  extern requestExists(principal, clientRequestId)                            as "该客户请求号已存在原记录"
+  extern payloadMatchesOriginal(principal, clientRequestId, fundCode, amount) as "重入请求参数与原请求一致"
+
+rules:
+  [US-CFP-01] IF not sessionAuthenticated(principal) or not originAndCsrfValid
+              WHEN BankCashSubmitPort.submit
+              THEN SHALL reject request with UNAUTHORIZED_OR_CSRF
+
+  [US-CFP-03] WHILE not requestExists(principal, clientRequestId)
+              WHEN BankCashSubmitPort.submit
+                AND sessionAuthenticated(principal) AND originAndCsrfValid AND validSubmit
+              SHALL pin BankCashOriginal from (principal, clientRequestId)
+                AND dispatch FundOrder.RecordCashRequestSource
+                AND dispatch FundOrder.RequestFundPurchaseSettlement
+                AND respond BankCashAcknowledgement with ack.replayed == false and ack.accepted == true
+
+  [US-CFP-04] WHILE requestExists(principal, clientRequestId)
+              WHEN BankCashSubmitPort.submit
+                AND sessionAuthenticated(principal) AND originAndCsrfValid AND validSubmit
+                AND payloadMatchesOriginal(principal, clientRequestId, fundCode, amount)
+              SHALL respond BankCashAcknowledgement with ack.replayed == true
+                AND SHALL NOT dispatch FundOrder.RequestFundPurchaseSettlement
+
+  [US-CFP-06] WHILE order.paymentOutcome == "succeeded" and order.taStatus != "confirmed"
+              WHEN BankOrderQuery.get
+              SHALL expose bank-order-view as view.paymentCompleted == true and view.taFinalized == false</code></pre>
+      <p class="small">注意 <code>[US-CFP-04]</code> 与 <code>[US-CFP-06]</code>：重复提交不会二次发起扣款结算；付款成功而基金 TA 未确认时，读模型必须诚实区分 <code>paymentCompleted == true</code> 与 <code>taFinalized == false</code>——这些规则会自动编译成不可篡改的黑盒验收测试，卡死 AI 偷懒凑绿灯的退路。</p>
+    </section>
+
+    <section id="bindings">
+      <div class="sec-head"><span class="no">04</span><h2>技术绑定：把架构纪律写成机器硬门禁</h2></div>
+      <p class="sec-sub">架构边界如果只写在 Wiki 里，AI 改三次需求就会穿层破坏。<code>bindings/*.yaml</code> 把洋葱架构依赖禁令、外部副作用幂等键、超时重试与崩溃恢复语义变成编译期与运行时硬约束：</p>
+      <pre class="code" data-example="v2-effect-bindings" data-example-kind="author"><code>schemaVersion: co-arising.effect-binding/v2
+system: bank-wealth
+context: bankwealth
+architectureStyle: cqrs-es-three-phase-effect
+
+forbiddenImports:
+  - id: ARCH_DOMAIN_NO_INFRA_SCALA
+    scopePrefix: handwritten/scala/example/bankwealth/domain/
+    forbidPattern: "^import\\s+example\\.bankwealth\\.infrastructure\\."
+    reason: domain layer must never depend on infrastructure layer
+
+effects:
+  - name: BankCashAdmissionEffect
+    protocol: idempotent-pin-dispatch
+    idempotencyKey: "(principal, clientRequestId)"
+    timeoutMs: 3000
+    maxRetries: 3
+    crashRecoveryZeroNewAuth: true
+    earsContractRef: CashFundPurchase</code></pre>
+    </section>
+
+    <section id="gates">
+      <div class="sec-head"><span class="no">05</span><h2>编译与证明闸门：写代码前就拦住 90% 的坑</h2></div>
+      <p class="sec-sub">这套语言不是写完摆着看的文档，而是 <code>metarch-truthsrc</code> v2.1.0 单轨编译器（<a href="/zh/status/#F-32" data-fact="F-32">F-32</a>）的直接输入，自带本地语言服务（<code>truthsrc lsp-ears</code>）与四道硬闸门：</p>
+      <div class="steps">
+        <div class="step-item"><div><h4><code>check-v2 --strict</code> —— 数学证明与完备性体检</h4><p class="meta">冲突检测 · 死规则检测 · 漏分支检测 · 前后态公理证明 · 血缘/权限/PII 校验</p><p>写第一行目标代码前，内置数学求解器（Z3 SMT）穷举检查每一条规则与公理，同时校验 PRD 双向覆盖与字段血缘，零容忍逻辑自相矛盾。</p></div></div>
+        <div class="step-item"><div><h4><code>compile-v2</code> —— 唯一确定性中间表示与图谱</h4><p class="meta">产出 <code>canonical-v2.json</code> 与本地 <code>knowledge.sqlite</code></p><p>将正交真源编译为带 SHA-256 指纹的不可变模型与本地知识图谱，为代码生成、影响分析、任务队列（<code>tasks-v2</code>）与 AI 上下文包（<code>context-pack-v2</code>）提供统一事实源。</p></div></div>
+        <div class="step-item"><div><h4><code>generate-v2</code> &amp; <code>emit-tests-v2</code> —— 零 Token 生成 + 锁定考卷</h4><p class="meta">多栈目标（Scala/Play + TypeScript）· SHA-256 防篡改锁定测试</p><p>85% 以上的机械骨架、编解码、路由、持久化装配与黑盒验收测试由编译器直接产出；仅将复杂编排与外部集成留给隔离的 <code>@cloze</code> 手写区。</p></div></div>
+        <div class="step-item"><div><h4><code>verify-v2 --strict --mutation-gate</code> —— 防假绿纵深验证</h4><p class="meta">洋葱 DIP 架构门禁 · 锁定测试防篡改 · 双变异测试 · 真库 E2E</p><p>确认手写隔离区既跑通了锁定黑盒契约，又经受住变异测试击杀检验，在 <code>bank-wealth-demo</code> v2.1 试点中实现 198/198（100%）覆盖、100% 变异击杀与 0 架构违规（<a href="/zh/status/#F-33" data-fact="F-33">F-33</a>）。</p></div></div>
+      </div>
+      <div class="callout teal"><b>配套工具与诚实边界</b><p>受控 EARS v2 已支持 First-Hit 守卫、<code>WHEN event</code>、量词/聚合（<code>forall</code>/<code>exists</code>/<code>sum</code>/<code>count</code>/<code>len</code>）、可选值（<code>is some</code>/<code>none</code>）、<code>within</code> 时间窗、应用层 <code>k</code>-step BMC 与 <code>.zh.ears</code> 双语漂移检查，并配备 VS Code 语法高亮与 <code>lsp-ears</code>。可视化白板画布双向导入仍在待办中（<a class="badge deferred" href="/zh/status/#DEF-02">DEF-02</a>）；可复用纯函数定义挂账于 <a href="/zh/status/#DEF-21">DEF-21</a>。</p></div>
+      <p class="small">深入参考：<a href="/zh/articles/co-arising-v2-ga-prd-to-running-guide-20261126/">co-arising 2.1 GA 完整指南</a> · <a href="/zh/articles/co-arising-ears-spec-20261123/">EARS 1.0 技术规格说明书</a> · <a href="https://github.com/co-arising/metarch-truthsrc/blob/main/knowledge_base/reference/ears_v2_grammar_reference.md">EARS v2 文法参考</a> · <a href="https://github.com/co-arising/metarch-truthsrc/blob/main/knowledge_base/reference/v2_diagnostics_error_codes.md">v2 诊断码手册</a></p>
+    </section>
+
+    <section id="relations">
+      <div class="sec-head"><span class="no">06</span><h2>本地知识图谱血缘与 v1 归档参考</h2></div>
+      <p class="sec-sub">在 v2.1 中，编译生成的本地 <code>knowledge.sqlite</code> 图谱直接联通规约节点、依赖边与精确源码位置：例如银行 v2.1 试点图谱包含 <strong>18 类共 88 个节点、87 条关系边与 3 个 <code>@cloze</code> 槽位</strong>（<a href="/zh/status/#F-34" data-fact="F-34">F-34</a>），支持 <code>truthsrc locate-v2</code> / MCP <code>v2_locate</code> 拿任意 <code>file:line</code> 毫秒级反查回原始业务规则。</p>
+      <p>为了保留对历史文档、银行 v1 完整快照以及 <code>v1-legacy-lts</code> 只读封存分支的完整可追溯性，下方折叠保留了 v1 时代的经典切片原文与 22 种关系注册表（R1–R22）。</p>
+
+      <details>
+        <summary>展开 v1 归档参考：关系注册表（R1–R22）、原始银行切片与旧版计数口径</summary>
+        <p class="small" style="margin-top:12px">以下内容对应已只读归档的 <code>v1-legacy-lts</code>（<a href="/zh/status/#F-01" data-fact="F-01">F-01</a> 0 硬发现 · <a href="/zh/status/#F-02" data-fact="F-02">F-02</a> 157 原子往返一致 · <a href="/zh/status/#F-03" data-fact="F-03">F-03</a> 389 节点 / 413 边 · <a href="/zh/status/#F-10" data-fact="F-10">F-10</a> 物理文件清点 · <a href="/zh/status/#F-14" data-fact="F-14">F-14</a> 22 种关系 · <a href="/zh/status/#F-15" data-fact="F-15">F-15</a> 12 原子 / 15 笔记类型）。新项目请一律采用上方 v2.1 正交语言。</p>
+        <h3>v1 关系注册表（R1–R22）</h3>
+        <div class="tbl-wrap"><table>
+          <thead><tr><th>ID</th><th>从</th><th>关系</th><th>到</th><th>传导</th><th>含义</th></tr></thead>
+          <tbody>
+            <tr><td class="nm">R1–R6</td><td>aggregate / slice / command</td><td><code>owns · references · emits · issues · produces</code></td><td>slice / command / event</td><td>✓</td><td>核心聚合与命令事件因果链</td></tr>
+            <tr><td class="nm">R7–R9</td><td>event / policy</td><td><code>triggers · constrains · invokes</code></td><td>policy / slice / command</td><td>✓</td><td>事件反应规则与策略约束</td></tr>
+            <tr><td class="nm">R10–R11</td><td>read-model / field</td><td><code>derives-from · lineage</code></td><td>field</td><td>✓</td><td>读侧字段血缘链路</td></tr>
+            <tr><td class="nm">R12–R13</td><td>role / read-model</td><td><code>can-issue · visible-to</code></td><td>command / role</td><td>—</td><td>权限与可见性边界</td></tr>
+            <tr><td class="nm">R14–R16</td><td>pipeline / step</td><td><code>has-step · performed-by · executes</code></td><td>step / role / slice</td><td>✓/—</td><td>Monarch 编排步骤与切片执行（R16）</td></tr>
+            <tr><td class="nm">R17–R22</td><td>story / VO / context</td><td><code>covers · realized-by · exercises · used-by · depends-on · belongs-to</code></td><td>use-case / slice / context / subdomain</td><td>✓/—</td><td>需求追溯、类型复用与上下文归属</td></tr>
+          </tbody>
+        </table></div>
+        <h3>v1 历史银行切片原字节（<code>initialize-account.slice.yaml</code>）</h3>
+        <p class="small">对比下方 v1 JSON-in-YAML 写法与第 01 节 23 行 v2.1 <code>.ears</code> 写法，可以直观看到为什么我们在 2.0 升级为正交语言：</p>
+        <pre class="code" data-example="initialize-account-file" data-source-file="truth/bank-wealth/contexts/bankwealth/aggregates/credit-balance/slices/initialize-account.slice.yaml" data-source-sha256="fdb6f4e2690dd68c55f595ad6aa66c43cc55b77ed2b03d0124bc615060eb0ebf"><code># ═══ truthsrc atom — hand-editable; contract: SCHEMA.md ═══
 
 kind: slice
 aggregate: CreditBalance
@@ -141,152 +278,9 @@ events:
     }
   }
 </code></pre>
-      <h3>展开语义视角——解释，不是作者输入</h3>
-      <p>五条守卫全通过后，三个绑定把 resource、currency、amount 记入 <code>AccountInitialized</code>。折叠设置 <code>initialized=true</code>，并以事件 currency 为键将事件 amount 放入 <code>accountBalance</code>；两者均读取同一事件前快照。对身份匹配的新账户，<code>0.00 CNY</code> 有效；已初始化且匹配的重试不产生事件/折叠；不同金额则拒绝。这是对声明的解释，不是独立执行银行行为。</p>
-      <div class="card-grid cols-3" style="margin-top:16px">
-        <div class="card"><span class="tag">守卫</span><h3>有牙齿的规则</h3><p>守卫保留声明顺序与条件为假时的结果：<code>reject</code> 表示拒绝，<code>succeed-empty</code> 表示幂等重试成功且不再发出事件。「余额非负」不再是一条注释——它编译进生成的命令处理器。</p></div>
-        <div class="card"><span class="tag">绑定</span><h3>载荷从哪里来</h3><p>每个事件字段要么从参数传播而来，要么是计算出来的——字段级的溯源，这正是读模型血缘（R10/R11）建立其上的东西。</p></div>
-        <div class="card"><span class="tag">折叠</span><h3>历史变成状态</h3><p><code>foldAssignments</code> 定义事件如何更新聚合状态——生成的 event applier 实现的就是这套代数。</p></div>
-      </div>
-    </section>
+      </details>
 
-    <section id="expression-reference">
-      <div class="sec-head"><span class="no">04</span><h2>当前表达式参考</h2></div>
-      <p>核对版本为工具链 <code>cb860b5c</code>、工具包 <code>0.5.0</code>。作者格式、微语法与产品 profile 各有版本。Counter 选择 decision <code>@4</code>、dependencies/folds <code>@6</code>；不能用旧例子悄悄替换这些 profile。</p>
-      <p>当前有限 fold 操作仍受支持；可复用纯函数定义/引用及函数级 BDD 挂帐于 <a href="/zh/status/#DEF-21">DEF-21</a>，语法与定义位置未定，不能放宽回放、类型或版本准入。</p>
-      <h3>七种折叠操作</h3>
-      <p>每行都是事件 <code>foldAssignments</code> 中的<strong>作者对象片段</strong>，不是独立 YAML。示意字段名必须有匹配声明。外层对象配字符串操作数是当前可用的过渡形态，不是未来语言设计的终点。</p>
-      <div class="tbl-wrap"><table>
-        <thead><tr><th>操作 / 作者形态</th><th>参数与含义</th><th>类型、profile 与限制</th></tr></thead>
-        <tbody>
-          <tr><td><code>set</code><br><code>{"slot":"count","expr":"event.count"}</code></td><td><code>slot, expr</code>；可加 <code>op:"set"</code>。替换一个值。</td><td>必须与目标类型完全相同。fold 产品 @1 起支持。用直接赋值，不用有缺陷的 micro set 形态。</td></tr>
-          <tr><td><code>put</code><br><code>{"slot":"items","op":"put","key":"event.key","value":"event.value"}</code></td><td><code>slot, op, key, value</code>。插入或替换一个键。</td><td>目标为 Map，键和值类型匹配；不是列表追加。fold 产品 @1 起支持。</td></tr>
-          <tr><td><code>remove</code><br><code>{"slot":"items","op":"remove","key":"event.key"}</code></td><td><code>slot, op, key</code>。删除一个键；不存在则 map 不变。</td><td>目标为 Map，键类型匹配；没有 <code>value</code> 参数。fold 产品 @1 起支持。</td></tr>
-          <tr><td><code>put-all</code><br><code>{"slot":"items","op":"put-all","key":"event.keys","value":"event.value"}</code></td><td><code>key</code> 是序列，在每个键上写入<strong>同一个标量值</strong>。</td><td>目标为 Map，序列元素与键类型匹配；不是 map 合并或键值 zip。fold 产品 @1 起支持。</td></tr>
-          <tr><td><code>remove-all</code><br><code>{"slot":"items","op":"remove-all","key":"event.keys"}</code></td><td>删除序列中的各个键。</td><td>目标为 Map，此处不能给标量键；没有 value 或回调。fold 产品 @1 起支持。</td></tr>
-          <tr><td><code>money-apply</code><br><code>{"slot":"balance","op":"money-apply","delta":"event.amount","sign":-1}</code></td><td><code>slot, op, delta, sign</code>。事件前余额加上带符号的 delta。</td><td>目标与 delta 为已接纳的同一精确名义类型、同单位；sign 只能是 <code>1</code> 或 <code>-1</code>，不用浮点。fold 产品 @1 起配合 exact types 支持。</td></tr>
-          <tr><td><code>integer-apply</code><br><code>{"slot":"count","op":"integer-apply","delta":"event.count","sign":1}</code></td><td>事件前 signed-64 count 加上带符号的 delta，溢出拒绝。</td><td>目标与 delta 为整数。作者聚合须显式选 <code>valueExpressionProfile:"truthsrc.domain-values/v2"</code>；该标记本身不选择产品或生成器。类型化 fold 产品 @1 起支持。</td></tr>
-        </tbody>
-      </table></div>
-      <h3>不要混用四层语法</h3>
-      <ul>
-        <li><strong>守卫条件：</strong>有限的 <code>param</code>/<code>state</code> 谓词、布尔运算、比较，以及接纳的集合/成员操作。signed-64 字面量与有限 <code>+</code>/<code>-</code> 需要 decision @3/@4；旧 profile 不同。不接受任意调用或 Scala 闭包。</li>
-        <li><strong>作者值表达式：</strong>例如 <code>event.count</code>、<code>literal:true</code>、<code>literal:1</code> 字符串。成员路径需要作者 v2 显式选择；普通中缀算术不是 fold 值字符串。value-product v2 识别的嵌套 literal/add/subtract 对象，当前作者预检仍拒绝。</li>
-        <li><strong>微语法载体：</strong>系统显式选择 <code>authoring.micro:"truthsrc.micro/v1"</code> 后，<code>"count := event.count"</code> 或 <code>"items := @fold[put](key=event.key, value=event.value)"</code> 这类 JSON 字符串降低到上述外层对象。参数以逗号加空格分隔；带标点/空白的文本要用内层 JSON 字符串，并在外层 JSON 转义。微语法不扩大语义接纳范围。</li>
-        <li><strong>类型化产品 IR：</strong>封闭的 <code>op/ref/valueType</code> 对象、限定身份与来源。这是编译输出，不是绕过作者验证的捷径。参见<a href="/docs/fold-language-rfc.md">尚未实现的精炼 RFC 与三项当前缺陷</a>；不推荐 <code>@fold[set](value=...)</code>。</li>
-      </ul>
-      <p class="small">固定版本参考：<a href="https://github.com/co-arising/metarch-truthsrc/blob/cb860b5c1f8f038eb073c95cd83b724424c89cc6/AUTHORING.md#scoped-micro-syntax">AUTHORING · 微语法</a> · <a href="https://github.com/co-arising/metarch-truthsrc/blob/cb860b5c1f8f038eb073c95cd83b724424c89cc6/SCHEMA.md#domain-value-source-residence-explicit-v2-opt-in-2026-10-30">SCHEMA · 作者值表达式</a> · <a href="https://github.com/co-arising/metarch-truthsrc/blob/cb860b5c1f8f038eb073c95cd83b724424c89cc6/PRODUCTS.md#complete-dependency-and-pre-event-fold-profiles">PRODUCTS · 类型化折叠/oracle</a>。历史章节描述更宽的兼容载体，不代表这些严格 profile 允许任意执行。</p>
-      <p><a href="/zh/guide/#change-rule">下一步：批准并检查一次 Counter 规则变更</a>。</p>
-    </section>
-
-    <section id="shape">
-      <div class="sec-head"><span class="no">05</span><h2>一棵树的形状</h2></div>
-      <p class="sec-sub">来自银行示例——统计物理作者文件 <span class="badge verified" title="F-10">已验证</span>。59 个独立 VO 原子文件（<a href="/zh/status/#F-10">F-10</a>），加上 structure 展开的 59 项，构成 canonical graphstore 中的 118 个 VO 节点（<a href="/zh/status/#F-03">F-03</a>）；文件与展开节点是不同计数单位。</p>
-      <pre class="code"><code>truth/bank-wealth/
-├── system.yaml                    # 系统根：id、名称、职责
-├── inbox/                         # 工作坊入口——笔记是草稿，不是法律
-│   ├── 02-commands/  05-context-map/  06-aggregate-detail/ …   # 13 个产品槽位
-└── contexts/bankwealth/
-    ├── context.yaml               # 限界上下文 + 它的依赖（R21）
-    ├── aggregates/
-    │   ├── credit-balance/
-    │   │   ├── aggregate.yaml     # 状态字段 + 具名的 @rule 不变量
-    │   │   └── slices/initialize-account.slice.yaml
-    │   ├── fund-order/  …         # 3 个聚合共 27 个切片
-    │   └── sip-plan/
-    ├── value-objects/             # 59 个独立 VO 原子文件：Money、AccountId、AmountDecimal…
-    ├── read-models/               # 6 个读模型，带字段血缘（R10/R11）
-    ├── policies/                  # 事件 → 命令的反应规则（R7/R9）
-    ├── stories/                   # 4 个用户故事
-    ├── use-cases.yaml             # 由切片实现的流程（R18）
-    ├── pipelines/                 # 4 条 Monarch 风格的有序步骤队列（R14–R16）
-    ├── sagas/                     # 2 个 TCC 跨聚合事务
-    └── formal-products/           # 36 份契约：端口、宿主、制品契约…</code></pre>
-      <div class="callout"><b>第零规则</b><p><strong>业务声明只在作者树中编辑。</strong>编译 canonical、语义产品、图谱和代码锚点是派生物，不是竞争的业务模型。技术绑定与受支持的手写实现区各有明确契约；不要通过修改生成产物来改变业务规则。</p></div>
-    </section>
-
-    <section id="kinds">
-      <div class="sec-head"><span class="no">06</span><h2>范围层：你能说什么</h2></div>
-      <p class="sec-sub">两套词汇表，一张注册表。工作坊<strong>笔记类型</strong>是发现面（一墙便签的去处）；<strong>原子种类</strong>是编译后的契约。<span class="badge verified" title="F-15">已对照 lib/shared.mjs 验证</span></p>
-
-      <h3>15 种笔记类型——工作坊入口</h3>
-      <div class="tbl-wrap"><table>
-        <thead><tr><th>分组</th><th>类型</th><th>承载什么</th></tr></thead>
-        <tbody>
-          <tr><td class="nm">行为</td><td><code>event</code> · <code>command</code> · <code>policy</code> · <code>timer</code></td><td>领域事件、请求变更的命令、反应策略、时间触发器——EventStorming 的词汇。</td></tr>
-          <tr><td class="nm">结构</td><td><code>aggregate</code> · <code>entity</code> · <code>field</code> · <code>readModel</code></td><td>一致性边界、实体、带血缘的字段、读侧投影。</td></tr>
-          <tr><td class="nm">战略</td><td><code>context</code> · <code>subdomain</code> · <code>relation</code></td><td>限界上下文、核心/支撑/通用分类、上下文间关系——DDD 的战略层。</td></tr>
-          <tr><td class="nm">人与系统</td><td><code>role</code> · <code>externalSystem</code></td><td>角色（及其可发出的命令，R12）和边界上的外部系统。</td></tr>
-          <tr><td class="nm">知识</td><td><code>question</code> · <code>story</code></td><td>不许悄悄消失的开放问题 / 热点，以及等待安放的用户故事。</td></tr>
-        </tbody>
-      </table></div>
-
-      <h3>12 种原子——编译后的契约</h3>
-      <div class="tbl-wrap"><table>
-        <thead><tr><th>种类</th><th>文件</th><th>持有</th></tr></thead>
-        <tbody>
-          <tr><td class="nm"><code>note</code></td><td><code>inbox/**</code></td><td>任意笔记类型的草稿工作坊笔记——等待人工晋升。</td></tr>
-          <tr><td class="nm"><code>aggregate</code></td><td><code>aggregates/&lt;slug&gt;/aggregate.yaml</code></td><td>身份、状态字段、有序的命令/事件池、具名的 <code>@rule</code> 不变量。</td></tr>
-          <tr><td class="nm"><code>slice</code></td><td><code>slices/&lt;slug&gt;.slice.yaml</code></td><td>因果单元：一条命令、它的守卫、它产生的事件、折叠赋值、溯源。</td></tr>
-          <tr><td class="nm"><code>value-object</code></td><td><code>value-objects/&lt;slug&gt;.vo.yaml</code></td><td>带类型的值——<code>Money</code>、<code>AccountId</code> 这类名义包装。</td></tr>
-          <tr><td class="nm"><code>read-model</code></td><td><code>read-models/…</code></td><td>读侧形状，每个字段带来源（血缘）。</td></tr>
-          <tr><td class="nm"><code>policy</code></td><td><code>policies/…</code></td><td>「当事件 X 则命令 Y」的反应规则。</td></tr>
-          <tr><td class="nm"><code>story</code> / <code>use-cases</code></td><td><code>stories/…</code> · <code>use-cases.yaml</code></td><td>用户故事，以及实现它们的流程。</td></tr>
-          <tr><td class="nm"><code>pipeline</code></td><td><code>pipelines/&lt;slug&gt;.pipeline.yaml</code></td><td>有序的业务步骤队列（只有步骤 steps，绝不叫「阶段 stages」）——编译为 Monarch 计划。</td></tr>
-          <tr><td class="nm"><code>saga</code></td><td><code>sagas/&lt;slug&gt;.saga.yaml</code></td><td>跨聚合 TCC 事务：参与者、阶段、补偿——编译为 saga-core IR。</td></tr>
-          <tr><td class="nm"><code>scenario</code></td><td><code>scenarios/&lt;slug&gt;.scenario.yaml</code></td><td>叙事式 runbook / 演示脚本。</td></tr>
-          <tr><td class="nm"><code>formal-product</code></td><td><code>formal-products/…</code></td><td>工程契约：技术端口、效果宿主、制品契约、宿主计算——生成代码必须满足的东西。</td></tr>
-        </tbody>
-      </table></div>
-    </section>
-
-    <section id="relations">
-      <div class="sec-head"><span class="no">07</span><h2>关系注册表——元模型的脊柱</h2></div>
-      <p class="sec-sub">22 种带类型的关系。<code>propagates</code> 标记是每条关系一次的人工裁定：这条边是否传导影响？<code>blast_radius</code> 恰好沿 <code>propagates</code> 边行走——宁可多报，不可漏报。<span class="badge verified" title="F-14">已验证</span></p>
-      <div class="tbl-wrap"><table>
-        <thead><tr><th>ID</th><th>从</th><th>关系</th><th>到</th><th>传导</th><th>含义</th></tr></thead>
-        <tbody>
-          <tr><td class="nm">R1</td><td>aggregate</td><td><code>owns</code></td><td>slice</td><td>✓</td><td>结构上的拥有</td></tr>
-          <tr><td class="nm">R2</td><td>aggregate</td><td><code>references</code></td><td>aggregate</td><td>✓</td><td>跨聚合引用</td></tr>
-          <tr><td class="nm">R3</td><td>aggregate</td><td><code>emits</code></td><td>event</td><td>✓</td><td>事件池成员</td></tr>
-          <tr><td class="nm">R4</td><td>slice</td><td><code>issues</code></td><td>command</td><td>✓</td><td>每切片一条命令（1:1）</td></tr>
-          <tr><td class="nm">R5</td><td>slice</td><td><code>emits</code></td><td>event</td><td>✓</td><td>切片产生的事件</td></tr>
-          <tr><td class="nm">R6</td><td>command</td><td><code>produces</code></td><td>event</td><td>✓</td><td>因果性；条件在守卫里</td></tr>
-          <tr><td class="nm">R7</td><td>event</td><td><code>triggers</code></td><td>policy</td><td>✓</td><td>反应规则</td></tr>
-          <tr><td class="nm">R8</td><td>policy</td><td><code>constrains</code></td><td>slice</td><td>✓</td><td>策略约束切片</td></tr>
-          <tr><td class="nm">R9</td><td>policy</td><td><code>invokes</code></td><td>command</td><td>✓</td><td>策略发出命令</td></tr>
-          <tr><td class="nm">R10</td><td>read-model</td><td><code>derives-from</code></td><td>field</td><td>✓</td><td>读侧血缘</td></tr>
-          <tr><td class="nm">R11</td><td>field</td><td><code>lineage</code></td><td>field</td><td>✓</td><td>字段到字段的链条</td></tr>
-          <tr><td class="nm">R12</td><td>role</td><td><code>can-issue</code></td><td>command</td><td>—</td><td>是权限，不是影响</td></tr>
-          <tr><td class="nm">R13</td><td>read-model</td><td><code>visible-to</code></td><td>role</td><td>—</td><td>可见性</td></tr>
-          <tr><td class="nm">R14</td><td>pipeline</td><td><code>has-step</code></td><td>step</td><td>✓</td><td>有序步骤</td></tr>
-          <tr><td class="nm">R15</td><td>step</td><td><code>performed-by</code></td><td>role</td><td>—</td><td>参与关系</td></tr>
-          <tr><td class="nm">R16</td><td>step</td><td><code>executes</code></td><td>slice</td><td>✓</td><td>步骤执行切片</td></tr>
-          <tr><td class="nm">R17</td><td>story</td><td><code>covers</code></td><td>use-case</td><td>—</td><td>可追溯性</td></tr>
-          <tr><td class="nm">R18</td><td>use-case</td><td><code>realized-by</code></td><td>slice</td><td>✓</td><td>流程 → 切片</td></tr>
-          <tr><td class="nm">R19</td><td>scenario</td><td><code>exercises</code></td><td>pipeline</td><td>—</td><td>runbook 路径</td></tr>
-          <tr><td class="nm">R20</td><td>value-object</td><td><code>used-by</code></td><td>aggregate</td><td>✓</td><td>类型使用</td></tr>
-          <tr><td class="nm">R21</td><td>context</td><td><code>depends-on</code></td><td>context</td><td>✓</td><td>上下文映射</td></tr>
-          <tr><td class="nm">R22</td><td>aggregate</td><td><code>belongs-to</code></td><td>subdomain</td><td>—</td><td>战略分类</td></tr>
-        </tbody>
-      </table></div>
-      <p class="small" style="margin-top:10px">战略层一眼看尽：R21 是上下文映射；R22 把聚合安放进核心/支撑/通用子域；R12/R13 承载谁能做什么、谁能看见什么。其余全是行为——而行为边传导影响。</p>
-    </section>
-
-    <section id="gates">
-      <div class="sec-head"><span class="no">08</span><h2>治理：三道闸门，不是风格指南</h2></div>
-      <div class="steps">
-        <div class="step-item"><div><h4><code>validate</code>——0 个硬发现</h4><p class="meta">作者结构与已声明引用检查，不等于完整类型接纳</p><p>未知种类、悬空引用、事件在两处定义、切片没有所属聚合——全是硬发现。零是唯一可接受的计数。银行树截至 2026-11-11：<strong>0 硬发现</strong> <span class="badge verified" title="F-01">已验证</span>。</p></div></div>
-        <div class="step-item"><div><h4><code>roundtrip</code>——逐字节一致</h4><p class="meta">树 → canonical → 树，必须精确复现作者文件</p><p>这是反格式漂移闸门。如果编译「顺手规范化」了任何东西，往返就会发散、闸门就会失败。银行树：<strong>157 个原子，逐字节一致</strong> <span class="badge verified" title="F-02">已验证</span>。</p></div></div>
-        <div class="step-item"><div><h4><code>compile-products</code>——严格契约</h4><p class="meta">形式产物必须先满足自己的 schema 才能被使用</p><p>端口、saga IR、执行 IR：从树编译而来的带类型、带版本的产物，各有各的验证。生成代码只消费冻结后的产物。</p></div></div>
-      </div>
-      <div class="callout teal"><b>智能体</b><p>给 AI 智能体的编辑契约就是这三道闸门再加守护规则：每一批编辑以 <strong>validate 与 roundtrip 全绿</strong>收尾；payload 文本逐字保留；树内不许出现工具痕迹；一个事件只在一个切片中定义。它随工具链发布为 <a href="https://github.com/co-arising/metarch-truthsrc/blob/main/AGENTS.md">AGENTS.md</a> 和一个查询<a href="https://github.com/co-arising/metarch-truthsrc/tree/main/skills">技能包</a>。</p></div>
-    </section>
-
-    <section id="authoring">
-      <div class="sec-head"><span class="no">09</span><h2>co-arising 2.0 EARS 原生语言与编写体验</h2></div>
-      <p class="sec-sub">在 <strong>v2.0.0</strong>（<a href="/zh/status/#F-32" data-fact="F-32">F-32</a>）中，真源演进为正交目录：<code>structures/*.yaml</code> 声明纯结构类型，<code>behaviors/domain/*.ears</code> 声明领域规则与状态折叠，<code>behaviors/application/*.story.ears</code> / <code>*.integration.ears</code> 声明应用层编排与外部集成，<code>bindings/*.yaml</code> 声明技术适配器。受控 EARS v2 支持 First-Hit 守卫、<code>WHEN event</code>、量词/聚合（<code>forall</code>/<code>exists</code>/<code>sum</code>/<code>count</code>/<code>len</code>）、可选值（<code>is some</code>/<code>none</code>）、<code>within</code> 时间窗、应用层 <code>k</code>-step BMC 与 <code>.zh.ears</code> 双语语义漂移门禁，并配备 Z3 <code>--strict</code> 证明、VS Code 高亮与 <code>truthsrc lsp-ears</code>。可视化白板导入仍挂帐于 <a class="badge deferred" href="/zh/status/#DEF-02">DEF-02</a>。</p>
-      <p class="small">v2.0 参考：<a href="/zh/articles/co-arising-v2-ga-prd-to-running-guide-20261126/">co-arising 2.0 GA 完整指南</a> · <a href="https://github.com/co-arising/metarch-truthsrc/blob/main/knowledge_base/reference/ears_v2_grammar_reference.md">EARS v2 文法参考</a> · <a href="https://github.com/co-arising/metarch-truthsrc/blob/main/knowledge_base/reference/v2_diagnostics_error_codes.md">v2 诊断码手册</a> · v1 参考：<a href="https://github.com/co-arising/metarch-truthsrc/blob/main/SCHEMA.md">SCHEMA.md</a> · <a href="https://github.com/co-arising/metarch-truthsrc/blob/main/AUTHORING.md">AUTHORING.md</a></p>
+      <p class="next-step"><strong>下一步：看规约如何流过编译与隔离区。</strong><a href="/zh/pipeline/">哪些交给编译器，哪些留给 AI 与人</a>。</p>
     </section>
   </main>
 

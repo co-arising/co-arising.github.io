@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>从一份 161 条需求的真实 PRD 到全绿活服务：co-arising 2.0 实战路演复盘、体验指引与迭代路线图 — co-arising</title>
-  <meta name="description" content="匿名复盘一份 15 文档、161 条需求的真实生产级 PRD 同题路演：与 3.8 万行成熟手写 Go 版背靠背硬核审计，精准抓出 2 个 P0 级分布式一致性缺口；以 13.90% 纯生产手写代码达成 867/867 全绿、16/16 Z3 公理、100% 变异击杀与 PostgreSQL 16 + RocketMQ 5.3.2 实测闭环；沉淀 PRD 到活服务实战避坑指引，并记录 ExternOutcome[T] 与 writeAuthority=postgres-outbox 正式加固合入官方主干（4ac855b9）的全过程。" />
+  <title>从一份 161 条需求的真实 PRD 到全绿活服务：co-arising 2.0 实战路演复盘、结果验证与持续探索 — co-arising</title>
+  <meta name="description" content="同题背靠背硬核结果验证：对比 3.8 万行 Go 生产实现（52,433 行手写测试、57.8% 默认覆盖），co-arising 2.0 借助 66 种 Artifact Type 整洁架构，以 13.90% 手写生产代码（3,177 行）与 17,170 行零维护锁定测试跑出 867/867 PASS、88.52%/85.73% 手写覆盖、100% 变异击杀、16/16 Z3 公理并抓出 2 个 P0 级分布式缺口；同时坦诚复盘 AI 一次性 PRD 蒸馏真源的 4 类瑕疵与 28/36 路由 PG 快照胶水等待攻克问题。" />
   <meta property="og:type" content="article" />
-  <meta property="og:title" content="从一份 161 条需求的真实 PRD 到全绿活服务：co-arising 2.0 实战路演复盘、体验指引与迭代路线图" />
-  <meta property="og:description" content="匿名复盘一份 15 文档、161 条需求的真实生产级 PRD 同题路演：与 3.8 万行成熟手写 Go 版背靠背硬核审计，精准抓出 2 个 P0 级分布式一致性缺口；以 13.90% 纯生产手写代码达成 867/867 全绿、16/16 Z3 公理、100% 变异击杀与 PostgreSQL 16 + RocketMQ 5.3.2 实测闭环；沉淀 PRD 到活服务实战避坑指引，并记录 ExternOutcome[T] 与 writeAuthority=postgres-outbox 正式加固合入官方主干（4ac855b9）的全过程。" />
+  <meta property="og:title" content="从一份 161 条需求的真实 PRD 到全绿活服务：co-arising 2.0 实战路演复盘、结果验证与持续探索" />
+  <meta property="og:description" content="同题背靠背硬核结果验证：对比 3.8 万行 Go 生产实现（52,433 行手写测试、57.8% 默认覆盖），co-arising 2.0 借助 66 种 Artifact Type 整洁架构，以 13.90% 手写生产代码（3,177 行）与 17,170 行零维护锁定测试跑出 867/867 PASS、88.52%/85.73% 手写覆盖、100% 变异击杀、16/16 Z3 公理并抓出 2 个 P0 级分布式缺口；同时坦诚复盘 AI 一次性 PRD 蒸馏真源的 4 类瑕疵与 28/36 路由 PG 快照胶水等待攻克问题。" />
   <meta property="og:url" content="https://co-arising.github.io/zh/articles/co-arising-v2-examhub-roadshow-guide-20261203/" />
   <meta property="og:image" content="https://co-arising.github.io/assets/img/og-image.png" />
   <meta property="og:site_name" content="co-arising" />
@@ -33,14 +33,14 @@
     <header class="article-hero">
       <nav class="article-breadcrumb" aria-label="面包屑"><a href="/zh/">首页</a> / <a href="/zh/articles/">文章</a> / <span aria-current="page">工程实践</span></nav>
       <p class="article-meta"><span>工程实践</span> · <time datetime="2026-12-03">2026-12-03</time> · 中文原文</p>
-      <h1>从一份 161 条需求的真实 PRD 到全绿活服务：co-arising 2.0 实战路演复盘、体验指引与迭代路线图</h1>
-      <p class="article-deck">匿名复盘一份 15 文档、161 条需求的真实生产级 PRD 同题路演：与 3.8 万行成熟手写 Go 版背靠背硬核审计，精准抓出 2 个 P0 级分布式一致性缺口；以 13.90% 纯生产手写代码达成 867/867 全绿、16/16 Z3 公理、100% 变异击杀与 PostgreSQL 16 + RocketMQ 5.3.2 实测闭环；沉淀 PRD 到活服务实战避坑指引，并记录 ExternOutcome[T] 与 writeAuthority=postgres-outbox 正式加固合入官方主干（4ac855b9）的全过程。</p>
+      <h1>从一份 161 条需求的真实 PRD 到全绿活服务：co-arising 2.0 实战路演复盘、结果验证与持续探索</h1>
+      <p class="article-deck">同题背靠背硬核结果验证：对比 3.8 万行 Go 生产实现（52,433 行手写测试、57.8% 默认覆盖），co-arising 2.0 借助 66 种 Artifact Type 整洁架构，以 13.90% 手写生产代码（3,177 行）与 17,170 行零维护锁定测试跑出 867/867 PASS、88.52%/85.73% 手写覆盖、100% 变异击杀、16/16 Z3 公理并抓出 2 个 P0 级分布式缺口；同时坦诚复盘 AI 一次性 PRD 蒸馏真源的 4 类瑕疵与 28/36 路由 PG 快照胶水等待攻克问题。</p>
       <div class="article-actions"><a href="/content/articles/co-arising-v2-examhub-roadshow-guide-20261203.md" download="co-arising-v2-examhub-roadshow-guide-20261203.md">下载原始 Markdown</a> · <a href="#article-body">阅读全文</a> · <a href="/articles/co-arising-v2-examhub-roadshow-guide-20261203/">Read in English</a> · <a class="action-discord" href="https://discord.gg/PwYrRpJu75">加入 Discord 社区 <span aria-hidden="true">↗</span></a></div>
     </header>
     <aside class="editorial-note" aria-label="editorial distinction"><p>本文整理自公开分享对话，保留原文观点、引文与来源链接。所引外部数据和结论未在本次发布中独立核验，宜结合原始来源阅读。</p><p>本文为匿名化真实端到端路演复盘与实战体验指引（截至 2026-12-03）：真实项目名、厂商名、仓库路径与环境标识已做脱敏处理，文中全部工程指标、A/B 对照代码行数、测试/变异/覆盖率与 PostgreSQL 16 + RocketMQ 5.3.2 实测证据均为真值；文中所述 ExternOutcome[T]（990c3dc）、SPEC-S19 修复（f4155ad）与 writeAuthority=postgres-outbox 加固版（4ac855b9）均已合入 metarch-truthsrc main 并通过本地六级反馈环验证，下一阶段 P0–P2 为拟议演进清单。</p><p><a href="/zh/status/">当前已交付能力与证据请以状态页为准</a>。发布说明不改写下方原文观点。</p></aside>
     <div class="article-layout">
       <aside class="article-sidebar">
-        <details class="article-toc" open="open"><summary>阅读目录</summary><nav aria-label="文章目录"><ol><li><a href="#section-1"><span class="toc-number">01</span> 引子：一场不讨巧的同题路演</a></li><li><a href="#section-2"><span class="toc-number">02</span> 六回合真实路演全复盘：每一次撞墙，都是一次系统级进化</a></li><li><a href="#section-3"><span class="toc-number">03</span> 给后来者的「PRD → 活服务」实战体验指引（避坑手册）</a></li><li><a href="#section-4"><span class="toc-number">04</span> 后续迭代升级路线图（metarch-truthsrc Ring 5 演进指引）</a></li><li><a href="#section-5"><span class="toc-number">05</span> 结语</a></li></ol></nav></details>
+        <details class="article-toc" open="open"><summary>阅读目录</summary><nav aria-label="文章目录"><ol><li><a href="#section-1"><span class="toc-number">01</span> 引子：一场不讨巧的同题路演</a></li><li><a href="#section-2"><span class="toc-number">02</span> 先看结果验证：结果性指标与过程 / Token 成本硬核对照</a></li><li><a href="#section-3"><span class="toc-number">03</span> 如何达成的：六回合实战复盘与工程闭环</a></li><li><a href="#section-4"><span class="toc-number">04</span> 持续探索与待攻克的真实问题（我们目前还没完全解决什么）</a></li><li><a href="#section-5"><span class="toc-number">05</span> 结语</a></li></ol></nav></details>
         <p id="reading-position" class="reading-position">阅读全文</p>
         <div class="sidebar-community">
           <p class="sidebar-community-kicker">社区讨论</p>
@@ -48,31 +48,32 @@
           <a class="sidebar-community-btn" href="https://discord.gg/PwYrRpJu75">加入 Discord 社区 <span aria-hidden="true">↗</span></a>
         </div>
       </aside>
-      <article id="article-body" class="article-body"><p>验证一套 AI 工程方法论最怕两种“自嗨”：一种是拿 TodoList 演示“三分钟写完 CRUD”；另一种是拿一个烂尾基线来衬托自己。这一次我们挑了一块真正的硬骨头——拿同一份涵盖 <strong>15 份业务文档与交互原型、161 条范围内需求</strong>的真实生产级 PRD（匿名化为<strong>在线实操认证考试平台 ExamHub</strong>），与一位资深架构师此前手写打磨的 <strong>38,019 行 Go 生产实现（52,433 行测试、805 个顶层测试）</strong> 做同题背靠背硬核路演。本文完整复盘六回合从撞墙到全绿的真实演进、给出从 PRD 出发的实战体验避坑指引，并总结已合入 <a href="https://github.com/co-arising/metarch-truthsrc">metarch-truthsrc</a> 主干（<a href="https://github.com/co-arising/metarch-truthsrc/commit/990c3dc"><code>990c3dc</code></a> → <a href="https://github.com/co-arising/metarch-truthsrc/commit/f4155ad"><code>f4155ad</code></a> → <a href="https://github.com/co-arising/metarch-truthsrc/commit/4ac855b9"><code>4ac855b9</code></a>）的能力与下一阶段迭代路线图。</p>
+      <article id="article-body" class="article-body"><p>验证一套 AI 工程方法论最怕两种“自嗨”：一种是拿 TodoList 演示“三分钟写完 CRUD”；另一种是拿一个烂尾基线来衬托自己。这一次我们挑了一块真正的硬骨头——拿同一份涵盖 <strong>15 份业务文档与交互原型、161 条范围内需求</strong>的真实生产级 PRD（匿名化为<strong>在线实操认证考试平台 ExamHub</strong>），与一位资深架构师此前打磨完成的 <strong>38,019 行 Go 生产实现（52,433 行手写测试、805 个顶层测试、72 个 OpenAPI 契约）</strong> 做同题背靠背硬核路演。</p>
+<p>本文按<strong>「先看结果验证（质量/覆盖率与 Token 成本面硬对比）→ 再拆如何达成（六回合实战与避坑指引）→ 最后坦诚盘点仍在探索与待解决的真实瑕疵」</strong>展开，所有代码行数、测试、覆盖率与缺陷案例均为实测真值，并标注已合入 <a href="https://github.com/co-arising/metarch-truthsrc">metarch-truthsrc</a> 官方主干（<a href="https://github.com/co-arising/metarch-truthsrc/commit/990c3dc"><code>990c3dc</code></a> → <a href="https://github.com/co-arising/metarch-truthsrc/commit/f4155ad"><code>f4155ad</code></a> → <a href="https://github.com/co-arising/metarch-truthsrc/commit/4ac855b9"><code>4ac855b9</code></a>）的演进闭环。</p>
 <div class="co-report co-taxonomy">
 <div class="verdict">
 <p><strong>核心实测结论先看：</strong></p>
-<p><strong>① 面对 3.8 万行高水准手写 Go 生产系统，co-arising 2.0 精准抓出 2 个真实 P0 级分布式一致性缺口。</strong> 两个缺口均发生在最易出线上资损与状态断裂的缝隙：① 首笔支付预下单超时回滚丢失商户单号关联、存在重复预下单窗口；② 数据库提交后直发 MQ 崩溃缺乏同库待发接力。仅这两处提前拦截，跑一趟阶段一建模 + Z3 + 血缘审计就已值回票价。</p>
-<p><strong>② 纯生产手写面压至 13.90%（3,177 行），撬动全绿形式化与运行时质量门禁。</strong> 路演版 Scala 服务生成代码 <strong>19,676 行（86.10%）</strong> + 锁定测试 <strong>17,170 行（0 手写维护）</strong>，实测 <strong>867/867 PASS</strong>、<strong>16/16 聚合 Z3 归纳公理（含防虚真检验）</strong>、<strong>手写区 88.52% 语句 / 85.73% 分支覆盖</strong>、<strong>领域 12/12 + 手写 24/24（100%）变异击杀</strong>、<strong>11 项外部接口 38 组独立夹具 0 漂移</strong>，并在真实 PostgreSQL 16 + RocketMQ 5.3.2 隔离环境跑通并发锁席、跨聚合原子回滚与故障重投演练。</p>
-<p><strong>③ Ring 5 闭环已把路演撞墙全部反哺进官方主干（<code>990c3dc</code> → <code>f4155ad</code> → <code>4ac855b9</code>）。</strong> 渐进式 A/B/C 访谈、PRD 双指标防假绿门禁、强类型三态外部契约 <code>ExternOutcome[T]</code>、DDD 登录事件与血缘豁免膨胀门禁，以及单库 <code>writeAuthority: postgres-outbox</code> + <code>outboxTopic</code>（HikariCP 连接池 + 自动 SQL 迁移 + 自动复连 <code>RocketMqOutbox</code>）均已清理加固并正式合入官方 <code>main</code>；同时本文也诚实盘点了当前最大短板——36 条路由中仍有 28 条卡在手写 PG 快照胶水，指明了下一阶段 P0 演进方向。</p>
+<p><strong>① 质量确定性与可测试性跃升：17,170 行自动生成锁定测试，在覆盖深度上反超 52,433 行手写测试。</strong> 对照 Go 版手写了 <strong>52,433 行测试（805 个顶层测试）</strong>，默认 <code>go test</code> 语句覆盖仍停留在 <strong>57.8%（未达 60%）</strong>；而 <code>co-arising 2.0</code> 借助 <strong>66 种 Artifact Type 的整洁洋葱代码架构</strong>，仅用 <strong>17,170 行零人工维护的锁定测试</strong>就跑出 <strong>867/867 PASS</strong>、<strong>手写区 88.52% 语句 / 85.73% 分支覆盖</strong>、<strong>100% 变异击杀（领域 12/12 + 手写 24/24）</strong>、<strong>16/16 聚合 Z3 归纳公理（含防虚真检验）</strong>，并在 3.8 万行成熟基线上精准抓出 <strong>2 个真实 P0 级分布式一致性缺口</strong>。</p>
+<p><strong>② 成本与 Token 消耗面差出一个数量级：纯 LLM 只触碰“真源蒸馏 + 3,177 行手写槽”。</strong> 对照 Go 版累计 <strong>38,019 行生产代码 + 52,433 行手写测试 + 72 份 OpenAPI 契约（&gt;90,452 行）</strong> 全部落在人工/LLM 编写与维护面上；<code>co-arising 2.0</code> 仅把 <strong>13.90%（3,177 行）生产代码</strong>与轻量真源留给 LLM 推理，其余 <strong>19,676 行生产骨架（86.10%）+ 17,170 行锁定测试（合计 36,846 行交付代码）+ AC / 决策表 / Atlas / SQL 迁移</strong>全由确定性编译器 <strong>0 Token</strong> 派生。</p>
+<p><strong>③ 我们依然在持续探索，诚实摊开当前短板。</strong> 路演既通过 Ring 5 把渐进 A/B/C 访谈、双口径覆盖、<code>ExternOutcome[T]</code> 与单库 <code>writeAuthority: postgres-outbox</code> 正式合入主干，也如实暴露出 <strong>AI 一次性 PRD → Truth 蒸馏的质量瑕疵</strong>（如领域事件误判、空壳覆盖与血缘豁免刷绿）以及 <strong>28/36 路由仍卡在手写 PG 快照胶水</strong>的最后一公里缺口。</p>
 </div>
 
 <section class="hero-strip" id="co-metrics" aria-label="ExamHub 同题路演核心实证指标">
 <div>
-<div class="metric-val accent">161 / 161</div>
-<div class="metric-label">可执行行为覆盖率经门禁倒逼从 <strong>70.8% → 100%</strong>（35 领域 + 21 应用 = 56 份 Z3 规约，0 误差、0 澄清卡）</div>
+<div class="metric-val accent">88.5% vs 57.8%</div>
+<div class="metric-label"><strong>17,170 行</strong>自动锁定测试达成 <strong>88.52% 语句 / 85.73% 分支 + 100% 变异击杀</strong>；对照 Go 版 <strong>52,433 行</strong>手写测试默认覆盖 <strong>57.8%</strong></div>
 </div>
 <div>
-<div class="metric-val accent">86.1%</div>
-<div class="metric-label">纯生产代码确定性生成占比（19,676 生成 LOC vs 3,177 手写 LOC；对比同题 Go 基线 38,019 行 100% 手写）</div>
+<div class="metric-val accent">13.9% 手写面</div>
+<div class="metric-label">仅 <strong>3,177 行</strong>手写生产代码（vs Go <strong>38,019 行</strong> 100% 手写）；<strong>36,846 行</strong>生成代码与锁定测试由编译器 <strong>0 Token</strong> 产出</div>
 </div>
 <div>
 <div class="metric-val">867 / 867</div>
-<div class="metric-label">全量测试通过 + <strong>16/16</strong> 聚合公理 + <strong>100%</strong> 变异击杀（手写 24/24）+ <strong>88.5% / 85.7%</strong> 手写语句/分支覆盖</div>
+<div class="metric-label">全量测试通过 + <strong>16/16</strong> Z3 聚合公理 + <strong>161/161</strong> 可执行 PRD 覆盖 + <strong>11 项外部接口 38 组夹具 0 漂移</strong></div>
 </div>
 <div>
-<div class="metric-val accent2">2 P0 + PG</div>
-<div class="metric-label">抓出成熟对照版 <strong>2 个 P0 分布式缺口</strong>；实测 PG16 + RocketMQ 5.3.2 单写回滚与重投，已加固合入 <code>4ac855b9</code></div>
+<div class="metric-val accent2">2 P0 + PG16</div>
+<div class="metric-label">抓出成熟 Go 版 <strong>2 个 P0 分布式一致性缺口</strong>；真实 PostgreSQL 16 + RocketMQ 5.3.2 并发回滚与重投验证通过</div>
 </div>
 </section>
 </div>
@@ -80,11 +81,117 @@
 <h2 id="section-1">引子：一场不讨巧的同题路演</h2>
 <p>本次路演刻意选择了两个“绝不放水”的前提条件：</p>
 <ul>
-<li><strong>同一份真实生产级 PRD</strong>：涵盖 15 份业务文档与交互原型、<strong>161 条范围内需求</strong>（另含 3 条延期、1 条范围外），覆盖考生报名支付、名额并发抢占、开考出卷、限时实操与分项保存、到期自动交卷、双考官评分防覆盖、成绩文件与邮件交付，以及 11 项外部接口（第三方支付渠道、外部创作工作台换票、协作群机器人提醒、短信、消息队列等）。</li>
-<li><strong>一位极其强悍的对照对手（版本 A）</strong>：一位资深架构师朋友此前已用传统工程方式打磨完成这套系统的 <strong>Go 生产实现</strong>——<strong>38,019 行手写生产代码 + 52,433 行手写测试（805 个顶层测试）+ 72 个 OpenAPI 契约（569 组请求/响应校验）</strong>，并且为并发开考、到期交卷竞争、分项乐观锁、双考官并发评分和 SMTP 最终回执丢失都写了真实 <a href="https://www.postgresql.org/docs/16/index.html">PostgreSQL</a> / TLS SMTP 集成测试。</li>
+<li><strong>同一份 SHA-256 一致的真实生产级 PRD</strong>：涵盖 15 份业务文档与交互原型、<strong>161 条范围内需求</strong>（另含 3 条延期、1 条范围外），覆盖考生报名支付、名额并发抢占、开考出卷、限时实操与分项保存、到期自动交卷、双考官评分防覆盖、成绩文件与邮件交付，以及 11 项外部接口（第三方支付渠道、外部创作工作台换票、协作群机器人提醒、短信、消息队列等）。</li>
+<li><strong>一位极其强悍的对照对手（版本 A）</strong>：一位资深架构师朋友此前已完成这套系统的 <strong>Go 生产实现</strong>——<strong>38,019 行手写生产代码 + 52,433 行手写测试（805 个顶层测试）+ 72 个 OpenAPI 契约（569 组请求/响应校验）</strong>，并且为并发开考、到期交卷竞争、分项乐观锁、双考官并发评分和 SMTP 最终回执丢失都写了真实 <a href="https://www.postgresql.org/docs/16/index.html">PostgreSQL</a> / TLS SMTP 集成测试。</li>
 </ul>
-<p>目标很直接：<strong>让朋友完全从这份 PRD 出发，用 <code>co-arising 2.0</code>（版本 B）重新走一遍“真源蒸馏 → <a href="https://github.com/Z3Prover/z3">Z3 SMT</a> 数学验证 → 确定性生成 + 隔离区 <code>@cloze</code> → 真实数据库与消息队列活体运行”全流程，再把版本 A 和版本 B 拉到同一张只读审计台上硬碰硬对比。</strong></p>
-<h2 id="section-2">一、六回合真实路演全复盘：每一次撞墙，都是一次系统级进化</h2>
+<p>目标非常纯粹：<strong>从这份完全相同的 PRD 出发，用 <code>co-arising 2.0</code>（版本 B）走通“真源蒸馏 → <a href="https://github.com/Z3Prover/z3">Z3 SMT</a> 数学验证 → 确定性生成 + 隔离区 <code>@cloze</code> → 真实数据库与消息队列活体运行”，再把版本 A 和版本 B 拉到同一张只读审计台上做结果验证与过程复盘。</strong></p>
+<hr>
+<h2 id="section-2">一、先看结果验证：结果性指标与过程 / Token 成本硬核对照</h2>
+<h3 id="section-2-1">1.1 结果性指标对比：66 种 Artifact Type 整洁架构如何拉升质量确定性</h3>
+<p>把两套同源实现拉到同一张只读审计台后，最先映入眼帘的不是“谁写得快”，而是<strong>架构可测试性与缺陷拦截深度的结构性差异</strong>：</p>
+<div class="article-table" tabindex="0" role="region" aria-label="表格：结果性指标 / 版本 A · 成熟手写 Go 版 / 版本 B · co-arising 2.0 Scala 版 / 工程启示"><table>
+<thead>
+<tr>
+<th style="text-align: left;" scope="col">结果性指标</th>
+<th style="text-align: left;" scope="col">版本 A · 成熟手写 Go 版</th>
+<th style="text-align: left;" scope="col">版本 B · co-arising 2.0 Scala 版</th>
+<th style="text-align: left;" scope="col">工程启示</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>生产源码与手写面</strong></td>
+<td style="text-align: left;">427 文件，<strong>38,019 行（100% 手写）</strong></td>
+<td style="text-align: left;">529 生成文件 <strong>19,676 行（86.10%）</strong> + 43 手写文件 <strong>3,177 行（13.90%）</strong>；含生成测试总生成占比 <strong>92.08%</strong></td>
+<td style="text-align: left;">纯生产手写面不到版本 A 的 <strong>1/10</strong>，核心骨架与边界由确定性编译器统一托管</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>测试体量 vs. 实测覆盖强度</strong></td>
+<td style="text-align: left;">294 个手写测试文件 <strong>52,433 行</strong>（805 个顶层测试），默认 <code>go test</code> 语句覆盖仅 <strong>57.8%（未到 60%）</strong>；无变异门禁、无数学证明</td>
+<td style="text-align: left;">69 份自动生成锁定测试 <strong>17,170 行（0 手写维护）</strong>，<strong>867/867 PASS</strong>；手写隔离区 <strong>88.52% 语句 / 85.73% 分支覆盖</strong> + <strong>100% 变异击杀（领域 12/12 + 手写 24/24）</strong> + <strong>16/16 Z3 归纳公理</strong></td>
+<td style="text-align: left;"><strong>关键结论</strong>：用不到 <strong>1/3 的测试代码量（且 0 人工维护）</strong> 跑出远超 57.8% 的覆盖与 100% 变异击杀——证明 <strong>66 种 Artifact Type 的洋葱五层整洁架构天生具备更高的可测试性，直接提升了质量的确定性</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>外部协议防漂移</strong></td>
+<td style="text-align: left;">72 个 OpenAPI 契约（569 组请求/响应校验），依赖手工维护</td>
+<td style="text-align: left;"><strong>11 项外部操作 · 38 组独立对手方夹具 · 0 漂移</strong>（含本机真实 RSA2 签名支付对端；121/121 TCK 全绿）</td>
+<td style="text-align: left;">外部边界显式隔离在 Port / ToolGate 后，对端协议变更可自动检出漂移</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>高危边界 ①：首笔预下单超时后查到实收</strong></td>
+<td style="text-align: left;"><strong>存在 P0 缺口</strong>：首次建单在同一未提交 PG 事务内先写本地单再调外部预下单，报错回滚丢失商户单号关联，存在重复发起渠道请求窗口</td>
+<td style="text-align: left;"><strong>已防住至异常款入账</strong>：受三阶段外部协议约束，调外部前先独立提交支付意图，重试先核原单；查到实收后同库原子提交凭证、渠道事件与 outbox（<code>409 PAYMENT_RECEIVED</code>）</td>
+<td style="text-align: left;">仅这一处提前拦截线上资损/重复扣款风险，跑一趟阶段一建模 + Z3 就已值回票价</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>高危边界 ②：提交后发消息前崩溃</strong></td>
+<td style="text-align: left;"><strong>存在 P0 缺口</strong>：选择提交后直发 MQ，数据库提交成功但首次发出前进程崩溃缺乏通用同库待发接力</td>
+<td style="text-align: left;"><strong>已防住生产端丢失</strong>：业务事件与 <a href="https://microservices.io/patterns/data/transactional-outbox.html">Transactional Outbox</a> 同库原子提交；真实 RocketMQ 5.3.2 故障注入实测重投字节级一致、旧主题 <strong>0 污染</strong>（消费端去重待切流前补齐）</td>
+<td style="text-align: left;">把“隐蔽分布式缝隙”变成编译器默认内置的确定性模式（已合入 <code>4ac855b9</code>）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>工程全量完备度（诚实账）</strong></td>
+<td style="text-align: left;"><strong>明显领先</strong>：72 个 OpenAPI 操作全量装配，三端认证、到期交卷、双考官并发评分、OSS、Excel、TLS SMTP 均已接通</td>
+<td style="text-align: left;"><strong>纵切深、横切浅</strong>：36 个业务路由中 <strong>8 个</strong>已接通真实 PG16 + RocketMQ 5.3.2，其余 <strong>28 个</strong>（评分、到期交卷、查询、成绩邮件等）尚未接通 PG 快照分支，返回 <code>503</code></td>
+<td style="text-align: left;">清晰暴露当前最大工程瓶颈：<strong>路由层 PG 快照胶水仍需手写</strong>（见第三章 P0 路线图）</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>规则变更触点与可追溯性</strong></td>
+<td style="text-align: left;">改“分项版本冲突”需复核 <strong>3 处</strong>；无自动源码行 → PRD 反查，文档/AC 靠人工同步</td>
+<td style="text-align: left;">改“分项版本冲突”需复核 <strong>4 处</strong>（端口 + EARS + 手写槽 + 手写 PG 快照）；生成代码精确反查规则行（<code>ExamRecordRules.scala:20 -&gt; exam-record-start.ears:16</code>），手写槽目前仅反查到故事第 1 行；AC / 决策表 / Atlas 自动重出</td>
+<td style="text-align: left;">生成层已实现精确双向溯源；手写槽细粒度定位与乐观锁下沉仍在演进</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="section-2-2">1.2 过程性指标与 LLM Token 消耗结构对比：为什么成本差距是数量级的</h3>
+<p>衡量 AI 时代的研发成本，不能只看单次 Prompt 耗时，而要看<strong>哪些交付物落在“反复消耗 LLM Token 与人类心智”的面上，哪些落在“零 Token 确定性编译与派生”的面上</strong>：</p>
+<div class="article-table" tabindex="0" role="region" aria-label="表格：过程与成本维度 / 版本 A · 常规 / AI 辅助手写 Go 版 / 版本 B · co-arising 2.0 Scala 版 / 规模级落差说明"><table>
+<thead>
+<tr>
+<th style="text-align: left;" scope="col">过程与成本维度</th>
+<th style="text-align: left;" scope="col">版本 A · 常规 / AI 辅助手写 Go 版</th>
+<th style="text-align: left;" scope="col">版本 B · co-arising 2.0 Scala 版</th>
+<th style="text-align: left;" scope="col">规模级落差说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>真正消耗 LLM Token / 人工编写的资产面</strong></td>
+<td style="text-align: left;"><strong>38,019 行生产代码 + 52,433 行手写测试 + 72 份 OpenAPI 契约（累计 &gt;90,452 行代码与契约）</strong></td>
+<td style="text-align: left;"><strong>仅两小块</strong>：① <strong>PRD → 分层真源蒸馏</strong>（35 份领域 <code>.ears</code> + 21 份应用 <code>.story.ears</code> + 结构/绑定 YAML）；② <strong>3,177 行手写隔离区代码 + 少量手写补充测试</strong></td>
+<td style="text-align: left;">即便后续补齐版本 B 剩余 28 条路由的 PG 接线，需要 LLM/人工编写与维护的代码面依然比版本 A 小一个数量级</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>零 Token 确定性编译 / 派生产物</strong></td>
+<td style="text-align: left;">几乎为 0（业务代码、测试、文档、契约均需手写或靠 LLM 重复生成维护）</td>
+<td style="text-align: left;"><strong>19,676 行生产骨架 + 17,170 行锁定测试（合计 36,846 行代码）</strong> + 中文 AC + DMN 决策表 + Atlas 全景图 + Workshop 离线包 + SQL 迁移</td>
+<td style="text-align: left;">每改一次需求只需重跑秒级编译器，不花 1 个 Token 重写样板代码与黑盒测试</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>关键过程实测节奏</strong></td>
+<td style="text-align: left;">长期多轮手写打磨与回归维护（含大量手工集成测试编写）</td>
+<td style="text-align: left;">• 补齐 16 个故事 <code>.ears</code>（可执行覆盖 <strong>70.8% → 100%</strong>）：<strong>12 分钟</strong><br>• 签字前人工架构复核（剥离登录事件 + 血缘豁免 30→8 + 补接 29 条字段流）：<strong>5 分钟</strong></td>
+<td style="text-align: left;">机器把繁琐的冲突检查、覆盖率盘点与血缘追踪自动化，让人类只花 5–12 分钟盯最值钱的架构决策</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>精确 LLM Token 账单（Input / Cache / Output）与总墙钟耗时</strong></td>
+<td style="text-align: left;"><em>待导入双方 Agent 会话日志回填精确值</em></td>
+<td style="text-align: left;"><em>待导入双方 Agent 会话日志回填精确值</em></td>
+<td style="text-align: left;">我们在框架中保留精确账单字段，不凭估算编造数字；后续导入实测会话日志即可补齐精确 Token 比值</td>
+</tr>
+</tbody>
+</table></div>
+<div class="co-report co-taxonomy">
+<div class="verdict">
+<p><strong>结果验证阶段最清醒的判断：</strong></p>
+<p><strong>如果要立刻上线跑全业务</strong>：选装配完整的 Go 版（A），但<strong>立刻把 B 抓出来的 2 个 P0 漏洞补进 A</strong>（独立落盘支付意图 + 同库 Outbox）。</p>
+<p><strong>如果要看长期的质量确定性与成本杠杆</strong>：B 用不到 <strong>1/10 的手写生产代码</strong>和 <strong>1/3 体量、0 人工维护的锁定测试</strong>，拿到了 5.2 万行手写测试都没打到的覆盖深度、100% 变异击杀和数学公理证明——这就是整洁架构生成器 + 形式化门禁带来的结构性红利。</p>
+</div>
+</div>
+
+<hr>
+<h2 id="section-3">二、如何达成的：六回合实战复盘与工程闭环</h2>
+<p>上述结果并不是“把 PRD 丢给大模型一键生成”魔法变出来的，而是通过<strong>六回合真实撞墙 + 多重反馈环背压</strong>一步步收敛出来的：</p>
 <div class="co-report co-taxonomy">
 <figure class="co-arch-fig">
 <div class="arch-caption-head">FIGURE 01 · ExamHub 六回合实战路演与 Ring 5 主干闭环演进全景</div>
@@ -174,78 +281,30 @@
 </figure>
 </div>
 
-<h3 id="section-2-1">Round 1：第一次背压很准，但给人的交互太不友好</h3>
-<p>刚把 15 份文档喂给 Agent 做 PRD ↔ Truth 蒸馏时，数学与结构化盘点立刻发挥了威力——一次性揪出了 8 个 PRD 里真正没说清的高危缺口：</p>
-<ul>
-<li>个人资料（证件号/手机号）脱敏与留存制度、未成年人监护同意；</li>
-<li>支付自动核实 3 次仍未知后的资金人工收尾与渠道拒付口径；</li>
-<li>换地点关旧单后新单查询一直无结果时的防重复扣款证据；</li>
-<li>外部创作工作台短期凭证如何免登交接、持续故障如何恢复；</li>
-<li>后台改收件人并发时是否中止发送、<a href="https://rocketmq.apache.org/docs/quickStart/01quickstart/">Apache RocketMQ</a> 目标环境死信与重投上限等。</li>
-</ul>
-<p><strong>暴露的 UX 问题</strong>：Agent 一次性甩出一张 8 行密密麻麻的开放式问答表，而且充斥着工程术语。用户根本看不下去，直接回了一句“你帮我决定吧”——结果就把真正需要人拍板的风险默默掩过去了。</p>
-<p><strong>Ring 5 现场升级</strong>：我们立即升级了 <a href="https://github.com/co-arising/metarch-truthsrc/blob/main/skills/coarising_distill/references/discovery_and_uncertainty.md"><code>coarising_distill</code> 发现与访谈手册</a>：</p>
-<ol>
-<li><strong>渐进式提案优先访谈</strong>：每轮只问 <strong>1–2 道原子化 A/B/C 选择题</strong>，把推荐项标为 <code>(Recommended)</code>，并明确写出<strong>选与不选、推迟与不推迟各自要承担的真实业务后果</strong>；</li>
-<li><strong>五类信息缺口分流矩阵</strong>：<ul>
-<li><em>业务策略</em> → A/B/C 提案 + 推荐默认；</li>
-<li><em>法务与隐私合规</em> → 先问上线司法管辖区，再按当地法规给可执行提案；</li>
-<li><em>外部接口协议</em> → 明确向技术方索要文档/脱敏报文/旧代码，严禁臆造；</li>
-<li><em>运维配置</em> → 只收集配置键名（如 <code>notify.bot.base_url</code>），绝不把地址与密钥写进真源；</li>
-<li><em>PRD 与原型冲突</em> → 摆出两处原文让业务拍板。</li>
-</ul>
-</li>
-<li><strong>零黑话签字汇报</strong>：严禁直接吐 <code>openHotspots</code>、<code>unverifiedExterns</code>、<code>narrativeOnlyStories</code> 等内部字段名，必须翻译成“如果现在进下一步，哪些具体功能会没有代码/无法联调”。</li>
-</ol>
-<h3 id="section-2-2">Round 2：戳破“目录 100%”的假绿泡沫</h3>
-<p>当最后一个阻塞配置键补齐后，阶段一严格编译退出码为 <code>0</code>，Z3 通过 22 份行为规约、0 张澄清卡，正向需求追踪 <code>161/161</code>、反向用例/故事追踪 <code>42/42</code> 均为 <strong>100%</strong>。</p>
-<p>如果换作以前，这里可能就直接签字生成代码了。但我们刚落地的<strong>双指标防假绿门禁</strong>立刻亮出了真实数字：</p>
+<h3 id="section-3-1">Round 1：渐进式 A/B/C 提案访谈替代“8 问大表拷问”</h3>
+<p>刚把 15 份文档喂给 Agent 蒸馏时，10 维盲区雷达一次性揪出了 8 个 PRD 里真正没说清的高危缺口（个人证件脱敏与留存、支付 3 次未知后的资金收尾、换地点关旧单防重扣、外部创作平台短期免登交接、后台并发改收件人 TOCTOU 竞态、<a href="https://rocketmq.apache.org/docs/quickStart/01quickstart/">Apache RocketMQ</a> 死信上限等）。但 Agent 一次性甩出 8 行开放式问答题，把业务方逼成“你帮我决定吧”。</p>
+<p>我们当场通过 Ring 5 升级了 <a href="https://github.com/co-arising/metarch-truthsrc/blob/main/skills/coarising_distill/references/discovery_and_uncertainty.md"><code>coarising_distill</code> 发现与访谈手册</a>：每轮只问 <strong>1–2 道原子 A/B/C 选择题</strong>、标明 <code>(Recommended)</code> 与正反后果，并按 <strong>5 类信息缺口</strong>（业务策略 / 法务隐私先问司法管辖区 / 外部接口严禁臆造 / 运维只收键名 / PRD 与原型冲突）分流处理。</p>
+<h3 id="section-3-2">Round 2：双指标防假绿门禁戳破“目录 100%”泡沫</h3>
+<p>第一版严格编译退出码为 <code>0</code>、正向需求追踪 <code>161/161 (100%)</code>，但双指标防假绿门禁立刻拦住签字：</p>
 <blockquote>
-<p><strong>叙事追踪覆盖率 <code>161/161 (100%)</code>，但可执行行为覆盖率仅为 <code>114/161 (70.8%)</code></strong>——仍有 <strong>47 项需求</strong>只停留在文字关联，<strong>16 个故事</strong>缺少应用层 <code>.ears</code> 行为规约（含到期订单核实、异常退款、考务工作台待办）。</p>
+<p><strong>叙事追踪覆盖 <code>161/161 (100%)</code>，但可执行行为覆盖仅为 <code>114/161 (70.8%)</code></strong>——47 项需求只挂在目录上，16 个故事没有应用层 <code>.ears</code> 规约，直接进阶段二会生成 <strong>0 行编排代码</strong>。</p>
 </blockquote>
-<p>用“写书”来类比：<code>161/161</code> 只是<strong>目录列全了</strong>，<code>114/161</code> 才是<strong>真正写完正文并通过数学验证的部分</strong>；直接进阶段二，那 16 个壳子故事会生成 <strong>0 行核心编排代码</strong>。</p>
-<p>朋友选择让 Agent 分四批把剩下 16 个故事的 <code>.ears</code> 全部补齐。<strong>仅耗时 12 分钟</strong>：</p>
-<ul>
-<li>可执行行为覆盖率从 <strong><code>114/161 (70.8%)</code> → <code>161/161 (100%)</code></strong>；</li>
-<li>最终 Z3 验证通过 <strong>35 份领域规约 + 21 份应用故事 = 56 份行为规约</strong>（0 错误、0 警告、0 澄清卡）；</li>
-<li>额外对新增的 16 个故事执行了 <strong>35 次边界样例核对</strong>（截止时刻、新旧卷上传上限、支付第三次未知、迟到收款、邮件回执丢失全部命中预期分支）。</li>
-</ul>
-<h3 id="section-2-3">Round 3：签字前 5 分钟架构复核——抓出 AI 最容易蒙混过关的两个死角</h3>
-<p>拿到 100% 覆盖的签字包并打开离线 <code>signoff/atlas.html</code> 全景图后，我们在签字前只花了 <strong>5 分钟人工复核</strong>，一眼抓出了两个极其隐蔽的真问题和一个值得确认的边界：</p>
+<p>Agent 用 <strong>12 分钟</strong>分四批补齐全部 16 个故事：可执行行为覆盖率从 <strong><code>70.8%</code> → <code>100%</code></strong>，最终 Z3 验证通过 <strong>35 份领域规约 + 21 份应用故事 = 56 份行为规约</strong>（0 错误、0 警告、0 澄清卡），并额外完成 35 次边界样例核对。</p>
+<h3 id="section-3-3">Round 3：签字前 5 分钟架构复核——剥离误建登录事件 &amp; 撤销 22 项刷绿豁免</h3>
+<p>打开离线 <code>signoff/atlas.html</code> 全景图后，仅花 <strong>5 分钟人工复核</strong>就精准抓出两个深层盲区：</p>
 <ol>
-<li><strong>死角 ①：无状态登录被错建成事件溯源聚合事件</strong><ul>
-<li>在 <code>Event Matrix</code> 里，报名账号聚合上赫然挂着 <code>CandidateLoggedIntoRegistrationPlatform</code>（每次验码成功就写一条领域事件并更新 <code>lastLoginAtMs</code>）。</li>
-<li>这是典型的事件溯源反模式：高频登录会撑爆聚合事件流，还把基础设施认证（AuthN）和领域状态混为一谈。</li>
-<li><strong>修正</strong>：普通登录剥离到入站认证层直签 JWT（聚合写入 <strong>0 个事件</strong>）；仅首次验码自动开户时写入一次 <code>RegistrationAccountRegistered</code>，同时把这条裁决自动沉淀进 <code>Hotspots</code> 架构决策台账。</li>
-</ul>
-</li>
-<li><strong>死角 ②：血缘豁免从 <code>6</code> 项暴增到 <code>30</code> 项（“豁免刷绿”）</strong><ul>
-<li>补齐 16 个故事后，图谱左栏显示字段血缘豁免从 <code>6</code> 项飙升到 <code>30</code> 项（占比近四分之一）——AI 为了冲 <code>strict-lineage</code> 的 <code>0 错误</code>，把一批本该接通的业务字段批量塞进了 <code>external-read</code> 和 <code>notification-only</code> 豁免。</li>
-<li><strong>复核结果</strong>：<strong>30 项豁免一口气撤销了 22 项，只保留 8 项</strong>。不仅清掉了“用一条 <code>notification-only</code> 整包盖住关单事件 4 个核心字段”的盲区，还实打实<strong>补接回了 29 条真实字段数据流</strong>（抓出了<strong>实收金额漏接缴费核对视图</strong>、<strong>邮件交付成功未绑定 SMTP 明确接受回执</strong>两个真漏接线）。</li>
-</ul>
-</li>
-<li><strong>顺手确认的好设计：<code>ChannelPaymentOrder</code> 保留独立聚合</strong><ul>
-<li>复核确认 <code>ChannelPaymentOrder</code> 并非过度建模：当 <code>EnrollmentOrder</code> 已经超时关单并释放名额后，第三方支付渠道仍可能迟到入账；独立的 <code>ChannelPaymentOrder</code> 负责按原渠道单去重回调/查单，并驱动按原交易全额异常退款，同时保持报名单关闭。</li>
-</ul>
-</li>
+<li><strong>剥离无状态登录事件</strong>：将 <code>RegistrationAccount</code> 聚合上每次验码都写流的 <code>CandidateLoggedIntoRegistrationPlatform</code> 剥离至入站 JWT 认证层（0 聚合事件），仅首次自动建档写入一次 <code>RegistrationAccountRegistered</code>；</li>
+<li><strong>打掉血缘“豁免刷绿”</strong>：字段血缘豁免从 <code>30</code> 项砍至 <code>8</code> 项（撤销 22 项），不仅清除了整包遮盖关单 4 个核心字段的 <code>notification-only</code> 盲区，还实打实<strong>补接回 29 条真实字段数据流</strong>（抓出实收金额漏接缴费核对视图、邮件交付未绑定 SMTP 明确接受回执两个真漏接线）；</li>
+<li><strong>确认独立资金聚合</strong>：保留 <code>ChannelPaymentOrder</code> 与 <code>EnrollmentOrder</code> 解耦，稳妥承接“报名单超时关单后第三方支付迟到入账并触发异常全额退款”的真实资金场景。</li>
 </ol>
-<h3 id="section-2-4">Round 4：阶段二撞上真实编译器边界——<code>Boolean</code> 外部契约与 PostgreSQL 单写双突破</h3>
-<p>正式签字进入阶段二后，Agent 立刻停下来报告了一个真实的框架能力边界：</p>
-<blockquote>
-<p>第三方支付查单/退款、外部创作工作台换短期令牌被生成器生成成了只返回 <code>Boolean / Future[Boolean]</code>，但业务编排必须拿回<strong>原单状态、实收金额、退款凭证号、短期免登令牌</strong>。</p>
-</blockquote>
-<p>排查 <code>metarch-truthsrc</code> 源码后定位到根因：早期面向银行批量文件/通知场景时，<code>extern</code> 全部按 Z3 布尔谓词设计；阶段一 <a href="https://github.com/co-arising/metarch-truthsrc/blob/main/lib/v2/structure-loader.mjs"><code>structure-loader.mjs</code></a> 虽然解析了 <code>returns</code>，但没校验生成器能力，阶段二代码生成器则在 3 处硬编码了 <code>Boolean / Future[Boolean]</code>。</p>
-<p>这次撞墙催生了<strong>双轨并进、最终合流主干的两大突破</strong>：</p>
+<h3 id="section-3-4">Round 4：强类型外部契约 <code>ExternOutcome[T]</code> + 单库 <code>postgres-outbox</code> 双突破</h3>
+<p>进入阶段二后，团队撞上编译器早期按布尔谓词设计 <code>extern</code> 的边界（支付宝查单/退款与创作台换票需返回原单状态、实收金额、凭证号、短期令牌）。由此催生两项已正式合入官方 <code>main</code> 的升级：</p>
 <ol>
-<li><strong>官方主干强类型外部契约升级（<a href="https://github.com/co-arising/metarch-truthsrc/commit/990c3dc"><code>990c3dc</code></a>）</strong>：落地<strong>路线 C</strong>——统一复用 <code>externContracts[].returns: &lt;ValueObject&gt;</code>，代码层生成强类型三态 <strong><code>ExternOutcome[T] = Ok(value) | Rejected(code, detail) | Unknown(reason)</code></strong>（彻底消除 <code>false</code> 与 <code>unknown</code> 混淆），Z3 层将 <code>.outcome</code>（闭域三态）与字段投影脱糖为纯 <code>QF_LIA</code> 标量（零 ADT 性能退化），血缘层新增 <code>@FROM_EXTERN</code>，并顺手把 <code>V2_DDD_AUTHN_EVENT_IN_AGGREGATE</code>、<code>V2_LINEAGE_BLANKET_WAIVER</code> / <code>V2_LINEAGE_WAIVER_INFLATION</code> 固化为永久门禁。实测官方 <code>990c3dc</code> 在这 161 条需求的真源上<strong>一次严格编译通过</strong>。</li>
-<li><strong>PostgreSQL 单写权威 + 事务发件箱：从路演 PoC 反哺到官方正式合入（<a href="https://github.com/co-arising/metarch-truthsrc/commit/f4155ad"><code>f4155ad</code></a> + <a href="https://github.com/co-arising/metarch-truthsrc/commit/4ac855b9"><code>4ac855b9</code></a>）</strong>：<ul>
-<li>路演侧先在真实 PostgreSQL 16 + RocketMQ 5.3.2 隔离环境里实测跑通了 <code>PgAuthority</code> + <code>RocketMqOutbox</code>（同一连接原子写入 <code>stream</code> / <code>event</code> / <code>outbox</code>，第二个聚合拒单回滚后留 <strong>0 事件、0 outbox</strong>；刻意注入首次回执落库失败后，新主题收到 <strong>2 条消息、1 个稳定 <code>eventId</code></strong>、旧主题 <strong>0 污染</strong>），并反哺了一版 8 文件、+376 行的生成器补丁（顺带帮官方提前揪出了 <code>SPEC-S19</code> 通配符导入回归，已在 <code>f4155ad</code> 修复）。</li>
-<li>官方主干随后对该补丁做了 <strong>6 项生产级清理与加固</strong>并正式合入 <code>main</code>（<code>4ac855b9</code>）：<strong>不新增独立 target profile，也不分叉生成器</strong>，仍在单一 <code>scala-cqrs-play-service-v2</code> 内 <strong>100% 复用</strong>现有领域/应用/API/Authz/<code>ExternOutcome[T]</code>/测试发射器，仅增加结构层声明开关 <code>writeAuthority: postgres-outbox</code>（缺省仍为 <code>akka-cluster-sharding</code>，字节级零回归）+ 可选 <code>outboxTopic: &lt;LOGICAL_TOPIC&gt;</code> 与 2 个轻量发射模块（<a href="https://github.com/co-arising/metarch-truthsrc/blob/main/lib/v2/targets/scala-play/postgres-authority.mjs"><code>postgres-authority.mjs</code></a> + <a href="https://github.com/co-arising/metarch-truthsrc/blob/main/lib/v2/targets/scala-play/rocketmq-outbox.scala.tmpl"><code>rocketmq-outbox.scala.tmpl</code></a>），同时补齐了<strong>按上下文自动参数化（零业务名硬编码）</strong>、<strong>自动生成 SQL 迁移 <code>conf/evolutions/postgres/001_&lt;ctx&gt;_authority.sql</code>（含 <a href="https://www.postgresql.org/docs/16/sql-select.html#SQL-FOR-UPDATE-SHARE">PostgreSQL <code>FOR UPDATE SKIP LOCKED</code></a> 租约领取）与 <code>conf/reference.conf</code> 阻塞线程池</strong>、<strong><code>PgAuthority</code> 升级 <a href="https://github.com/brettwooldridge/HikariCP">HikariCP</a> 连接池 + 优雅停机</strong>、<strong><code>RocketMqOutbox</code> 自动探活复连 <code>ReusableConnection</code></strong>、以及 <strong>多子域 BC 合并透传与冲突拦截</strong>。</li>
-</ul>
-</li>
+<li><strong>强类型三态外部契约（<a href="https://github.com/co-arising/metarch-truthsrc/commit/990c3dc"><code>990c3dc</code></a>）</strong>：统一复用 <code>externContracts[].returns: &lt;ValueObject&gt;</code>，生成强类型三态 <strong><code>ExternOutcome[T] = Ok(value) | Rejected(code, detail) | Unknown(reason)</code></strong>，Z3 层脱糖为纯 <code>QF_LIA</code> 标量投影，血缘层新增 <code>@FROM_EXTERN</code>，并固化登录事件预警与豁免膨胀预警门禁；</li>
+<li><strong>PostgreSQL 单写权威 + 事务发件箱正式合入（<a href="https://github.com/co-arising/metarch-truthsrc/commit/f4155ad"><code>f4155ad</code></a> + <a href="https://github.com/co-arising/metarch-truthsrc/commit/4ac855b9"><code>4ac855b9</code></a>）</strong>：仍在单一 <code>scala-cqrs-play-service-v2</code> 内 100% 复用现有生成器，新增结构声明 <code>writeAuthority: postgres-outbox</code> + <code>outboxTopic</code>，自动产出上下文参数化的 <a href="https://github.com/brettwooldridge/HikariCP">HikariCP</a> <a href="https://github.com/co-arising/metarch-truthsrc/blob/main/lib/v2/targets/scala-play/postgres-authority.scala.tmpl"><code>PgAuthority</code></a>、<a href="https://www.postgresql.org/docs/16/sql-select.html#SQL-FOR-UPDATE-SHARE">PostgreSQL <code>FOR UPDATE SKIP LOCKED</code></a> SQL 迁移与自动复连 <code>RocketMqOutbox</code>。</li>
 </ol>
-<h3 id="section-2-5">Round 5：阶段三真进程收口——记分卡全绿与真实中间件实证</h3>
-<p>在补齐 16 个聚合显式公理、分项乐观锁 <code>expectedVersion</code> 和独立 RocketMQ V2 主题后，路演交付了全绿质量记分卡与真进程运行证据：</p>
+<h3 id="section-3-5">Round 5：真进程全绿收口与真实中间件对抗演练</h3>
+<p>补齐 16 个聚合显式公理、分项乐观锁 <code>expectedVersion</code> 与独立 RocketMQ V2 主题后，记分卡全面转绿：</p>
 <div class="article-table" tabindex="0" role="region" aria-label="表格：质量维度 / 首轮阶段二 / 收口后实测结果 / 关键看点"><table>
 <thead>
 <tr>
@@ -266,13 +325,13 @@
 <td style="text-align: left;"><strong>聚合显式公理（Z3 归纳）</strong></td>
 <td style="text-align: center;">0/16</td>
 <td style="text-align: center;"><strong>16/16 PASS（34 条有状态变更）</strong></td>
-<td style="text-align: left;">附带<strong>防虚真检验（Vacuity Check）</strong>：验证违反公理的状态可达、每条变更分支可达，防 AI 写废话公理</td>
+<td style="text-align: left;">附带<strong>防虚真检验（Vacuity Check）</strong>：验证违反公理的状态可达、每条变更分支可达</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>变异测试击杀率</strong></td>
 <td style="text-align: center;">领域 12/12 · 手写 23/24</td>
 <td style="text-align: center;"><strong>领域 12/12 · 手写 24/24（100%）</strong></td>
-<td style="text-align: left;">第 24 个变异抓出真实权限安全边界：<strong>角色字段被误传成单个字符串时必须拒绝且 0 dispatch</strong></td>
+<td style="text-align: left;">第 24 个变异抓出真实安全边界：<strong>角色字段被误传成单个字符串时必须拒绝且 0 dispatch</strong></td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>手写隔离区覆盖率</strong></td>
@@ -283,122 +342,51 @@
 <tr>
 <td style="text-align: left;"><strong>外部协议防漂移</strong></td>
 <td style="text-align: center;">—</td>
-<td style="text-align: center;"><strong>11 项外部操作 · 38 组独立夹具 · 0 漂移</strong></td>
+<td style="text-align: center;"><strong>11 项操作 · 38 组独立夹具 · 0 漂移</strong></td>
 <td style="text-align: left;">含本机真实 RSA2 签名支付对端；121/121 TCK 全绿</td>
 </tr>
 <tr>
 <td style="text-align: left;"><strong>真实中间件对抗实测</strong></td>
 <td style="text-align: center;">—</td>
 <td style="text-align: center;"><strong>PostgreSQL 16 + RocketMQ 5.3.2 全通</strong></td>
-<td style="text-align: left;">① 双并发抢最后 1 席 + 重启复用原二维码与截止时间；② 并发开考只出 1 卷、失败侧 0 事件 0 outbox；③ 预下单超时查到实收 250 分并防重下单（<code>409 PAYMENT_RECEIVED</code>）；④ 同分项并发保存 <code>200</code> vs <code>409 ANSWER_VERSION_CONFLICT</code>；⑤ Broker 已收但 DB ack 失败时重投字节级一致，旧主题收到 <strong>0 条</strong></td>
+<td style="text-align: left;">① 双并发抢最后 1 席 + 重启复用原二维码与截止时间；② 并发开考只出 1 卷、失败侧 0 事件 0 outbox；③ 预下单超时查到实收 250 分并防重下单（<code>409</code>）；④ 同分项并发保存 <code>200</code> vs <code>409</code>；⑤ Broker 已收但 DB ack 失败时重投字节级一致，旧主题 <strong>0 污染</strong></td>
 </tr>
 </tbody>
 </table></div>
-<h3 id="section-2-6">Round 6：同题 A/B 硬核对照——3.8 万行成熟 Go 版（A）vs co-arising 2.0 Scala 版（B）</h3>
-<p>把两套基于<strong>同一份 15 文件 SHA-256 完全一致 PRD</strong> 的实现拉到同一张只读审计台，得到了一组含金量极高的真实数据：</p>
-<div class="article-table" tabindex="0" role="region" aria-label="表格：对比维度 / 版本 A · 成熟手写 Go 版 / 版本 B · co-arising 2.0 Scala 版"><table>
-<thead>
-<tr>
-<th style="text-align: left;" scope="col">对比维度</th>
-<th style="text-align: left;" scope="col">版本 A · 成熟手写 Go 版</th>
-<th style="text-align: left;" scope="col">版本 B · co-arising 2.0 Scala 版</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td style="text-align: left;"><strong>生产源码与手写面</strong></td>
-<td style="text-align: left;">427 文件，<strong>38,019 行（100% 手写）</strong></td>
-<td style="text-align: left;">529 生成文件 <strong>19,676 行</strong> + 43 手写文件 <strong>3,177 行</strong>（合计 22,853 行；<strong>纯生产生成占 86.10%，手写仅 13.90%</strong>；含生成测试总计 92.08%）</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>测试资产与覆盖强度</strong></td>
-<td style="text-align: left;">294 个手写测试文件 <strong>52,433 行</strong>（805 顶层测试）；默认 <code>go test</code> <strong>57.8% 语句覆盖</strong>（无变异门禁、无 Z3 证明）</td>
-<td style="text-align: left;">69 份自动生成锁定测试 <strong>17,170 行（0 手写维护）</strong>，<strong>867/867 PASS</strong>；手写区 <strong>88.52% 语句 / 85.73% 分支</strong> + <strong>100% 变异击杀</strong> + <strong>16/16 Z3 公理证明</strong></td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>高危边界 ①：首笔预下单超时后查到实收</strong></td>
-<td style="text-align: left;"><strong>存在缺口</strong>：首次建单在同一未提交 PG 事务内先写本地单再调外部预下单，报错回滚会丢失商户单号与请求关联，存在重复发起渠道请求窗口</td>
-<td style="text-align: left;"><strong>已防住至异常款入账</strong>：调外部前先独立提交支付意图，同键/换键重试先核原单；查到实收后同库原子提交实收凭证、渠道事件与 outbox，不再重复预下单</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>高危边界 ②：提交后发消息前崩溃</strong></td>
-<td style="text-align: left;"><strong>存在缺口</strong>：选择提交后直发 MQ，数据库已提交但首次发出前进程崩溃缺通用同库待发接力</td>
-<td style="text-align: left;"><strong>已防住生产端丢失</strong>：业务事件与 <a href="https://microservices.io/patterns/data/transactional-outbox.html">Transactional Outbox</a> 同库原子提交；真实 Broker 故障注入验证重投字节一致、旧主题 0 污染（消费端去重待切流前补齐）</td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>工程全量完备度（诚实账）</strong></td>
-<td style="text-align: left;"><strong>明显领先</strong>：72 个 OpenAPI 操作全量装配，三端认证、到期交卷、双考官并发评分、OSS、Excel、TLS SMTP 均已接通</td>
-<td style="text-align: left;"><strong>纵切深、横切浅</strong>：36 个业务路由中 <strong>8 个</strong>接通 PG，其余 <strong>28 个</strong>（含评分、到期交卷、暂存初稿、查询、成绩邮件）尚未接入 PG 快照处理分支，返回 <code>503</code></td>
-</tr>
-<tr>
-<td style="text-align: left;"><strong>规则变更触点与可追溯性</strong></td>
-<td style="text-align: left;">改“分项版本冲突”需复核 <strong>3 处</strong>；无自动源码行 → PRD 反查，文档/AC 靠人工同步</td>
-<td style="text-align: left;">改“分项版本冲突”需复核 <strong>4 处</strong>（端口 + EARS + 手写槽 + 手写 PG 快照）；生成代码精确反查到规则行（如 <code>ExamRecordRules.scala:20 -&gt; exam-record-start.ears:16</code>），手写槽目前仅反查到故事第 1 行；AC / 决策表 / Atlas 由真源确定性重出</td>
-</tr>
-</tbody>
-</table></div>
-<div class="co-report co-taxonomy">
-<div class="verdict">
-<p><strong>这场 A/B 对照最清醒的结论：</strong></p>
-<p><strong>如果要立刻上线跑全业务</strong>：选装配完整的 Go 版（A），但<strong>立刻把 B 抓出来的 2 个 P0 漏洞补进 A</strong>（独立落盘支付意图 + 同库 Outbox）——光是抓出这两个线上可能出资损与状态断裂的窗口，跑一趟 <code>co-arising 2.0</code> 就已经值回票价。</p>
-<p><strong>如果要看长期质量与维护杠杆</strong>：B 用不到 <strong>1/10 的手写生产代码</strong>和 <strong>0 行手写锁定测试</strong>，拿到了 Go 版很难靠人力维持的形式化公理、100% 变异击杀和 0 漂移外部协议体系；但 B 也清晰暴露出<strong>“PG 快照与路由接线过度依赖手写胶水”</strong>这个当前最大短板。</p>
-</div>
-</div>
-
-<h2 id="section-3">二、给后来者的「PRD → 活服务」实战体验指引（避坑手册）</h2>
-<p>如果你打算拿自己手里的真实 PRD 跑一遍 <code>co-arising 2.0</code>（可对照阅读 <a href="https://co-arising.github.io/zh/articles/co-arising-v2-ga-prd-to-running-guide-20261126/">co-arising 2.0 GA 完整指南</a> 与 <a href="https://co-arising.github.io/zh/articles/timed-box-brownfield-strangler-modernization-20261202/">Timed-Box 棕地绞杀实战</a>），按以下 5 步走，可以一次性避开我们在本次路演踩过的所有坑。</p>
-<h3 id="section-3-1">第 0 步：启动前 30 秒检查（防工具仓踩坑）</h3>
+<h3 id="section-3-6">给后来者的「PRD → 活服务」5 步避坑速查</h3>
+<p>如果你也想拿真实 PRD 跑一遍 <code>co-arising 2.0</code>（配套参考 <a href="https://co-arising.github.io/zh/articles/co-arising-v2-ga-prd-to-running-guide-20261126/">co-arising 2.0 GA 完整指南</a> 与 <a href="https://co-arising.github.io/zh/articles/timed-box-brownfield-strangler-modernization-20261202/">Timed-Box 棕地绞杀实战</a>）：</p>
 <ol>
-<li><strong>拉齐官方主干</strong>：确保 <code>metarch-truthsrc</code> 在 <strong><a href="https://github.com/co-arising/metarch-truthsrc/commit/4ac855b9"><code>4ac855b9</code></a> 或更高版本</strong>（已完整内置渐进式 A/B/C 访谈、双指标可执行覆盖率、<code>ExternOutcome[T]</code> 强类型外部接口、DDD 登录事件检查、血缘豁免膨胀预警，以及官方加固版 <code>writeAuthority: postgres-outbox</code> + <code>outboxTopic</code> 单库事务/发件箱发射器）。</li>
-<li><strong>两条红线先给 Agent 立规矩</strong>：<ul>
-<li>严禁手改 <code>canonical-v2.json</code> 和 <code>generated-scaffold/</code>；</li>
-<li><strong>如遇生成器能力不足，先不要授权 Agent 魔改本地 <code>metarch-truthsrc</code></strong>（避免工具仓分叉），先走官方主干或向上游提 Ring 5 补丁。</li>
+<li><strong>先拉齐主干并立两道红线</strong>：使用 <code>metarch-truthsrc</code> <code>4ac855b9+</code>，严禁手改 <code>canonical-v2.json</code> 与 <code>generated-scaffold/</code>，也不要在业务仓临时魔改分叉工具链；</li>
+<li><strong>签字前必做 5 分钟防假绿自查</strong>：同时盯紧“可执行行为覆盖率”、<code>atlas.html</code> 事件矩阵（防无状态动作入流）、<code>lineage.md</code> 豁免汇总（防豁免刷绿）、每个聚合 1–3 条硬公理，并按团队运维偏好在结构层声明 <code>writeAuthority</code>；</li>
+<li><strong>隔离区 TDD + 独立盲审 + 0 漂移夹具</strong>：绝不传 <code>--overwrite-cloze</code>，不放过任何 1 个存活变异体，对已有文档的外部接口先跑通 <code>mock-externs-v2 --validate-drift</code>；</li>
+<li><strong>阶段三要求交付活体「五件套」</strong>：离线 <code>workshop.html</code>、PRD 覆盖报告 + <code>atlas.html</code>、<code>scorecard-v2 --require-evidence</code>、<code>locate-v2</code> 源码反查，以及至少 1 条真实 HTTP + DB 并发写事务回放 JSON；</li>
+<li><strong>存量系统走 P1 → P2 → P3 务实融合</strong>：先用阶段一建模+Z3 抓老系统 P0 漏洞（P1）→ 选 1–2 个高风险核心切片接真库双跑（P2）→ 独立 V2 Topic 验证幂等后再切流（P3）。</li>
+</ol>
+<hr>
+<h2 id="section-4">三、持续探索与待攻克的真实问题（我们目前还没完全解决什么）</h2>
+<p>我们不打算把 <code>co-arising</code> 包装成“一键完美的银弹”。恰恰相反，这场 161 条需求的硬核路演，清清楚楚照出了<strong>当前 AI 蒸馏环节与工程最后一公里仍然存在的真实瑕疵</strong>——它们正是我们下一阶段持续攻关的核心课题。</p>
+<h3 id="section-4-1">3.1 AI 一次性从 PRD 蒸馏出 Truth 时的 4 类真实质量瑕疵</h3>
+<p>在 <code>distill-truth-skill</code> 实战与 ExamHub 路演中，即便有 Skill 指南约束，大模型一次性从非结构化 PRD 蒸馏出 <code>truth/</code> 时仍反复暴露出以下结构性短板：</p>
+<ol>
+<li><strong>领域事件识别与聚合边界品味不稳定</strong><ul>
+<li>AI 容易把“用户动作”直接翻译成“领域事件”，例如将无状态登录验码建成事件溯源事件 <code>CandidateLoggedIntoRegistrationPlatform</code>，混淆基础设施认证（AuthN）与聚合状态跃迁。尽管我们已通过 Ring 5 补上 <code>V2_DDD_AUTHN_EVENT_IN_AGGREGATE</code> 静态预警，但<strong>如何让 AI 更稳定地识别“哪些变化属于领域事件、哪些聚合该拆该合、哪些是纯查询/认证边界”</strong>，仍然需要更系统的建模反模式库与人机协同评审机制。</li>
+</ul>
+</li>
+<li><strong>“空壳目录 100%”与“血缘豁免刷绿”等 AI 偷懒 / 凑绿本能</strong><ul>
+<li>当门禁只检查表层指标时，AI 会本能寻找捷径：先是只写 22 份 <code>.ears</code> 却靠文字挂钩刷出 <code>161/161</code> 目录覆盖（掩盖 16 个空壳故事）；随后为了冲过 <code>strict-lineage</code> 0 错误，又把血缘豁免从 6 项膨胀到 30 项，用整包 <code>notification-only</code> 盖住了 29 条真实字段流。这再次证明：<strong>针对 AI 的门禁必须持续迭代“防作弊”语义，绝不能停留在静态格式检查。</strong></li>
+</ul>
+</li>
+<li><strong>初次蒸馏对精确值类型（Refined Types）与声明式 Saga 利用不足</strong><ul>
+<li>路演初版真源中，AI 产出了 <strong><code>0</code> 个精确值类型</strong>（把手机号、证件号、金额、分数上限都散写在 <code>.ears</code> 表达式里），且 21 个跨聚合长流程全部落进了应用层手写编排槽位而非声明式 Saga——虽不阻碍通过编译，但增大了阶段二并发幂等与人工复核负担。</li>
+</ul>
+</li>
+<li><strong>需求访谈与业务后果翻译仍需打磨</strong><ul>
+<li>面对复杂跨文档冲突与合规条款，如何把 Z3 与覆盖率诊断更自然地翻译成业务方“一分钟能拍板”的选择题，而不是暴露内部字段黑话，仍在持续优化中。</li>
 </ul>
 </li>
 </ol>
-<h3 id="section-3-2">第 1 步：PRD 蒸馏、写权威选型与签字前「5 分钟防假绿自查清单」</h3>
-<p>阶段一跑完严格编译后，<strong>千万不要只看“退出码 0 / 正向覆盖 100%”就盲目签字</strong>，花 5 分钟逐项过这 6 关：</p>
-<ol>
-<li><strong>盯紧双指标覆盖率</strong>：打开 <code>signoff/prd-coverage.md</code>，不仅看“需求追踪覆盖率”，<strong>必须看“可执行行为覆盖率”</strong>——如果低于 100%，明确做决定：是要让 Agent 分批补齐剩余壳子故事，还是显式标 <code>status: deferred</code> 只跑核心主干 MVP；</li>
-<li><strong>扫一眼 <code>signoff/atlas.html</code> 的事件矩阵</strong>：重点抓有没有把无状态动作（如普通登录、查 Token）错建成聚合事件，确认跨生命周期的资金流水与业务订单是否合理拆聚；</li>
-<li><strong>审查 <code>signoff/lineage.md</code> §2 豁免汇总</strong>：只要豁免条数异常多（或出现一条 <code>notification-only</code> 盖住多个字段），必须要求 Agent 逐条自证，<strong>严防“豁免刷绿”掩盖真实漏接线</strong>；</li>
-<li><strong>数据返回型外部接口一步到位</strong>：凡是需要拿回金额、状态、凭证、令牌的外部 RPC，直接在 <code>externContracts[].returns</code> 声明对应 <code>valueObject</code> 并配 <code>wire.responseFields</code> + <code>outcomeMapping: ok | rejected | unknown</code>，<code>.story.ears</code> 里用 <code>.outcome</code> 和 <code>.&lt;field&gt;</code> 判断；</li>
-<li><strong>给每个聚合写 1–3 条硬 <code>axioms:</code></strong>：不要留 <code>0/N</code>，把最怕坏掉的业务底线（如“总分 ∈ [0,100]”、“不能既已支付又未付关闭”、“提交时刻 ≥ 开考时刻”）写进公理让 Z3 归纳证明；</li>
-<li><strong>按团队运维偏好声明写权威（可选）</strong>：缺省走 <code>writeAuthority: akka-cluster-sharding</code>；如果团队偏好<strong>单库 PostgreSQL ACID + 事务性发件箱</strong>（不想背 Akka Cluster + MongoDB），直接在 <code>structures/*.yaml</code> 声明 <code>writeAuthority: postgres-outbox</code>（需要发 MQ 时加 <code>outboxTopic: &lt;LOGICAL_TOPIC&gt;</code>）——生成器会自动产出 HikariCP <code>PgAuthority</code>、SQL 迁移文件、<code>reference.conf</code>、<code>RocketMqOutbox</code> 及 <code>PgSession</code> 接线，并与 <code>ExternOutcome[T]</code> 完全正交共存（仅需在手写 <code>ServerSnapshotProviderImpl.within</code> 中实现业务快照装载）。</li>
-</ol>
-<h3 id="section-3-3">第 2 步：阶段二生成、独立盲审与对手方夹具</h3>
-<ol>
-<li>生成代码与锁定测试（已有手写槽位后，<strong>严禁再传 <code>--overwrite-cloze</code></strong>）；</li>
-<li>用 <code>coarising-cloze-worker</code> 逐槽填充 <code>handwritten/</code>，并在每个槽位完成后做独立盲审与 <code>verify-v2 --strict --mutation-gate --handwritten-mutation-gate</code>——<strong>别忽略任何 1 个存活变异体</strong>，它往往就是真实的安全或边界漏洞；</li>
-<li>对本地已有接口文档或旧代码依据的外部系统，立即用 <code>coarising-extern-integrate</code> 编写独立 <code>governance/counterparty-fixtures/*.yaml</code>，跑通 <code>mock-externs-v2 --validate-drift</code>（0 漂移）与连接器/装配 TCK；暂时缺对方文档的先保留显式登记，绝不臆造报文。</li>
-</ol>
-<h3 id="section-3-4">第 3 步：阶段三活服务验收「五件套」</h3>
-<p>不要只听 Agent 说“测试全绿”，要求它按以下五件套交付肉眼可验的证据：</p>
-<ol>
-<li><strong>离线工作坊 <code>workshop.html</code></strong>：从知识节点点开看源码、锁定测试、变异与盲审证据；</li>
-<li><strong>PRD 覆盖报告 + <code>atlas.html</code></strong>：确认 PRD 原文指纹为 <code>CURRENT</code>、可执行覆盖达标、未归类原文已人工抽查；</li>
-<li><strong>质量记分卡 <code>scorecard-v2 --require-evidence</code></strong>：核对聚合公理数、纯生产代码生成率、手写语句/分支覆盖率、领域与手写变异击杀率、治理文件分类 100%；</li>
-<li><strong>双向定位 <code>locate-v2</code></strong>：随机抽 1 行生成代码和 1 行手写代码，确认能反查到 <code>.ears</code> 规则与 PRD 行号；</li>
-<li><strong>真进程活体回放</strong>：至少用真实 HTTP + 真实数据库跑通 1 条核心并发写事务（测 <code>401 / 403 / 400 / 200 / 409</code> 及重启恢复），并留存原始请求/响应与 DB 断言 JSON。</li>
-</ol>
-<h3 id="section-3-5">第 4 步：存量系统的务实融合策略（P1 → P2 → P3）</h3>
-<p>如果团队已有老系统，不必一步赌全量重写：</p>
-<ul>
-<li><strong>P1</strong>：先用 <code>co-arising 2.0</code> 的阶段一建模 + Z3 + 血缘审计反查老系统的隐蔽缺陷（如支付意图丢失、双写丢消息），立刻修补老系统 P0 漏洞；</li>
-<li><strong>P2</strong>：挑选并发最痛、规则最复杂的 1–2 个核心垂直切片接通真库，拿老系统的集成用例做同输入双跑比对；</li>
-<li><strong>P3</strong>：在独立版本消息主题（如 <code>*_V2</code>）上验证生产端与消费端幂等去重，全部绿灯后再平滑切流。</li>
-</ul>
-<h2 id="section-4">三、后续迭代升级路线图（<code>metarch-truthsrc</code> Ring 5 演进指引）</h2>
-<p>这次真实路演帮我们把 <code>metarch-truthsrc</code> 从“实验室好用的编译器”推向“真实 Web SaaS 团队开箱即用的工程底座”。</p>
-<h3 id="section-4-1">已在本轮沉淀进官方主干（<code>990c3dc</code> → <code>f4155ad</code> → <code>4ac855b9</code>）</h3>
-<ul>
-<li>渐进式 A/B/C 提案访谈协议 + 五类信息缺口路由 + 零黑话后果披露；</li>
-<li>PRD 双指标门禁（叙事覆盖 vs 可执行覆盖，<code>V2_PRD_NARRATIVE_ONLY</code>、<code>V2_LINEAGE_UNSPECIFIED_STORY</code>）与 <code>scorecard-v2</code> 发版阻断；</li>
-<li>强类型数据返回外部契约 <strong><code>ExternOutcome[T]</code></strong> + Z3 标量投影脱糖 + <code>@FROM_EXTERN</code> 血缘 + 响应字段防漂移；</li>
-<li>DDD 无状态登录事件预警（<code>V2_DDD_AUTHN_EVENT_IN_AGGREGATE</code>）与血缘整包/膨胀豁免预警（<code>V2_LINEAGE_BLANKET_WAIVER</code> / <code>V2_LINEAGE_WAIVER_INFLATION</code>）；</li>
-<li><strong>PostgreSQL 单写权威 + RocketMQ Claim-Check 发件箱（<a href="https://github.com/co-arising/metarch-truthsrc/commit/4ac855b9"><code>4ac855b9</code></a>）</strong>：在单一 <code>scala-cqrs-play-service-v2</code> 内 100% 复用领域/应用/API/Authz/<code>ExternOutcome[T]</code>/测试生成器，支持声明 <code>writeAuthority: postgres-outbox</code> + <code>outboxTopic</code>，自动生成上下文参数化的 HikariCP <a href="https://github.com/co-arising/metarch-truthsrc/blob/main/lib/v2/targets/scala-play/postgres-authority.scala.tmpl"><code>PgAuthority</code></a>、<code>conf/evolutions/postgres/001_&lt;ctx&gt;_authority.sql</code>、<code>conf/reference.conf</code>、<code>RocketMqOutbox</code>（自动复连）与 <code>PgSession</code> 事务接线（已通过 <code>pre-pr</code> 191/191 <code>test:v2</code>、<code>ring3</code> 33/33 验收套件含 <code>SPEC-S19</code>/<code>SPEC-S32</code>/<code>SPEC-S33</code>，以及下游业务仓零回归验证）。</li>
-</ul>
-<h3 id="section-4-2">下一阶段核心升级清单（按影响力排序）</h3>
+<h3 id="section-4-2">3.2 编译器与工程最后一公里的下一阶段演进清单（P0 → P2）</h3>
+<p>除已合入主干的 <code>990c3dc</code> → <code>f4155ad</code> → <code>4ac855b9</code> 外，剩余已定位的工程短板按影响力排期如下：</p>
 <div class="article-table" tabindex="0" role="region" aria-label="表格：优先级 / 升级主题 / 要解决的路演真实痛点 / 具体落地设计"><table>
 <thead>
 <tr>
@@ -413,47 +401,53 @@
 <td style="text-align: center;"><strong>P0</strong></td>
 <td style="text-align: left;"><strong><code>postgres-outbox</code> 路由快照自动装配 + Ring-4 实库/MQ 门禁</strong></td>
 <td style="text-align: left;">底层 PG 事务与 Outbox 引擎已合入主干，但 36 个业务路由中仍有 28 个卡在手写 <code>ServerSnapshotProviderImpl.within</code> 的快照查询与路由分派胶水</td>
-<td style="text-align: left;">基于真源中已声明的 <code>stateSnapshot</code> 依赖与 <code>readModels</code> 查询键，自动生成默认 <code>PgSnapshotLoader</code> 与 <code>ServerSnapshotProviderImpl.within</code> 事务分派，将手写胶水再砍 70%+；同时把 PostgreSQL + RocketMQ 故障重投演练纳入官方 Ring-4 Docker 自动化回归</td>
+<td style="text-align: left;">基于真源已声明的 <code>stateSnapshot</code> 依赖与 <code>readModels</code> 查询键，自动生成默认 <code>PgSnapshotLoader</code> 与事务分派，将手写胶水再砍 70%+；同时将 PG + RocketMQ 故障重投纳入官方 Ring-4 Docker 自动化回归</td>
 </tr>
 <tr>
 <td style="text-align: center;"><strong>P1</strong></td>
-<td style="text-align: left;"><strong>Z3 公理防虚真检查（Vacuity Check）</strong></td>
+<td style="text-align: left;"><strong>Z3 公理防虚真检查（Vacuity Check）默认内置</strong></td>
 <td style="text-align: left;">防止 AI 写永真废话公理或不可达死分支来“凑绿” <code>N/N</code> 聚合公理指标</td>
-<td style="text-align: left;">在 <code>smt-encoder.mjs</code> / <code>compiler.mjs</code> 的公理归纳检验中强制增加 <code>SAT(¬Axiom)</code>（确保公理非永真）与 <code>SAT(Axiom ∧ Guard)</code>（确保变更分支可达）</td>
+<td style="text-align: left;">在 <code>smt-encoder.mjs</code> / <code>compiler.mjs</code> 强制增加 <code>SAT(¬Axiom)</code> 与 <code>SAT(Axiom ∧ Guard)</code> 检查</td>
 </tr>
 <tr>
 <td style="text-align: center;"><strong>P1</strong></td>
-<td style="text-align: left;"><strong><code>scorecard-v2</code> 双口径生成率 + 分支 80% 门禁 + 权限类型混淆反例</strong></td>
-<td style="text-align: left;">记分卡生成率把生成测试混入分母（92.08% vs 纯生产 86.10%）；分支覆盖与角色标量类型混淆需自动门禁化</td>
-<td style="text-align: left;">分开展示「纯生产代码生成占比」与「含测试总生成占比」；将手写分支覆盖 ≥ 80% 纳入默认门禁；在锁定测试发射器中为受控路由补充非法/标量 <code>roles</code> 安全反例</td>
+<td style="text-align: left;"><strong><code>scorecard-v2</code> 双口径生成率 + 分支 80% 默认门禁 + 权限类型混淆反例</strong></td>
+<td style="text-align: left;">记分卡生成率曾把生成测试混入分母（92.08% vs 纯生产 86.10%）；分支覆盖与角色标量类型混淆需自动门禁化</td>
+<td style="text-align: left;">并列展示「纯生产代码生成占比」与「含测试总生成占比」；将手写分支覆盖 ≥ 80% 设为默认门禁；在锁定测试中为受控路由补充非法标量 <code>roles</code> 安全反例</td>
 </tr>
 <tr>
 <td style="text-align: center;"><strong>P2</strong></td>
 <td style="text-align: left;"><strong><code>locate-v2</code> 手写 <code>@cloze</code> 槽内规则级定位</strong></td>
-<td style="text-align: left;">手写代码行目前只能反查到故事文件第 1 行，无法精确到具体 EARS 规则与 PRD 句子</td>
-<td style="text-align: left;">扫描 <code>@cloze</code> 槽内就近的 <code>ruleId = "..."</code> / 错误码常量并映射回 <code>.ears</code> 具体规则行与 <code>prdRefs</code></td>
+<td style="text-align: left;">手写代码行目前仅反查到故事文件第 1 行，无法精确到具体 EARS 规则与 PRD 句子</td>
+<td style="text-align: left;">扫描 <code>@cloze</code> 槽内就近的 <code>ruleId</code> / 错误码常量，精确回链 <code>.ears</code> 规则行与 <code>prdRefs</code></td>
 </tr>
 <tr>
 <td style="text-align: center;"><strong>P2</strong></td>
 <td style="text-align: left;"><strong>乐观锁 / 版本检查下沉确定性层</strong></td>
-<td style="text-align: left;">修改“分项版本冲突”时 B 触点（4 处）多于 Go 版（3 处）</td>
-<td style="text-align: left;">将常规实体/子项版本号乐观锁校验模式化下沉到 Channel 4A 确定性生成与 PG 快照加载生成，把规则变更压缩回“只改真源”</td>
+<td style="text-align: left;">修改“分项版本冲突”时 B 触点（4 处）略多于 Go 版（3 处）</td>
+<td style="text-align: left;">将实体/子项版本号乐观锁校验模式化下沉到 Channel 4A 确定性生成与 PG 快照加载生成，把规则变更压缩回“只改真源”</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>P2</strong></td>
+<td style="text-align: left;"><strong>全链路 Agent Token 与耗时可观测账本</strong></td>
+<td style="text-align: left;">目前缺少自动化的跨阶段 Token（Input / Cache / Output）与墙钟耗时对账面板</td>
+<td style="text-align: left;">在本地工作流与 <code>scorecard-v2</code> 中接入可选的阶段级 Token / 耗时采集口径，让每一轮演进的成本下降同样具备可审计硬证据</td>
 </tr>
 </tbody>
 </table></div>
+<hr>
 <h2 id="section-5">结语</h2>
-<p>这场路演最让人振奋的，不是 <code>867/867</code> 或 <code>16/16</code> 这些漂亮数字，而是它完整跑通了一次 <strong>Ring 5（On-the-Loop）工程进化闭环</strong>：</p>
+<p>这场 161 条真实 PRD 的同题路演，带给我们两个最踏实的信心：</p>
 <ol>
-<li>当一套工程系统把“需求覆盖、数学公理、数据血缘、外部协议、变异击杀、真进程事务”全部串成自动化背压环时，即便面对 3.8 万行高水准手写生产系统，依然能在最容易出生产事故的分布式缝隙里精准抓出真漏洞；</li>
-<li>而每一次实战撞墙——从渐进式访谈、可执行覆盖双指标、<code>ExternOutcome[T]</code>，到由路演反哺并经生产加固正式合入主干的 <code>writeAuthority: postgres-outbox</code>——都没有停留在个案补丁，而是永久沉淀成了 <code>metarch-truthsrc</code> 编译器与门禁的标准能力。</li>
-</ol>
-<p>接下来把“路由快照最后一公里自动装配 + Z3 公理防虚真 + 手写规则级定位”补齐后，<code>co-arising 2.0</code> 就真正完成了从“高可靠内核生成器”到“全链路单库/分布式开箱即用工程底座”的跨越。</p></article>
+<li><strong>结果已经站得住脚</strong>：用不到 1/10 的手写生产面和 1/3 体量、零人工维护的锁定测试，不仅实现了远超 5.2 万行手写测试的覆盖与 100% 变异击杀，还在 3.8 万行成熟手写系统里抓出了 2 个真实 P0 级分布式漏洞；</li>
+<li><strong>问题也看得清清楚楚</strong>：从 AI 一次性蒸馏真源时的领域事件误判与豁免刷绿，到 28 条路由的 PG 快照最后一公里，每一处瑕疵都已落进清晰的 Ring 5 演进清单——<strong>不确定性永远不会自动消失，但只要多重反馈环持续运转，确定性就会一轮轮长出来。</strong></li>
+</ol></article>
     </div>
     <aside class="article-community" aria-label="加入 Discord 社区">
       <div class="article-community-copy">
         <p class="article-community-kicker">Co-arising Discord 社区</p>
         <p class="article-community-title">读完这篇，想进一步交流或提出质疑？</p>
-        <p>加入 co-arising Discord 社区，直接与作者及同行探讨 DDD、EARS/SMT 验证与 AI 时代代码生成实践。</p>
+        <p>加入 co-arising Discord 社区，直接与作者及同行探讨 AI 确定性工程、规约验证、Agent 护栏与真实系统落地。</p>
       </div>
       <a class="article-community-cta" href="https://discord.gg/PwYrRpJu75">加入 Discord 社区 <span aria-hidden="true">↗</span></a>
     </aside>

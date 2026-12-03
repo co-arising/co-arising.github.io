@@ -345,6 +345,15 @@
   body.embed-mode .hud-top { justify-content: flex-end; top: 10px; right: 10px; left: 10px; }
   body.embed-mode .hud-bottom { bottom: 10px; left: 10px; right: 10px; }
   body.embed-mode .inspector { top: 64px; bottom: 56px; width: 300px; }
+  body.hero-mode .hud-top,
+  body.hero-mode .hud-bottom,
+  body.hero-mode .plane-dock,
+  body.hero-mode .inspector,
+  body.hero-mode .mobile-bar,
+  body.hero-mode .mobile-sheet,
+  body.hero-mode .mobile-bottom-dock { display: none !important; }
+  body.hero-mode .tooltip { max-width: 215px; padding: 7px 9px; font-size: 11px; }
+  body.hero-mode .tt-title { font-size: 12px; }
 
   .mobile-bar, .mobile-sheet, .mobile-bottom-dock { display: none; }
 
@@ -619,8 +628,11 @@ const GRAPH = {"meta": {"repo": "appssv-v2 @ 2a9d100", "toolchain": "metarch-tru
 (() => {
   const params = new URLSearchParams(window.location.search);
   const IS_EMBED = params.get("embed") === "1";
+  const IS_HERO = params.get("hero") === "1";
   let LANG = params.get("lang") === "en" ? "en" : "zh";
-  if (IS_EMBED) {
+  if (IS_HERO) {
+    document.body.classList.add("hero-mode");
+  } else if (IS_EMBED) {
     document.body.classList.add("embed-mode");
     const fsBtn = document.getElementById("btnFullscreenLink");
     if (fsBtn) {
@@ -890,6 +902,11 @@ const GRAPH = {"meta": {"repo": "appssv-v2 @ 2a9d100", "toolchain": "metarch-tru
   // =========================================================================
   function isMobileView() { return W <= 980; }
   function defaultCamForViewport() {
+    if (IS_HERO) {
+      const minDim = Math.max(220, Math.min(W, H));
+      const heroDist = Math.round((565 * 940) / (minDim * 0.48));
+      return { yaw: 0.26, pitch: 1.50, dist: heroDist, panX: 0, panY: 0 };
+    }
     if (IS_EMBED) {
       const m = W < 640;
       return { yaw: 0.44, pitch: 0.86, dist: m ? 1580 : 1130, panX: 0, panY: m ? 8 : 16 };
@@ -905,12 +922,21 @@ const GRAPH = {"meta": {"repo": "appssv-v2 @ 2a9d100", "toolchain": "metarch-tru
     yaw: initCam.yaw, pitch: initCam.pitch, dist: initCam.dist, panX: initCam.panX, panY: initCam.panY,
     tYaw: initCam.yaw, tPitch: initCam.pitch, tDist: initCam.dist, tPanX: initCam.panX, tPanY: initCam.panY,
   };
+  if (IS_HERO) {
+    window.addEventListener("resize", () => {
+      const next = defaultCamForViewport();
+      cam.tDist = next.dist;
+      cam.tPanX = 0;
+      cam.tPanY = 0;
+    });
+  }
 
+  const prefersReducedMotion = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   const state = {
-    autoRotate: true,
+    autoRotate: !(IS_HERO && prefersReducedMotion),
     showPulses: true,
     showPetals: true,
-    showLabels: true,
+    showLabels: !IS_HERO,
     backpressureOnly: false,
     activePlane: null,
     activeDomain: "all",
@@ -1071,15 +1097,24 @@ const GRAPH = {"meta": {"repo": "appssv-v2 @ 2a9d100", "toolchain": "metarch-tru
     ctx.restore();
 
     // Core label
-    if (state.showLabels && core.scale > 0.45) {
+    if ((state.showLabels && core.scale > 0.45) || IS_HERO) {
       ctx.save();
       ctx.textAlign = "center";
-      ctx.font = `700 ${Math.max(10, Math.round(12 * core.scale))}px -apple-system, "PingFang SC", sans-serif`;
-      ctx.fillStyle = "rgba(255,255,255,0.92)";
-      ctx.fillText(I18N[LANG].coreTitle, core.x, core.y - 4 * core.scale);
-      ctx.font = `500 ${Math.max(8, Math.round(9.5 * core.scale))}px "SF Mono", Menlo, monospace`;
-      ctx.fillStyle = "rgba(155, 246, 216, 0.85)";
-      ctx.fillText("canonical-v2 · Z3 SMT", core.x, core.y + 10 * core.scale);
+      if (IS_HERO) {
+        ctx.font = `700 10.5px -apple-system, "PingFang SC", sans-serif`;
+        ctx.fillStyle = "rgba(255,255,255,0.95)";
+        ctx.fillText("co-arising", core.x, core.y - 2);
+        ctx.font = `500 8px "SF Mono", Menlo, monospace`;
+        ctx.fillStyle = "rgba(155, 246, 216, 0.88)";
+        ctx.fillText(LANG === "en" ? "Spec · Proof" : "规约 · 证明", core.x, core.y + 9);
+      } else {
+        ctx.font = `700 ${Math.max(10, Math.round(12 * core.scale))}px -apple-system, "PingFang SC", sans-serif`;
+        ctx.fillStyle = "rgba(255,255,255,0.92)";
+        ctx.fillText(I18N[LANG].coreTitle, core.x, core.y - 4 * core.scale);
+        ctx.font = `500 ${Math.max(8, Math.round(9.5 * core.scale))}px "SF Mono", Menlo, monospace`;
+        ctx.fillStyle = "rgba(155, 246, 216, 0.85)";
+        ctx.fillText("canonical-v2 · Z3 SMT", core.x, core.y + 10 * core.scale);
+      }
       ctx.restore();
     }
   }
@@ -1091,7 +1126,7 @@ const GRAPH = {"meta": {"repo": "appssv-v2 @ 2a9d100", "toolchain": "metarch-tru
 
     // Smooth camera damping
     if (state.autoRotate && !dragging) {
-      cam.tYaw += dt * 0.11;
+      cam.tYaw += dt * (IS_HERO ? 0.14 : 0.11);
     }
     cam.yaw += (cam.tYaw - cam.yaw) * Math.min(1, dt * 7);
     cam.pitch += (cam.tPitch - cam.pitch) * Math.min(1, dt * 7);
@@ -1200,7 +1235,7 @@ const GRAPH = {"meta": {"repo": "appssv-v2 @ 2a9d100", "toolchain": "metarch-tru
 
         // Petal outer title badge
         const lp = project(pp.labelPos);
-        if (lp.visible) {
+        if (lp.visible && !IS_HERO) {
           ctx.save();
           ctx.textAlign = "center";
           const fSize = Math.max(11, Math.min(16, Math.round(13.5 * lp.scale)));
@@ -1450,7 +1485,7 @@ const GRAPH = {"meta": {"repo": "appssv-v2 @ 2a9d100", "toolchain": "metarch-tru
       lastY = my;
       if (dragMode === "orbit") {
         cam.tYaw += dx * 0.0058;
-        cam.tPitch = Math.max(-1.18, Math.min(1.38, cam.tPitch + dy * 0.0052));
+        cam.tPitch = Math.max(-1.18, Math.min(IS_HERO ? 1.54 : 1.38, cam.tPitch + dy * 0.0052));
       } else {
         cam.tPanX += dx;
         cam.tPanY += dy;
@@ -1470,8 +1505,8 @@ const GRAPH = {"meta": {"repo": "appssv-v2 @ 2a9d100", "toolchain": "metarch-tru
       ttTitle.textContent = hit.label;
       ttSub.textContent = hit.en;
       ttMetric.textContent = hit.metrics || `${(inEdges[hit.id]||[]).length} 入 · ${(outEdges[hit.id]||[]).length} 出`;
-      const tx = Math.min(W - 295, mx + 16);
-      const ty = Math.min(H - 110, my + 16);
+      const tx = Math.max(8, Math.min(W - (IS_HERO ? 224 : 295), mx + 14));
+      const ty = Math.max(8, Math.min(H - 96, my + 14));
       tooltip.style.left = tx + "px";
       tooltip.style.top = ty + "px";
       tooltip.classList.add("show");
@@ -1485,7 +1520,9 @@ const GRAPH = {"meta": {"repo": "appssv-v2 @ 2a9d100", "toolchain": "metarch-tru
     dragging = false;
     if (movedDist < 6) {
       const hit = hitTest(e.clientX, e.clientY);
-      if (hit) {
+      if (IS_HERO) {
+        state.activePlane = hit ? (state.activePlane === hit.plane ? null : hit.plane) : null;
+      } else if (hit) {
         selectNode(hit.id);
       } else if (state.selectedId) {
         closeInspector();
@@ -1494,9 +1531,18 @@ const GRAPH = {"meta": {"repo": "appssv-v2 @ 2a9d100", "toolchain": "metarch-tru
   });
 
   canvas.addEventListener("wheel", e => {
+    if (IS_HERO) return;
     e.preventDefault();
     cam.tDist = Math.max(460, Math.min(2600, cam.tDist * (1 + e.deltaY * 0.0011)));
   }, { passive: false });
+
+  if (IS_HERO) {
+    window.addEventListener("message", e => {
+      if (e.origin !== window.location.origin || !e.data || e.data.type !== "hero-focus-plane") return;
+      const p = e.data.plane;
+      state.activePlane = (p && planeById[p]) ? p : null;
+    });
+  }
 
   // Native Touch Controls: 1-finger 360° orbit, 2-finger pinch zoom, tap to inspect node!
   let touchMode = null;

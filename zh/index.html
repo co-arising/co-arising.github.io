@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>co-arising —— 业务知识可共识，实现可验证，变更可追溯</title>
-  <meta name="description" content="让业务知识可共识、实现可验证、变更可追溯。读真实银行声明，或动手走通 Counter 的真源到代码闭环。" />
+  <title>co-arising —— 在 AI 时代的不确定性里，长出工程确定性</title>
+  <meta name="description" content="AI 几分钟就能写出代码，但靠什么让真实系统稳稳跑过三个月？用写前自动逻辑体检、零 Token 确定性编译与锁定验收护栏，帮 AI 工程师提升质量、降低成本、缩短周期。" />
   <meta property="og:type" content="website" />
   <meta property="og:image" content="https://co-arising.github.io/assets/img/og-image.png" />
   <meta property="og:site_name" content="co-arising" />
@@ -29,91 +29,212 @@
     <header class="home-hero">
       <div class="home-intro">
         <div>
-          <p class="kicker">co-arising 2.0 · EARS 原生真源、Z3 证明与可追溯变更</p>
-          <h1>让业务知识可共识、<br />实现可验证、<br /><span class="accent">变更可追溯。</span></h1>
-          <p class="lede">业务决策如何始终与实现它的代码相连？用正交的<strong>结构 + 受控 EARS 行为 + 绑定</strong>写下真源，在写代码前由 Z3 数学证明，按分层零 Token 生成或进入锁定预言机 AI <code>@cloze</code> TDD，让每份文件都可追溯到声明。</p>
+          <p class="kicker">co-arising · 面向 AI 时代工程师的确定性工程实践</p>
+          <h1>AI 写代码越来越快，<br />真实项目却为什么<br /><span class="accent">越来越容易失控？</span></h1>
+          <p class="lede">每个线上功能，都是由反复变动的 PRD、概率性的模型输出、跨会话失忆、外部接口与历史债务共同“凑”出来的。第一周像坐火箭，三个月后变成一锅谁都不敢动的面条——这是海内外 AI 工程师共同的日常。</p>
+          <p class="lede-sub"><strong>co-arising</strong> 不是又一套让人头大的概念教条，而是一套接地气的<strong>确定性工程护栏（Harness）</strong>：写代码前先用数学把需求矛盾撞出来，把 85% 以上的机械骨架交给零 Token 编译器，给 AI 划出带锁定验收测试的安全工作区——在充满变化的世界里，实打实<strong>提升质量、降低成本、缩短周期</strong>。</p>
           <div class="cta-row">
-            <a class="btn" href="/zh/articles/co-arising-v2-ga-prd-to-running-guide-20261126/">co-arising 2.0 GA 指南</a>
-            <a class="btn ghost" href="/zh/bank-demo/">看银行示例</a>
-            <a class="btn ghost" href="/zh/guide/#v2-quickstart">立刻上手</a>
+            <a class="btn" href="/zh/articles/co-arising-v2-ga-prd-to-running-guide-20261126/">看真实落地指南</a>
+            <a class="btn ghost" href="#neural-lotus">看 3D 架构全景图谱</a>
+            <a class="btn ghost" href="#quickstart">3 分钟本地跑通</a>
           </div>
         </div>
-        <aside class="causal-preview card" aria-labelledby="counter-preview">
-          <span class="tag">真实声明 · 不是运行中的控制台</span>
-          <h2 id="counter-preview">一次计数变更，凭什么成立？</h2>
-          <ol>
-            <li><strong>命令。</strong><code>Counter.SetCount</code> 接收 <code>id</code> 与 <code>count</code>。</li>
-            <li><strong>守卫。</strong>要求 <code>param.id.nonEmpty</code> 且 <code>param.count &gt;= 0</code>；不满足时以 <code>EMPTY_ID</code> 或 <code>NEGATIVE_COUNT</code> 拒绝。</li>
-            <li><strong>事件与绑定。</strong>接受命令后，<code>CountSet</code> 的 <code>id</code>、<code>count</code> 取自命令参数。</li>
-            <li><strong>状态折叠。</strong>事件把状态的 <code>id</code> 设为 <code>event.id</code>，把 <code>count</code> 设为 <code>event.count</code>。</li>
-          </ol>
-          <p class="evidence-note">这是对<a href="https://github.com/co-arising/metarch-truthsrc/blob/cb860b5c1f8f038eb073c95cd83b724424c89cc6/scaffold/unified-project/truth/example/contexts/example/aggregates/counter/slices/set-count.slice.yaml">固定版本 Counter 源码</a>的讲解，不是模拟执行结果。<a href="/zh/dsl/#fold">继续读声明与状态折叠</a>。</p>
+        <aside class="hero-lotus-card" aria-labelledby="hero-lotus-title">
+          <div class="hero-lotus-head">
+            <span class="hero-lotus-pill">真实 3D 实证 · 83 节点 · 228 条神经血缘</span>
+            <h2 id="hero-lotus-title">真实运转的六维工程图谱</h2>
+          </div>
+          <div class="hero-lotus-stage" data-hero-lotus="/lotus/?hero=1&amp;lang=zh" data-hero-lotus-title="appssv-v2 真实 3D 六维工程图谱">
+            <img class="hero-lotus-poster" src="/assets/img/co-arising-neural-lotus.webp" width="960" height="540" decoding="async" alt="appssv-v2 真实 3D 六维架构图谱：83 个实证节点与 228 条真实血缘纤维环绕 Z3 与 Canonical 内核公转。" />
+          </div>
+          <ul class="hero-lotus-legend" aria-label="高亮六个真实工程平面">
+            <li><button type="button" data-hero-plane="skills"><i style="--dot:#f5b041"></i>角色与意图</button></li>
+            <li><button type="button" data-hero-plane="truth"><i style="--dot:#2ee6a6"></i>单一真源</button></li>
+            <li><button type="button" data-hero-plane="templates"><i style="--dot:#9b87ff"></i>数学证明与模板</button></li>
+            <li><button type="button" data-hero-plane="code"><i style="--dot:#38bdf8"></i>代码与隔离区</button></li>
+            <li><button type="button" data-hero-plane="verify"><i style="--dot:#fb7185"></i>锁定验收</button></li>
+            <li><button type="button" data-hero-plane="govern"><i style="--dot:#f3dca2"></i>度量与闭环</button></li>
+          </ul>
+          <p class="hero-lotus-foot">可拖拽旋转 · 悬停查看节点或点亮单瓣 · <a href="/lotus/">全屏 3D ↗</a> · <a href="/zh/dsl/#fold">读一份规约 →</a></p>
         </aside>
       </div>
     </header>
+
+    <section id="mission" aria-labelledby="mission-title">
+      <div class="mission-head">
+        <div>
+          <p class="kicker">使命 · 在无常变化中驾驭确定性</p>
+          <h2 id="mission-title">变化是软件世界的底色，确定性必须靠工程去炼出来。</h2>
+          <p class="sec-sub">现实研发里，需求会改、模型会飘、上下文会断、外部依赖会崩。我们不可能祈祷这些不确定因素自动消失，单靠换更贵的模型或堆 Prompt 也兜不住长期演进。co-arising 的使命很朴素：用确定性工程实践驾驭这些交织的变量，稳稳托起团队最在乎的三件事。</p>
+        </div>
+      </div>
+
+      <figure class="mission-diagram" aria-label="系统工程示意图：四类现实无常变量经由 co-arising 确定性护栏层稳定收敛为质量提升、成本降低与周期缩短">
+        <svg viewBox="0 0 920 292" width="100%" role="img" aria-label="架构示意图：左侧四类高熵研发变量（变动 PRD、概率性模型输出、跨会话漂移、历史债务与外部抖动）以虚线波动汇入中央 co-arising 确定性护栏层（写前逻辑校验、确定性编译与 AI 隔离槽、锁定验收与反向背压，并带故障反哺闭环），右侧以三条笔直稳健的实线输出质量提升、成本降低与周期缩短。">
+          <defs>
+            <linearGradient id="ms-chamber-bg" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#1e5f54" stop-opacity="0.11" />
+              <stop offset="100%" stop-color="#1e5f54" stop-opacity="0.03" />
+            </linearGradient>
+            <marker id="ms-arrow-in" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M1 1.5 L8.5 5 L1 8.5 Z" fill="var(--ink-3)" />
+            </marker>
+            <marker id="ms-arrow-out" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M1 1.5 L8.5 5 L1 8.5 Z" fill="var(--teal)" />
+            </marker>
+          </defs>
+
+          <!-- 三栏顶部标签 -->
+          <g font-family="IBM Plex Sans, sans-serif" font-size="11" font-weight="600" letter-spacing="0.06em">
+            <text x="20" y="22" fill="var(--ink-3)">01 · 现实中的无常变量</text>
+            <text x="314" y="22" fill="var(--teal)">02 · CO-ARISING 确定性护栏层</text>
+            <text x="676" y="22" fill="var(--ink)">03 · 可预期的工程交付</text>
+          </g>
+
+          <!-- 左侧：四类现实不确定因素（虚线框表示高熵波动输入） -->
+          <g font-family="IBM Plex Sans, sans-serif">
+            <rect x="20" y="36" width="224" height="46" rx="7" fill="var(--bg)" stroke="var(--line-strong)" stroke-dasharray="4 3" />
+            <text x="34" y="56" fill="var(--ink)" font-size="12.5" font-weight="600">反复变动与模糊的 PRD</text>
+            <text x="34" y="73" fill="var(--ink-3)" font-size="11">隐含矛盾与未说明的边界条件</text>
+
+            <rect x="20" y="94" width="224" height="46" rx="7" fill="var(--bg)" stroke="var(--line-strong)" stroke-dasharray="4 3" />
+            <text x="34" y="114" fill="var(--ink)" font-size="12.5" font-weight="600">概率性的大模型输出</text>
+            <text x="34" y="131" fill="var(--ink-3)" font-size="11">同一句提示每次结果都在漂移</text>
+
+            <rect x="20" y="152" width="224" height="46" rx="7" fill="var(--bg)" stroke="var(--line-strong)" stroke-dasharray="4 3" />
+            <text x="34" y="172" fill="var(--ink)" font-size="12.5" font-weight="600">跨会话失忆与语义断裂</text>
+            <text x="34" y="189" fill="var(--ink-3)" font-size="11">新需求不知情地改坏早期约束</text>
+
+            <rect x="20" y="210" width="224" height="46" rx="7" fill="var(--bg)" stroke="var(--line-strong)" stroke-dasharray="4 3" />
+            <text x="34" y="230" fill="var(--ink)" font-size="12.5" font-weight="600">历史债务与外部接口抖动</text>
+            <text x="34" y="247" fill="var(--ink-3)" font-size="11">耦合老代码、超时与并发竞态</text>
+          </g>
+
+          <!-- 波动虚线汇聚入护栏层 -->
+          <g fill="none" stroke="var(--ink-3)" stroke-opacity="0.72" stroke-width="1.35" stroke-dasharray="4 3" marker-end="url(#ms-arrow-in)">
+            <path d="M244 59 C272 52 280 78 308 82" />
+            <path d="M244 117 C272 126 280 132 308 134" />
+            <path d="M244 175 C272 166 280 164 308 164" />
+            <path d="M244 233 C272 240 280 214 308 210" />
+          </g>
+
+          <!-- 中央：确定性护栏层（三层咬合稳态结构） -->
+          <rect x="314" y="36" width="294" height="220" rx="10" fill="url(#ms-chamber-bg)" stroke="var(--teal)" stroke-width="1.6" />
+
+          <g font-family="IBM Plex Sans, sans-serif">
+            <rect x="330" y="50" width="262" height="52" rx="7" fill="var(--bg-raised)" stroke="var(--teal)" stroke-opacity="0.5" />
+            <text x="344" y="71" fill="var(--teal)" font-size="12.5" font-weight="700">写前数学证明</text>
+            <text x="344" y="90" fill="var(--ink-2)" font-size="11.2">写第一行代码前用数学撞出冲突与漏分支</text>
+
+            <rect x="330" y="114" width="262" height="52" rx="7" fill="var(--bg-raised)" stroke="var(--teal)" stroke-opacity="0.5" />
+            <text x="344" y="135" fill="var(--teal)" font-size="12.5" font-weight="700">确定性编译 + AI 安全隔离槽</text>
+            <text x="344" y="154" fill="var(--ink-2)" font-size="11.2">85%+ 骨架零 Token · 受控 @cloze 手写区</text>
+
+            <rect x="330" y="178" width="262" height="52" rx="7" fill="var(--bg-raised)" stroke="var(--teal)" stroke-opacity="0.5" />
+            <text x="344" y="199" fill="var(--teal)" font-size="12.5" font-weight="700">锁定验收与反向背压</text>
+            <text x="344" y="218" fill="var(--ink-2)" font-size="11.2">防篡改黑盒测试 · 变异门禁与真库演练</text>
+          </g>
+
+          <!-- 护栏内部垂直串联 -->
+          <g stroke="var(--teal)" stroke-width="1.4">
+            <line x1="461" y1="102" x2="461" y2="114" />
+            <line x1="461" y1="166" x2="461" y2="178" />
+          </g>
+
+          <!-- 底部故障反哺复利闭环 -->
+          <path d="M558 256 L558 274 L364 274 L364 261" fill="none" stroke="var(--teal)" stroke-opacity="0.8" stroke-width="1.35" marker-end="url(#ms-arrow-out)" />
+          <text x="461" y="286" text-anchor="middle" fill="var(--teal)" font-family="IBM Plex Sans, sans-serif" font-size="10.5">故障反哺闭环 · 每踩一类坑即升级为永久门禁</text>
+
+          <!-- 三条笔直稳健的输出实线 -->
+          <g fill="none" stroke="var(--teal)" stroke-width="1.7" marker-end="url(#ms-arrow-out)">
+            <path d="M608 76 L670 76" />
+            <path d="M608 146 L670 146" />
+            <path d="M608 216 L670 216" />
+          </g>
+
+          <!-- 右侧：三项可预期工程交付收益 -->
+          <g font-family="IBM Plex Sans, sans-serif">
+            <rect x="676" y="42" width="224" height="64" rx="8" fill="var(--bg-raised)" stroke="var(--teal)" stroke-width="1.4" />
+            <text x="692" y="68" fill="var(--teal)" font-size="13" font-weight="700">质量提升 ↑</text>
+            <text x="692" y="90" fill="var(--ink-2)" font-size="11.5">写前排雷 · 彻底杜绝假绿测试</text>
+
+            <rect x="676" y="114" width="224" height="64" rx="8" fill="var(--bg-raised)" stroke="var(--amber)" stroke-width="1.4" />
+            <text x="692" y="140" fill="var(--amber)" font-size="13" font-weight="700">成本降低 ↓</text>
+            <text x="692" y="162" fill="var(--ink-2)" font-size="11.5">骨架零 Token · 大幅砍掉返工</text>
+
+            <rect x="676" y="186" width="224" height="64" rx="8" fill="var(--bg-raised)" stroke="var(--red)" stroke-width="1.4" />
+            <text x="692" y="212" fill="var(--red)" font-size="13" font-weight="700">周期缩短 ↓</text>
+            <text x="692" y="234" fill="var(--ink-2)" font-size="11.5">第一周跑得快 · 第一年依然稳</text>
+          </g>
+        </svg>
+      </figure>
+
+      <div class="card-grid cols-3 mission-pillars">
+        <article class="card">
+          <span class="tag">提升质量 ↑</span>
+          <h3>把暗雷拦在写代码之前</h3>
+          <p>与 2026 年硅谷前沿的 <strong>Harness Engineering（护栏工程）</strong>和双向背压同频：需求写代码前先过自动逻辑体检，验收测试物理防篡改，手写隔离区过变异测试与真库真进程演练，绝不让“假绿”溜进生产。</p>
+        </article>
+        <article class="card">
+          <span class="tag">降低成本 ↓</span>
+          <h3>别再为反复返工烧 Token</h3>
+          <p>AI 生成代码已经很便宜，真正烧钱的是查不完的隐蔽 Bug 和无止境的返工。把 85% 以上的机械骨架、协议编解码、路由与测试脚手架交给零 Token 编译器，把人和 AI 的算力留给真正需要创造力的 5%–15%。</p>
+        </article>
+        <article class="card">
+          <span class="tag">缩短周期 ↓</span>
+          <h3>不只第一周快，第一年照样稳</h3>
+          <p>无论是从一份百余条需求的真实 PRD 起步，还是接手背着上百项架构债的老系统，每一轮迭代都在清晰边界和机器背压里快步推进，让研发速度越跑越顺，不再中途烂尾。</p>
+        </article>
+      </div>
+    </section>
 
     <section id="neural-lotus" aria-labelledby="lotus-title">
       <div class="lotus-showcase-head">
         <div>
           <p class="kicker">实证全景 · appssv-v2 真实血缘 3D 交互图谱</p>
-          <h2 id="lotus-title">co-arising 不是抽象概念，而是六个平面的缘起共生。</h2>
-          <p>直接抽取自 <code>appssv-v2 @ 2a9d100</code> 与 <code>metarch-truthsrc @ 85c4e33</code>：领域专家、产品、架构、开发与测试技能共同塑形 <strong>86 份真源</strong>，经 <strong>Z3 与 66+ 洋葱模板</strong> 确定性派生出 <strong>535 份 Scala 代码</strong>与 <strong>1,001 条锁定测试</strong>，并以双变异与真库 E2E 反向背压、四项 KPI 闭环回流。</p>
+          <h2 id="lotus-title">不是纸上谈兵：直接点开一个真实运转的六维工程图谱。</h2>
+          <p>直接抽取自 <code>appssv-v2 @ 2a9d100</code> 与 <code>metarch-truthsrc @ 85c4e33</code>：角色技能共同塑形 <strong>86 份真源</strong>，经<strong>自动逻辑校验与 66+ 洋葱模板</strong>确定性派生出 <strong>535 份 Scala 代码</strong>与 <strong>1,001 条锁定测试</strong>，并以双变异与真库 E2E 反向背压、四项 KPI 闭环回流。</p>
         </div>
         <div class="lotus-actions">
-          <a class="btn" href="/lotus/">全屏 · 宏观莲华 (6 瓣) <span aria-hidden="true">↗</span></a>
-          <a class="btn ghost" href="/lotus/micro/">全屏 · 微观真源之花 (715 节点 WebGL) <span aria-hidden="true">↗</span></a>
+          <a class="btn" href="/lotus/">全屏 · 宏观视图 (6 维) <span aria-hidden="true">↗</span></a>
+          <a class="btn ghost" href="/lotus/micro/">全屏 · 微观 WebGL (715 节点) <span aria-hidden="true">↗</span></a>
           <a class="btn ghost" href="/zh/articles/executive-software-quality-control-20261201/">实证评估报告</a>
         </div>
       </div>
       <div class="lotus-stage">
-        <img class="lotus-poster" src="/assets/img/co-arising-neural-lotus.webp" width="960" height="540" loading="lazy" decoding="async" alt="co-arising 3D 缘起神经莲华图谱：六个磨砂玻璃平面环绕 Z3 与 Canonical 内核盛放，展示 appssv-v2 83 个实证节点与 228 条神经血缘连接。" />
+        <img class="lotus-poster" src="/assets/img/co-arising-neural-lotus.webp" width="960" height="540" loading="lazy" decoding="async" alt="co-arising 3D 架构神经血缘图谱：六个磨砂玻璃平面环绕 Z3 与 Canonical 内核盛放，展示 appssv-v2 83 个实证节点与 228 条真实血缘连接。" />
         <div class="lotus-overlay">
           <div class="lotus-overlay-pills">
-            <span>宏观 6 瓣 · 83 节点 / 228 边</span>
+            <span>宏观 6 维 · 83 节点 / 228 边</span>
             <span>微观 8 平面 · 715 节点 / 830 边</span>
             <span>88.9% 确定性生成</span>
             <span>4/4 KPI PASS</span>
           </div>
           <div class="lotus-launch-row">
-            <button type="button" class="lotus-launch-btn" data-lotus-launch="/lotus/?embed=1&amp;lang=zh" data-lotus-title="co-arising 3D 缘起神经莲华图谱（宏观版）" data-lotus-exit="✕ 退出页内 3D">▶ 页内激活 · 宏观莲华（6 瓣）</button>
-            <button type="button" class="lotus-launch-btn micro" data-lotus-launch="/lotus/micro/?embed=1" data-lotus-title="真源之花 3D 细粒度神经图（715 节点 WebGL）" data-lotus-exit="✕ 退出页内 3D">🔬 页内激活 · 微观真源之花（715 节点）</button>
+            <button type="button" class="lotus-launch-btn" data-lotus-launch="/lotus/?embed=1&amp;lang=zh" data-lotus-title="co-arising 3D 架构血缘图谱（宏观版）" data-lotus-exit="✕ 退出页内 3D">▶ 页内激活 · 宏观 3D 视图（6 维）</button>
+            <button type="button" class="lotus-launch-btn micro" data-lotus-launch="/lotus/micro/?embed=1" data-lotus-title="co-arising 3D 微观神经图（715 节点 WebGL）" data-lotus-exit="✕ 退出页内 3D">🔬 页内激活 · 微观 WebGL（715 节点）</button>
           </div>
         </div>
       </div>
-      <p class="lotus-caption">双视角自由切换：<strong>宏观莲华版</strong>聚焦角色技能、业务切片 360° 穿透与 4/4 管理层 KPI；<strong>微观真源之花（Three.js WebGL）</strong>展开全部 715 个原子级元素与 830 条细粒度神经连线。</p>
-    </section>
-
-    <section id="community" aria-labelledby="community-title">
-      <div class="community-grid">
-        <figure class="community-art">
-          <img src="/assets/img/co-arising-tree.webp" width="960" height="960" loading="lazy" decoding="async" alt="Co-arising 真源树：以人的愿望与业务需求为根，向领域概念与实现伸展枝叶。" />
-          <figcaption>Co-arising · 领域真源之树</figcaption>
-        </figure>
-        <div class="community-copy">
-          <p class="kicker">Co-arising 社区</p>
-          <h2 id="community-title">一起让领域知识生长。</h2>
-          <p>交流领域建模、真源与事件溯源实践。带着一个问题、分享一次尝试，或用真实的使用反馈一起改进工具。</p>
-          <a class="btn" href="https://discord.gg/PwYrRpJu75">加入 Discord 社区 <span aria-hidden="true">↗</span></a>
-        </div>
-      </div>
+      <p class="lotus-caption">双视角自由切换：<strong>宏观视图</strong>聚焦角色技能、业务切片 360° 穿透与 4/4 管理层 KPI；<strong>微观 Three.js WebGL 图谱</strong>展开全部 715 个原子级元素与 830 条细粒度神经连线。</p>
     </section>
 
     <section id="what">
-      <div class="sec-head"><span class="no">01</span><h2>让业务决策与实现保持联系</h2></div>
-      <p class="sec-sub">最小实用闭环是<strong>真源树 → 编译产物 → 生成代码 → 来源锚点</strong>。每一环回答不同的问题；任何一道绿灯，都不能单独证明业务决策正确。</p>
+      <div class="sec-head"><span class="no">01</span><h2>把 AI 的速度，炼成工程的确定性：六个接地气的抓手</h2></div>
+      <p class="sec-sub">不需要背厚厚的方法论黑话。工具链里的每一环，都直指 AI 研发在线上最容易翻车的一个真实缺口。</p>
       <div class="feature-grid">
-        <article class="feature"><span class="n">描述</span><h3>哪些条件必须始终成立？</h3><p>在文件真源树中明确聚合、命令、事件与不变量。讨论实现细节之前，先让人能一起审阅业务规则。</p></article>
-        <article class="feature"><span class="n">探索</span><h3>什么依赖这项知识？</h3><p>在本地 SQLite 知识图谱中查询已声明的关系。可以先<a href="/zh/explorer/">探索银行快照</a>；图谱只能显示已建模的依赖。</p></article>
-        <article class="feature"><span class="n">生成</span><h3>哪些行为已经声明清楚？</h3><p>受支持的守卫、事件绑定与状态折叠，连同 CQRS/ES 结构一起生成。缺失的业务政策不会由生成器代为决定。</p></article>
-        <article class="feature"><span class="n">集成</span><h3>哪些仍需要手写？</h3><p>技术绑定与独立的手写实现区，把生成项目接到外部效果和宿主服务。各自的职责与测试不被生成过程掩盖。</p></article>
-        <article class="feature"><span class="n">追溯</span><h3>这段实现来自哪项知识？</h3><p>来源锚点按实际提供的精度连接知识与生成代码。验证检查新鲜度和字节，不等于证明每行代码都正确。</p></article>
-        <article class="feature"><span class="n">审阅</span><h3>谁来批准变更？</h3><p>人与智能体都可以查询、提议和测试；预期业务行为由人批准。技术通过、独立体验与交付在<a href="/zh/status/">状态台账</a>中分别记录。</p></article>
+        <article class="feature"><span class="n">01 · 写前体检</span><h3>写第一行代码前，先撞出 PRD 矛盾</h3><p>把含糊的需求整理成简短可读的受控规约，交给内置逻辑求解器在几秒内撞出前后打架的条件和漏掉的分支——逼出“二选一业务拍板”，而不是让 AI 静默瞎猜。</p></article>
+        <article class="feature"><span class="n">02 · 机械归编译</span><h3>85% 以上的重复骨架，零 Token 确定性产出</h3><p>状态流转、协议编解码、路由、Schema 与测试脚手架由编译器直接生成。同一份规约永远产出字节一致的代码，告别抽卡式编程。</p></article>
+        <article class="feature"><span class="n">03 · 划区给 AI</span><h3>给智能体划出安全工作台，而不是整栋承重墙</h3><p>复杂的外部接口对接与编排留在明确的 <code>@cloze</code> 手写隔离槽里。AI 可以在围栏里放手冲刺，却绝不会顺手拆歪全局架构边界。</p></article>
+        <article class="feature"><span class="n">04 · 考卷锁死</span><h3>绝不让考生自己出卷、自己批改</h3><p>黑盒验收套件由规约派生并加 SHA-256 防篡改锁，Agent 改不了断言来“凑绿灯”；再叠加手写区变异测试，把空断言和弱测试彻底堵死。</p></article>
+        <article class="feature"><span class="n">05 · 秒查影响面</span><h3>改一行规约，立刻知道波及哪些代码</h3><p>在本地 SQLite 知识图谱里秒查爆炸半径（<a href="/zh/explorer/">在线试玩银行快照</a>），或拿任意 <code>file:line</code> 反查回原始业务意图，不再在几百个文件里盲猜。</p></article>
+        <article class="feature"><span class="n">06 · 踩坑变复利</span><h3>每一次线上故障，都沉淀为永久门禁</h3><p>遇到结构性缺陷，不止步于手工打一次补丁，而是直接升级编译器或静态门禁——让人和 AI 从此彻底免疫同一类坑。</p></article>
       </div>
     </section>
 
     <section id="quickstart">
-      <div class="sec-head"><span class="no">02</span><h2>在自己的项目中改一次</h2></div>
-      <p class="sec-sub">在新的练习目录中使用 Node ≥ 22.13（<code>metarch-truthsrc</code> <code>main</code> 为 v2.1.0 单轨主干）。脚手架初始化、Z3 证明校验、代码生成与任务队列无需数据库服务。包含银行 v2 试点、v1 归档实验与 MCP 集成的完整教程在<a href="/zh/guide/">实战指南</a>。</p>
+      <div class="sec-head"><span class="no">02</span><h2>3 分钟，在自己电脑上跑通一次确定性闭环</h2></div>
+      <p class="sec-sub">只需要 Node ≥ 22.13（<code>metarch-truthsrc</code> <code>main</code> 为 v2.1.0 单轨主干，零 npm 运行时依赖）。脚手架初始化、规约逻辑校验、代码生成、锁定测试与任务队列无需任何数据库服务。银行 v2 试点与 MCP/Skills 接入见<a href="/zh/guide/">实战指南</a>。</p>
       <details>
         <summary>展开 v2.1.0 首次生成命令</summary>
       <pre class="code" data-example="home-quickstart"><code>export TRUTHSRC_WORKSPACE="$PWD"
@@ -130,32 +251,47 @@ node "$TRUTHSRC_CLI" tasks-v2 --root . --format human</code></pre>
     </section>
 
     <section id="map">
-      <div class="sec-head"><span class="no">03</span><h2>带着你的问题继续读</h2></div>
+      <div class="sec-head"><span class="no">03</span><h2>带着你手头最痛的问题继续看</h2></div>
       <div class="card-grid cols-2 reader-paths">
-        <a class="card" href="/zh/why-co-arising/"><span class="tag">理解</span><h3>为什么概念之外还要建模关系？</h3><p>从 DDD 一致性边界出发，用真实银行子图做一次关系练习。</p></a>
-        <a class="card" href="/zh/dsl/"><span class="tag">阅读</span><h3>一份声明长什么样？</h3><p>跟随命令走过守卫、事件绑定与状态折叠，再了解语言的其他层次。</p></a>
-        <a class="card" href="/zh/pipeline/"><span class="tag">构建</span><h3>生成在哪里停下？</h3><p>把知识、技术绑定、生成代码、手写集成与测试放进同一条生命周期。</p></a>
-        <a class="card" href="/zh/bank-demo/"><span class="tag">评估</span><h3>付款成功就是投资成功吗？</h3><p>沿声明看付款、TA 拒绝、独立退款与有界定投的不同职责。</p></a>
-        <a class="card" href="/zh/explorer/"><span class="tag">调查</span><h3>能直接检查那些关系吗？</h3><p>浏览真实节点与边，从场景进入声明，或查询随站点提供的 SQLite 快照。</p></a>
-        <a class="card" href="/zh/compare/"><span class="tag">采用</span><h3>如何与已有工具配合？</h3><p>按工作任务比较，区分当前接口与尚在提案中的标准投影。</p></a>
+        <a class="card" href="/zh/why-co-arising/"><span class="tag">理念与破局</span><h3>为什么 AI 写得飞快，长期项目反而越容易烂尾？</h3><p>卸下晦涩名词包袱，聊清我们为什么做确定性护栏、海内外实践汇合点，以及一个可亲手拨动的交互演示。</p></a>
+        <a class="card" href="/zh/dsl/"><span class="tag">可执行规约</span><h3>写给人和机器共读的规约，到底长什么样？</h3><p>顺着一条真实规则从前置校验走到状态演进——产品经理看得懂，机器算得清。</p></a>
+        <a class="card" href="/zh/pipeline/"><span class="tag">协作边界</span><h3>哪些交给编译器，哪些留给 AI 和人？</h3><p>把规约、生成代码、AI 完形填空隔离区与锁定测试放进同一张清晰的生命周期图。</p></a>
+        <a class="card" href="/zh/bank-demo/"><span class="tag">真实金融场景</span><h3>付款成功了，就等于投资成功了吗？</h3><p>看付款、TA 拒绝、独立退款与有界定投如何靠明确状态边界避免资金错账。</p></a>
+        <a class="card" href="/zh/explorer/"><span class="tag">交互式图谱</span><h3>改一条规则，到底会牵连哪些文件？</h3><p>直接在浏览器里点看真实节点、源码片段，或在随站附带的 SQLite 快照里跑 SQL 查询。</p></a>
+        <a class="card" href="/zh/compare/"><span class="tag">工具配合</span><h3>我已经用了 Cursor / Claude Code / Kiro，它放哪一层？</h3><p>不喊口号，按具体工程任务横向对照 AI 编码工具、规约工具与现有工作流。</p></a>
       </div>
     </section>
 
     <section id="insights" aria-labelledby="insights-title">
-      <div class="sec-head"><h2 id="insights-title">技术观察与实战指南</h2></div>
-      <p class="sec-sub">中英双语的实战手册、设计规范与行业观察。实战与规范文章供工程研读与对照，正式验收与日期范围仍以<a href="/zh/status/">状态台账</a>为准。</p>
+      <div class="sec-head"><h2 id="insights-title">一线实战复盘与海内外行业观察</h2></div>
+      <p class="sec-sub">真实 PRD 同题路演、遗留系统棕地改造与硅谷质量控制全景——全站中英双语，只讲大白话和实测数据。实战与观察文章与正式验收台账分开呈现，详见<a href="/zh/status/">状态台账</a>。</p>
       <div class="card-grid cols-2">
-        <a class="card" href="/zh/articles/co-arising-v2-deterministic-playbook-20261126/"><span class="tag">实操玩法 · 2026-11-26</span><h3>co-arising 2.0 确定性优势、实验期玩法与 11 张全景图谱开箱</h3><p>详解十阶段确定性分层与最新 7 项更新（血缘、PII 合规、IDOR/行级权限、变异测试与离线 <code>atlas.html</code>），附坦诚实验期边界与 10 分钟克隆到给 PRD 剧本。</p></a>
-        <a class="card" href="/zh/articles/co-arising-v2-ga-prd-to-running-guide-20261126/"><span class="tag">v2.1 GA 指南 · 2026-12-01</span><h3>co-arising 2.0/2.1 GA：特色、PRD 到跑起来全流程与立刻上手</h3><p>基于 v2.1.0 单轨 <code>main</code>，从一份原始 PRD 到 TS + Scala/Play 双栈绿灯的完整闭环：<code>coarising-distill</code>、Z3 严格证明、<code>tasks-v2</code> 派生队列、锁定预言机 <code>@cloze</code> TDD、7 个纯 v2 MCP 工具（含 <code>v2_locate</code>）、Hooks 与 AGY 工作流。</p></a>
-        <a class="card" href="/zh/articles/co-arising-v2-ears-native-architecture-20261126/"><span class="tag">架构蓝图 · 2026-11-26</span><h3>co-arising 2.0：EARS 单主干编译与隔离区 AI TDD 闭环</h3><p>告别双表达式引擎与 Lowering 翻译层：YAML 结构 + EARS 行为正交真源、SMT/Z3 硬闸门、Canonical Model v2 与 L1 零 Token 生成 + 锁定预言机完形填空。</p></a>
-        <a class="card" href="/zh/articles/metarch-truthsrc-extending-code-generator-20261126/"><span class="tag">工程实践 · 2026-11-26</span><h3>在 metarch-truthsrc 中扩展全新代码生成器</h3><p>落盘产物图谱（含 v2.1.0 单轨 <code>lib/v2/targets/</code> 扩展缝隙与 <code>v1-legacy-lts</code> 归档指引）、正式产品生成器契约与 Rust 洋葱架构实战蓝图。</p></a>
+        <a class="card" href="/zh/articles/ai-agentic-architecture-quality-control-20261201/"><span class="tag">行业全景 · 2026-12-01</span><h3>AI 写代码极快，长期项目为什么越来越容易烂尾？</h3><p>用大白话拆透截至 2026 年底硅谷已解与未解的架构难题：融合 Martin Fowler 系列、AI Engineer CODE 50 场演讲、微服务测试重构，以及对 MDD 历史老坑的诚实反思。</p></a>
+        <a class="card" href="/zh/articles/co-arising-v2-examhub-roadshow-guide-20261203/"><span class="tag">绿地真 PRD · 2026-12-03</span><h3>从一份 161 条需求的真实 PRD 到全绿活服务</h3><p>与 3.8 万行成熟手写 Go 基线同题硬核对照：提前抓出 2 个 P0 级分布式一致性缺口，纯生产手写代码压至 13.9%，867/867 测试与 PG16 + RocketMQ 实测全绿。</p></a>
+        <a class="card" href="/zh/articles/timed-box-brownfield-strangler-modernization-20261202/"><span class="tag">棕地老系统 · 2026-12-02</span><h3>从 113 项技术债到 3.4% 手写代码：“绞杀”真实遗留系统全记录</h3><p>拒绝大爆炸重写：用债务棘轮把 113 项老架构债清零至 0，靠写前逻辑校验揪出 7 类潜伏多年的安全与并发缺陷，拆出 4 个真实 Docker 活微服务。</p></a>
+        <a class="card" href="/zh/articles/co-arising-v2-ga-prd-to-running-guide-20261126/"><span class="tag">实战指南 · 2026-12-01</span><h3>co-arising 2.0/2.1 GA：从一份原始 PRD 到生产级服务跑起来</h3><p>基于 v2.1.0 单轨 <code>main</code> 的端到端实操手册：<code>coarising-distill</code>、写前严格逻辑校验、<code>tasks-v2</code> 派生队列、锁定预言机 <code>@cloze</code> TDD、7 个纯 v2 MCP 工具与 Agent 工作流。</p></a>
       </div>
-      <p class="cta"><a class="btn ghost" href="/zh/articles/">浏览全部 17 篇双语文章</a> <a class="btn" href="https://discord.gg/PwYrRpJu75">加入 Discord 社区 <span aria-hidden="true">↗</span></a></p>
+      <p class="cta"><a class="btn ghost" href="/zh/articles/">浏览全部 19 篇双语文章</a> <a class="btn" href="https://discord.gg/PwYrRpJu75">加入 Discord 社区 <span aria-hidden="true">↗</span></a></p>
+    </section>
+
+    <section id="community" aria-labelledby="community-title">
+      <div class="community-grid">
+        <figure class="community-art">
+          <img src="/assets/img/co-arising-tree.webp" width="960" height="960" loading="lazy" decoding="async" alt="co-arising 根系之树：扎根人的真实需求与业务现场，生长出清晰契约与可验证实现。" />
+          <figcaption>co-arising · 扎根真实业务，长出可验证系统</figcaption>
+        </figure>
+        <div class="community-copy">
+          <p class="kicker">Co-arising 社区</p>
+          <h2 id="community-title">一起探索 AI 时代的确定性工程。</h2>
+          <p>无论你正被高速迭代里的 AI 垃圾代码折磨、打算动手改造跑了多年的老后端，还是在探索规约校验与 Agent 护栏——欢迎带着真实问题进来聊聊、拍砖，或分享你们团队的实践。</p>
+          <a class="btn" href="https://discord.gg/PwYrRpJu75">加入 Discord 社区 <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
     </section>
 
     <section id="honesty">
       <div class="sec-head"><span class="no">04</span><h2>看证据，也看证据的边界</h2></div>
-      <p class="sec-sub">下方的真源、代码与锚点数字保留 <strong>2026-11-11</strong> 的采集日期，登记在 <a href="/zh/status/#facts">SITE-FACTS</a>；它们不是新服务验收的计数。引擎现已发布到 Maven Central <a class="badge verified" href="/zh/status/#F-23" data-fact="F-23">F-23</a>。npm 发布、托管与 BDD 衍生物仍在<a href="/zh/status/#ledger">台账</a>上。</p>
+      <p class="sec-sub">我们和你一样反感空洞吹嘘。下方每一项产品数字都带采集日期登记在 <a href="/zh/status/#facts">SITE-FACTS</a>，尚未做完的缺口同样公开列在<a href="/zh/status/#ledger">台账</a>上。核心引擎现已发布至 Maven Central <a class="badge verified" href="/zh/status/#F-23" data-fact="F-23">F-23</a>。</p>
       <div class="stat-strip" aria-label="经验证的数字，2026-11-11 审计">
         <div class="stat"><div class="num">157</div><div class="lbl">银行完整示例中的真源原子 <a class="badge verified" href="/zh/status/#F-02" data-fact="F-02">F-02</a></div></div>
         <div class="stat"><div class="num">149</div><div class="lbl">银行真源中的具名不变量声明 <a class="badge verified" href="/zh/status/#F-09" data-fact="F-09">F-09</a></div></div>
@@ -164,8 +300,8 @@ node "$TRUTHSRC_CLI" tasks-v2 --root . --format human</code></pre>
       </div>
       <div class="callout teal" id="v2-ga-summary"><b>CO-ARISING 2.1.0 单轨主干 · 2026-12-01</b><p><code>metarch-truthsrc</code> v2.1.0（<code>18fdf04</code>）已交付去双轨瘦身后的纯 v2 EARS 原生编译器（v1 只读封存于 <code>v1-legacy-lts</code>）、Z3 严格闸门、PRD ↔ Truth 双向覆盖（<code>signoff/prd-coverage.md</code>）、任意源码行反查（<code>locate-v2</code> / <code>v2_locate</code>）、插件化 <code>lib/v2/targets/scala-play/</code> 60 族 <code>scala-cqrs-play-service:2</code> + TS 洋葱五层代码生成、25 条 v2 CLI、7 个 MCP 工具、<code>tasks-v2</code>、<code>scorecard-v2</code>、Skills、Hooks 与 <code>lsp-ears</code> <a class="badge verified" href="/zh/status/#F-32" data-fact="F-32">F-32</a>；<code>bank-wealth-demo</code> v2.1.0 试点（<code>d07216f</code>）通过 6 TS + 7 Scala 实测套件、198/198（100%）全覆盖审计、100% Mutation Gate（TS 12/12 + Scala 7/7）、134 文件 0 洋葱 DIP 违规与 8/8 S1 混沌 TCK，冻结 v1 无损保留 <a class="badge verified" href="/zh/status/#F-33" data-fact="F-33">F-33</a>。</p></div>
       <div class="callout teal" id="bank-technical"><b>银行技术结果</b><p>2026-11-12，<code>bank030-relocated-20261112-02</code> 的 <strong>source / anchors / code / service</strong> 均通过并复核 <a class="badge verified" href="/zh/status/#F-24" data-fact="F-24">F-24</a>，包括真实数据库/HTTP 与自动浏览器观测 <a class="badge verified" href="/zh/status/#F-26" data-fact="F-26">F-26</a>。这仅是该候选的技术验收，不是独立体验（<a href="/zh/status/#DEF-07">DEF-07</a>）、公开配对材料交付（<a href="/zh/status/#DEF-15">DEF-15</a>）或真人可用性签收（<a href="/zh/status/#DEF-16">DEF-16</a>）。旧 service02 失败保留为历史事实（<a href="/zh/status/#DEF-06">DEF-06</a>）。详见<a href="/docs/bank-technical-20261112.md#中文">验收范围与前置条件</a>。</p></div>
-      <div class="callout teal"><b>哲学</b><p><strong>把证据边界写清楚。</strong>这些页面不需要构建步骤或 npm 依赖；声明链接到带日期的证据与待办。维护者核对私有报告的摘要，不等于公开复现包。<a href="/zh/why-co-arising/">读读为什么</a>。</p></div>
-      <p class="next-step"><strong>下一步：沿着业务问题继续读。</strong><a href="/zh/bank-demo/">看付款与投资成功为什么是不同的事实</a>。</p>
+      <div class="callout teal"><b>诚实工程</b><p><strong>把证据边界写清楚。</strong>本站零构建步骤、零 npm 依赖；每条声明都链接到带日期的证据与公开待办。一线实战文章记录真实经历，但不替代正式公开复现包。<a href="/zh/why-co-arising/">读读我们为什么坚持这样做</a>。</p></div>
+      <p class="next-step"><strong>下一步：深入了解这套护栏背后的思考。</strong><a href="/zh/why-co-arising/">为什么 AI 越快，越需要确定性边界</a>。</p>
     </section>
   </main>
 

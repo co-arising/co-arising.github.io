@@ -218,14 +218,14 @@
     },
     {
       "slug": "co-arising-v2-examhub-roadshow-guide-20261203",
-      "title": "从一份 161 条需求的真实 PRD 到全绿活服务：co-arising 2.0 实战路演复盘、体验指引与迭代路线图",
-      "deck": "匿名复盘一份 15 文档、161 条需求的真实生产级 PRD 同题路演：与 3.8 万行成熟手写 Go 版背靠背硬核审计，精准抓出 2 个 P0 级分布式一致性缺口；以 13.90% 纯生产手写代码达成 867/867 全绿、16/16 Z3 公理、100% 变异击杀与 PostgreSQL 16 + RocketMQ 5.3.2 实测闭环；沉淀 PRD 到活服务实战避坑指引，并记录 ExternOutcome[T] 与 writeAuthority=postgres-outbox 正式加固合入官方主干（4ac855b9）的全过程。",
+      "title": "从一份 161 条需求的真实 PRD 到全绿活服务：co-arising 2.0 实战路演复盘、结果验证与持续探索",
+      "deck": "同题背靠背硬核结果验证：对比 3.8 万行 Go 生产实现（52,433 行手写测试、57.8% 默认覆盖），co-arising 2.0 借助 66 种 Artifact Type 整洁架构，以 13.90% 手写生产代码（3,177 行）与 17,170 行零维护锁定测试跑出 867/867 PASS、88.52%/85.73% 手写覆盖、100% 变异击杀、16/16 Z3 公理并抓出 2 个 P0 级分布式缺口；同时坦诚复盘 AI 一次性 PRD 蒸馏真源的 4 类瑕疵与 28/36 路由 PG 快照胶水等待攻克问题。",
       "category": "工程实践",
       "date": "2026-12-03",
       "source": "co-arising-v2-examhub-roadshow-guide-20261203.md",
       "related": "timed-box-brownfield-strangler-modernization-20261202",
-      "title_en": "From a 161-Requirement Production PRD to a Green Live Service: co-arising 2.0 Roadshow Field Report, Hands-On Guide & Roadmap",
-      "deck_en": "An anonymized head-to-head field report on a real 15-document, 161-requirement production PRD: auditing co-arising 2.0 (13.90% handwritten production Scala, 867/867 tests, 16/16 Z3 axioms, 100% mutation kill, live PostgreSQL 16 + RocketMQ 5.3.2 proofs) against a battle-tested 38k-LOC Go baseline, catching 2 real P0 distributed-consistency gaps, sharing a 5-step PRD-to-Live-Service playbook, and tracking the hardened upstream merge of ExternOutcome[T] and writeAuthority=postgres-outbox (4ac855b9).",
+      "title_en": "From a 161-Requirement Production PRD to a Green Live Service: Empirical Results, How We Built It & Open Challenges",
+      "deck_en": "Results-first head-to-head audit on a 161-requirement production PRD: backed by 66 clean-architecture artifact types, co-arising 2.0 used 13.90% handwritten prod code (3,177 LOC) and 17,170 LOC of zero-maintenance locked tests to achieve 867/867 PASS, 88.52%/85.73% handwritten coverage, 100% mutation kill, 16/16 Z3 axioms, and catch 2 P0 distributed gaps in a 38k-LOC Go baseline (52,433 test LOC at 57.8% coverage) — plus an honest reckoning with AI one-shot PRD-to-Truth distillation flaws and remaining PG wiring gaps.",
       "source_en": "co-arising-v2-examhub-roadshow-guide-20261203.en.md"
     }
   ]

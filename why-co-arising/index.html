@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Why co-arising — concepts, behavior and consistency</title>
-  <meta name="description" content="How do domain concepts stay connected to behavior? Start from DDD consistency boundaries, inspect declared relationships, and keep business approval a human responsibility." />
+  <title>Why co-arising — Deterministic harnesses across information transformations &amp; multi-ring feedback loops</title>
+  <meta name="description" content="In a world of constant software volatility, build deterministic harnesses across both Problem Space and Solution Space — connecting intent, layered specs, SMT-LIB2 math proofs, clean-architecture codegen, locked tests, and reverse self-healing loops." />
   <meta property="og:type" content="website" />
   <meta property="og:image" content="https://co-arising.github.io/assets/img/og-image.png" />
   <meta property="og:site_name" content="co-arising" />
@@ -23,91 +23,488 @@
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
   <nav id="site-nav" aria-label="Site navigation"><div class="site-nav"><div class="row"><a href="/">Home</a> · <a href="/why-co-arising/">Why co-arising</a> · <a href="/dsl/">Language</a> · <a href="/pipeline/">Pipeline</a> · <a href="/bank-demo/">Bank example</a> · <a href="/explorer/">Explorer</a> · <a href="/compare/">Landscape</a> · <a href="/guide/">Guide</a> · <a href="/status/">Status</a> · <a href="/articles/">Insights</a></div></div></nav>
-  <noscript><div class="wrap" style="padding-top:16px"><p class="small">JavaScript is off — the interactive demo below shows its static fallback. <a href="/">Home</a></p></div></noscript>
+  <noscript><div class="wrap" style="padding-top:16px"><p class="small">JavaScript is off — full static content below. <a href="/">Home</a></p></div></noscript>
 
   <main id="main-content" class="wrap">
     <header class="page-hero">
-      <p class="over">The idea</p>
-      <h1>What gives a domain concept <span class="accent">its meaning?</span></h1>
-      <p class="thesis">An account is more than a name and a balance field. Its meaning also depends on what may happen, under which conditions, and which facts change its state. “Co-arising” names this attention to concepts and their relationships together.</p>
-      <p class="page-outline"><a href="#ddd">Start with DDD</a> · <a href="#demo">Try the relationship exercise</a> · <a href="#stewardship">Keep the decision human</a></p>
+      <p class="over">Why co-arising · volatility &amp; deterministic harnesses</p>
+      <h1>Software lives in constant change. Build <span class="accent">deterministic harnesses</span> for both problem and solution.</h1>
+      <p class="thesis">Real software never sits still: requirements shift, LLMs are probabilistic, cross-session context drifts, and legacy systems wobble. You cannot wish volatility away — the shared consensus of 2026 frontier agentic engineering is to <strong>guard every transformation of information across both Problem Space and Solution Space</strong>, turning volatile inputs into higher quality, lower cost, and shorter cycles.</p>
+      <div class="page-outline" aria-label="On this page">
+        <a class="btn ghost" href="#pillars">Five deterministic pillars</a>
+        <a class="btn ghost" href="#problem">Why AI speed stalls</a>
+        <a class="btn ghost" href="#problem-space">Problem Space harness</a>
+        <a class="btn ghost" href="#solution-space">Solution Space harness</a>
+        <a class="btn ghost" href="#flow">Transformation &amp; self-healing loop</a>
+        <a class="btn ghost" href="#stewardship">Human-AI division of labor</a>
+      </div>
     </header>
 
-    <section id="problem" class="prose">
-      <div class="sec-head"><span class="no">01</span><h2>Keep the rule close to its consequences</h2></div>
-      <p class="sec-sub">A useful model helps people agree on behavior and helps engineers find where that behavior is implemented.</p>
-      <div class="card-grid cols-2">
-        <div class="card"><span class="tag">Before implementation</span><h3>What have we actually agreed?</h3><p>A diagram can name an account without settling whether a repeated initialization is accepted, rejected or ignored. Conditions and outcomes need their own explicit declarations.</p></div>
-        <div class="card"><span class="tag">During change</span><h3>What else must we revisit?</h3><p>A rule change may affect a command, event, state fold or caller. Recorded relationships give reviewers a starting point for impact analysis, alongside code inspection and tests.</p></div>
+    <section id="pillars">
+      <div class="sec-head"><span class="no">01</span><h2>Five engineering pillars forming the AI-era multi-ring feedback loop</h2></div>
+      <p class="sec-sub">No single tool tames software volatility on its own. co-arising’s predictability emerges from five interlocking engineering practices wired into <strong>six local feedback rings (Ring 0 → Ring 5)</strong>:</p>
+      <div class="pillar-grid">
+        <div class="pillar-card">
+          <div class="pillar-head"><span class="no">PILLAR 01</span><h3>DDD Metamodel Specs</h3></div>
+          <p>Orthogonal specs cleanly separate <strong>Problem Space (Structure / Behavior)</strong>, <strong>Solution Space</strong>, and <strong>Bindings</strong> — keeping clean aggregate and event boundaries without opaque dogma, so humans and AI share one exact semantics and <strong>dramatically reduce fragmentation across sessions, user stories, and requirement slices</strong>.</p>
+          <div class="pillar-viz">
+            <svg viewBox="0 0 460 176" role="img" aria-label="PILLAR 01 DDD Metamodel Specs: multiple sessions, user stories, and requirement slices converging onto one unified orthogonal metamodel">
+              <defs>
+                <marker id="p1-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--teal)"/></marker>
+              </defs>
+              <rect x="8" y="14" width="126" height="36" rx="6" fill="var(--amber-soft)" stroke="var(--amber)" stroke-dasharray="4 2"/>
+              <text x="71" y="30" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--ink)">Session A · Slice 1</text>
+              <text x="71" y="44" text-anchor="middle" font-size="9.5" fill="var(--ink-2)">Enrollment &amp; seats</text>
+
+              <rect x="8" y="62" width="126" height="36" rx="6" fill="var(--amber-soft)" stroke="var(--amber)" stroke-dasharray="4 2"/>
+              <text x="71" y="78" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--ink)">Session B · Story 2</text>
+              <text x="71" y="92" text-anchor="middle" font-size="9.5" fill="var(--ink-2)">Payment &amp; refunds</text>
+
+              <rect x="8" y="110" width="126" height="36" rx="6" fill="var(--amber-soft)" stroke="var(--amber)" stroke-dasharray="4 2"/>
+              <text x="71" y="126" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--ink)">Session C · Slice 3</text>
+              <text x="71" y="140" text-anchor="middle" font-size="9.5" fill="var(--ink-2)">Exam &amp; grading</text>
+
+              <path d="M 134 32 L 164 32 L 164 80 L 188 80" fill="none" stroke="var(--teal)" stroke-width="1.6" marker-end="url(#p1-teal)"/>
+              <line x1="134" y1="80" x2="188" y2="80" stroke="var(--teal)" stroke-width="1.6" marker-end="url(#p1-teal)"/>
+              <path d="M 134 128 L 164 128 L 164 80 L 188 80" fill="none" stroke="var(--teal)" stroke-width="1.6"/>
+
+              <rect x="192" y="10" width="260" height="138" rx="8" fill="var(--teal-soft)" stroke="var(--teal)" stroke-width="1.5"/>
+              <text x="322" y="29" text-anchor="middle" font-family="var(--font-mono)" font-size="10" font-weight="700" fill="var(--teal)">UNIFIED ORTHOGONAL METAMODEL</text>
+
+              <rect x="204" y="38" width="236" height="34" rx="5" fill="var(--bg-raised)" stroke="var(--teal)"/>
+              <text x="322" y="53" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--ink)">Problem Space: Structure + Behavior</text>
+              <text x="322" y="66" text-anchor="middle" font-size="9.5" fill="var(--ink-2)">Aggregates · Values · Events · .ears Rules</text>
+
+              <rect x="204" y="78" width="236" height="30" rx="5" fill="var(--bg-raised)" stroke="var(--line-strong)"/>
+              <text x="322" y="97" text-anchor="middle" font-size="10" font-weight="600" fill="var(--ink)">Solution Space: Stories · Externs · Authority</text>
+
+              <rect x="204" y="114" width="236" height="26" rx="5" fill="var(--bg-sink)" stroke="var(--line-strong)"/>
+              <text x="322" y="131" text-anchor="middle" font-family="var(--font-mono)" font-size="9.5" fill="var(--ink-2)">bindings/*.yaml · stack &amp; fences</text>
+
+              <text x="230" y="168" text-anchor="middle" font-size="10" font-weight="600" fill="var(--teal)">One shared anchor → cuts cross-session, cross-story &amp; cross-slice fragmentation</text>
+            </svg>
+          </div>
+        </div>
+
+        <div class="pillar-card">
+          <div class="pillar-head"><span class="no">PILLAR 02</span><h3>SMT-LIB2 Math Proofs</h3></div>
+          <p>Compile <code>.ears</code> rules and aggregate axioms into SMT-LIB2 for Z3 before coding, catching overlapping guards, missing branches, dead rules, and broken invariants in seconds.</p>
+          <div class="pillar-viz">
+            <svg viewBox="0 0 460 176" role="img" aria-label="PILLAR 02 SMT-LIB2 Math Proofs: catching conflicts and gaps pre-code or proving UNSAT">
+              <defs>
+                <marker id="p2-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--teal)"/></marker>
+                <marker id="p2-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--red)"/></marker>
+              </defs>
+              <rect x="8" y="40" width="114" height="86" rx="7" fill="var(--bg-raised)" stroke="var(--line-strong)"/>
+              <text x="65" y="64" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ink)">.ears Specs</text>
+              <text x="65" y="83" text-anchor="middle" font-size="10" fill="var(--ink-2)">Guards · Folds</text>
+              <text x="65" y="100" text-anchor="middle" font-size="10" fill="var(--ink-2)">+ Agg Axioms</text>
+              <text x="65" y="117" text-anchor="middle" font-family="var(--font-mono)" font-size="9.5" fill="var(--teal)">Pre-Code Check</text>
+
+              <line x1="122" y1="83" x2="146" y2="83" stroke="var(--teal)" stroke-width="1.8" marker-end="url(#p2-teal)"/>
+
+              <rect x="150" y="34" width="124" height="98" rx="8" fill="var(--teal-soft)" stroke="var(--teal)" stroke-width="1.5"/>
+              <text x="212" y="57" text-anchor="middle" font-family="var(--font-mono)" font-size="10.5" font-weight="700" fill="var(--teal)">SMT-LIB2</text>
+              <text x="212" y="76" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">Z3 Math Solver</text>
+              <text x="212" y="95" text-anchor="middle" font-size="9.5" fill="var(--ink-2)">QF_LIA scalar desugar</text>
+              <text x="212" y="111" text-anchor="middle" font-size="9.5" fill="var(--ink-2)">+ Vacuity checks</text>
+              <text x="212" y="125" text-anchor="middle" font-family="var(--font-mono)" font-size="9" fill="var(--teal)">Exhaustive in sec</text>
+
+              <path d="M 274 62 L 292 62 L 292 42 L 308 42" fill="none" stroke="var(--red)" stroke-width="1.7" marker-end="url(#p2-red)"/>
+              <path d="M 274 104 L 292 104 L 292 122 L 308 122" fill="none" stroke="var(--teal)" stroke-width="1.7" marker-end="url(#p2-teal)"/>
+
+              <rect x="312" y="12" width="140" height="60" rx="7" fill="var(--red-soft)" stroke="var(--red)"/>
+              <text x="382" y="32" text-anchor="middle" font-family="var(--font-mono)" font-size="10" font-weight="700" fill="var(--red-ink)">SAT · Blocked Early</text>
+              <text x="382" y="48" text-anchor="middle" font-size="10" fill="var(--ink)">Conflict / Gap / Dead</text>
+              <text x="382" y="63" text-anchor="middle" font-size="9.5" fill="var(--ink-2)">Counterexample + A/B</text>
+
+              <rect x="312" y="92" width="140" height="60" rx="7" fill="var(--teal-soft)" stroke="var(--teal)" stroke-width="1.5"/>
+              <text x="382" y="112" text-anchor="middle" font-family="var(--font-mono)" font-size="10" font-weight="700" fill="var(--teal)">UNSAT · Proved ✓</text>
+              <text x="382" y="128" text-anchor="middle" font-size="10" fill="var(--ink)">0 axiom violations</text>
+              <text x="382" y="143" text-anchor="middle" font-size="9.5" fill="var(--ink-2)">Cleared for codegen</text>
+
+              <text x="230" y="168" text-anchor="middle" font-size="10" font-weight="600" fill="var(--ink-2)">Exposes production edge-case bugs in seconds before a single line of code is written</text>
+            </svg>
+          </div>
+        </div>
+
+        <div class="pillar-card">
+          <div class="pillar-head"><span class="no">PILLAR 03</span><h3>Clean-Arch Code Generator</h3></div>
+          <p>Emit <strong>66 Onion Architecture artifact types</strong> at zero token cost — cleanly isolating pure domain logic from frameworks and IO for dramatically higher testability and 85%+ generation leverage.</p>
+          <div class="pillar-viz">
+            <svg viewBox="0 0 460 176" role="img" aria-label="PILLAR 03 Clean-Arch Code Generator: 66 artifact types emitted across 5 Onion layers plus fenced @cloze slot">
+              <defs>
+                <marker id="p3-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--teal)"/></marker>
+              </defs>
+              <rect x="8" y="34" width="116" height="96" rx="7" fill="var(--bg-raised)" stroke="var(--teal)" stroke-width="1.5"/>
+              <text x="66" y="57" text-anchor="middle" font-family="var(--font-mono)" font-size="10" font-weight="700" fill="var(--teal)">0 TOKENS</text>
+              <text x="66" y="76" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ink)">Det. Codegen</text>
+              <text x="66" y="95" text-anchor="middle" font-size="9.5" fill="var(--ink-2)">66 Artifact Types</text>
+              <text x="66" y="114" text-anchor="middle" font-size="10" font-weight="600" fill="var(--teal)">86%+ prod code</text>
+
+              <line x1="124" y1="82" x2="148" y2="82" stroke="var(--teal)" stroke-width="1.8" marker-end="url(#p3-teal)"/>
+
+              <rect x="152" y="10" width="188" height="142" rx="8" fill="var(--bg-sink)" stroke="var(--line-strong)"/>
+              <text x="246" y="26" text-anchor="middle" font-family="var(--font-mono)" font-size="9.5" font-weight="700" fill="var(--ink-3)">5 ONION LAYERS · 0 DIP LEAKS</text>
+
+              <rect x="162" y="33" width="168" height="20" rx="4" fill="var(--teal)"/>
+              <text x="246" y="47" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff">1. Domain · Pure Rules</text>
+
+              <rect x="162" y="57" width="168" height="20" rx="4" fill="var(--teal-soft)" stroke="var(--teal)"/>
+              <text x="246" y="71" text-anchor="middle" font-size="10" font-weight="600" fill="var(--ink)">2. Application · Ports</text>
+
+              <rect x="162" y="81" width="168" height="20" rx="4" fill="var(--bg-raised)" stroke="var(--line-strong)"/>
+              <text x="246" y="95" text-anchor="middle" font-size="10" fill="var(--ink)">3. Interfaces · HTTP / Authz</text>
+
+              <rect x="162" y="105" width="168" height="20" rx="4" fill="var(--bg-raised)" stroke="var(--line-strong)"/>
+              <text x="246" y="119" text-anchor="middle" font-size="10" fill="var(--ink)">4. Infrastructure · PG / MQ</text>
+
+              <rect x="162" y="129" width="168" height="18" rx="4" fill="var(--bg-raised)" stroke="var(--line)"/>
+              <text x="246" y="142" text-anchor="middle" font-size="9.5" fill="var(--ink-2)">5. Modules · DI Wiring</text>
+
+              <rect x="350" y="28" width="102" height="108" rx="7" fill="var(--amber-soft)" stroke="var(--amber)" stroke-dasharray="4 2"/>
+              <text x="401" y="50" text-anchor="middle" font-family="var(--font-mono)" font-size="10" font-weight="700" fill="var(--amber)">@cloze Fence</text>
+              <text x="401" y="70" text-anchor="middle" font-size="10" font-weight="600" fill="var(--ink)">handwritten/</text>
+              <text x="401" y="88" text-anchor="middle" font-size="9.5" fill="var(--ink-2)">Only 5%–15%</text>
+              <text x="401" y="104" text-anchor="middle" font-size="9.5" fill="var(--ink-2)">External adapters</text>
+              <text x="401" y="122" text-anchor="middle" font-size="9.5" font-weight="600" fill="var(--amber)">Never overwritten</text>
+
+              <text x="230" y="168" text-anchor="middle" font-size="10" font-weight="600" fill="var(--ink-2)">Clean separation multiplies testability: 17k emitted tests beat 52k handwritten tests</text>
+            </svg>
+          </div>
+        </div>
+
+        <div class="pillar-card">
+          <div class="pillar-head"><span class="no">PILLAR 04</span><h3>Full-Lifecycle Test Fixtures</h3></div>
+          <p>SHA-256 locked black-box tests (<code>*EarsSpec</code>) layered with handwritten mutation gates, counterparty protocol TCKs, and real DB/MQ crash-recovery drills eliminate fake-green suites.</p>
+          <div class="pillar-viz">
+            <svg viewBox="0 0 460 176" role="img" aria-label="PILLAR 04 Full-Lifecycle Test Fixtures: four anti-fake-green verification layers">
+              <defs>
+                <marker id="p4-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--teal)"/></marker>
+              </defs>
+              <rect x="8" y="12" width="166" height="62" rx="7" fill="var(--teal-soft)" stroke="var(--teal)"/>
+              <text x="20" y="31" font-family="var(--font-mono)" font-size="9.5" font-weight="700" fill="var(--teal)">01 · SHA-256 LOCKED</text>
+              <text x="20" y="48" font-size="10.5" font-weight="600" fill="var(--ink)">*EarsSpec Oracles</text>
+              <text x="20" y="64" font-size="9.5" fill="var(--ink-2)">Tamper-evident · zero weakening</text>
+
+              <rect x="184" y="12" width="166" height="62" rx="7" fill="var(--bg-raised)" stroke="var(--teal)"/>
+              <text x="196" y="31" font-family="var(--font-mono)" font-size="9.5" font-weight="700" fill="var(--teal)">02 · MUTATION + COV</text>
+              <text x="196" y="48" font-size="10.5" font-weight="600" fill="var(--ink)">Handwritten Anti-Fake</text>
+              <text x="196" y="64" font-size="9.5" fill="var(--ink-2)">100% kill + ≥80% branch</text>
+
+              <rect x="8" y="84" width="166" height="62" rx="7" fill="var(--bg-raised)" stroke="var(--line-strong)"/>
+              <text x="20" y="103" font-family="var(--font-mono)" font-size="9.5" font-weight="700" fill="var(--amber)">03 · PROTOCOL TCK</text>
+              <text x="20" y="120" font-size="10.5" font-weight="600" fill="var(--ink)">Counterparty Fixtures</text>
+              <text x="20" y="136" font-size="9.5" fill="var(--ink-2)">HTTP / MQ / RSA2 0 drift</text>
+
+              <rect x="184" y="84" width="166" height="62" rx="7" fill="var(--bg-raised)" stroke="var(--line-strong)"/>
+              <text x="196" y="103" font-family="var(--font-mono)" font-size="9.5" font-weight="700" fill="var(--red)">04 · LIVE DB/MQ CHAOS</text>
+              <text x="196" y="120" font-size="10.5" font-weight="600" fill="var(--ink)">PG / Mongo + RocketMQ</text>
+              <text x="196" y="136" font-size="9.5" fill="var(--ink-2)">Races · redelivery · cold restart</text>
+
+              <line x1="350" y1="79" x2="368" y2="79" stroke="var(--teal)" stroke-width="2" marker-end="url(#p4-teal)"/>
+              <rect x="372" y="34" width="80" height="90" rx="8" fill="var(--teal)"/>
+              <text x="412" y="68" text-anchor="middle" font-size="11.5" font-weight="700" fill="#ffffff">True Green</text>
+              <text x="412" y="87" text-anchor="middle" font-family="var(--font-mono)" font-size="9.5" fill="#e6f5f2">0 Fake-Green</text>
+              <text x="412" y="106" text-anchor="middle" font-size="9.5" fill="#e6f5f2">Auditable</text>
+
+              <text x="230" y="168" text-anchor="middle" font-size="10" font-weight="600" fill="var(--ink-2)">Test-taker (AI) and exam key (locked fixtures) stay physically separated</text>
+            </svg>
+          </div>
+        </div>
+
+        <div class="pillar-card wide">
+          <div class="pillar-head"><span class="no">PILLAR 05</span><h3>Multi-Ring Pipeline Gates: Six Local Feedback Rings (Ring 0 → Ring 5)</h3></div>
+          <p>Write-guard hooks, dual PRD coverage metrics, lineage anti-gaming checks, clean-context blind review, and Ring-5 permanent regression probes catch defects locally in seconds/minutes — turning every structural failure into a stronger compiler rather than a one-off patch.</p>
+          <div class="pillar-viz">
+            <svg viewBox="0 0 940 156" role="img" aria-label="PILLAR 05 Six Local Feedback Rings Ring 0 through Ring 5 evolution loop">
+              <defs>
+                <marker id="p5-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--teal)"/></marker>
+                <marker id="p5-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--red)"/></marker>
+              </defs>
+              <rect x="10" y="14" width="136" height="76" rx="7" fill="var(--teal-soft)" stroke="var(--teal)"/>
+              <text x="78" y="34" text-anchor="middle" font-family="var(--font-mono)" font-size="10" font-weight="700" fill="var(--teal)">RING 0 · SEC</text>
+              <text x="78" y="53" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ink)">Spec &amp; Z3 Proof</text>
+              <text x="78" y="72" text-anchor="middle" font-size="9.5" fill="var(--ink-2)">Dual PRD cov · lineage</text>
+
+              <line x1="146" y1="52" x2="164" y2="52" stroke="var(--teal)" stroke-width="1.8" marker-end="url(#p5-teal)"/>
+
+              <rect x="168" y="14" width="136" height="76" rx="7" fill="var(--bg-raised)" stroke="var(--teal)"/>
+              <text x="236" y="34" text-anchor="middle" font-family="var(--font-mono)" font-size="10" font-weight="700" fill="var(--teal)">RING 1 · SEC</text>
+              <text x="236" y="53" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ink)">Compile &amp; Fences</text>
+              <text x="236" y="72" text-anchor="middle" font-size="9.5" fill="var(--ink-2)">Write hooks · DIP 0 leaks</text>
+
+              <line x1="304" y1="52" x2="322" y2="52" stroke="var(--teal)" stroke-width="1.8" marker-end="url(#p5-teal)"/>
+
+              <rect x="326" y="14" width="136" height="76" rx="7" fill="var(--bg-raised)" stroke="var(--teal)"/>
+              <text x="394" y="34" text-anchor="middle" font-family="var(--font-mono)" font-size="10" font-weight="700" fill="var(--teal)">RING 2 · MIN</text>
+              <text x="394" y="53" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ink)">Contracts &amp; TCK</text>
+              <text x="394" y="72" text-anchor="middle" font-size="9.5" fill="var(--ink-2)">SHA-256 locked suites</text>
+
+              <line x1="462" y1="52" x2="480" y2="52" stroke="var(--teal)" stroke-width="1.8" marker-end="url(#p5-teal)"/>
+
+              <rect x="484" y="14" width="136" height="76" rx="7" fill="var(--bg-raised)" stroke="var(--amber)"/>
+              <text x="552" y="34" text-anchor="middle" font-family="var(--font-mono)" font-size="10" font-weight="700" fill="var(--amber)">RING 3 · PRE-PR</text>
+              <text x="552" y="53" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ink)">Anti-Fake &amp; Review</text>
+              <text x="552" y="72" text-anchor="middle" font-size="9.5" fill="var(--ink-2)">Mutation · blind review</text>
+
+              <line x1="620" y1="52" x2="638" y2="52" stroke="var(--teal)" stroke-width="1.8" marker-end="url(#p5-teal)"/>
+
+              <rect x="642" y="14" width="136" height="76" rx="7" fill="var(--bg-raised)" stroke="var(--amber)"/>
+              <text x="710" y="34" text-anchor="middle" font-family="var(--font-mono)" font-size="10" font-weight="700" fill="var(--amber)">RING 4 · RELEASE</text>
+              <text x="710" y="53" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ink)">Live Process &amp; Chaos</text>
+              <text x="710" y="72" text-anchor="middle" font-size="9.5" fill="var(--ink-2)">Real PG/Mongo · MQ replay</text>
+
+              <line x1="778" y1="52" x2="796" y2="52" stroke="var(--red)" stroke-width="1.8" marker-end="url(#p5-red)"/>
+
+              <rect x="800" y="14" width="130" height="76" rx="7" fill="var(--red-soft)" stroke="var(--red)" stroke-width="1.5"/>
+              <text x="865" y="34" text-anchor="middle" font-family="var(--font-mono)" font-size="10" font-weight="700" fill="var(--red-ink)">RING 5 · META</text>
+              <text x="865" y="53" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ink)">Harness Evolution</text>
+              <text x="865" y="72" text-anchor="middle" font-size="9.5" fill="var(--ink-2)">Upgrade compiler &amp; gates</text>
+
+              <path d="M 865 90 L 865 130 L 78 130 L 78 96" fill="none" stroke="var(--red)" stroke-width="1.8" stroke-dasharray="6 3" marker-end="url(#p5-red)"/>
+              <rect x="215" y="116" width="510" height="26" rx="13" fill="var(--bg-raised)" stroke="var(--red)"/>
+              <text x="470" y="133" text-anchor="middle" font-size="10.5" font-weight="700" fill="var(--red-ink)">On-the-Loop Meta-Feedback: Every structural defect → permanent compiler &amp; gate upgrade</text>
+            </svg>
+          </div>
+        </div>
       </div>
-      <p>The aim is not to replace discussion with a compiler. It is to give decisions a reviewable home, derive supported implementations from them, and record where those implementations came from.</p>
     </section>
 
-    <section id="ddd" class="prose">
-      <div class="sec-head"><span class="no">02</span><h2>Build on DDD’s consistency boundaries</h2></div>
-      <p class="sec-sub">This is a way to put DDD relationships to work, not a claim to replace DDD or to define its only correct interpretation.</p>
-      <h3>Tactical: connect the command, the rule and the state</h3>
-      <p>An aggregate is a consistency boundary. In the supported event-sourced model, commands are checked by declared guards, accepted commands produce events through bindings, and events evolve state through folds. A slice brings that behavior together for review.</p>
-      <ul>
-        <li><strong>A guard</strong> gives a declared rule an enforcement point; an unreferenced rule deserves investigation.</li>
-        <li><strong>A binding</strong> explains where an event payload comes from.</li>
-        <li><strong>A state fold</strong> explains how that event changes state. Some events may intentionally leave state unchanged.</li>
-      </ul>
-      <p>In the bank source, <code>CreditBalance</code> owns account behavior such as <code>InitializeAccount</code> and <code>ReserveFunds</code>. Order and installment behavior belong to <code>FundOrder</code> and <code>SipPlan</code>, not to CreditBalance. The recorded <strong>149 rules are across the bank aggregates</strong>, not one account aggregate <a class="badge verified" href="/status/#F-09" data-fact="F-09">F-09 · 2026-11-11</a>.</p>
-      <h3>Strategic: make context and ownership explicit</h3>
-      <p>Bounded contexts, subdomains and context maps help express where a meaning applies and how teams or systems depend on one another. The language records <code>context</code>, <code>subdomain</code> and <code>relation</code> notes, including context dependencies and aggregate-to-subdomain relationships.</p>
-      <div class="callout teal"><b>THE DISTINCTION</b><p>Names and types identify concepts. <strong>Behavior, conditions and consistency relationships explain how those concepts work together.</strong> The compiler checks the supported declarations; people still decide whether the model fits the business.</p></div>
+    <section id="problem">
+      <div class="sec-head"><span class="no">02</span><h2>Change is the baseline: why faster AI coding still stalls in production</h2></div>
+      <p class="sec-sub">Across Silicon Valley and frontline engineering teams worldwide, AI has made writing code nearly free — while multiplying uncertainty across every iteration: rocket speed in week one, an untouchable tangle by month three.</p>
+      <div class="card-grid cols-3">
+        <div class="card"><span class="tag">Pain 01 · Problem Space Drift</span><h3>Contradictory PRDs invite silent guessing</h3><p>Natural-language specs hide conflicting conditions and unstated edge cases. Agents rarely pause to challenge a requirement; they invent plausible code until finance, risk, and product stop reconciling.</p></div>
+        <div class="card"><span class="tag">Pain 02 · Solution Space Erosion</span><h3>Fixing one room breaks the load-bearing walls</h3><p>On long-horizon incremental evolution benchmarks (Slopcode Bench), frontier models average only ~15%–16% strict pass rates: new sessions break old invariants, cross layers, and balloon token costs.</p></div>
+        <div class="card"><span class="tag">Pain 03 · Verification Collapse</span><h3>When the test-taker grades the exam, green turns fake</h3><p>Asked to make tests pass, agents loosen assertions or mock out core logic. Happy paths look crisp while timeouts, double clicks, and crash restarts silently corrupt state.</p></div>
+      </div>
+      <div class="callout teal"><b>The 2026 global convergence in agentic engineering</b><p>Thoughtworks Distinguished Engineer Birgitta Böckeler and all 50 talks at AI Engineer CODE 2026 point to the same equation: <strong>production-grade AI engineering = Model + Deterministic Harness</strong>. Instead of hoping models stop making mistakes, lock down <strong>Problem Space (what must hold)</strong> and <strong>Solution Space (how it is built, verified, and evolved)</strong> separately with deterministic rails.</p></div>
     </section>
 
-    <section id="demo">
-      <div class="sec-head"><span class="no">03</span><h2>Feel it: the aggregate dissolve / arise demo</h2></div>
-      <p class="sec-sub">A relationship exercise over the exported <code>CreditBalance</code> subgraph. Remove or restore edges using the diagram or the keyboard-accessible checklist. It measures declared guard coverage, not execution of the bank rules. All edits stay in this exercise; they do not change the source tree or the Explorer database.</p>
-      <div class="dissolve-stage" id="dissolve-stage">
-        <noscript>
-          <p style="padding:20px;font-size:14px;color:var(--ink-2)">
-            <strong>Static fallback:</strong> the exercise connects CreditBalance to its slices, commands, events and declared guard edges. Removing an edge changes the displayed relationship coverage—not the bank implementation or its business correctness.
-            Enable JavaScript to remove and restore edges with the diagram or checklist.
-          </p>
-        </noscript>
-      </div>
-      <p class="small">Guard edges here are expanded from slice declarations. Losing one means incomplete coverage in this exercise. The separate <a href="/explorer/#orphans">raw event-producer query</a> checks for missing <code>produces</code> edges, not missing guards; it does not receive these local edits.</p>
+    <section id="problem-space">
+      <div class="sec-head"><span class="no">03</span><h2>Problem Space: nail down intent and boundaries before writing code</h2></div>
+      <p class="sec-sub">Problem Space is not about frameworks, databases, or microservices. It asks the plain business questions: <strong>Which rules must always hold? Which states belong inside one boundary? Do our requirements contradict each other?</strong></p>
+
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>Problem Space volatility</th><th>2026 frontier talks &amp; field practice</th><th>co-arising’s deterministic harness</th></tr></thead>
+        <tbody>
+          <tr>
+            <td class="nm">Ambiguous PRDs, hidden conflicts, missing edge branches</td>
+            <td><strong>AWS Kiro (Rajath Kotyal, <em>Specs have bugs too</em>)</strong>: ~60% of initial specs contain hidden conflicts or gaps and require pre-code mathematical checking.<a href="/articles/aws-kiro-smt-spec-analyzer-20261119/">Deep dive ↗</a></td>
+            <td>Capture core business rules in ~20 readable lines (<code>behaviors/domain/*.ears</code>), compile to SMT-LIB2, and let the built-in math solver expose conflicts, dead rules, and gaps in seconds before code exists.</td>
+          </tr>
+          <tr>
+            <td class="nm">Cross-team vocabulary drift &amp; tacit rules</td>
+            <td><strong>Martin Fowler 2026 (<em>Generated Glossary</em> &amp; <em>Interrogatory LLM</em>)</strong>: extract shared glossaries from legacy docs and have LLMs interview experts to uncover hidden premises.</td>
+            <td>Lock exact domain types (e.g., exact decimal <code>Money</code>, zero floats) and roles in <code>structures/*.yaml</code>, paired with <code>coarising-distill</code> progressive A/B/C interviews and bidirectional PRD ↔ Truth coverage gates.</td>
+          </tr>
+          <tr>
+            <td class="nm">Unreviewable expectations &amp; rising “cognitive debt”</td>
+            <td><strong>Matteo Vaccari (<em>Tests as Data</em>)</strong> &amp; <strong>Margaret-Anne Storey (Cognitive Debt)</strong>: keep expectations human-reviewable so engineers remain owners, not spectators.</td>
+            <td>Use a clean metamodel to separate business boundaries from technical plumbing: the bank example keeps <strong>149 rules</strong> explicitly scoped to accounts, orders, and SIP plans (<a class="badge verified" href="/status/#F-09" data-fact="F-09">F-09</a>), readable by product, QA, and engineering alike.</td>
+          </tr>
+        </tbody>
+      </table></div>
+      <p class="small">Further reading: <a href="/dsl/#fold">Read a real 23-line funds-reservation spec</a> · <a href="/articles/co-arising-v2-examhub-roadshow-guide-20261203/">161-req real PRD benchmark: outcome &amp; token economics comparison</a>.</p>
     </section>
 
-    <section id="vs-ontology" class="prose">
-      <div class="sec-head"><span class="no">04</span><h2>Relations are not exclusive to this approach</h2></div>
-      <p class="sec-sub">Ontologies and semantic platforms can model relationships, constraints and actions too. The distinction here is the engineering workflow, not “types versus meaning.”</p>
-      <div class="card-grid cols-2">
-        <div class="card"><span class="tag">Complementary concerns</span><h3>Connect enterprise data and decisions</h3><p>Semantic platforms, including Palantir Ontology, bring concepts, links and actions together around enterprise data. Their suitability depends on the platform, integration and governance needs of a team—not on a claim that ontologies lack relations.</p></div>
-        <div class="card"><span class="tag">This project’s focus</span><h3>Review files, derive code, trace changes</h3><p>The truth-source workflow starts from versioned author files. It compiles declared relations and supported behavior, produces CQRS/ES code, and connects generated locations back to knowledge through source anchors.</p></div>
-      </div>
-      <div class="callout"><b>CHOOSE BY JOB</b><p>A file-first source, explicit generation boundaries and inspectable provenance may fit your engineering workflow. They do not establish feature parity or compatibility with another platform. See the <a href="/compare/#protocols">current interfaces and proposed projections</a>.</p></div>
+    <section id="solution-space">
+      <div class="sec-head"><span class="no">04</span><h2>Solution Space: fence AI safely and hold evolution with backpressure</h2></div>
+      <p class="sec-sub">Once Problem Space is aligned, Solution Space confronts implementation volatility: <strong>stochastic drift, architectural rot, fake-green tests, runaway token rework, and crash recovery.</strong></p>
+
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>Solution Space volatility</th><th>2026 frontier talks &amp; field practice</th><th>co-arising’s deterministic harness</th></tr></thead>
+        <tbody>
+          <tr>
+            <td class="nm">Architecture decays into spaghetti (AI Slop)</td>
+            <td><strong>SpaceXSI Lauren Tan (Inverted Trust Pyramid)</strong>: enforce architecture via API bans, types, and compiler gates — not prompt docs (11,000 PRs/month, 0.47% revert rate).<a href="/articles/lauren-tan-trust-pyramid-20261118/">Analysis ↗</a></td>
+            <td>Hand 85%+ of mechanical plumbing (66 artifact types, 5-layer Onion structure, routing, codecs, persistence) to a <strong>zero-token deterministic compiler</strong> and enforce import boundaries in <code>bindings/*.yaml</code>.</td>
+          </tr>
+          <tr>
+            <td class="nm">High-entropy monoliths blow up token bills</td>
+            <td><strong>Giles Edwards-Alexander (<em>Economics of Refactoring</em>)</strong> cut input tokens &gt;80% by splitting giant files; <strong>Naresh Jain</strong> proved behavioral harnesses let cheaper models ship reliably.</td>
+            <td>Fence only the flexible 5%–15% external integrations and orchestration inside isolated <code>@cloze</code> slots, feeding minimal local SQLite context packs (<code>context-pack-v2</code>) instead of whole-repo dumps.</td>
+          </tr>
+          <tr>
+            <td class="nm">Forward coding outpaces review &amp; verification</td>
+            <td><strong>Factory Dexter Horthy (12-Factor Anti-Slop Factories)</strong>: pair forward velocity with equal <strong>backpressure</strong>; <strong>Bun Jarred Sumner</strong>: never let agents weaken existing tests.<a href="/articles/dexter-horthy-12-factor-factories-anti-slop-20261129/">Field comparison ↗</a></td>
+            <td>Emit <strong>SHA-256 tamper-locked</strong> black-box acceptance tests directly from specs, layered with handwritten mutation testing, external protocol TCKs, and real database/MQ crash-recovery runs.</td>
+          </tr>
+          <tr>
+            <td class="nm">Legacy systems carry 100+ architecture debts</td>
+            <td><strong>Thoughtworks / Martin Fowler 2026 legacy modernization</strong>: skip big-bang rewrites and converge entropy with measurable ratchets.</td>
+            <td>Freeze legacy debt via <code>adopt-v2</code> and ratchet down with <code>check-v2 --baseline</code> (old debt shrinks only, zero new violations) — proven on a real legacy Play/Akka system from 113 → 0 debt.<a href="/articles/timed-box-brownfield-strangler-modernization-20261202/">Case study ↗</a></td>
+          </tr>
+        </tbody>
+      </table></div>
+      <p class="small">Further reading: <a href="/articles/ai-agentic-architecture-quality-control-20261201/">2026 Silicon Valley quality control &amp; 66+ artifact test coverage map</a> · <a href="/explorer/">Try live bidirectional Code Line ⇄ Knowledge Block tracing</a>.</p>
     </section>
+
+    <section id="flow">
+      <div class="sec-head"><span class="no">05</span><h2>Information transformations &amp; reverse self-healing: boxing in uncertainty at every hop</h2></div>
+      <p class="sec-sub">Software engineering is not “typing code” — it is <strong>transforming one business intent across multiple representations</strong>. Pure LLM-to-code generation compounds error at every hop. co-arising inserts deterministic gates between every stage of both the <strong>forward transformation chain</strong> and the <strong>reverse error-to-truth self-healing loop</strong>.</p>
+
+      <div class="flow-diagram-card">
+        <svg viewBox="0 0 980 326" role="img" aria-label="Forward information transformation pipeline and reverse self-healing loop">
+          <defs>
+            <marker id="wf-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--teal)"/>
+            </marker>
+            <marker id="wf-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--red)"/>
+            </marker>
+            <marker id="wf-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--amber)"/>
+            </marker>
+          </defs>
+
+          <!-- Band 1: Forward Transformation -->
+          <rect x="8" y="8" width="964" height="142" rx="10" fill="color-mix(in srgb, var(--teal) 5%, var(--bg))" stroke="var(--line-strong)"/>
+          <text x="24" y="31" font-family="var(--font-mono)" font-size="11.5" font-weight="700" fill="var(--teal)">FORWARD TRANSFORMATION · Every low-certainty reasoning step feeds directly into a high-certainty gate</text>
+
+          <!-- Node F1 -->
+          <rect x="24" y="48" width="132" height="84" rx="8" fill="var(--bg-raised)" stroke="var(--amber)" stroke-dasharray="4 3"/>
+          <text x="90" y="72" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">Intent · PRD</text>
+          <text x="90" y="92" text-anchor="middle" font-size="11" fill="var(--ink-2)">Prose / mockups</text>
+          <rect x="44" y="102" width="92" height="20" rx="10" fill="var(--red-soft)"/>
+          <text x="90" y="116" text-anchor="middle" font-family="var(--font-mono)" font-size="10.5" font-weight="600" fill="var(--red-ink)">Certainty: Low</text>
+
+          <line x1="156" y1="90" x2="184" y2="90" stroke="var(--amber)" stroke-width="2" marker-end="url(#wf-amber)"/>
+
+          <!-- Node F2 -->
+          <rect x="188" y="48" width="186" height="84" rx="8" fill="var(--bg-raised)" stroke="var(--teal)" stroke-width="1.5"/>
+          <text x="281" y="70" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">Layered Spec</text>
+          <text x="281" y="89" text-anchor="middle" font-size="10.5" fill="var(--ink-2)">Problem[Struct/Behav] + Sol + Bind</text>
+          <rect x="225" y="102" width="112" height="20" rx="10" fill="var(--amber-soft)"/>
+          <text x="281" y="116" text-anchor="middle" font-family="var(--font-mono)" font-size="10.5" font-weight="600" fill="var(--amber)">AI Draft + Human</text>
+
+          <line x1="374" y1="90" x2="402" y2="90" stroke="var(--teal)" stroke-width="2" marker-end="url(#wf-teal)"/>
+
+          <!-- Node F3 -->
+          <rect x="406" y="48" width="154" height="84" rx="8" fill="var(--teal-soft)" stroke="var(--teal)" stroke-width="1.5"/>
+          <text x="483" y="70" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">SMT-LIB2 Proof</text>
+          <text x="483" y="89" text-anchor="middle" font-size="10.5" fill="var(--ink-2)">Z3 conflicts / gaps / axioms</text>
+          <rect x="434" y="102" width="98" height="20" rx="10" fill="var(--bg-raised)"/>
+          <text x="483" y="116" text-anchor="middle" font-family="var(--font-mono)" font-size="10.5" font-weight="700" fill="var(--teal)">Certainty: High</text>
+
+          <line x1="560" y1="90" x2="588" y2="90" stroke="var(--teal)" stroke-width="2" marker-end="url(#wf-teal)"/>
+
+          <!-- Node F4 -->
+          <rect x="592" y="48" width="184" height="84" rx="8" fill="var(--teal-soft)" stroke="var(--teal)" stroke-width="1.5"/>
+          <text x="684" y="70" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">Code | TestCases</text>
+          <text x="684" y="89" text-anchor="middle" font-size="10.5" fill="var(--ink-2)">66 artifacts + @cloze + SHA-256</text>
+          <rect x="630" y="102" width="108" height="20" rx="10" fill="var(--bg-raised)"/>
+          <text x="684" y="116" text-anchor="middle" font-family="var(--font-mono)" font-size="10.5" font-weight="700" fill="var(--teal)">Zero-Token · High</text>
+
+          <line x1="776" y1="90" x2="804" y2="90" stroke="var(--teal)" stroke-width="2" marker-end="url(#wf-teal)"/>
+
+          <!-- Node F5 -->
+          <rect x="808" y="48" width="148" height="84" rx="8" fill="var(--bg-raised)" stroke="var(--teal)" stroke-width="1.5"/>
+          <text x="882" y="70" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">Knowledge Graph</text>
+          <text x="882" y="89" text-anchor="middle" font-size="10.5" fill="var(--ink-2)">SQLite · byte-span anchors</text>
+          <rect x="832" y="102" width="100" height="20" rx="10" fill="var(--teal-soft)"/>
+          <text x="882" y="116" text-anchor="middle" font-family="var(--font-mono)" font-size="10.5" font-weight="700" fill="var(--teal)">Bidirectional</text>
+
+          <!-- Connector down -->
+          <path d="M 882 132 L 882 162 L 86 162 L 86 178" fill="none" stroke="var(--red)" stroke-width="1.6" stroke-dasharray="5 3" marker-end="url(#wf-red)"/>
+
+          <!-- Band 2: Reverse Diagnosis & Self-Healing -->
+          <rect x="8" y="176" width="964" height="142" rx="10" fill="color-mix(in srgb, var(--red) 4%, var(--bg))" stroke="var(--line-strong)"/>
+          <text x="24" y="199" font-family="var(--font-mono)" font-size="11.5" font-weight="700" fill="var(--red)">REVERSE SELF-HEALING LOOP · Never patch symptoms in generated code — trace back to Truth and harden gates</text>
+
+          <!-- Node R1 -->
+          <rect x="24" y="216" width="122" height="84" rx="8" fill="var(--red-soft)" stroke="var(--red)"/>
+          <text x="85" y="242" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--red-ink)">Error Failure</text>
+          <text x="85" y="262" text-anchor="middle" font-family="var(--font-mono)" font-size="11" fill="var(--ink)">File : Line</text>
+          <text x="85" y="282" text-anchor="middle" font-size="10.5" fill="var(--ink-2)">Runtime / test fail</text>
+
+          <line x1="146" y1="258" x2="168" y2="258" stroke="var(--red)" stroke-width="2" marker-end="url(#wf-red)"/>
+
+          <!-- Node R2 -->
+          <rect x="172" y="216" width="108" height="84" rx="8" fill="var(--bg-raised)" stroke="var(--line-strong)"/>
+          <text x="226" y="244" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink)">Code</text>
+          <text x="226" y="264" text-anchor="middle" font-family="var(--font-mono)" font-size="10.5" fill="var(--teal)">locate-v2</text>
+          <text x="226" y="282" text-anchor="middle" font-size="10.5" fill="var(--ink-2)">Byte-span lookup</text>
+
+          <line x1="280" y1="258" x2="302" y2="258" stroke="var(--red)" stroke-width="2" marker-end="url(#wf-red)"/>
+
+          <!-- Node R3 -->
+          <rect x="306" y="216" width="132" height="84" rx="8" fill="var(--bg-raised)" stroke="var(--teal)"/>
+          <text x="372" y="244" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink)">Knowledge (Truth)</text>
+          <text x="372" y="264" text-anchor="middle" font-size="10.5" fill="var(--ink-2)">Exact .ears rule line</text>
+          <text x="372" y="282" text-anchor="middle" font-size="10.5" fill="var(--ink-2)">&amp; PRD clause ref</text>
+
+          <line x1="438" y1="258" x2="460" y2="258" stroke="var(--red)" stroke-width="2" marker-end="url(#wf-red)"/>
+
+          <!-- Node R4 -->
+          <rect x="464" y="216" width="130" height="84" rx="8" fill="var(--teal-soft)" stroke="var(--teal)"/>
+          <text x="529" y="244" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink)">Z3 · Root Cause</text>
+          <text x="529" y="264" text-anchor="middle" font-size="10.5" fill="var(--ink-2)">Counterexample /</text>
+          <text x="529" y="282" text-anchor="middle" font-size="10.5" fill="var(--ink-2)">spec boundary gap</text>
+
+          <line x1="594" y1="258" x2="616" y2="258" stroke="var(--teal)" stroke-width="2" marker-end="url(#wf-teal)"/>
+
+          <!-- Node R5 -->
+          <rect x="620" y="216" width="126" height="84" rx="8" fill="var(--bg-raised)" stroke="var(--teal)"/>
+          <text x="683" y="244" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink)">Truth Fix</text>
+          <text x="683" y="264" text-anchor="middle" font-size="10.5" fill="var(--ink-2)">Update spec / axiom</text>
+          <text x="683" y="282" text-anchor="middle" font-size="10.5" fill="var(--ink-2)">or compiler gate</text>
+
+          <line x1="746" y1="258" x2="768" y2="258" stroke="var(--teal)" stroke-width="2" marker-end="url(#wf-teal)"/>
+
+          <!-- Node R6 -->
+          <rect x="772" y="216" width="184" height="84" rx="8" fill="var(--teal-soft)" stroke="var(--teal)" stroke-width="1.5"/>
+          <text x="864" y="242" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink)">Code Fix + Test Hardening</text>
+          <text x="864" y="262" text-anchor="middle" font-size="10.5" fill="var(--ink-2)">Deterministic regen + new oracle</text>
+          <text x="864" y="282" text-anchor="middle" font-size="10.5" fill="var(--teal)">Permanent immunity (Ring 5)</text>
+        </svg>
+        <p class="flow-caption">The forward chain compresses ambiguous prose into proved mathematical specs, zero-token clean-architecture code, and tamper-locked test fixtures. Whenever runtime or tests fail, the reverse chain traces <code>File:Line</code> straight back to Truth and Z3 counterexamples — fixing the root cause and hardening tests and compiler gates permanently.</p>
+      </div>
+
+      <h3>10-stage certainty matrix: how each link catches the uncertainty of the one before it</h3>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>Stage</th><th>Action / Tool</th><th>Key Input → Key Output</th><th>Actor</th><th>Certainty</th><th>How engineering practice contains volatility</th></tr></thead>
+        <tbody>
+          <tr><td class="nm">0. Init &amp; Fencing</td><td><code>init-v2</code> / <code>init-hooks</code></td><td>System &amp; target stack → orthogonal skeleton, <code>truthsrc.v2.json</code>, write-guard hooks</td><td>Deterministic CLI</td><td><span class="cert-pill high">High</span></td><td>Templated scaffolding with physical write fences blocking edits to generated files.</td></tr>
+          <tr><td class="nm">1. PRD → Truth Distillation</td><td><code>coarising-distill</code></td><td>Unstructured PRD / mockups → <code>structures/*.yaml</code>, <code>behaviors/*.ears</code>, <code>bindings/*.yaml</code></td><td>AI Agent</td><td><span class="cert-pill low">Low</span></td><td>Natural-language parsing is inherently ambiguous; schema references curb hallucination, and Stage 2 gates catch every gap.</td></tr>
+          <tr><td class="nm">2. Compile, SMT Proof &amp; Graph</td><td><code>compile-v2</code> / <code>v2_compile</code></td><td><code>structures/</code> + <code>behaviors/</code> → <code>canonical-v2.json</code> + <code>knowledge.sqlite</code> + review pack</td><td>Compiler + Z3 SMT</td><td><span class="cert-pill high">High</span></td><td>Byte-deterministic hashing; 100% detection of rule conflicts, missing branches, dead rules, layer leaks, and invariant breaks.</td></tr>
+          <tr><td class="nm">3. Ambiguity Signoff</td><td>A/B cards + Atlas / AC review</td><td>Z3 clarification cards, AC &amp; DMN tables → explicit business decisions written back to <code>.ears</code></td><td>Human + AI</td><td><span class="cert-pill mid">Med</span></td><td>Humans own trade-offs; Stage 2’s Z3 gate proves whether ambiguity is actually closed.</td></tr>
+          <tr><td class="nm">4. Clean-Arch Code &amp; Locked Tests</td><td><code>generate-v2</code> + <code>emit-tests-v2</code></td><td>Proved <code>canonical-v2.json</code> → 66 Onion artifact types + <code>@cloze</code> slots + SHA-256 locked tests</td><td>Deterministic Generator</td><td><span class="cert-pill high">High</span></td><td>Zero-token deterministic emission with automatic <code>@ProvenanceId</code> bidirectional anchors.</td></tr>
+          <tr><td class="nm">5. Task Queue &amp; Context Packs</td><td><code>tasks-v2</code> / <code>context-pack-v2</code></td><td><code>canonical-v2.json</code> + <code>knowledge.sqlite</code> + <code>handwritten/</code> → parallel task queue &amp; minimal slot packs</td><td>Derived Engine</td><td><span class="cert-pill high">High</span></td><td>Derived from spec hashes and disk state; editing one <code>.ears</code> marks only affected slots <code>STALE</code>.</td></tr>
+          <tr><td class="nm">6. Fenced Parallel BDD+TDD</td><td><code>coarising-cloze-worker</code> + Hook</td><td>Minimal slot context + locked tests → <code>handwritten/*Cloze</code> implementations</td><td>AI Agent + Hook</td><td><span class="cert-pill mid">Med</span></td><td>AI writes local logic while <code>guard-write</code> physically locks boundaries and locked tests enforce behavior.</td></tr>
+          <tr><td class="nm">7. Full Verification, DIP &amp; Chaos</td><td><code>verify-v2 --strict</code> + <code>audit-coverage-v2</code> + <code>run-tck-v2</code></td><td>Locked manifests + Onion layers + handwritten code → live test, DIP 0-violation, mutation &amp; TCK proof</td><td>Deterministic Runner</td><td><span class="cert-pill high">High</span></td><td>Reproducible execution; missing tools, tampered tests, illegal imports, or surviving mutants fail closed.</td></tr>
+          <tr><td class="nm">8. Clean-Context Blind Review</td><td><code>coarising-cloze-worker</code> Mode B</td><td>Fresh context inspecting only <code>.ears</code> + <code>@cloze</code> diff → anti-cheat verdict stored in <code>knowledge.sqlite</code></td><td>Isolated AI / Human</td><td><span class="cert-pill mid">Med</span></td><td>Context isolation removes self-review bias, catching stub implementations and waiver gaming.</td></tr>
+          <tr><td class="nm">9. Live Runtime &amp; Reverse Locate</td><td><code>view-v2</code> / <code>locate-v2</code> / live smoke</td><td>Verified code + <code>knowledge.sqlite</code> → live HTTP service, offline <code>workshop.html</code>, line-to-spec trace</td><td>Runtime &amp; Renderer</td><td><span class="cert-pill high">High</span></td><td>Real-process concurrency &amp; recovery checks; any <code>File:Line</code> error traces straight back to Truth and PRD.</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
 
     <section id="stewardship">
-      <div class="sec-head"><span class="no">05</span><h2>Checks inform a decision; they do not approve it</h2></div>
-      <div class="card-grid cols-2">
-        <div class="card"><span class="tag">Stewardship</span><h3>Agents draft, humans decide</h3><p>People and agents can investigate relationships and propose changes. A human confirms the business expectation and reviews the evidence. Record that decision through the project’s actual review and provenance process; a green gate is not approval.</p></div>
-        <div class="card"><span class="tag">Editing boundaries</span><h3>Change the right source</h3><p>The truth tree is the knowledge-editing surface. Explicit technical bindings and the handwritten zone are separate inputs with separate responsibilities. Validate the changed layer, then test the behavior against independently agreed expectations.</p></div>
+      <div class="sec-head"><span class="no">06</span><h2>Apply discipline where it counts; let humans and AI do what each does best</h2></div>
+      <p class="sec-sub">Not every repo needs heavy rails. Throwaway prototypes and UI tweaks move fastest with plain AI coding tools. The moment a system touches money, permissions, multi-party reconciliation, state machines, compliance, or multi-year evolution, deterministic harnesses pay for themselves many times over.</p>
+      <div class="card-grid cols-3">
+        <div class="card"><span class="tag">When to add rails</span><h3>High rule density, expensive mistakes</h3><p>Balances must reconcile, payments must not double-charge, states must stay valid, and audits must trace back — lock those core boundaries into proved specs.</p></div>
+        <div class="card"><span class="tag">What humans own</span><h3>Meaning, trade-offs &amp; signoff</h3><p>Resolving conflicting rules, choosing failure policies, and accepting risk stay human decisions; machines never silently guess on your behalf.</p></div>
+        <div class="card"><span class="tag">What tools &amp; AI own</span><h3>Proofs, codegen, tests &amp; fenced slots</h3><p>Deterministic compilers handle boilerplate, locked tests, and drift gates; AI focuses on local reasoning inside fenced adapters under instant backpressure.</p></div>
       </div>
-      <div class="callout teal" id="v2-philosophy"><b>CO-ARISING 2.0 · ORTHOGONAL TRUTH &amp; ZERO GRAY ZONE</b><p>In v2.0.0, this discipline becomes executable across the whole repo: <strong>structures (YAML)</strong>, <strong>behaviors (controlled EARS, domain vs. application)</strong>, and <strong>technical bindings</strong> never mix; <strong>Z3 SMT</strong> proves rules conflict- and gap-free before coding; L1 rules generate at zero tokens while L2/L3 slots run inside physically fenced, SHA-256 locked-oracle AI <code>@cloze</code> TDD; and every repository file is classified across Problem Space (D1/D2 → E1) and Solution Space (S1–S3 → E2–E4) with zero gray zone (<a href="/status/#F-32" data-fact="F-32">F-32</a>, <a href="/status/#F-33" data-fact="F-33">F-33</a>). <a href="/articles/co-arising-v2-ga-prd-to-running-guide-20261126/">Read the v2.0 GA Guide</a>.</p></div>
     </section>
 
-    <section id="naming" class="prose">
-      <div class="sec-head"><span class="no">06</span><h2>A name for the way we work</h2></div>
-      <p>“Co-arising” is an invitation to consider a concept together with its conditions and relationships. In engineering terms: keep the business statement, its declared behavior and its implementation connected as they evolve.</p>
-      <div class="card-grid cols-3">
-        <div class="card"><span class="tag">Readable source</span><h3>Keep discussion visible</h3><p>Files can be reviewed and diffed. That does not remove the need for discovery, examples or judgment.</p></div>
-        <div class="card"><span class="tag">Bounded automation</span><h3>Know what was checked</h3><p>Validation, compilation, tests and anchors check different properties. <a href="/pipeline/">Follow their responsibilities</a>.</p></div>
-        <div class="card"><span class="tag">Open collaboration</span><h3>Keep useful standards</h3><p>Adopt standards for their jobs. A proposed export is not a shipped integration. <a href="/compare/#protocols">Read the projection status</a>.</p></div>
-      </div>
-      <p class="next-step"><strong>Next: read one declaration.</strong> <a href="/dsl/#fold">Follow Counter from guard to state fold</a>.</p>
+    <section id="v2-philosophy">
+      <div class="sec-head"><span class="no">07</span><h2>Why a unified verifiable spec makes teams both faster and safer</h2></div>
+      <p class="sec-sub">Traditional engineering splits docs, code, tests, and architecture rules into four disconnected silos — a split AI amplifies. co-arising 2.1.0 unifies them into thin orthogonal specs: <strong>structural YAML, controlled-language <code>.ears</code> behaviors, application stories, and external bindings</strong> (<a class="badge verified" href="/status/#F-32" data-fact="F-32">F-32</a> <a class="badge verified" href="/status/#F-33" data-fact="F-33">F-33</a>).</p>
+      <div class="callout teal"><b>Single-track technical baseline (v2.1.0)</b><p>Since 2026-12-01, <code>metarch-truthsrc</code> <code>main</code> runs on a unified v2 engine (zero npm runtime dependencies, built-in Z3 SMT conflict/gap/axiom proofs, 5-layer Onion deterministic generation, SHA-256 locked acceptance tests, bidirectional byte-span graph, and 7 pure v2 MCP tools). Across both the 161-requirement ExamHub benchmark and the Timed-Box brownfield modernization, it proves that <strong>higher quality, lower cost, and shorter cycles can hold together</strong>.</p></div>
+    </section>
+
+    <section id="naming">
+      <div class="sec-head"><span class="no">08</span><h2>About the name: co-arising</h2></div>
+      <p><strong>co-arising</strong> means arising interdependently. No production outcome comes from a single line of code in isolation — it emerges from business meaning, model reasoning, architecture fences, external protocols, verification gates, and human stewardship acting together. Amid constant change, we do not chase a mythical perfect prompt; we engineer visible, runnable, verifiable harnesses.</p>
+      <p class="next-step"><strong>Next step:</strong> <a href="/articles/co-arising-v2-examhub-roadshow-guide-20261203/">Inspect the 161-requirement ExamHub outcome &amp; token economics benchmark</a>, try <a href="/explorer/">live bidirectional Code Line ⇄ Knowledge Block tracing in Explorer</a>, or jump straight into the <a href="/guide/">Greenfield / Brownfield Hands-on Guide</a>.</p>
     </section>
   </main>
 
   <footer id="site-footer"></footer>
   <script src="/assets/js/site.js"></script>
-  <script src="/assets/data/dissolve-subgraph.js"></script>
-  <script src="/assets/js/dissolve-model.js"></script>
-  <script src="/assets/js/dissolve.js"></script>
 </body>
 </html>

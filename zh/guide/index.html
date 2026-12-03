@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>实战指南 — co-arising</title>
-  <meta name="description" content="Node-only Counter 闭环、独立预期的规则变更练习、生成源码审阅、单独的银行验收前置，以及可选 MCP 协作。" />
+  <title>实战指南（Greenfield 与 Brownfield） — co-arising</title>
+  <meta name="description" content="Greenfield 新项目起步与 Brownfield 老系统棕地绞杀双路线实战指南，附环境准备、MCP/Skills/Hooks 接线、v1 Counter 来源反查实验与银行验收前置。" />
   <meta property="og:type" content="website" />
   <meta property="og:image" content="https://co-arising.github.io/assets/img/og-image.png" />
   <meta property="og:site_name" content="co-arising" />
@@ -27,55 +27,204 @@
 
   <main id="main-content" class="wrap">
     <header class="page-hero">
-      <p class="over">实战 · 从零到完整闭环</p>
-      <h1>指南：<span class="accent">把整件事跑起来</span></h1>
-      <p class="thesis">从 <strong>co-arising 2.1.0 单轨主干快速上手</strong>（<code>init-v2 --target scala-cqrs-play-service-v2</code> → <code>check-v2 --strict</code> → <code>tasks-v2</code>，含 24 个 v2 CLI 命令与 6 个纯 v2 MCP 工具）起步；如需复演下方历史 v1 三个层级（L1 Counter、L2 银行 v1 便捷生成、v1 图谱 MCP），请先在 <code>metarch-truthsrc</code> 切出只读归档 <code>git checkout v1-legacy-lts</code>。<strong>本地生成命令不等于正式服务验收。</strong></p>
+      <p class="over">实战指南 · 新项目起步与老系统改造</p>
+      <h1>挑一条真实路线，<span class="accent">把确定性闭环跑起来</span></h1>
+      <p class="thesis">无论你手里是一份刚定稿的 PRD（<strong>Greenfield</strong>），还是一个跑了多年、几乎没测试又不敢大动的老仓库（<strong>Brownfield</strong>），都可以用同一套 <strong>co-arising 2.1.0</strong> 确定性工具链直接落地：先做写前数学校验，再生成骨架与锁定测试，把 AI 围在清晰的手写隔离区里。<strong>本地生成命令不等于正式服务验收。</strong></p>
+      <div class="page-outline" aria-label="本页导览">
+        <a class="btn ghost" href="#tracks">双路线实战</a>
+        <a class="btn ghost" href="#env">环境与安装</a>
+        <a class="btn ghost" href="#l3">AI Agent · MCP</a>
+        <a class="btn ghost" href="#l1">Counter 来源反查</a>
+        <a class="btn ghost" href="#l2">银行验收前置</a>
+        <a class="btn ghost" href="#redlines">工程红线</a>
+      </div>
     </header>
 
-    <section id="env">
-      <div class="sec-head"><span class="no">00</span><h2>环境——先选范围</h2></div>
-      <p class="sec-sub">Node-only 教程与银行 source 范围需要 <strong>Node ≥ 22.13.0</strong>（<code>node:sqlite</code>）<a class="badge verified" href="/zh/status/#F-13" data-fact="F-13">F-13</a>。编译生成的 Scala 需要 JVM 与 sbt。<strong>正式 anchors/code/service 验收还需要显式配对材料</strong>；正式 code/service 范围限于原生 Darwin x64 / JDK11 <a class="badge verified" href="/zh/status/#F-28" data-fact="F-28">F-28</a>。将命令视为验收入口前，先读<a href="#bank-prerequisites">前置条件</a>。</p>
+    <section id="tracks">
+      <div class="sec-head"><span class="no">01</span><h2>两条实战主线：Greenfield 新项目 vs. Brownfield 老系统</h2></div>
+      <p class="sec-sub">先按你眼下的真实处境切到对应标签页。两条路线共享同一套 Node ≥ 22.13 工具链（见下方 <a href="#install">工具准备</a>）；差别只在起点——前者从零或 PRD 起跑，后者先冻结存量债务再逐切片绞杀。</p>
 
-      <h3>路径 A · 原生 Node</h3>
-      <pre class="code"><code># macOS (Homebrew)
-brew install node@22
+      <div class="guide-tracks" data-guide-tabs>
+        <div class="guide-tablist" role="tablist" aria-label="选择实战路线">
+          <button class="guide-tab" id="tab-greenfield" type="button" role="tab" aria-selected="true" aria-controls="track-greenfield" tabindex="0">
+            <span class="guide-tab-kicker">TRACK A · GREENFIELD</span>
+            <span class="guide-tab-title">新项目起步（从零或真实 PRD）</span>
+            <span class="guide-tab-desc">5 分钟起骨架 → 写前数学证明 → 确定性生成代码与锁定测试 → 仅在隔离区填业务适配。</span>
+          </button>
+          <button class="guide-tab" id="tab-brownfield" type="button" role="tab" aria-selected="false" aria-controls="track-brownfield" tabindex="-1">
+            <span class="guide-tab-kicker">TRACK B · BROWNFIELD</span>
+            <span class="guide-tab-title">老系统渐进改造（棕地绞杀者）</span>
+            <span class="guide-tab-desc">不推倒重写：先拍基线冻结存量债 → 单向棘轮清偿 → 逆向抽出高风险核心规则并锁定测试。</span>
+          </button>
+        </div>
 
-# 或用 nvm
-nvm install 22
-node --version   # 必须输出 v22.13.0 或更新</code></pre>
+        <div class="guide-tabpanel" id="track-greenfield" role="tabpanel" aria-labelledby="tab-greenfield">
+          <div class="guide-track-head">
+            <h3>Greenfield · 从空白目录或 PRD 跑到确定性服务</h3>
+            <span class="guide-track-badge">co-arising 2.1.0 · main 主干直接可用</span>
+          </div>
+          <div class="guide-summary-strip">
+            <div class="guide-summary-cell">
+              <strong>适用场景</strong>
+              <span>新立项后端服务、全新限界上下文，或拿着一份产品 PRD 需要快速交付且不想被 AI 漂移拖垮。</span>
+            </div>
+            <div class="guide-summary-cell">
+              <strong>最小闭环命令</strong>
+              <span><code>init-v2</code> → <code>check-v2 --strict</code> → <code>compile-v2</code> → <code>generate-v2</code> → <code>emit-tests-v2</code> → <code>tasks-v2</code></span>
+            </div>
+            <div class="guide-summary-cell">
+              <strong>真实公开战例</strong>
+              <span><a href="/zh/articles/co-arising-v2-examhub-roadshow-guide-20261203/">ExamHub 161 条需求 PRD 演练</a> · <a href="/zh/articles/co-arising-v2-ga-prd-to-running-guide-20261126/">v2 GA 从 PRD 到运行完整指南</a></span>
+            </div>
+          </div>
 
-      <h3>路径 B · Docker 用于 Node-only 工作</h3>
-      <pre class="code"><code>docker run --rm -it -v "$PWD":/work -w /work node:22 bash</code></pre>
-      <p class="small">这个容器是 Node 工作的一种选择，不能代替银行 code/service 已验收的原生环境。</p>
-
-      <h3>便捷 Scala 编译 · JVM + sbt</h3>
-      <pre class="code"><code># macOS
-brew install openjdk@11 sbt
-
-# 或 JVM 工作的 Docker 变体
-docker run --rm -it -v "$PWD":/work -w /work sbtscala/scala-sbt:eclipse-temurin-11.0.24_9_1.10.11_2.13.14 bash</code></pre>
-    </section>
-
-    <section id="install">
-      <div class="sec-head"><span class="no">01</span><h2>拿到工具链</h2></div>
-      <p class="sec-sub">npm 发布仍未完成（<a class="badge deferred" href="/zh/status/#DEF-03">DEF-03</a>）；这里展示源码检出入口。零 npm <em>运行时</em>依赖不包含银行工作坊的固定编译工具链、第三方依赖或运行时供给。只检出源码不等于取得完整配对验收候选（<a href="/zh/status/#DEF-15">DEF-15</a>）。</p>
-      <p class="small">2026-11-12 另行复核：配套 <strong>CLI 工具包 0.5.0</strong> 的包 pin 校验、功能性离线安装、真实 prefix 移址与 Counter <strong>0→2</strong> 更新通过，共 <strong>40 项命令观测</strong> <a class="badge verified" href="/zh/status/#F-29" data-fact="F-29">F-29</a>。它与引擎 <strong>0.3.0</strong> <a class="badge verified" href="/zh/status/#F-23" data-fact="F-23">F-23</a>、公开包交付及真人新人验收是不同维度。重复更新的零写入只指生成源码，不是图/证据零写入。详见<a href="/docs/bank-technical-20261112.md#中文">证据摘要</a>。</p>
-      <pre class="code" data-example="install-source"><code>export TRUTHSRC_WORKSPACE="$PWD"
-git clone https://github.com/co-arising/metarch-truthsrc.git
-export TRUTHSRC_CLI="$TRUTHSRC_WORKSPACE/metarch-truthsrc/bin/truthsrc.js"
-node "$TRUTHSRC_CLI" --help</code></pre>
-      <p class="small">在自己的练习区父目录运行；目录必须不存在。保持同一 shell，绝对路径变量在切换目录后仍有效；无需 npm 安装运行依赖。</p>
-      <div class="callout teal" id="v2-quickstart"><b>CO-ARISING 2.1.0 5 分钟快速上手（需 Z3 + NODE ≥ 22.13 · 主干 <code>main</code> 直接可用）</b><p>一键初始化正交 v2 单栈 Scala/Play 项目、用 Z3 严格证明（<code>--strict</code>）、生成 60-family 生产脚手架与 SHA-256 锁定测试、执行实测、审计 100% 文件覆盖并查看派生任务队列（<a href="/zh/status/#F-32" data-fact="F-32">F-32</a>）。含 MCP、Skills、Hooks 与 AGY 工作流的完整 PRD 到运行指南：<a href="/zh/articles/co-arising-v2-ga-prd-to-running-guide-20261126/">co-arising 2.0/2.1 GA 完整指南</a>。</p></div>
-      <pre class="code" data-example="v2-quickstart" data-example-kind="shell" data-grammar="bash"><code>: "${TRUTHSRC_CLI:?Complete the tool setup above first}"
+          <div class="callout teal" id="v2-quickstart"><b>CO-ARISING 2.1.0 5 分钟快速上手（需内置数学校验 + NODE ≥ 22.13 · 主干 <code>main</code> 直接可用）</b><p>一键初始化正交 v2 单栈 Scala/Play 项目、严格数学证明（<code>--strict</code>）、生成 60-family 生产脚手架与 SHA-256 锁定测试、执行实测、审计 100% 文件覆盖并查看派生任务队列（<a href="/zh/status/#F-32" data-fact="F-32">F-32</a>）。完整端到端实战（含 MCP、Skills、Hooks 与并行编排）：<a href="/zh/articles/co-arising-v2-ga-prd-to-running-guide-20261126/">co-arising 2.0/2.1 GA 完整指南</a>。</p></div>
+          <pre class="code" data-example="v2-quickstart" data-example-kind="shell" data-grammar="bash"><code>: "${TRUTHSRC_CLI:?Complete the tool setup above first}"
 node "$TRUTHSRC_CLI" init-v2 my-v2-app --target scala-cqrs-play-service-v2 --package example.myv2 --format human
 cd my-v2-app
 node "$TRUTHSRC_CLI" check-v2 --root . --strict --format human
 node "$TRUTHSRC_CLI" tasks-v2 --root . --format human</code></pre>
+
+          <div class="steps">
+            <div class="step-item"><div><h4>把 PRD 蒸馏为正交真源</h4><p class="meta">Ring 0 · 人类把关语义，AI 可用 <code>coarising_distill</code> 辅助起草</p><p>把需求拆成 4 类极薄文件：核心规则写 <code>.ears</code>、数据结构写 <code>structures/*.yaml</code>、跨步编读写 <code>.story.ears</code>、外部副作用边界写 <code>effects/*.yaml</code>。每一条规则都是人机共读的唯一真相。</p></div></div>
+            <div class="step-item"><div><h4>写第一行代码前先做数学证明</h4><p class="meta"><code>check-v2 --root . --strict</code> · 秒级拦截逻辑冲突与缺口</p><p>内置数学求解器在编码前穷举分支冲突、遗漏条件与不变量破坏。规约有歧义就在几秒内直接报错，不把烂需求带进代码和 Token 账单。</p></div></div>
+            <div class="step-item"><div><h4>确定性编译生成骨架 + SHA-256 锁定测试</h4><p class="meta"><code>compile-v2</code> → <code>generate-v2</code> → <code>emit-tests-v2</code></p><p>约 90% 的模板代码、协议装配与黑盒验收测试由编译器零 Token 确定性产出，并写入防篡改指纹——Agent 既不用重复手写样板，也改不弱验收断言。</p></div></div>
+            <div class="step-item"><div><h4>只在隔离区填业务逻辑，收口全量门禁</h4><p class="meta"><code>tasks-v2</code> → <code>verify-v2</code> → <code>audit-coverage-v2</code></p><p>按 <code>tasks-v2</code> 列出的受控缺口，让工程师或 AI Agent 仅在 <code>handwritten/</code> 隔离区补齐真实适配器与业务实现，跑通锁定测试与 100% 文件覆盖审计即闭环。</p></div></div>
+          </div>
+
+          <pre class="code"><code># 完整 Greenfield 闭环（紧接上方 init-v2 进入 my-v2-app 后执行）
+node "$TRUTHSRC_CLI" compile-v2 --root . --format human
+node "$TRUTHSRC_CLI" generate-v2 --root . --format human
+node "$TRUTHSRC_CLI" emit-tests-v2 --root . --format human
+node "$TRUTHSRC_CLI" verify-v2 --root . --format human
+node "$TRUTHSRC_CLI" audit-coverage-v2 --root . --format human</code></pre>
+        </div>
+
+        <div class="guide-tabpanel" id="track-brownfield" role="tabpanel" aria-labelledby="tab-brownfield">
+          <div class="guide-track-head">
+            <h3>Brownfield · 不推倒重写，给老系统装上单向债务棘轮与绞杀护栏</h3>
+            <span class="guide-track-badge amber">Strangler Fig · 增量渐进改造</span>
+          </div>
+          <div class="guide-summary-strip">
+            <div class="guide-summary-cell">
+              <strong>适用场景</strong>
+              <span>跑了多年的存量单体或服务：测试极少、业务规则散落在 Service/Actor 与补丁里、AI 一改就出线上回归。</span>
+            </div>
+            <div class="guide-summary-cell">
+              <strong>改造原则</strong>
+              <span>先冻结存量债（旧债只减不增、新债零容忍），挑痛点最深的 1 个核心切片逆向抽真源、生成锁定测试并原位替换。</span>
+            </div>
+            <div class="guide-summary-cell">
+              <strong>真实公开战例</strong>
+              <span><a href="/zh/articles/timed-box-brownfield-strangler-modernization-20261202/">Timed-Box 实录：113 项债务清零至 0，数学证明抓出 7 类潜伏多年真实 Bug</a></span>
+            </div>
+          </div>
+
+          <div class="callout"><b>为什么老系统最怕“让 AI 直接重构”？</b><p>没有基线快照和锁定黑盒测试，AI 改老代码时往往会静默吞掉历史边界条件，甚至把原本就不多的测试改弱来“凑绿”。棕地改造的第一步不是写新代码，而是<strong>先立基线棘轮，再逐片绞杀</strong>。</p></div>
+
+          <div class="steps">
+            <div class="step-item"><div><h4>拍快照冻结存量债务，建立“只减不增”棘轮</h4><p class="meta">不中断线上迭代 · 在老仓库根目录原位接管</p><p>先用 <code>adopt-v2</code> 扫描现有目录并记录存量架构与可测性债务基线，再把 <code>check-v2 --baseline</code> 接入本地门禁：历史旧债允许分批还，任何新增 PR 一旦引入新穿层或新违规立刻红灯拦下。</p></div></div>
+            <div class="step-item"><div><h4>挑最痛的核心切片，逆向蒸馏成 <code>.ears</code> 真源</h4><p class="meta">配合技能 <code>coarising_reverse_distill</code> + <code>check-v2 --strict</code></p><p>别试图一口气重做整个系统。挑线上事故最多、状态机最绕的一个核心聚合（例如余额扣减、会话续期、两阶段兑换），把散落的 <code>if/match</code> 逆向提炼成声明式 <code>.ears</code> 规约并交给数学求解器做冲突与缺口检查——在 Timed-Box 实战中，这一步直接揪出了负数扣分变加分、过期 JWT 无限续期、并发重入等 7 类隐藏多年的真实缺陷。</p></div></div>
+            <div class="step-item"><div><h4>原位绞杀：生成纯规则内核与锁定测试，外部契约不动</h4><p class="meta"><code>compile-v2</code> → <code>generate-v2</code> → <code>emit-tests-v2</code></p><p>编译器把该切片生成纯函数规则引擎与 SHA-256 锁定黑盒测试；老代码里的 Controller / Actor 只需把核心判断委托给这层已证明的纯内核，HTTP 路由、数据库表结构与调用方协议保持零破坏。</p></div></div>
+            <div class="step-item"><div><h4>逐批清零债务，按需孵化独立服务</h4><p class="meta"><code>verify-v2</code> + <code>audit-coverage-v2</code> + 债务基线收紧</p><p>每替换完一个切片，就更新基线把存量债务数字往下拉一格，并跑通覆盖率与真实集成冒烟；等全部核心域都站稳在声明式真源与锁定测试上，你可以选择继续留在干净的单体里，或平滑切出独立微服务。</p></div></div>
+          </div>
+
+          <pre class="code"><code># Brownfield 棕地原位改造参考节奏（在已有老项目根目录执行）
+# 1) 扫描并冻结存量架构/可测性债务基线（旧债只减不增）
+node "$TRUTHSRC_CLI" adopt-v2 --root . --format human
+node "$TRUTHSRC_CLI" check-v2 --root . --baseline --format human
+
+# 2) 用 coarising_reverse_distill 抽出首个高风险切片为 truth/*.ears，再严格数学证明
+node "$TRUTHSRC_CLI" check-v2 --root . --strict --format human
+
+# 3) 编译并生成该切片的纯域内核与 SHA-256 锁定黑盒测试，原位接入老代码
+node "$TRUTHSRC_CLI" compile-v2 --root . --format human
+node "$TRUTHSRC_CLI" generate-v2 --root . --format human
+node "$TRUTHSRC_CLI" emit-tests-v2 --root . --format human
+node "$TRUTHSRC_CLI" verify-v2 --root . --format human
+node "$TRUTHSRC_CLI" audit-coverage-v2 --root . --format human</code></pre>
+          <p class="small">延伸阅读：<a href="/zh/articles/timed-box-brownfield-strangler-modernization-20261202/">从 113 项技术债到 3.4% 手写代码：用形式化编译器“绞杀”一个真实 Play/Akka 遗留系统的全记录</a>（含 Stage 1 单体清零、Stage 2 四微服务孵化与真实 Mongo/PG 四 JVM 联调证据）。</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="env">
+      <div class="sec-head"><span class="no">02</span><h2>环境准备——先选范围</h2></div>
+      <p class="sec-sub">Node-only 教程、真源校验与银行 source 范围只需要 <strong>Node ≥ 22.13.0</strong>（内置 <code>node:sqlite</code>）<a class="badge verified" href="/zh/status/#F-13" data-fact="F-13">F-13</a>。编译生成的 Scala 需要 JVM 与 sbt。<strong>正式 anchors/code/service 验收还需要显式配对材料</strong>；正式 code/service 范围限于原生 Darwin x64 / JDK11 <a class="badge verified" href="/zh/status/#F-28" data-fact="F-28">F-28</a>。将命令视为验收入口前，先读<a href="#bank-prerequisites">前置条件</a>。</p>
+
+      <div class="guide-env-grid">
+        <div class="guide-env-card">
+          <h3>路径 A · 原生 Node（推荐）</h3>
+          <pre class="code"><code># macOS (Homebrew)
+brew install node@22
+
+# 或用 nvm
+nvm install 22
+node --version   # 须 ≥ v22.13.0</code></pre>
+          <p class="small">满足全部真源校验、编译、生成与本地图谱查询。</p>
+        </div>
+        <div class="guide-env-card">
+          <h3>路径 B · Docker（Node-only）</h3>
+          <pre class="code"><code>docker run --rm -it \
+  -v "$PWD":/work -w /work \
+  node:22 bash</code></pre>
+          <p class="small">适合免装本地 Node 体验，不代替银行 code/service 已验收的原生环境。</p>
+        </div>
+        <div class="guide-env-card">
+          <h3>便捷 Scala 编译 · JVM + sbt</h3>
+          <pre class="code"><code># macOS
+brew install openjdk@11 sbt
+
+# 或 JVM 工作的 Docker 变体
+docker run --rm -it -v "$PWD":/work -w /work \
+  sbtscala/scala-sbt:eclipse-temurin-11.0.24_9_1.10.11_2.13.14 bash</code></pre>
+          <p class="small">用于编译并运行生成的 Scala/Play 服务与锁定测试。</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="install">
+      <div class="sec-head"><span class="no">03</span><h2>拿到工具链</h2></div>
+      <p class="sec-sub">npm 发布仍未完成（<a class="badge deferred" href="/zh/status/#DEF-03">DEF-03</a>）；当前推荐直接从 GitHub 源码检出，<strong>零 npm 运行时依赖</strong>。只检出源码不包含银行工作坊的固定编译工具链或运行时供给，也不等于取得完整配对验收候选（<a href="/zh/status/#DEF-15">DEF-15</a>）。</p>
+      <pre class="code" data-example="install-source"><code>export TRUTHSRC_WORKSPACE="$PWD"
+git clone https://github.com/co-arising/metarch-truthsrc.git
+export TRUTHSRC_CLI="$TRUTHSRC_WORKSPACE/metarch-truthsrc/bin/truthsrc.js"
+node "$TRUTHSRC_CLI" --help</code></pre>
+      <p class="small">在自己的练习区父目录运行；检出目录必须尚不存在。保持同一 shell，绝对路径变量在切换目录后仍有效。</p>
+      <p class="small">2026-11-12 另行复核：配套 <strong>CLI 工具包 0.5.0</strong> 的包 pin 校验、功能性离线安装、真实 prefix 移址与 Counter <strong>0→2</strong> 更新通过，共 <strong>40 项命令观测</strong> <a class="badge verified" href="/zh/status/#F-29" data-fact="F-29">F-29</a>。它与引擎 <strong>0.3.0</strong> <a class="badge verified" href="/zh/status/#F-23" data-fact="F-23">F-23</a>、公开包交付及真人新人验收是不同维度。重复更新的零写入只指生成源码，不是图/证据零写入。详见<a href="/docs/bank-technical-20261112.md#中文">证据摘要</a>。</p>
+    </section>
+
+    <section id="l3">
+      <div class="sec-head"><span class="no">04</span><h2>AI Agent 接线：MCP、Skills 与写围栏 Hooks</h2></div>
+      <p class="sec-sub">MCP 是可选协作入口，不是 CLI 闭环的前置。在 <strong>v2.1.0</strong> 主干（<code>main</code>）中，<code>truthsrc mcp</code> 提供 <strong>7 个纯 v2 核心工具</strong>（<code>v2_compile</code>、<code>v2_query_graph</code>、<code>v2_tasks</code>、<code>v2_context_pack</code>、<code>v2_verify</code>、<code>v2_view</code>、<code>v2_locate</code>）<a class="badge verified" href="/zh/status/#F-32" data-fact="F-32">F-32</a>；传统 26 个 v1 只读图谱工具 <span class="badge verified" title="F-16">F-16</span> 冻结在 <code>v1-legacy-lts</code>（下方 <code>SipInstallmentFailed</code> v1 图谱练习需切至 <code>v1-legacy-lts</code>）。</p>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="eyebrow">1 · 注册 MCP 服务器</div>
+          <pre class="code"><code># 在任意目录执行（路径指向你的 metarch-truthsrc 检出）
+claude mcp add truthsrc -- node /absolute/path/to/metarch-truthsrc/bin/truthsrc.js mcp</code></pre>
+          <p class="small">让 Claude Code / Cursor / Antigravity 直接按结构查询真源、上下文包与派生任务，而不是整仓盲搜。</p>
+        </div>
+        <div class="card">
+          <div class="eyebrow">2 · 安装技能与写围栏钩子</div>
+          <pre class="code"><code>mkdir -p .claude/skills
+cp -r /absolute/path/to/metarch-truthsrc/skills/truthsrc .claude/skills/</code></pre>
+          <p class="small">在 v2 项目根目录运行 <code>node "$TRUTHSRC_CLI" init-hooks --root .</code>，即可物理拦住 Agent 手改 <code>generated-scaffold/</code> 或锁定测试。</p>
+        </div>
+      </div>
+
+      <h3>练习：按影响半径规划一次增量变更</h3>
+      <div class="steps">
+        <div class="step-item"><div><h4>给智能体一个需求</h4><p class="meta">在 Claude Code 里，位于 bank-wealth-demo</p><p>试试：<em>「我们需要改变定投扣款失败时的行为。在提出任何方案之前，先查询真源图谱中 <code>SipInstallmentFailed</code> 的影响半径，并报告受影响的切片、读模型和流水线。」</em></p></div></div>
+        <div class="step-item"><div><h4>看纪律起作用</h4><p class="meta">describe → expand → blast_radius，跟随 next_actions</p><p>智能体应报告实际到达的节点、遍历限制与尚未建模的连接。本站快照的 55 节点结果只有聚合、命令、事件和切片，没有读模型或流水线 <a href="/zh/status/#F-21" data-fact="F-21">F-21</a>；这些依赖要另外审阅，再对正确的作者输入起草提案。</p></div></div>
+        <div class="step-item"><div><h4>套用编辑契约</h4><p class="meta">智能体起草；人确认；闸门检查</p><p>由人确认业务预期与编辑范围。validate 和 roundtrip 检查各自的契约，不代替业务审批。用 <code>generate-project --project truthsrc.project.json --out generated/current --update --plan</code> 预览更新动作，再运行对应行为检查与回锚验证。计划不是文本 diff。</p></div></div>
+      </div>
+      <p class="small">v2.1.0 同仓交付：跨平台技能 <code>coarising_distill</code>（PRD → 真源）、<code>coarising_cloze_worker</code>（锁定预言机 TDD）、<code>coarising_saga_monarch</code>（Saga 与 Monarch 编排）、<code>coarising_extern_integrate</code>（外部契约与对手方联调）与 <code>coarising_reverse_distill</code>（存量系统逆向蒸馏，均见 <code>skills/</code>）；以及 Claude Code 一键写围栏钩子（<code>truthsrc init-hooks --root .</code>）、Antigravity 并行编排模板 <code>workflows/coarising_cloze_pipeline.py</code>、VS Code 语法扩展（<code>editor/ears-vscode/</code>）与零依赖 LSP（<code>truthsrc lsp-ears</code>）。详见<a href="/zh/articles/co-arising-v2-ga-prd-to-running-guide-20261126/#section-4">完整 AI Agent 接入指南</a>。</p>
     </section>
 
     <section id="l1">
-      <div class="sec-head"><span class="no">02</span><h2>L1 · Counter（v1 归档实验）：生成一次，再修改一次</h2></div>
-      <div class="callout"><b>V1 归档分支说明（2026-12-01 起生效）</b><p><code>metarch-truthsrc</code> 主干 <code>main</code> 已完成去双轨瘦身（仅保留 24 个 v2/EARS 命令）。本节 L1 Counter 与下节 L2 v1 便捷生成使用传统 v1 命令（<code>init</code>、<code>generate-project</code>、<code>verify-project</code>、<code>validate</code>、<code>roundtrip</code>、<code>graph</code>），执行前请先切换至只读冻结分支：<code>git -C "$TRUTHSRC_WORKSPACE/metarch-truthsrc" checkout v1-legacy-lts</code>。新项目推荐直接使用上方 <a href="#v2-quickstart">v2.1.0 快速上手</a>。</p></div>
+      <div class="sec-head"><span class="no">05</span><h2>L1 · Counter（v1 归档实验）：生成一次，再修改一次</h2></div>
+      <div class="callout"><b>V1 归档分支说明（2026-12-01 起生效）</b><p><code>metarch-truthsrc</code> 主干 <code>main</code> 已完成单轨收敛（仅保留 v2/EARS 命令）。本节 L1 Counter 与下节 L2 v1 便捷生成使用传统 v1 命令（<code>init</code>、<code>generate-project</code>、<code>verify-project</code>、<code>validate</code>、<code>roundtrip</code>、<code>graph</code>），执行前请先切换至只读冻结分支：<code>git -C "$TRUTHSRC_WORKSPACE/metarch-truthsrc" checkout v1-legacy-lts</code>。新项目请直接使用上方 <a href="#v2-quickstart">Greenfield v2.1.0 快速上手</a>。</p></div>
       <p>完成上面的工具准备并切至 <code>v1-legacy-lts</code> 后，仍在练习区父目录。<code>counter-lab</code> 必须不存在。下列命令显式指定项目与生成目录，不向作者根写入产物。</p>
       <pre class="code" data-example="counter-first"><code>node "$TRUTHSRC_CLI" init counter-lab --format human
 cd counter-lab
@@ -121,37 +270,39 @@ node "$TRUTHSRC_CLI" generate-project --project truthsrc.project.json --out gene
     </section>
 
     <section id="change-rule">
-      <div class="sec-head"><span class="no">02b</span><h2>可选进阶 · 改一条业务规则，不只改默认值</h2></div>
+      <div class="sec-head"><span class="no">05b</span><h2>可选进阶（v1 归档）· 改一条业务规则，不只改默认值</h2></div>
       <p>完成 <strong>0→2 闭环</strong>后，继续在自己的 <code>counter-lab</code> 中练习。不改银行、不改工具原始 scaffold，不需 JVM、数据库或 MCP。本练习批准的玩具需求是：id 非空时，<strong>SetCount 接受 0 到 100，含两端</strong>。改变初始默认值，并不会施加这个命令上限。</p>
-      <h3>先确认边界，再改规则</h3>
-      <p>先写下这些独立预期，不要从新条件自动生成答案。四例统一使用 id <code>toy-counter</code>、旧 count <code>2</code>。业务预期与编辑范围由人批准，测试不能代签。</p>
-      <div class="tbl-wrap"><table>
-        <thead><tr><th>请求 count</th><th>预期决策</th><th>预期事件 / 状态</th></tr></thead>
-        <tbody>
-          <tr><td>-1</td><td>reject · NEGATIVE_COUNT</td><td>不产生事件，旧状态不变。</td></tr>
-          <tr><td>0</td><td>continue</td><td>CountSet(count=0)，新 count 为 0。</td></tr>
-          <tr><td>100</td><td>continue</td><td>CountSet(count=100)，新 count 为 100。</td></tr>
-          <tr><td>101</td><td>reject · NEGATIVE_COUNT</td><td>不产生事件，旧状态不变。</td></tr>
-        </tbody>
-      </table></div>
-      <p>把 <a href="/tools/verify-counter-change.mjs">Node-only Counter 检查脚本</a>保存到作者树之外，将 <code>COUNTER_CHECK</code> 设为该文件的绝对路径，并保留安装步骤的 <code>TRUTHSRC_CLI</code>。脚本需要完整工具包中已文档化的 <code>lib/domain-products</code> oracle。<em>修改前</em>先运行：旧规则应在新增的 <code>101</code> 预期处失败。</p>
-      <pre class="code" data-example="counter-range-check" data-example-kind="shell" data-grammar="bash"><code>: "${COUNTER_CHECK:?Set COUNTER_CHECK to the saved verify-counter-change.mjs absolute path}"
+      <details>
+        <summary>展开完整规则修改与独立预言机核验步骤（4 组边界用例 + 替换片段）</summary>
+        <h3>先确认边界，再改规则</h3>
+        <p>先写下这些独立预期，不要从新条件自动生成答案。四例统一使用 id <code>toy-counter</code>、旧 count <code>2</code>。业务预期与编辑范围由人批准，测试不能代签。</p>
+        <div class="tbl-wrap"><table>
+          <thead><tr><th>请求 count</th><th>预期决策</th><th>预期事件 / 状态</th></tr></thead>
+          <tbody>
+            <tr><td>-1</td><td>reject · NEGATIVE_COUNT</td><td>不产生事件，旧状态不变。</td></tr>
+            <tr><td>0</td><td>continue</td><td>CountSet(count=0)，新 count 为 0。</td></tr>
+            <tr><td>100</td><td>continue</td><td>CountSet(count=100)，新 count 为 100。</td></tr>
+            <tr><td>101</td><td>reject · NEGATIVE_COUNT</td><td>不产生事件，旧状态不变。</td></tr>
+          </tbody>
+        </table></div>
+        <p>把 <a href="/tools/verify-counter-change.mjs">Node-only Counter 检查脚本</a>保存到作者树之外，将 <code>COUNTER_CHECK</code> 设为该文件的绝对路径，并保留安装步骤的 <code>TRUTHSRC_CLI</code>。脚本需要完整工具包中已文档化的 <code>lib/domain-products</code> oracle。<em>修改前</em>先运行：旧规则应在新增的 <code>101</code> 预期处失败。</p>
+        <pre class="code" data-example="counter-range-check" data-example-kind="shell" data-grammar="bash"><code>: "${COUNTER_CHECK:?Set COUNTER_CHECK to the saved verify-counter-change.mjs absolute path}"
 : "${TRUTHSRC_CLI:?Complete the CLI setup first}"
 node "$COUNTER_CHECK" --project "$PWD/truthsrc.project.json"</code></pre>
-      <h3>修改已有守卫，保留其身份</h3>
-      <p>在 <code>truth/example/contexts/example/aggregates/counter/slices/set-count.slice.yaml</code> 的 <code>payload.guards</code> 中找到已有的 <code>ref: nonnegative-count</code> 行。<strong>只把</strong>其中 <code>cond</code> 从 <code>param.count &gt;= 0</code> 改为下方条件。保留前面的 <code>nonempty-id</code> 守卫、顺序、<code>ref</code>、<code>errCode</code> 和 <code>onFail</code>；不追加一条互相竞争的范围规则，也不修改生成的 Scala。</p>
-      <p>这是替换用的 JSON 成员片段，不是完整切片或 YAML 文件。</p>
-      <pre class="code" data-example="counter-range-guard" data-example-kind="author"><code>{
+        <h3>修改已有守卫，保留其身份</h3>
+        <p>在 <code>truth/example/contexts/example/aggregates/counter/slices/set-count.slice.yaml</code> 的 <code>payload.guards</code> 中找到已有的 <code>ref: nonnegative-count</code> 行。<strong>只把</strong>其中 <code>cond</code> 从 <code>param.count &gt;= 0</code> 改为下方条件。保留前面的 <code>nonempty-id</code> 守卫、顺序、<code>ref</code>、<code>errCode</code> 和 <code>onFail</code>；不追加一条互相竞争的范围规则，也不修改生成的 Scala。</p>
+        <p>这是替换用的 JSON 成员片段，不是完整切片或 YAML 文件。</p>
+        <pre class="code" data-example="counter-range-guard" data-example-kind="author"><code>{
   "kind": "invariantRef",
   "ref": "nonnegative-count",
   "errCode": "NEGATIVE_COUNT",
   "cond": "param.count &gt;= 0 &amp;&amp; param.count &lt;= 100",
   "onFail": "reject"
 }</code></pre>
-      <p class="small">复用此守卫意味着 -1 与 101 <em>都</em>返回 <code>NEGATIVE_COUNT</code>，即使其历史名称不够贴切。这是本玩具练习明确保留的错误策略，不是对生产 API 文案的建议。修改身份或错误策略需另行裁定；零始终有效。</p>
-      <h3>检查作者输入、预览、更新，再完整验证</h3>
-      <p>以下命令全部在 <code>counter-lab</code> 执行。手工只改玩具作者输入；生成写入 <code>generated/</code> 及项目派生知识/证据。更新计划列的是操作，不是文本 diff。</p>
-      <pre class="code" data-example="counter-range-update" data-example-kind="shell" data-grammar="bash"><code>node "$TRUTHSRC_CLI" validate --tree truth/example
+        <p class="small">复用此守卫意味着 -1 与 101 <em>都</em>返回 <code>NEGATIVE_COUNT</code>，即使其历史名称不够贴切。这是本玩具练习明确保留的错误策略，不是对生产 API 文案的建议。修改身份或错误策略需另行裁定；零始终有效。</p>
+        <h3>检查作者输入、预览、更新，再完整验证</h3>
+        <p>以下命令全部在 <code>counter-lab</code> 执行。手工只改玩具作者输入；生成写入 <code>generated/</code> 及项目派生知识/证据。更新计划列的是操作，不是文本 diff。</p>
+        <pre class="code" data-example="counter-range-update" data-example-kind="shell" data-grammar="bash"><code>node "$TRUTHSRC_CLI" validate --tree truth/example
 node "$TRUTHSRC_CLI" roundtrip --tree truth/example
 node "$TRUTHSRC_CLI" status-project --project truthsrc.project.json --out generated --format human
 node "$TRUTHSRC_CLI" generate-project --project truthsrc.project.json --out generated --update --plan --format human
@@ -159,15 +310,16 @@ node "$TRUTHSRC_CLI" generate-project --project truthsrc.project.json --out gene
 node "$TRUTHSRC_CLI" verify-project --project truthsrc.project.json --out generated --format human
 node "$TRUTHSRC_CLI" query-project --project truthsrc.project.json --out generated --knowledge SetCount --format human
 node "$COUNTER_CHECK" --project "$PWD/truthsrc.project.json"</code></pre>
-      <p>此时四例应全部通过。脚本调用<strong>公共 <code>compile-project</code> CLI</strong>，重新接纳实际修改后的规则（该命令只收 <code>--project</code>，不收 <code>--out</code>），再用<em>同一安装包</em>的决策、绑定与折叠 oracle 求值，与固定预期对照；不是另写一段 JS 范围判断冒充验证。重放刻意只传 state/event，不传命令输入。</p>
-      <div class="callout"><b>这项检查不证明什么</b><p>本入口支持工具 <code>cb860b5c</code>、包 0.5.0 的 Counter decision @4、dependencies/folds @6。包模块缺失、语法被拒绝或 profile 不同，应停止练习，不能回退到普通算术后假报成功。结果只证明<strong>已接纳产品的行为</strong>，没有执行生成的 Scala、HTTP 服务，也不是银行验收。生成的 verification cases 不自动成为独立业务测试。</p></div>
-      <h3>正反两向闭环，还要读真实代码</h3>
-      <p>从上面的 <code>SetCount</code> 正向查询找到当前已验证位置，打开真实生成规则与事件处理器，检查含端点比较、保留的拒绝码、载荷绑定与仅靠事件的赋值。对<em>新</em>的已验证字节重复<a href="#counter-reverse-query">前面的字节 span 换行号反查</a>，回到作者声明，不复用旧的猜测行号。<code>verify-project</code> 检查来源/锚点一致性，不执行代码；若要声称目标运行时行为，还须另行实际运行生成代码的行为测试，预期仍应独立批准。</p>
-      <p>审阅后可重复 update：零<em>生成源码</em>写入只表示同步幂等，不是零证据写入。遇到归属、MANUAL 边界、输入或输出字节冲突，停止并保留现场，检查 status 与真实 diff；必要时另选明确自有的新练习目录，不删除 output、SQLite 或 ledger 消红。</p>
+        <p>此时四例应全部通过。脚本调用<strong>公共 <code>compile-project</code> CLI</strong>，重新接纳实际修改后的规则（该命令只收 <code>--project</code>，不收 <code>--out</code>），再用<em>同一安装包</em>的决策、绑定与折叠 oracle 求值，与固定预期对照；不是另写一段 JS 范围判断冒充验证。重放刻意只传 state/event，不传命令输入。</p>
+        <div class="callout"><b>这项检查不证明什么</b><p>本入口支持工具 <code>cb860b5c</code>、包 0.5.0 的 Counter decision @4、dependencies/folds @6。包模块缺失、语法被拒绝或 profile 不同，应停止练习，不能回退到普通算术后假报成功。结果只证明<strong>已接纳产品的行为</strong>，没有执行生成的 Scala、HTTP 服务，也不是银行验收。生成的 verification cases 不自动成为独立业务测试。</p></div>
+        <h3>正反两向闭环，还要读真实代码</h3>
+        <p>从上面的 <code>SetCount</code> 正向查询找到当前已验证位置，打开真实生成规则与事件处理器，检查含端点比较、保留的拒绝码、载荷绑定与仅靠事件的赋值。对<em>新</em>的已验证字节重复<a href="#counter-reverse-query">前面的字节 span 换行号反查</a>，回到作者声明，不复用旧的猜测行号。<code>verify-project</code> 检查来源/锚点一致性，不执行代码；若要声称目标运行时行为，还须另行实际运行生成代码的行为测试，预期仍应独立批准。</p>
+        <p>审阅后可重复 update：零<em>生成源码</em>写入只表示同步幂等，不是零证据写入。遇到归属、MANUAL 边界、输入或输出字节冲突，停止并保留现场，检查 status 与真实 diff；必要时另选明确自有的新练习目录，不删除 output、SQLite 或 ledger 消红。</p>
+      </details>
     </section>
 
     <section id="l2">
-      <div class="sec-head"><span class="no">03</span><h2>L2 · 银行生成与正式工作坊范围</h2></div>
+      <div class="sec-head"><span class="no">06</span><h2>L2 · 银行示例生成与正式工作坊验收边界</h2></div>
       <div class="callout red" id="bank-prerequisites"><b>前置条件——不是安装捷径</b><p><strong>Node-only 真源检查、便捷生成与正式工作坊验收是不同入口。</strong>便捷 <code>npm run project</code> 可取得引擎，但正式 anchors/code/service <strong>同时</strong>要求显式 clean1134 归档和已准备的 runtime-supply 目录。配套 CLI、完整配对源码材料及归档尚无确认的公开交付渠道（<a href="/zh/status/#DEF-15">DEF-15</a>）。不要把本页当成一条命令即可公开复演的承诺。</p></div>
       <div class="tbl-wrap"><table>
         <thead><tr><th>正式范围</th><th>必需输入与环境</th></tr></thead>
@@ -182,18 +334,21 @@ node "$COUNTER_CHECK" --project "$PWD/truthsrc.project.json"</code></pre>
 
       <h3 id="workshop-preflight">仅前置检查——先设置自己的真实路径</h3>
       <p>在自己的银行 checkout 根目录运行，并已取得相邻配套工具 checkout。将 <code>BANK</code> 设置为该 checkout 的绝对路径。code 范围还需将 <code>ARCHIVE</code>、<code>RUNTIME_SUPPLY</code> 与 <code>JAVA_HOME_BANK</code> 设置为上述<strong>已存在的本地绝对路径</strong>。这些是必填变量，不是下载地址或随页提供的文件。</p>
-      <p class="small">source 前置检查不带 archive/runtime 参数。</p>
-      <pre class="code"><code>: "${BANK:?Set BANK to your own bank checkout absolute path}"
+      <details>
+        <summary>查看 source / code 范围的前置 doctor 命令</summary>
+        <p class="small">source 前置检查不带 archive/runtime 参数。</p>
+        <pre class="code"><code>: "${BANK:?Set BANK to your own bank checkout absolute path}"
 node "$BANK/tools/bank-workshop.mjs" doctor --through source --format human</code></pre>
-      <p class="small">code 前置检查显式选择两份供给与已安装的 JDK。</p>
-      <pre class="code"><code>: "${BANK:?Set BANK to your own bank checkout absolute path}"
+        <p class="small">code 前置检查显式选择两份供给与已安装的 JDK。</p>
+        <pre class="code"><code>: "${BANK:?Set BANK to your own bank checkout absolute path}"
 : "${ARCHIVE:?Set ARCHIVE to the existing clean1134 archive absolute path}"
 : "${RUNTIME_SUPPLY:?Set RUNTIME_SUPPLY to the prepared 0.3.0 supply directory absolute path}"
 : "${JAVA_HOME_BANK:?Set JAVA_HOME_BANK to the installed x64 JDK11 absolute path}"
 node "$BANK/tools/bank-workshop.mjs" doctor --through code \
   --archive "$ARCHIVE" --runtime-supply "$RUNTIME_SUPPLY" \
   --java-home "$JAVA_HOME_BANK" --format human</code></pre>
-      <p><strong>Doctor 是前置检查，不是验收。</strong>后续 <code>verify</code> 必须在银行 <code>target/</code> 下从未使用的直接子目录创建新 run，父目录须已存在，路径须为规范绝对路径。不得复用旧 run。不带 <code>--run</code> 的 doctor 不检查该父目录。report/view 与独立 session start/status/stop 使用 run 的<strong>封存供给</strong>；session 拒绝 archive/runtime-supply override。后续修补需要新执行证据，不能给旧报告改标签。</p>
+        <p><strong>Doctor 是前置检查，不是验收。</strong>后续 <code>verify</code> 必须在银行 <code>target/</code> 下从未使用的直接子目录创建新 run，父目录须已存在，路径须为规范绝对路径。不得复用旧 run。不带 <code>--run</code> 的 doctor 不检查该父目录。report/view 与独立 session start/status/stop 使用 run 的<strong>封存供给</strong>；session 拒绝 archive/runtime-supply override。后续修补需要新执行证据，不能给旧报告改标签。</p>
+      </details>
 
       <h3 id="bank-convenience">便捷生成（v1 归档配方）——不是工作坊验收配方</h3>
       <p>下方 v1 路径需先将相邻 <code>metarch-truthsrc</code> 切至 <code>v1-legacy-lts</code>，验证真源、生成至 <code>generated/current/</code>，将手写生产源码与生成项目一起编译，并验证锚点；若要体验 <code>main</code>（<code>v2.1.0</code>）上的 v2 试点（<code>npm run v2:compile</code> / <code>v2:verify</code> / <code>v2:audit-coverage</code> / <code>v2:tck</code>），请见 <a href="/zh/articles/co-arising-v2-ga-prd-to-running-guide-20261126/#section-3">v2 GA 完整指南第 3 节</a>。首次生成可从 Maven Central 下载 SHA-256 钉定的引擎；这不证明上述正式供给已齐备，也不启动或签收服务。</p>
@@ -214,30 +369,8 @@ cd ../.. &amp;&amp; node "$TRUTHSRC_CLI" verify-project \
       <div class="callout teal"><b>当前技术证据，不是你的 run 的结果</b><p><code>bank030-relocated-20261112-02</code> 在 2026-11-12 的 source / anchors / code / service 均通过并复核 <a class="badge verified" href="/zh/status/#F-24" data-fact="F-24">F-24</a>，包括真实数据库/HTTP 与自动浏览器观测 <a class="badge verified" href="/zh/status/#F-26" data-fact="F-26">F-26</a>。旧 P23/service02 失败仍是历史事实（<a href="/zh/status/#DEF-06">DEF-06</a>）。独立体验仍未签收：session03 未达 readiness，清理不是通过，后续修补候选未执行（<a href="/zh/status/#DEF-07">DEF-07</a>）。公开材料（<a href="/zh/status/#DEF-15">DEF-15</a>）与真人验收（<a href="/zh/status/#DEF-16">DEF-16</a>）不由该技术结果代签。详见<a href="/zh/bank-demo/#technical-acceptance">银行分层结果与剩余边界</a>。</p></div>
     </section>
 
-    <section id="l3">
-      <div class="sec-head"><span class="no">04</span><h2>L3 · 可选：通过 MCP 协作查询图谱与驱动闭环</h2></div>
-      <p class="sec-sub">MCP 是可选入口，不是 CLI 闭环的前置。在 <strong>v2.1.0</strong> 主干（<code>main</code>）中，<code>truthsrc mcp</code> 已收敛为 <strong>7 个纯 v2 核心工具</strong>（<code>v2_compile</code>、<code>v2_query_graph</code>、<code>v2_tasks</code>、<code>v2_context_pack</code>、<code>v2_verify</code>、<code>v2_view</code>、<code>v2_locate</code>）<a class="badge verified" href="/zh/status/#F-32" data-fact="F-32">F-32</a>；传统 26 个 v1 只读图谱工具 <span class="badge verified" title="F-16">F-16</span> 完整冻结在 <code>v1-legacy-lts</code>（下方 <code>SipInstallmentFailed</code> v1 图谱练习需在 <code>v1-legacy-lts</code> 上运行）。</p>
-
-      <h3>注册服务器</h3>
-      <pre class="code"><code># 在任意目录执行（路径指向你的 metarch-truthsrc 检出）
-claude mcp add truthsrc -- node /absolute/path/to/metarch-truthsrc/bin/truthsrc.js mcp</code></pre>
-
-      <h3>安装查询技能</h3>
-      <p style="max-width:52em">工具链自带一个技能，教智能体查询纪律（预算化的图谱行走、跟随 <code>next_actions</code>、blast_radius 的宁多报不漏报语义）。把它拷进你的项目：</p>
-      <pre class="code"><code>mkdir -p .claude/skills
-cp -r /absolute/path/to/metarch-truthsrc/skills/truthsrc .claude/skills/</code></pre>
-
-      <h3>练习：按影响半径规划一次增量变更</h3>
-      <div class="steps">
-        <div class="step-item"><div><h4>给智能体一个需求</h4><p class="meta">在 Claude Code 里，位于 bank-wealth-demo</p><p>试试：<em>「我们需要改变定投扣款失败时的行为。在提出任何方案之前，先查询真源图谱中 <code>SipInstallmentFailed</code> 的影响半径，并报告受影响的切片、读模型和流水线。」</em></p></div></div>
-        <div class="step-item"><div><h4>看纪律起作用</h4><p class="meta">describe → expand → blast_radius，跟随 next_actions</p><p>智能体应报告实际到达的节点、遍历限制与尚未建模的连接。本站快照的 55 节点结果只有聚合、命令、事件和切片，没有读模型或流水线 <a href="/zh/status/#F-21" data-fact="F-21">F-21</a>；这些依赖要另外审阅，再对正确的作者输入起草提案。</p></div></div>
-        <div class="step-item"><div><h4>套用编辑契约</h4><p class="meta">智能体起草；人确认；闸门检查</p><p>由人确认业务预期与编辑范围。validate 和 roundtrip 检查各自的契约，不代替业务审批。用 <code>generate-project --project truthsrc.project.json --out generated/current --update --plan</code> 预览更新动作，再运行对应行为检查与回锚验证。计划不是文本 diff。</p></div></div>
-      </div>
-      <p class="small">v2.1.0 同仓交付：跨平台技能 <code>coarising_distill</code>（PRD → 真源）、<code>coarising_cloze_worker</code>（锁定预言机 TDD）、<code>coarising_saga_monarch</code>（Saga 与 Monarch 编排）、<code>coarising_extern_integrate</code>（外部契约与对手方联调）与 <code>coarising_reverse_distill</code>（存量系统逆向蒸馏，均见 <code>skills/</code>）；以及 Claude Code 一键写围栏钩子（<code>truthsrc init-hooks --root .</code>）、Antigravity 并行编排模板 <code>workflows/coarising_cloze_pipeline.py</code>、VS Code 语法扩展（<code>editor/ears-vscode/</code>）与零依赖 LSP（<code>truthsrc lsp-ears</code>）。详见<a href="/zh/articles/co-arising-v2-ga-prd-to-running-guide-20261126/#section-4">完整 AI Agent 接入指南</a>。</p>
-    </section>
-
     <section id="redlines">
-      <div class="sec-head"><span class="no">05</span><h2>红线与恢复</h2></div>
+      <div class="sec-head"><span class="no">07</span><h2>工程红线与排障恢复</h2></div>
       <div class="callout red"><b>绝不</b><p><strong>不要手改派生物或强行绕过红闸门。</strong>业务含义改真源，技术选择改绑定，解析/生成错误修共享工具链，外部效果改合法手写实现。保留冲突与失败证据。普通 graphstore 缓存与带回锚的项目知识库不是同一种资产；不能用一条 graph 命令替代所有恢复步骤，更不要随意删 SQLite。</p></div>
       <p class="small">卡住了？工具链 README 有诊断章节；<a href="/zh/status/#facts">事实页</a>精确告诉你哪些声明在哪一天被验证——如果你的数字和我们的不一样，信你的终端。</p>
     </section>

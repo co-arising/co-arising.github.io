@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>co-arising — shared knowledge, verifiable implementation</title>
-  <meta name="description" content="Make domain knowledge shared, implementations verifiable, changes traceable. Explore a real bank declaration or try the Counter truth-source-to-code loop." />
+  <title>co-arising — Deterministic engineering harnesses for AI-era builders</title>
+  <meta name="description" content="AI writes code in minutes; keeping real systems healthy for months takes deterministic harnesses. Catch spec conflicts before coding, compile 85%+ boilerplate at zero tokens, and verify every change." />
   <meta property="og:type" content="website" />
   <meta property="og:image" content="https://co-arising.github.io/assets/img/og-image.png" />
   <meta property="og:site_name" content="co-arising" />
@@ -29,44 +29,180 @@
     <header class="home-hero">
       <div class="home-intro">
         <div>
-          <p class="kicker">co-arising 2.0 · EARS-native truth, Z3 proof, accountable change</p>
-          <h1>Make domain knowledge shared,<br />implementations verifiable,<br /><span class="accent">changes traceable.</span></h1>
-          <p class="lede">How do we keep a business decision connected to the code that implements it? Write structure, controlled-EARS behavior and bindings in an orthogonal <strong>truth source</strong>, prove them with Z3 before coding, generate L1 code or locked-oracle AI <code>@cloze</code> TDD slots, and trace every file back to its declaration.</p>
+          <p class="kicker">co-arising · Deterministic engineering harnesses for AI-era builders</p>
+          <h1>AI writes code fast.<br />Why do real systems<br /><span class="accent">still rot in months?</span></h1>
+          <p class="lede">Every production feature is a fragile convergence of shifting PRDs, probabilistic models, cross-session drift, flaky external APIs, and legacy debt. Week one feels like rocket fuel; month three feels like a tangle nobody dares touch.</p>
+          <p class="lede-sub"><strong>co-arising</strong> isn’t another modeling dogma. It’s a practical <strong>deterministic harness</strong>: catch spec contradictions with formal proof before line one, compile 85%+ structural plumbing at zero tokens, and let AI shine inside fenced slots backed by locked black-box tests — delivering <strong>higher quality, lower cost, and shorter cycles</strong>.</p>
           <div class="cta-row">
-            <a class="btn" href="/articles/co-arising-v2-ga-prd-to-running-guide-20261126/">co-arising 2.0 GA Guide</a>
-            <a class="btn ghost" href="/bank-demo/">Explore the bank example</a>
-            <a class="btn ghost" href="/guide/#v2-quickstart">Quick start</a>
+            <a class="btn" href="/articles/co-arising-v2-ga-prd-to-running-guide-20261126/">Read the GA Guide</a>
+            <a class="btn ghost" href="#neural-lotus">3D Lineage View</a>
+            <a class="btn ghost" href="#quickstart">3-Min Local Try</a>
           </div>
         </div>
-        <aside class="causal-preview card" aria-labelledby="counter-preview">
-          <span class="tag">A real declaration · not a running console</span>
-          <h2 id="counter-preview">What makes a count change valid?</h2>
-          <ol>
-            <li><strong>Command.</strong> <code>Counter.SetCount</code> receives <code>id</code> and <code>count</code>.</li>
-            <li><strong>Guards.</strong> Require <code>param.id.nonEmpty</code> and <code>param.count &gt;= 0</code>. Failure rejects with <code>EMPTY_ID</code> or <code>NEGATIVE_COUNT</code>.</li>
-            <li><strong>Event + bindings.</strong> On acceptance, <code>CountSet</code> takes its <code>id</code> and <code>count</code> from the command.</li>
-            <li><strong>State fold.</strong> The event sets state <code>id</code> from <code>event.id</code> and <code>count</code> from <code>event.count</code>.</li>
-          </ol>
-          <p class="evidence-note">A reading of the <a href="https://github.com/co-arising/metarch-truthsrc/blob/cb860b5c1f8f038eb073c95cd83b724424c89cc6/scaffold/unified-project/truth/example/contexts/example/aggregates/counter/slices/set-count.slice.yaml">pinned Counter source</a>, not a simulated result. <a href="/dsl/#fold">See the declaration and fold explained</a>.</p>
+        <aside class="hero-lotus-card" aria-labelledby="hero-lotus-title">
+          <div class="hero-lotus-head">
+            <span class="hero-lotus-pill">Live 3D · 83 nodes · 228 real lineage fibers</span>
+            <h2 id="hero-lotus-title">Six real co-arising planes, orbiting live</h2>
+          </div>
+          <div class="hero-lotus-stage" data-hero-lotus="/lotus/?hero=1&amp;lang=en" data-hero-lotus-title="Live 3D six-plane co-arising architecture">
+            <img class="hero-lotus-poster" src="/assets/img/co-arising-neural-lotus.webp" width="960" height="540" decoding="async" alt="Live 3D six-plane co-arising architecture showing 83 empirical nodes and 228 neural lineage edges from appssv-v2." />
+          </div>
+          <ul class="hero-lotus-legend" aria-label="Highlight one of the six live planes">
+            <li><button type="button" data-hero-plane="skills"><i style="--dot:#f5b041"></i>Role &amp; Intent</button></li>
+            <li><button type="button" data-hero-plane="truth"><i style="--dot:#2ee6a6"></i>Single Truth</button></li>
+            <li><button type="button" data-hero-plane="templates"><i style="--dot:#9b87ff"></i>Math &amp; Templates</button></li>
+            <li><button type="button" data-hero-plane="code"><i style="--dot:#38bdf8"></i>Code &amp; Cloze</button></li>
+            <li><button type="button" data-hero-plane="verify"><i style="--dot:#fb7185"></i>Locked Tests</button></li>
+            <li><button type="button" data-hero-plane="govern"><i style="--dot:#f3dca2"></i>KPI &amp; Loop</button></li>
+          </ul>
+          <p class="hero-lotus-foot">Drag to orbit · hover nodes or planes · <a href="/lotus/?lang=en">Fullscreen 3D ↗</a> · <a href="/dsl/#fold">Read a spec →</a></p>
         </aside>
       </div>
     </header>
+
+    <section id="mission" aria-labelledby="mission-title">
+      <div class="mission-head">
+        <div>
+          <p class="kicker">Our Mission · Taming Impermanence into Certainty</p>
+          <h2 id="mission-title">Software lives in constant change. Certainty has to be engineered.</h2>
+          <p class="sec-sub">In the AI era, every shipped feature emerges from shifting requirements, non-deterministic models, partial context, and evolving dependencies. You can’t wish that volatility away — and better prompts alone won’t hold a real system together. We build deterministic harnesses that turn volatile inputs into three concrete engineering outcomes.</p>
+        </div>
+      </div>
+
+      <figure class="mission-diagram" aria-label="Systems diagram showing volatile software inputs passing through the co-arising deterministic harness to produce predictable Quality, Cost, and Cycle outcomes">
+        <svg viewBox="0 0 920 292" width="100%" role="img" aria-label="Architecture diagram: four volatile inputs on the left (Shifting PRDs, Probabilistic LLM Output, Cross-Session Drift, Legacy and API Volatility) flow through jittery dashed paths into the central co-arising Deterministic Harness (Pre-Code Logic Check, Deterministic Compiler plus Fenced AI, Locked Oracles and Backpressure, with an On-the-Loop feedback arc), emerging as straight steady signal lines into Quality Up, Cost Down, and Cycle Down.">
+          <defs>
+            <linearGradient id="ms-chamber-bg" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#1e5f54" stop-opacity="0.11" />
+              <stop offset="100%" stop-color="#1e5f54" stop-opacity="0.03" />
+            </linearGradient>
+            <marker id="ms-arrow-in" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M1 1.5 L8.5 5 L1 8.5 Z" fill="var(--ink-3)" />
+            </marker>
+            <marker id="ms-arrow-out" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M1 1.5 L8.5 5 L1 8.5 Z" fill="var(--teal)" />
+            </marker>
+          </defs>
+
+          <!-- Column Headers -->
+          <g font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="600" letter-spacing="0.08em">
+            <text x="20" y="22" fill="var(--ink-3)">01 · VOLATILE FACTORS</text>
+            <text x="314" y="22" fill="var(--teal)">02 · DETERMINISTIC HARNESS</text>
+            <text x="676" y="22" fill="var(--ink)">03 · PREDICTABLE DELIVERY</text>
+          </g>
+
+          <!-- LEFT: 4 Volatile Factors (dashed border = high-entropy inputs) -->
+          <g font-family="IBM Plex Sans, sans-serif">
+            <rect x="20" y="36" width="224" height="46" rx="7" fill="var(--bg)" stroke="var(--line-strong)" stroke-dasharray="4 3" />
+            <text x="34" y="56" fill="var(--ink)" font-size="12.5" font-weight="600">Shifting PRDs &amp; Ambiguity</text>
+            <text x="34" y="73" fill="var(--ink-3)" font-size="11">Hidden conflicts &amp; unstated edges</text>
+
+            <rect x="20" y="94" width="224" height="46" rx="7" fill="var(--bg)" stroke="var(--line-strong)" stroke-dasharray="4 3" />
+            <text x="34" y="114" fill="var(--ink)" font-size="12.5" font-weight="600">Probabilistic LLM Output</text>
+            <text x="34" y="131" fill="var(--ink-3)" font-size="11">Different code on every prompt run</text>
+
+            <rect x="20" y="152" width="224" height="46" rx="7" fill="var(--bg)" stroke="var(--line-strong)" stroke-dasharray="4 3" />
+            <text x="34" y="172" fill="var(--ink)" font-size="12.5" font-weight="600">Cross-Session Context Drift</text>
+            <text x="34" y="189" fill="var(--ink-3)" font-size="11">New edits break earlier invariants</text>
+
+            <rect x="20" y="210" width="224" height="46" rx="7" fill="var(--bg)" stroke="var(--line-strong)" stroke-dasharray="4 3" />
+            <text x="34" y="230" fill="var(--ink)" font-size="12.5" font-weight="600">Legacy Debt &amp; Flaky APIs</text>
+            <text x="34" y="247" fill="var(--ink-3)" font-size="11">Tangled state &amp; timeout edge cases</text>
+          </g>
+
+          <!-- Wavy dashed converging paths (volatile -> chamber) -->
+          <g fill="none" stroke="var(--ink-3)" stroke-opacity="0.72" stroke-width="1.35" stroke-dasharray="4 3" marker-end="url(#ms-arrow-in)">
+            <path d="M244 59 C272 52 280 78 308 82" />
+            <path d="M244 117 C272 126 280 132 308 134" />
+            <path d="M244 175 C272 166 280 164 308 164" />
+            <path d="M244 233 C272 240 280 214 308 210" />
+          </g>
+
+          <!-- CENTER: Co-arising Deterministic Harness Chamber -->
+          <rect x="314" y="36" width="294" height="220" rx="10" fill="url(#ms-chamber-bg)" stroke="var(--teal)" stroke-width="1.6" />
+
+          <g font-family="IBM Plex Sans, sans-serif">
+            <rect x="330" y="50" width="262" height="52" rx="7" fill="var(--bg-raised)" stroke="var(--teal)" stroke-opacity="0.5" />
+            <text x="344" y="71" fill="var(--teal)" font-size="12.5" font-weight="700">Pre-Code Math Proof</text>
+            <text x="344" y="90" fill="var(--ink-2)" font-size="11.2">Prove rule logic conflict- &amp; gap-free first</text>
+
+            <rect x="330" y="114" width="262" height="52" rx="7" fill="var(--bg-raised)" stroke="var(--teal)" stroke-opacity="0.5" />
+            <text x="344" y="135" fill="var(--teal)" font-size="12.5" font-weight="700">Deterministic Build + Fenced AI</text>
+            <text x="344" y="154" fill="var(--ink-2)" font-size="11.2">85%+ zero-token skeleton · safe @cloze slots</text>
+
+            <rect x="330" y="178" width="262" height="52" rx="7" fill="var(--bg-raised)" stroke="var(--teal)" stroke-opacity="0.5" />
+            <text x="344" y="199" fill="var(--teal)" font-size="12.5" font-weight="700">Locked Oracles &amp; Backpressure</text>
+            <text x="344" y="218" fill="var(--ink-2)" font-size="11.2">Tamper-proof tests · mutation &amp; real-DB E2E</text>
+          </g>
+
+          <!-- Vertical connectors inside chamber -->
+          <g stroke="var(--teal)" stroke-width="1.4">
+            <line x1="461" y1="102" x2="461" y2="114" />
+            <line x1="461" y1="166" x2="461" y2="178" />
+          </g>
+
+          <!-- Bottom On-the-Loop feedback line -->
+          <path d="M558 256 L558 274 L364 274 L364 261" fill="none" stroke="var(--teal)" stroke-opacity="0.8" stroke-width="1.35" marker-end="url(#ms-arrow-out)" />
+          <text x="461" y="286" text-anchor="middle" fill="var(--teal)" font-family="IBM Plex Mono, monospace" font-size="10">On-the-Loop · Every bug upgrades a permanent gate</text>
+
+          <!-- Crisp straight output lines (chamber -> predictable outcomes) -->
+          <g fill="none" stroke="var(--teal)" stroke-width="1.7" marker-end="url(#ms-arrow-out)">
+            <path d="M608 76 L670 76" />
+            <path d="M608 146 L670 146" />
+            <path d="M608 216 L670 216" />
+          </g>
+
+          <!-- RIGHT: 3 Predictable Engineering Outcomes -->
+          <g font-family="IBM Plex Sans, sans-serif">
+            <rect x="676" y="42" width="224" height="64" rx="8" fill="var(--bg-raised)" stroke="var(--teal)" stroke-width="1.4" />
+            <text x="692" y="68" fill="var(--teal)" font-size="13" font-weight="700">QUALITY ↑</text>
+            <text x="692" y="90" fill="var(--ink-2)" font-size="11.5">Zero silent conflicts · no fake-green</text>
+
+            <rect x="676" y="114" width="224" height="64" rx="8" fill="var(--bg-raised)" stroke="var(--amber)" stroke-width="1.4" />
+            <text x="692" y="140" fill="var(--amber)" font-size="13" font-weight="700">COST ↓</text>
+            <text x="692" y="162" fill="var(--ink-2)" font-size="11.5">Zero-token skeleton · far less rework</text>
+
+            <rect x="676" y="186" width="224" height="64" rx="8" fill="var(--bg-raised)" stroke="var(--red)" stroke-width="1.4" />
+            <text x="692" y="212" fill="var(--red)" font-size="13" font-weight="700">CYCLE ↓</text>
+            <text x="692" y="234" fill="var(--ink-2)" font-size="11.5">Fast week 1 · steady into year 1</text>
+          </g>
+        </svg>
+      </figure>
+
+      <div class="card-grid cols-3 mission-pillars">
+        <article class="card">
+          <span class="tag">Quality ↑</span>
+          <h3>Catch bugs before code exists</h3>
+          <p>Aligned with Silicon Valley’s 2026 shift to <strong>Harness Engineering</strong> and bidirectional backpressure: catch spec contradictions automatically before coding, lock black-box acceptance tests against agent tampering, and gate handwritten code with mutation testing and real-DB E2E.</p>
+        </article>
+        <article class="card">
+          <span class="tag">Cost ↓</span>
+          <h3>Stop burning tokens on rework</h3>
+          <p>Generating code is cheap; debugging AI slop is ruinous. Let a zero-token deterministic compiler emit 85%+ of your structural plumbing, codecs, routes, and test harnesses — keeping both LLM tokens and human review focused on the 5%–15% that truly needs judgment.</p>
+        </article>
+        <article class="card">
+          <span class="tag">Cycle ↓</span>
+          <h3>Fast on week 1, steady in year 1</h3>
+          <p>Whether starting from a 161-requirement production PRD or modernizing a tangled legacy service with 100+ architecture debts, every iteration runs inside a tight, verifiable loop — so speed compounds instead of hitting a month-three wall.</p>
+        </article>
+      </div>
+    </section>
 
     <section id="neural-lotus" aria-labelledby="lotus-title">
       <div class="lotus-showcase-head">
         <div>
           <p class="kicker">Live Empirical Architecture · appssv-v2 3D Lineage Map</p>
-          <h2 id="lotus-title">co-arising is concrete: six planes blooming in a living loop.</h2>
-          <p>Extracted directly from <code>appssv-v2 @ 2a9d100</code> and <code>metarch-truthsrc @ 85c4e33</code>: domain, product, architecture, dev, and QA skills shape <strong>86 truth files</strong>, which compile through <strong>Z3 &amp; 66+ Onion templates</strong> into <strong>535 Scala files</strong> and <strong>1,001 locked tests</strong>, closing back to executives via dual mutation gates, real-DB E2E, and 4/4 KPI governance.</p>
+          <h2 id="lotus-title">Not a slide deck — inspect a real system blooming in six live planes.</h2>
+          <p>Extracted directly from <code>appssv-v2 @ 2a9d100</code> and <code>metarch-truthsrc @ 85c4e33</code>: role skills shape <strong>86 truth files</strong>, which compile through <strong>automated logic proofs &amp; 66+ Onion templates</strong> into <strong>535 Scala files</strong> and <strong>1,001 locked tests</strong>, closing back via dual mutation gates, real-DB E2E, and 4/4 KPI governance.</p>
         </div>
         <div class="lotus-actions">
-          <a class="btn" href="/lotus/?lang=en">Fullscreen · Macro Lotus (6 Planes) <span aria-hidden="true">↗</span></a>
+          <a class="btn" href="/lotus/?lang=en">Fullscreen · Macro View (6 Planes) <span aria-hidden="true">↗</span></a>
           <a class="btn ghost" href="/lotus/micro/">Fullscreen · Micro WebGL (715 Nodes) <span aria-hidden="true">↗</span></a>
           <a class="btn ghost" href="/articles/executive-software-quality-control-20261201/">Executive Assessment</a>
         </div>
       </div>
       <div class="lotus-stage">
-        <img class="lotus-poster" src="/assets/img/co-arising-neural-lotus.webp" width="960" height="540" loading="lazy" decoding="async" alt="co-arising 3D Neural Lotus: six translucent planes blooming around the Z3 and Canonical core, connecting 83 empirical nodes and 228 real neural lineage fibers from appssv-v2." />
+        <img class="lotus-poster" src="/assets/img/co-arising-neural-lotus.webp" width="960" height="540" loading="lazy" decoding="async" alt="co-arising 3D Neural Lineage Map: six translucent planes blooming around the Z3 and Canonical core, connecting 83 empirical nodes and 228 real neural lineage fibers from appssv-v2." />
         <div class="lotus-overlay">
           <div class="lotus-overlay-pills">
             <span>Macro: 6 Planes · 83 Nodes / 228 Edges</span>
@@ -75,45 +211,30 @@
             <span>4/4 KPI PASS</span>
           </div>
           <div class="lotus-launch-row">
-            <button type="button" class="lotus-launch-btn" data-lotus-launch="/lotus/?embed=1&amp;lang=en" data-lotus-title="co-arising 3D Neural Lotus (Macro View)" data-lotus-exit="✕ Close 3D View">▶ Launch Macro Lotus (6 Planes)</button>
-            <button type="button" class="lotus-launch-btn micro" data-lotus-launch="/lotus/micro/?embed=1" data-lotus-title="Truth Flower 3D Micro Neural Graph (715 Nodes WebGL)" data-lotus-exit="✕ Close 3D View">🔬 Launch Micro WebGL (715 Nodes)</button>
+            <button type="button" class="lotus-launch-btn" data-lotus-launch="/lotus/?embed=1&amp;lang=en" data-lotus-title="co-arising 3D Neural Map (Macro View)" data-lotus-exit="✕ Close 3D View">▶ Launch 3D Macro View (6 Planes)</button>
+            <button type="button" class="lotus-launch-btn micro" data-lotus-launch="/lotus/micro/?embed=1" data-lotus-title="co-arising 3D Micro Neural Graph (715 Nodes WebGL)" data-lotus-exit="✕ Close 3D View">🔬 Launch Micro WebGL (715 Nodes)</button>
           </div>
         </div>
       </div>
-      <p class="lotus-caption">Two complementary 3D lenses: the <strong>Macro Lotus</strong> spotlights role skills, 360° domain slices &amp; 4/4 executive KPIs; the <strong>Micro Three.js WebGL Graph</strong> zooms into all 715 atomic elements and 830 neural edges.</p>
-    </section>
-
-    <section id="community" aria-labelledby="community-title">
-      <div class="community-grid">
-        <figure class="community-art">
-          <img src="/assets/img/co-arising-tree.webp" width="960" height="960" loading="lazy" decoding="async" alt="The Co-arising tree, rooted in human and business needs, branching into domain concepts and implementation." />
-          <figcaption>Co-arising · The root tree of domain truth</figcaption>
-        </figure>
-        <div class="community-copy">
-          <p class="kicker">Co-arising community</p>
-          <h2 id="community-title">Grow shared understanding, together.</h2>
-          <p>Discuss domain modeling, truth sources and event-sourced systems. Bring a question, share an experiment, or help shape the tools through practical feedback.</p>
-          <a class="btn" href="https://discord.gg/PwYrRpJu75">Join the Discord community <span aria-hidden="true">↗</span></a>
-        </div>
-      </div>
+      <p class="lotus-caption">Two complementary 3D lenses: the <strong>Macro View</strong> spotlights role skills, 360° business slices &amp; 4/4 KPIs; the <strong>Micro Three.js WebGL Graph</strong> zooms into all 715 atomic elements and 830 lineage edges.</p>
     </section>
 
     <section id="what">
-      <div class="sec-head"><span class="no">01</span><h2>Keep the decision and its implementation connected</h2></div>
-      <p class="sec-sub">The smallest useful loop is <strong>truth tree → compiled products → generated code → source anchors</strong>. Each part answers a different question; no single green gate proves the business decision right.</p>
+      <div class="sec-head"><span class="no">01</span><h2>Six practical ways we turn AI speed into lasting certainty</h2></div>
+      <p class="sec-sub">You don’t need a 300-page methodology book. Every part of our toolchain solves one concrete failure mode that breaks AI-built systems in production.</p>
       <div class="feature-grid">
-        <article class="feature"><span class="n">Describe</span><h3>What must remain true?</h3><p>Use a file-based truth tree to name aggregates, commands, events and invariants. People can review the business rules before discussing implementation details.</p></article>
-        <article class="feature"><span class="n">Explore</span><h3>What depends on this?</h3><p>Query declared relationships in a local SQLite knowledge graph. <a href="/explorer/">Explore the bank snapshot</a>; the graph can only show dependencies that have been modeled.</p></article>
-        <article class="feature"><span class="n">Generate</span><h3>Which behavior is declared?</h3><p>Supported guards, event bindings and state folds become code alongside CQRS/ES structure. Generation does not invent missing business policy.</p></article>
-        <article class="feature"><span class="n">Integrate</span><h3>What remains handwritten?</h3><p>Technical bindings and a separate handwritten zone connect the generated project to external effects and host services. Their responsibilities and tests stay explicit.</p></article>
-        <article class="feature"><span class="n">Trace</span><h3>Where did this implementation come from?</h3><p>Source anchors connect knowledge to generated code at the precision supplied. Verification checks freshness and bytes; it is not proof that every line is correct.</p></article>
-        <article class="feature"><span class="n">Review</span><h3>Who approves a change?</h3><p>People and agents can query, propose and test. Humans approve the intended behavior. Technical passes, independent experience and delivery remain separate on the <a href="/status/">status ledger</a>.</p></article>
+        <article class="feature"><span class="n">01 · Spec Proof</span><h3>Catch PRD contradictions before line 1</h3><p>Write concise, human-readable rules and let an automated logic solver catch conflicting conditions and missing edge cases in seconds — so business owners settle ambiguities before an agent silently guesses.</p></article>
+        <article class="feature"><span class="n">02 · Zero-Token Build</span><h3>Compile the repetitive 85%+ deterministically</h3><p>State transitions, codecs, routes, schemas, and test scaffolding compile directly from the spec at zero tokens. Same input, byte-identical output — no prompt lottery.</p></article>
+        <article class="feature"><span class="n">03 · Fenced AI Slots</span><h3>Give agents a safe workshop, not the load-bearing walls</h3><p>Complex external integrations and orchestration live in explicit <code>@cloze</code> handwritten slots. AI moves fast inside the fence without quietly eroding architecture boundaries.</p></article>
+        <article class="feature"><span class="n">04 · Locked Oracles</span><h3>Never let the test-taker grade their own exam</h3><p>Black-box acceptance suites are generated and SHA-256 locked. Agents cannot weaken assertions to force a green CI, and mutation testing catches empty or hollow checks in handwritten code.</p></article>
+        <article class="feature"><span class="n">05 · Instant Blast Radius</span><h3>Know what a change touches in milliseconds</h3><p>Query a local SQLite knowledge graph (<a href="/explorer/">try the live bank snapshot</a>) or reverse-lookup any <code>file:line</code> back to its business intent — no guessing across 200 files.</p></article>
+        <article class="feature"><span class="n">06 · Compounding Gates</span><h3>Turn every bug into permanent immunity</h3><p>When a real deployment or E2E test uncovers a structural flaw, we don’t stop at a one-off patch — we upgrade the compiler or static gate so neither human nor agent hits that pitfall again.</p></article>
       </div>
     </section>
 
     <section id="quickstart">
-      <div class="sec-head"><span class="no">02</span><h2>Make one change in your own project</h2></div>
-      <p class="sec-sub">Use Node ≥ 22.13 in a new exercise directory (<code>metarch-truthsrc</code> <code>main</code> is single-track v2.1.0). Scaffolding, Z3 proof checking, code generation and task queues need no database service. The full walkthrough — including the bank v2 pilot, v1 archive labs and MCP integration — is on the <a href="/guide/">hands-on guide</a>.</p>
+      <div class="sec-head"><span class="no">02</span><h2>Try one deterministic loop locally in 3 minutes</h2></div>
+      <p class="sec-sub">Only Node ≥ 22.13 is required (<code>metarch-truthsrc</code> <code>main</code> is single-track v2.1.0, zero npm runtime deps). Scaffolding, automated spec verification, code generation, locked tests, and task queues run offline with no database needed. See the <a href="/guide/">hands-on guide</a> for the bank v2 pilot and MCP/Skills setup.</p>
       <details>
         <summary>Expand the v2.1.0 first-generation commands</summary>
       <pre class="code" data-example="home-quickstart"><code>export TRUTHSRC_WORKSPACE="$PWD"
@@ -130,32 +251,47 @@ node "$TRUTHSRC_CLI" tasks-v2 --root . --format human</code></pre>
     </section>
 
     <section id="map">
-      <div class="sec-head"><span class="no">03</span><h2>Choose the question you came with</h2></div>
+      <div class="sec-head"><span class="no">03</span><h2>Start from the headache you brought today</h2></div>
       <div class="card-grid cols-2 reader-paths">
-        <a class="card" href="/why-co-arising/"><span class="tag">Understand</span><h3>Why model relations as well as concepts?</h3><p>Start with DDD consistency boundaries and a small relationship exercise on real bank data.</p></a>
-        <a class="card" href="/dsl/"><span class="tag">Read</span><h3>What does a declaration look like?</h3><p>Follow a command through guards, event bindings and a state fold, then read the broader language.</p></a>
-        <a class="card" href="/pipeline/"><span class="tag">Build</span><h3>Where does generation stop?</h3><p>See knowledge, technical bindings, generated code, handwritten integration and tests in one lifecycle.</p></a>
-        <a class="card" href="/bank-demo/"><span class="tag">Evaluate</span><h3>Does payment mean investment success?</h3><p>Follow payment, TA rejection, independent refund and bounded installments through their declarations.</p></a>
-        <a class="card" href="/explorer/"><span class="tag">Investigate</span><h3>Can I inspect the actual relationships?</h3><p>Browse real nodes and edges, follow a scenario link, or query the shipped SQLite snapshot.</p></a>
-        <a class="card" href="/compare/"><span class="tag">Adopt</span><h3>How does this fit my existing tools?</h3><p>Compare jobs rather than slogans; distinguish current interfaces from proposed standards projections.</p></a>
+        <a class="card" href="/why-co-arising/"><span class="tag">Philosophy &amp; Why</span><h3>Why do AI-accelerated projects stall by month three?</h3><p>How we replace academic jargon with practical boundaries, global harness practices, and a live interactive exercise.</p></a>
+        <a class="card" href="/dsl/"><span class="tag">Executable Specs</span><h3>What does a human-and-machine spec actually look like?</h3><p>Walk one real rule from input guards to state updates — readable by PMs, verifiable by machine.</p></a>
+        <a class="card" href="/pipeline/"><span class="tag">Architecture Loop</span><h3>What gets compiled, and what stays handwritten?</h3><p>See exact editing boundaries between spec, generated code, isolated AI slots, and locked tests.</p></a>
+        <a class="card" href="/bank-demo/"><span class="tag">Real Financial Case</span><h3>Payment succeeded — did the investment actually succeed?</h3><p>Trace payment, TA rejection, independent refund, and bounded installments across real declarations.</p></a>
+        <a class="card" href="/explorer/"><span class="tag">Interactive Graph</span><h3>If I change one rule, what else breaks?</h3><p>Browse real nodes, edges, and exact code spans, or run live SQL on the shipped SQLite snapshot.</p></a>
+        <a class="card" href="/compare/"><span class="tag">Ecosystem Fit</span><h3>I already use Cursor / Claude Code / Kiro — where does this fit?</h3><p>Compare concrete jobs across AI coding agents, spec tools, and modeling platforms without hype.</p></a>
       </div>
     </section>
 
     <section id="insights" aria-labelledby="insights-title">
-      <div class="sec-head"><h2 id="insights-title">Insights &amp; handbooks</h2></div>
-      <p class="sec-sub">Bilingual EN/ZH hands-on handbooks, technical specifications and industry surveys. Editorial essays and forward-looking specs are separate from formal acceptance; dated evidence stays on the <a href="/status/">status ledger</a>.</p>
+      <div class="sec-head"><h2 id="insights-title">Field reports &amp; global AI engineering insights</h2></div>
+      <p class="sec-sub">Real PRDs, brownfield legacy modernizations, and Silicon Valley quality-control surveys — written in plain language, bilingual EN/ZH. Editorial reports stay clearly separated from formal product acceptance on the <a href="/status/">status ledger</a>.</p>
       <div class="card-grid cols-2">
-        <a class="card" href="/articles/co-arising-v2-deterministic-playbook-20261126/"><span class="tag">Hands-on playbook · 2026-11-26</span><h3>co-arising 2.0: Deterministic Guarantees, Experimental Playbook &amp; 11-Diagram Atlas</h3><p>How the 10-stage pipeline cages AI drift with Z3 proofs, end-to-end lineage, PII/IDOR gates, mutation testing, and <code>atlas.html</code> — plus a 10-minute clone-to-PRD walkthrough and honest experimental caveats.</p></a>
-        <a class="card" href="/articles/co-arising-v2-ga-prd-to-running-guide-20261126/"><span class="tag">v2.1 GA Guide · 2026-12-01</span><h3>co-arising 2.0/2.1 GA: Features, PRD-to-Running Flow &amp; Quick Start</h3><p>Complete walkthrough from raw PRD to running TypeScript &amp; Scala/Play code on single-track <code>main</code>: <code>coarising-distill</code>, Z3 strict proof, <code>tasks-v2</code> derived queues, locked-oracle <code>@cloze</code> TDD, 7 pure v2 MCP tools (incl. <code>v2_locate</code>), Hooks and AGY Workflows.</p></a>
-        <a class="card" href="/articles/co-arising-v2-ears-native-architecture-20261126/"><span class="tag">Architecture blueprint · 2026-11-26</span><h3>co-arising 2.0: EARS-Native Compilation &amp; Cloze TDD Loop</h3><p>First-principles v2 blueprint retiring dual expressions: orthogonal YAML structure + EARS behavior, SMT/Z3 hard proof gate, Canonical Model v2, L1 zero-token codegen, and locked-oracle AI Cloze TDD.</p></a>
-        <a class="card" href="/articles/metarch-truthsrc-extending-code-generator-20261126/"><span class="tag">Engineering guide · 2026-11-26</span><h3>Extending a New Code Generator in metarch-truthsrc</h3><p>Artifact-level pipeline map (with v2.1.0 single-track <code>lib/v2/targets/</code> seam and v1 <code>v1-legacy-lts</code> archive pointers) plus formal generator contracts and a Rust Onion Architecture blueprint.</p></a>
+        <a class="card" href="/articles/ai-agentic-architecture-quality-control-20261201/"><span class="tag">Industry survey · 2026-12-01</span><h3>AI Writes Code Faster Than Ever — Why Do Long-Lived Systems Still Rot?</h3><p>What Silicon Valley solved and left unsolved by late 2026: Martin Fowler’s essays, all 50 AI Engineer CODE 2026 talks, microservice testing reimagined, and an honest reckoning with MDD history.</p></a>
+        <a class="card" href="/articles/co-arising-v2-examhub-roadshow-guide-20261203/"><span class="tag">Greenfield PRD · 2026-12-03</span><h3>From a 161-Requirement Production PRD to a Green Live Service</h3><p>Head-to-head field audit against a battle-tested 38k-LOC handwritten Go system: catching 2 P0 distributed consistency gaps while shrinking production handwritten code to 13.9% with 867/867 passing tests.</p></a>
+        <a class="card" href="/articles/timed-box-brownfield-strangler-modernization-20261202/"><span class="tag">Brownfield legacy · 2026-12-02</span><h3>From 113 Debt Items to 3.4% Handwritten Code: Strangling a Legacy System</h3><p>No big-bang rewrite: ratcheting 113 legacy architecture debts to 0, exposing 7 latent security &amp; concurrency bugs via automated spec checks, and lifting the domain into 4 live Docker microservices.</p></a>
+        <a class="card" href="/articles/co-arising-v2-ga-prd-to-running-guide-20261126/"><span class="tag">Hands-on GA guide · 2026-12-01</span><h3>co-arising 2.0/2.1 GA: From Raw PRD to Running Production Service</h3><p>Step-by-step walkthrough on single-track <code>main</code>: <code>coarising-distill</code>, strict pre-code logic checks, <code>tasks-v2</code> queues, locked-oracle <code>@cloze</code> TDD, 7 pure v2 MCP tools, Hooks, and Agent Workflows.</p></a>
       </div>
-      <p class="cta"><a class="btn ghost" href="/articles/">Browse all 17 bilingual articles</a> <a class="btn" href="https://discord.gg/PwYrRpJu75">Join the Discord community <span aria-hidden="true">↗</span></a></p>
+      <p class="cta"><a class="btn ghost" href="/articles/">Browse all 19 bilingual articles</a> <a class="btn" href="https://discord.gg/PwYrRpJu75">Join the Discord community <span aria-hidden="true">↗</span></a></p>
+    </section>
+
+    <section id="community" aria-labelledby="community-title">
+      <div class="community-grid">
+        <figure class="community-art">
+          <img src="/assets/img/co-arising-tree.webp" width="960" height="960" loading="lazy" decoding="async" alt="The co-arising root tree, grounded in human and business needs, branching into clear contracts and verifiable implementations." />
+          <figcaption>co-arising · Rooted in real needs, growing verifiable systems</figcaption>
+        </figure>
+        <div class="community-copy">
+          <p class="kicker">Co-arising Community</p>
+          <h2 id="community-title">Build deterministic AI engineering, together.</h2>
+          <p>Whether you are fighting AI slop on a fast-moving product, modernizing a ten-year legacy backend, or experimenting with spec verification and agent harnesses — bring a real problem, challenge our assumptions, or share what worked for your team.</p>
+          <a class="btn" href="https://discord.gg/PwYrRpJu75">Join the Discord community <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
     </section>
 
     <section id="honesty">
-      <div class="sec-head"><span class="no">04</span><h2>Evidence, with its limits in view</h2></div>
-      <p class="sec-sub">The tree, code and anchor counts below retain their <strong>2026-11-11</strong> capture in <a href="/status/#facts">SITE-FACTS</a>; they are not new service-run counts. The engines are now published on Maven Central <a class="badge verified" href="/status/#F-23" data-fact="F-23">F-23</a>. npm publication, hosting and BDD derivatives remain on the <a href="/status/#ledger">ledger</a>.</p>
+      <div class="sec-head"><span class="no">04</span><h2>Evidence, with its limits in plain sight</h2></div>
+      <p class="sec-sub">We dislike hype as much as you do. Every quantitative product claim below carries a dated audit ID in <a href="/status/#facts">SITE-FACTS</a>, and every open gap stays visible on the <a href="/status/#ledger">ledger</a>. Core engines are published on Maven Central <a class="badge verified" href="/status/#F-23" data-fact="F-23">F-23</a>.</p>
       <div class="stat-strip" aria-label="Verified numbers, audited 2026-11-11">
         <div class="stat"><div class="num">157</div><div class="lbl">truth atoms in the bank worked example <a class="badge verified" href="/status/#F-02" data-fact="F-02">F-02</a></div></div>
         <div class="stat"><div class="num">149</div><div class="lbl">named invariant declarations in the bank source <a class="badge verified" href="/status/#F-09" data-fact="F-09">F-09</a></div></div>
@@ -164,8 +300,8 @@ node "$TRUTHSRC_CLI" tasks-v2 --root . --format human</code></pre>
       </div>
       <div class="callout teal" id="v2-ga-summary"><b>CO-ARISING 2.1.0 SINGLE-TRACK · 2026-12-01</b><p><code>metarch-truthsrc</code> v2.1.0 (<code>18fdf04</code>) ships the slimmed single-track EARS-native compiler (v1 frozen on <code>v1-legacy-lts</code>), Z3 strict gate, PRD ↔ Truth bidirectional coverage (<code>signoff/prd-coverage.md</code>), arbitrary <code>file:line</code> reverse lookup (<code>locate-v2</code> / <code>v2_locate</code>), pluginized <code>lib/v2/targets/scala-play/</code> 60-family <code>scala-cqrs-play-service:2</code> + TS Onion 5-layer codegen, 25 v2 CLI commands, 7 MCP tools, <code>tasks-v2</code>, <code>scorecard-v2</code>, Skills, Hooks and <code>lsp-ears</code> <a class="badge verified" href="/status/#F-32" data-fact="F-32">F-32</a>. The <code>bank-wealth-demo</code> v2.1.0 pilot (<code>d07216f</code>) passes 6 TS + 7 Scala suites, 198/198 (100%) full-coverage governance, 100% Mutation Gate (TS 12/12 + Scala 7/7), 134 files 0 Onion DIP violations, and 8/8 S1 chaos TCK with frozen v1 intact <a class="badge verified" href="/status/#F-33" data-fact="F-33">F-33</a>.</p></div>
       <div class="callout teal" id="bank-technical"><b>BANK TECHNICAL RESULT</b><p>On 2026-11-12, <code>bank030-relocated-20261112-02</code> passed and rechecked <strong>source / anchors / code / service</strong> <a class="badge verified" href="/status/#F-24" data-fact="F-24">F-24</a>, including real database/HTTP and automated browser observations <a class="badge verified" href="/status/#F-26" data-fact="F-26">F-26</a>. This is candidate-specific technical acceptance, not independent experience (<a href="/status/#DEF-07">DEF-07</a>), public matched-material delivery (<a href="/status/#DEF-15">DEF-15</a>) or human usability acceptance (<a href="/status/#DEF-16">DEF-16</a>). The old service02 failure remains historical (<a href="/status/#DEF-06">DEF-06</a>). Read the <a href="/docs/bank-technical-20261112.md">acceptance scope and prerequisites</a>.</p></div>
-      <div class="callout teal"><b>PHILOSOPHY</b><p><strong>Make the evidence boundary visible.</strong> These pages have no build step or npm dependencies; claims link to dated evidence and open items. A summary of privately reviewed reports is not a public reproduction package. <a href="/why-co-arising/">Read why</a>.</p></div>
-      <p class="next-step"><strong>Next: follow a business question.</strong> <a href="/bank-demo/">See why payment and investment success are different facts</a>.</p>
+      <div class="callout teal"><b>HONEST ENGINEERING</b><p><strong>Keep the evidence boundary visible.</strong> This site has zero build steps or npm dependencies; every claim links to dated evidence and open backlog items. Editorial field reports do not substitute for formal public reproduction packages. <a href="/why-co-arising/">Read why we work this way</a>.</p></div>
+      <p class="next-step"><strong>Next: explore the thinking behind the harness.</strong> <a href="/why-co-arising/">Why AI speed needs deterministic boundaries</a>.</p>
     </section>
   </main>
 

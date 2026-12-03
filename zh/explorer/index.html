@@ -84,6 +84,37 @@
       <noscript><p>代码浏览需要 JavaScript 与配对快照，展示的源码不会执行。</p></noscript>
     </section>
 
+    <section id="bidi" class="xp-bidi" aria-labelledby="xp-bidi-heading">
+      <div class="sec-head"><span class="no">00</span><h2 id="xp-bidi-heading">实时双向行级对照：点代码行看知识块，点知识行跳回代码</h2></div>
+      <p class="sec-sub">直接从当前已核验快照加载真实生成代码与 <code>.ears</code> / <code>.yaml</code> 规约（<a href="/zh/status/#F-35" data-fact="F-35">F-35</a>）。带青色标记的每一行都有精确字节级锚定——点击左侧任意一行代码，右侧立刻高亮它源自哪一段业务知识；反过来点击右侧任意一行规约，左侧同步定位到对应的生成代码块。</p>
+      <div class="xp-bidi-toolbar">
+        <div class="xp-bidi-files" role="group" aria-label="选择对照语言">
+          <button class="btn ghost active" type="button" data-bidi-target="scala" aria-pressed="true">Scala · CreditBalanceRules.scala</button>
+          <button class="btn ghost" type="button" data-bidi-target="ts" aria-pressed="false">TypeScript · credit-balance.behavior.ts</button>
+        </div>
+        <button class="btn" type="button" id="xp-bidi-open-full" disabled>在全屏 Code 工作台打开完整源码 ↗</button>
+      </div>
+      <div class="xp-bidi-chips" id="xp-bidi-chips" role="group" aria-label="快速跳转规则或公理"></div>
+      <div class="xp-bidi-bridge" id="xp-bidi-bridge" role="status" aria-live="polite">正在加载配对快照与精确字节锚点…</div>
+      <div class="xp-bidi-grid">
+        <div class="xp-bidi-pane">
+          <div class="xp-bidi-pane-head">
+            <span class="tag">左侧 · 生成代码（点行号反查知识）</span>
+            <code id="xp-bidi-code-path">CreditBalanceRules.scala</code>
+          </div>
+          <div class="xp-bidi-scroll" id="xp-bidi-code" tabindex="0" aria-label="生成代码行视图"></div>
+        </div>
+        <div class="xp-bidi-pane knowledge">
+          <div class="xp-bidi-pane-head">
+            <span class="tag">右侧 · 源头知识块（点行号跳回代码）</span>
+            <code id="xp-bidi-spec-path">credit-balance-reserve.ears</code>
+          </div>
+          <div class="xp-bidi-scroll" id="xp-bidi-spec" tabindex="0" aria-label="知识规约块视图"></div>
+        </div>
+      </div>
+      <noscript><p class="small">双向行级对照需要 JavaScript 以在浏览器内校验快照字节并解析 UTF-8 区间。</p></noscript>
+    </section>
+
     <section id="nodes" class="xp-directory" aria-labelledby="xp-nodes-heading">
       <div class="sec-head"><span class="no">01</span><h2 id="xp-nodes-heading">浏览真实节点</h2></div>
       <p class="sec-sub">按完整 ID 或名称浏览节点及关系，再打开经过核验的作者位置和生成代码。限定别名保留独立节点；不会仅凭同名认定同一身份。</p>

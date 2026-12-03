@@ -84,6 +84,37 @@
       <noscript><p>Code navigation needs JavaScript and the matching snapshot. Displayed source is never executed.</p></noscript>
     </section>
 
+    <section id="bidi" class="xp-bidi" aria-labelledby="xp-bidi-heading">
+      <div class="sec-head"><span class="no">00</span><h2 id="xp-bidi-heading">Live line-level bridge: click any code line ↔ highlight its knowledge block</h2></div>
+      <p class="sec-sub">Loaded live from the verified snapshot’s real generated code and <code>.ears</code> / <code>.yaml</code> specs (<a href="/status/#F-35" data-fact="F-35">F-35</a>). Every teal-marked line carries an exact UTF-8 byte anchor — click any code line on the left to highlight its source knowledge block on the right, or click any spec line on the right to jump straight back to the generated code lines.</p>
+      <div class="xp-bidi-toolbar">
+        <div class="xp-bidi-files" role="group" aria-label="Choose target language">
+          <button class="btn ghost active" type="button" data-bidi-target="scala" aria-pressed="true">Scala · CreditBalanceRules.scala</button>
+          <button class="btn ghost" type="button" data-bidi-target="ts" aria-pressed="false">TypeScript · credit-balance.behavior.ts</button>
+        </div>
+        <button class="btn" type="button" id="xp-bidi-open-full" disabled>Open all files in full Code workbench ↗</button>
+      </div>
+      <div class="xp-bidi-chips" id="xp-bidi-chips" role="group" aria-label="Jump to a rule or axiom"></div>
+      <div class="xp-bidi-bridge" id="xp-bidi-bridge" role="status" aria-live="polite">Loading verified snapshot and exact byte spans…</div>
+      <div class="xp-bidi-grid">
+        <div class="xp-bidi-pane">
+          <div class="xp-bidi-pane-head">
+            <span class="tag">Left · Generated Code (click a line → trace to knowledge)</span>
+            <code id="xp-bidi-code-path">CreditBalanceRules.scala</code>
+          </div>
+          <div class="xp-bidi-scroll" id="xp-bidi-code" tabindex="0" aria-label="Generated code line view"></div>
+        </div>
+        <div class="xp-bidi-pane knowledge">
+          <div class="xp-bidi-pane-head">
+            <span class="tag">Right · Source Knowledge Block (click a line → jump to code)</span>
+            <code id="xp-bidi-spec-path">credit-balance-reserve.ears</code>
+          </div>
+          <div class="xp-bidi-scroll" id="xp-bidi-spec" tabindex="0" aria-label="Source knowledge block view"></div>
+        </div>
+      </div>
+      <noscript><p class="small">Live line-level tracing requires JavaScript to verify snapshot bytes and resolve UTF-8 spans locally in your browser.</p></noscript>
+    </section>
+
     <section id="nodes" class="xp-directory" aria-labelledby="xp-nodes-heading">
       <div class="sec-head"><span class="no">01</span><h2 id="xp-nodes-heading">Browse the nodes</h2></div>
       <p class="sec-sub">Search nodes by full ID or name, inspect their relationships, then follow verified author and code locations. Qualified aliases keep separate node IDs; matching names alone never establish identity.</p>

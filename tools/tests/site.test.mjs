@@ -158,7 +158,7 @@ test('article indices are paired reference destinations and preserve URL state',
     assert.equal(link.getAttribute('hreflang'), lang === 'en' ? 'zh-CN' : 'en');
     const localIndex = lang === 'en' ? '/articles/' : '/zh/articles/';
     assert.ok(p.nav.innerHTML.includes(`href="${localIndex}" aria-current="page">${label}</a>`));
-    assert.ok(p.nav.innerHTML.includes('class="nav-reference current"'));
+    assert.equal(p.nav.innerHTML.includes('class="nav-reference current"'), false);
     assert.equal((p.nav.innerHTML.match(/aria-current="page"/g) || []).length, 1);
     p.location.hash = '#latest'; p.fireWindow('hashchange');
     assert.equal(link.getAttribute('href'), `${href}?category=engineering#latest`);
@@ -178,7 +178,7 @@ test('paired article details switch to the translated counterpart document', asy
     assert.equal(link.getAttribute('hreflang'), switchLang);
     assert.equal(link.getAttribute('rel'), 'alternate');
     assert.ok(p.nav.innerHTML.includes(`href="${lang === 'zh-CN' ? '/zh/articles/' : '/articles/'}" aria-current="page">${lang === 'zh-CN' ? '技术观察' : 'Insights'}</a>`));
-    assert.ok(p.nav.innerHTML.includes('class="nav-reference current"'));
+    assert.equal(p.nav.innerHTML.includes('class="nav-reference current"'), false);
     assert.equal((p.nav.innerHTML.match(/aria-current="page"/g) || []).length, 1);
     p.location.hash = '#another-heading'; p.location.search = '?changed=yes';
     for (const event of ['hashchange', 'popstate', 'site:locationchange']) {

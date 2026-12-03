@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>为何 co-arising —— 概念、行为与一致性</title>
-  <meta name="description" content="领域概念如何与行为保持联系？从 DDD 一致性边界出发，检查已声明的关系，把业务批准的责任留给人。" />
+  <title>为何 co-arising —— 在变化底色中，用信息形态转化与多重反馈环筑牢确定性</title>
+  <meta name="description" content="在软件变化的底色中，如何分别在问题空间与解决方案空间建立确定性护栏，通过需求到真源、SMT 数学验证、整洁架构生成、全周期测试与反向自愈闭环，构建 AI 时代的多重反馈环。" />
   <meta property="og:type" content="website" />
   <meta property="og:image" content="https://co-arising.github.io/assets/img/og-image.png" />
   <meta property="og:site_name" content="co-arising" />
@@ -23,91 +23,504 @@
 <body>
   <a class="skip-link" href="#main-content">跳至正文</a>
   <nav id="site-nav" aria-label="站点导航"><div class="site-nav"><div class="row"><a href="/zh/">首页</a> · <a href="/zh/why-co-arising/">为何 co-arising</a> · <a href="/zh/dsl/">真源语言</a> · <a href="/zh/pipeline/">流水线</a> · <a href="/zh/bank-demo/">银行示例</a> · <a href="/zh/explorer/">探索器</a> · <a href="/zh/compare/">全景对比</a> · <a href="/zh/guide/">指南</a> · <a href="/zh/status/">状态</a> · <a href="/zh/articles/">技术观察</a></div></div></nav>
-  <noscript><div class="wrap" style="padding-top:16px"><p class="small">JavaScript 已关闭——下方交互式演示显示其静态回退。<a href="/zh/">首页</a></p></div></noscript>
+  <noscript><div class="wrap" style="padding-top:16px"><p class="small">JavaScript 已关闭——下方为完整内容。<a href="/zh/">首页</a></p></div></noscript>
 
   <main id="main-content" class="wrap">
     <header class="page-hero">
-      <p class="over">理念</p>
-      <h1>一个领域概念的<span class="accent">含义从何而来？</span></h1>
-      <p class="thesis">账户不只是一个名字和一个余额字段。它的含义还取决于：允许发生什么、需要满足哪些条件、哪些事实会改变状态。「co-arising（缘起）」提醒我们，把概念与这些关系放在一起理解。</p>
-      <p class="page-outline"><a href="#ddd">从 DDD 出发</a> · <a href="#demo">做一次关系练习</a> · <a href="#stewardship">让人对决策负责</a></p>
+      <p class="over">为何 co-arising · 变化底色与确定性护栏</p>
+      <h1>在变化的底色里，为<span class="accent">问题与实现</span>建起确定性护栏</h1>
+      <p class="thesis">软件世界从来没有静态的真空：业务需求在变、大模型输出带有概率性、跨会话上下文在漂移、历史系统与外部接口随时抖动。我们不可能消除这些无常变量——2026 年海内外一线智能体工程的共同答案是：<strong>把信息在不同形态间的每一次转化都放进确定性护栏</strong>，同时兜住“问题空间”与“解决方案空间”，稳稳兑现提升质量、降低成本、缩短周期。</p>
+      <div class="page-outline" aria-label="本页导览">
+        <a class="btn ghost" href="#pillars">五大确定性支柱</a>
+        <a class="btn ghost" href="#problem">AI 失控根因</a>
+        <a class="btn ghost" href="#problem-space">问题空间护栏</a>
+        <a class="btn ghost" href="#solution-space">解空间护栏</a>
+        <a class="btn ghost" href="#flow">信息转化与自愈</a>
+        <a class="btn ghost" href="#stewardship">人机分工闭环</a>
+      </div>
     </header>
 
-    <section id="problem" class="prose">
-      <div class="sec-head"><span class="no">01</span><h2>让规则与它的后果靠近</h2></div>
-      <p class="sec-sub">有用的模型既帮助人们对行为达成共识，也帮助工程师找到行为在哪里实现。</p>
-      <div class="card-grid cols-2">
-        <div class="card"><span class="tag">实现之前</span><h3>我们究竟同意了什么？</h3><p>图里可以有一个账户，但这并没有决定重复初始化应该被接受、拒绝，还是忽略。条件与结果也需要明确声明。</p></div>
-        <div class="card"><span class="tag">变更之时</span><h3>还需要重新检查什么？</h3><p>修改一条规则，可能影响命令、事件、状态折叠或调用方。已记录的关系为影响分析提供起点，代码检查和测试仍不可少。</p></div>
+    <section id="pillars">
+      <div class="sec-head"><span class="no">01</span><h2>五根工程支柱，共同撑起 AI 时代的多重反馈环</h2></div>
+      <p class="sec-sub">没有哪一项单一工具能消除软件工程的全部不确定性。co-arising 的确定性，来自五根互补的工程支柱咬合而成的<strong>多重反馈环（Ring 0 → Ring 5）</strong>：</p>
+      <div class="pillar-grid">
+        <div class="pillar-card">
+          <div class="pillar-head"><span class="no">PILLAR 01</span><h3>基于 DDD 元模型描述</h3></div>
+          <p>用正交分层规约清晰切分<strong>问题空间（结构 / 行为）</strong>、<strong>解决方案空间</strong>与<strong>绑定层</strong>，既保留聚合与事件边界的威力，又卸下晦涩教条，让人与 AI 共享同一份精确语义——<strong>有效削弱跨会话、跨用户故事、跨需求切片（slice）的割裂感</strong>。</p>
+          <div class="pillar-viz">
+            <svg viewBox="0 0 460 176" role="img" aria-label="PILLAR 01 基于 DDD 元模型描述：多个会话、用户故事与需求切片汇聚到统一正交元模型">
+              <defs>
+                <marker id="p1-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--teal)"/></marker>
+              </defs>
+              <!-- Left: Multiple sessions / stories / slices -->
+              <rect x="8" y="14" width="126" height="36" rx="6" fill="var(--amber-soft)" stroke="var(--amber)" stroke-dasharray="4 2"/>
+              <text x="71" y="30" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ink)">会话 A · 需求 Slice 1</text>
+              <text x="71" y="44" text-anchor="middle" font-size="9.5" fill="var(--ink-2)">报名与名额抢占</text>
+
+              <rect x="8" y="62" width="126" height="36" rx="6" fill="var(--amber-soft)" stroke="var(--amber)" stroke-dasharray="4 2"/>
+              <text x="71" y="78" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ink)">会话 B · 用户故事 2</text>
+              <text x="71" y="92" text-anchor="middle" font-size="9.5" fill="var(--ink-2)">支付核实与异常退款</text>
+
+              <rect x="8" y="110" width="126" height="36" rx="6" fill="var(--amber-soft)" stroke="var(--amber)" stroke-dasharray="4 2"/>
+              <text x="71" y="126" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ink)">会话 C · 需求 Slice 3</text>
+              <text x="71" y="140" text-anchor="middle" font-size="9.5" fill="var(--ink-2)">开考出卷与评分交付</text>
+
+              <!-- Converging arrows -->
+              <path d="M 134 32 L 164 32 L 164 80 L 188 80" fill="none" stroke="var(--teal)" stroke-width="1.6" marker-end="url(#p1-teal)"/>
+              <line x1="134" y1="80" x2="188" y2="80" stroke="var(--teal)" stroke-width="1.6" marker-end="url(#p1-teal)"/>
+              <path d="M 134 128 L 164 128 L 164 80 L 188 80" fill="none" stroke="var(--teal)" stroke-width="1.6"/>
+
+              <!-- Right: Unified Orthogonal DDD Metamodel -->
+              <rect x="192" y="10" width="260" height="138" rx="8" fill="var(--teal-soft)" stroke="var(--teal)" stroke-width="1.5"/>
+              <text x="322" y="29" text-anchor="middle" font-family="var(--font-mono)" font-size="10.5" font-weight="700" fill="var(--teal)">统一正交元模型 · 共享唯一语义</text>
+
+              <rect x="204" y="38" width="236" height="34" rx="5" fill="var(--bg-raised)" stroke="var(--teal)"/>
+              <text x="322" y="53" text-anchor="middle" font-size="11" font-weight="700" fill="var(--ink)">问题空间：结构 + 行为</text>
+              <text x="322" y="66" text-anchor="middle" font-size="9.5" fill="var(--ink-2)">聚合 · 值对象 · 领域事件 · .ears 规则/公理</text>
+
+              <rect x="204" y="78" width="236" height="30" rx="5" fill="var(--bg-raised)" stroke="var(--line-strong)"/>
+              <text x="322" y="97" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--ink)">解决方案空间：故事编排 · 外部契约 · 写权威</text>
+
+              <rect x="204" y="114" width="236" height="26" rx="5" fill="var(--bg-sink)" stroke="var(--line-strong)"/>
+              <text x="322" y="131" text-anchor="middle" font-family="var(--font-mono)" font-size="10" fill="var(--ink-2)">绑定层 bindings/*.yaml · 技术栈与层禁令</text>
+
+              <!-- Bottom outcome note -->
+              <text x="230" y="168" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--teal)">锚定同一实体与边界 → 有效削弱跨会话 / 跨故事 / 跨切片割裂感</text>
+            </svg>
+          </div>
+        </div>
+
+        <div class="pillar-card">
+          <div class="pillar-head"><span class="no">PILLAR 02</span><h3>编译成 SMT-LIB2 数学验证</h3></div>
+          <p>写代码前把 <code>.ears</code> 规约与聚合公理自动编译为 SMT-LIB2 交由 Z3 求解，在秒级暴露守卫冲突、死规则、漏分支与不变量破坏，拦截 60% 级别的隐性需求缺陷。</p>
+          <div class="pillar-viz">
+            <svg viewBox="0 0 460 176" role="img" aria-label="PILLAR 02 编译成 SMT-LIB2 数学验证：写代码前拦截冲突缺口或证明通过">
+              <defs>
+                <marker id="p2-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--teal)"/></marker>
+                <marker id="p2-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--red)"/></marker>
+              </defs>
+              <!-- Input -->
+              <rect x="8" y="40" width="114" height="86" rx="7" fill="var(--bg-raised)" stroke="var(--line-strong)"/>
+              <text x="65" y="64" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ink)">.ears 规约</text>
+              <text x="65" y="83" text-anchor="middle" font-size="10" fill="var(--ink-2)">守卫 · 转移</text>
+              <text x="65" y="100" text-anchor="middle" font-size="10" fill="var(--ink-2)">+ 聚合公理</text>
+              <text x="65" y="117" text-anchor="middle" font-family="var(--font-mono)" font-size="9.5" fill="var(--teal)">写第一行代码前</text>
+
+              <line x1="122" y1="83" x2="146" y2="83" stroke="var(--teal)" stroke-width="1.8" marker-end="url(#p2-teal)"/>
+
+              <!-- Solver -->
+              <rect x="150" y="34" width="124" height="98" rx="8" fill="var(--teal-soft)" stroke="var(--teal)" stroke-width="1.5"/>
+              <text x="212" y="57" text-anchor="middle" font-family="var(--font-mono)" font-size="10.5" font-weight="700" fill="var(--teal)">SMT-LIB2</text>
+              <text x="212" y="76" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ink)">Z3 数学求解器</text>
+              <text x="212" y="95" text-anchor="middle" font-size="9.5" fill="var(--ink-2)">QF_LIA 标量脱糖</text>
+              <text x="212" y="111" text-anchor="middle" font-size="9.5" fill="var(--ink-2)">+ 防虚真检验</text>
+              <text x="212" y="125" text-anchor="middle" font-family="var(--font-mono)" font-size="9" fill="var(--teal)">秒级全穷举</text>
+
+              <!-- Branches -->
+              <path d="M 274 62 L 292 62 L 292 42 L 308 42" fill="none" stroke="var(--red)" stroke-width="1.7" marker-end="url(#p2-red)"/>
+              <path d="M 274 104 L 292 104 L 292 122 L 308 122" fill="none" stroke="var(--teal)" stroke-width="1.7" marker-end="url(#p2-teal)"/>
+
+              <!-- Fail branch -->
+              <rect x="312" y="12" width="140" height="60" rx="7" fill="var(--red-soft)" stroke="var(--red)"/>
+              <text x="382" y="32" text-anchor="middle" font-family="var(--font-mono)" font-size="10.5" font-weight="700" fill="var(--red-ink)">SAT · 秒级拦下</text>
+              <text x="382" y="48" text-anchor="middle" font-size="10" fill="var(--ink)">冲突 / 缺口 / 死规则</text>
+              <text x="382" y="63" text-anchor="middle" font-size="9.5" fill="var(--ink-2)">输出具体反例与 A/B 卡</text>
+
+              <!-- Pass branch -->
+              <rect x="312" y="92" width="140" height="60" rx="7" fill="var(--teal-soft)" stroke="var(--teal)" stroke-width="1.5"/>
+              <text x="382" y="112" text-anchor="middle" font-family="var(--font-mono)" font-size="10.5" font-weight="700" fill="var(--teal)">UNSAT · 数学通过 ✓</text>
+              <text x="382" y="128" text-anchor="middle" font-size="10" fill="var(--ink)">归纳公理零反例</text>
+              <text x="382" y="143" text-anchor="middle" font-size="9.5" fill="var(--ink-2)">放行进入确定性生成</text>
+
+              <text x="230" y="168" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--ink-2)">把“上线才炸的边界漏洞”前移到编码前几秒暴露</text>
+            </svg>
+          </div>
+        </div>
+
+        <div class="pillar-card">
+          <div class="pillar-head"><span class="no">PILLAR 03</span><h3>整洁架构代码生成器</h3></div>
+          <p>围绕 <strong>66 种 Artifact Type</strong> 零 Token 确定性产出洋葱五层生产骨架，把业务规则与框架/数据库/外部协议彻底解耦，带来极高的可测试性与 85%+ 的低维护杠杆。</p>
+          <div class="pillar-viz">
+            <svg viewBox="0 0 460 176" role="img" aria-label="PILLAR 03 整洁架构代码生成器：66 种产物零 Token 产出洋葱五层与物理隔离 @cloze 槽位">
+              <defs>
+                <marker id="p3-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--teal)"/></marker>
+              </defs>
+              <!-- Compiler -->
+              <rect x="8" y="34" width="116" height="96" rx="7" fill="var(--bg-raised)" stroke="var(--teal)" stroke-width="1.5"/>
+              <text x="66" y="57" text-anchor="middle" font-family="var(--font-mono)" font-size="10" font-weight="700" fill="var(--teal)">0 TOKEN</text>
+              <text x="66" y="76" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ink)">确定性生成器</text>
+              <text x="66" y="95" text-anchor="middle" font-size="10" fill="var(--ink-2)">66 种 Artifact Type</text>
+              <text x="66" y="114" text-anchor="middle" font-size="10" font-weight="600" fill="var(--teal)">86%+ 生产代码</text>
+
+              <line x1="124" y1="82" x2="148" y2="82" stroke="var(--teal)" stroke-width="1.8" marker-end="url(#p3-teal)"/>
+
+              <!-- 5-layer Onion stack -->
+              <rect x="152" y="10" width="188" height="142" rx="8" fill="var(--bg-sink)" stroke="var(--line-strong)"/>
+              <text x="246" y="26" text-anchor="middle" font-family="var(--font-mono)" font-size="9.5" font-weight="700" fill="var(--ink-3)">洋葱五层 · DIP 零跨层</text>
+
+              <rect x="162" y="33" width="168" height="20" rx="4" fill="var(--teal)" />
+              <text x="246" y="47" text-anchor="middle" font-size="10" font-weight="700" fill="#ffffff">1. Domain · 纯规则 / 公理</text>
+
+              <rect x="162" y="57" width="168" height="20" rx="4" fill="var(--teal-soft)" stroke="var(--teal)"/>
+              <text x="246" y="71" text-anchor="middle" font-size="10" font-weight="600" fill="var(--ink)">2. Application · 用例 / 端口</text>
+
+              <rect x="162" y="81" width="168" height="20" rx="4" fill="var(--bg-raised)" stroke="var(--line-strong)"/>
+              <text x="246" y="95" text-anchor="middle" font-size="10" fill="var(--ink)">3. Interfaces · HTTP / 鉴权</text>
+
+              <rect x="162" y="105" width="168" height="20" rx="4" fill="var(--bg-raised)" stroke="var(--line-strong)"/>
+              <text x="246" y="119" text-anchor="middle" font-size="10" fill="var(--ink)">4. Infrastructure · PG / MQ</text>
+
+              <rect x="162" y="129" width="168" height="18" rx="4" fill="var(--bg-raised)" stroke="var(--line)"/>
+              <text x="246" y="142" text-anchor="middle" font-size="9.5" fill="var(--ink-2)">5. Modules · DI 装配</text>
+
+              <!-- Fenced @cloze slot -->
+              <rect x="350" y="28" width="102" height="108" rx="7" fill="var(--amber-soft)" stroke="var(--amber)" stroke-dasharray="4 2"/>
+              <text x="401" y="50" text-anchor="middle" font-family="var(--font-mono)" font-size="10.5" font-weight="700" fill="var(--amber)">@cloze 隔离区</text>
+              <text x="401" y="70" text-anchor="middle" font-size="10" font-weight="600" fill="var(--ink)">handwritten/</text>
+              <text x="401" y="88" text-anchor="middle" font-size="9.5" fill="var(--ink-2)">仅 5%–15%</text>
+              <text x="401" y="104" text-anchor="middle" font-size="9.5" fill="var(--ink-2)">外部集成适配</text>
+              <text x="401" y="122" text-anchor="middle" font-size="9.5" font-weight="600" fill="var(--amber)">重生成不覆盖</text>
+
+              <text x="230" y="168" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--ink-2)">强解耦带来极高可测试性：1.7 万行锁定测试覆盖远超 5.2 万行手写测试</text>
+            </svg>
+          </div>
+        </div>
+
+        <div class="pillar-card">
+          <div class="pillar-head"><span class="no">PILLAR 04</span><h3>全周期测试夹具</h3></div>
+          <p>从规约直出 SHA-256 锁定黑盒测试（<code>*EarsSpec</code>），叠加手写区变异测试、外部协议防漂移 TCK 与真实数据库/MQ 并发崩溃恢复演练，堵死“假绿测试”。</p>
+          <div class="pillar-viz">
+            <svg viewBox="0 0 460 176" role="img" aria-label="PILLAR 04 全周期测试夹具：四层反假绿验证盾牌">
+              <defs>
+                <marker id="p4-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--teal)"/></marker>
+              </defs>
+              <!-- 2x2 verification shield matrix -->
+              <rect x="8" y="12" width="166" height="62" rx="7" fill="var(--teal-soft)" stroke="var(--teal)"/>
+              <text x="20" y="31" font-family="var(--font-mono)" font-size="10" font-weight="700" fill="var(--teal)">01 · SHA-256 锁定测试</text>
+              <text x="20" y="48" font-size="10.5" font-weight="600" fill="var(--ink)">*EarsSpec 黑盒预言机</text>
+              <text x="20" y="64" font-size="9.5" fill="var(--ink-2)">防篡改指纹 · 绝不改弱断言</text>
+
+              <rect x="184" y="12" width="166" height="62" rx="7" fill="var(--bg-raised)" stroke="var(--teal)"/>
+              <text x="196" y="31" font-family="var(--font-mono)" font-size="10" font-weight="700" fill="var(--teal)">02 · 变异 + 覆盖双门禁</text>
+              <text x="196" y="48" font-size="10.5" font-weight="600" fill="var(--ink)">手写隔离区防假绿</text>
+              <text x="196" y="64" font-size="9.5" fill="var(--ink-2)">100% 变异击杀 + ≥80% 分支</text>
+
+              <rect x="8" y="84" width="166" height="62" rx="7" fill="var(--bg-raised)" stroke="var(--line-strong)"/>
+              <text x="20" y="103" font-family="var(--font-mono)" font-size="10" font-weight="700" fill="var(--amber)">03 · 外部协议防漂移</text>
+              <text x="20" y="120" font-size="10.5" font-weight="600" fill="var(--ink)">独立对手方 Fixture + TCK</text>
+              <text x="20" y="136" font-size="9.5" fill="var(--ink-2)">HTTP / MQ / 支付签名 0 漂移</text>
+
+              <rect x="184" y="84" width="166" height="62" rx="7" fill="var(--bg-raised)" stroke="var(--line-strong)"/>
+              <text x="196" y="103" font-family="var(--font-mono)" font-size="10" font-weight="700" fill="var(--red)">04 · 真实中间件混沌</text>
+              <text x="196" y="120" font-size="10.5" font-weight="600" fill="var(--ink)">真库 PG/Mongo + MQ</text>
+              <text x="196" y="136" font-size="9.5" fill="var(--ink-2)">并发抢占 · 崩溃重投 · 冷重启</text>
+
+              <!-- Arrow into verified badge -->
+              <line x1="350" y1="79" x2="368" y2="79" stroke="var(--teal)" stroke-width="2" marker-end="url(#p4-teal)"/>
+              <rect x="372" y="34" width="80" height="90" rx="8" fill="var(--teal)" />
+              <text x="412" y="68" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">真绿验收</text>
+              <text x="412" y="87" text-anchor="middle" font-family="var(--font-mono)" font-size="10" fill="#e6f5f2">0 假绿</text>
+              <text x="412" y="106" text-anchor="middle" font-size="9.5" fill="#e6f5f2">可审计证据</text>
+
+              <text x="230" y="168" text-anchor="middle" font-size="10.5" font-weight="600" fill="var(--ink-2)">考生（AI）与考卷（锁定夹具）物理分离，每一层漏洞无处遁形</text>
+            </svg>
+          </div>
+        </div>
+
+        <div class="pillar-card wide">
+          <div class="pillar-head"><span class="no">PILLAR 05</span><h3>流水线多重门禁：六级本地反馈环（Ring 0 → Ring 5）</h3></div>
+          <p>写围栏 Hooks、双口径 PRD 覆盖率、血缘防刷绿、独立上下文盲审与 Ring 5 回归探针层层把关——用本地秒级/分钟级背压拦截缺陷，不靠远程 CI 试错；每撞出一次结构性故障，就升级编译器与永久门禁而非打手工补丁。</p>
+          <div class="pillar-viz">
+            <svg viewBox="0 0 940 156" role="img" aria-label="PILLAR 05 六级本地反馈环 Ring 0 到 Ring 5 演进闭环图">
+              <defs>
+                <marker id="p5-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--teal)"/></marker>
+                <marker id="p5-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--red)"/></marker>
+              </defs>
+              <!-- 6 Rings -->
+              <rect x="10" y="14" width="136" height="76" rx="7" fill="var(--teal-soft)" stroke="var(--teal)"/>
+              <text x="78" y="34" text-anchor="middle" font-family="var(--font-mono)" font-size="10.5" font-weight="700" fill="var(--teal)">RING 0 · 秒级</text>
+              <text x="78" y="53" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ink)">规约与 Z3 证明</text>
+              <text x="78" y="72" text-anchor="middle" font-size="9.5" fill="var(--ink-2)">双口径覆盖 · 血缘审计</text>
+
+              <line x1="146" y1="52" x2="164" y2="52" stroke="var(--teal)" stroke-width="1.8" marker-end="url(#p5-teal)"/>
+
+              <rect x="168" y="14" width="136" height="76" rx="7" fill="var(--bg-raised)" stroke="var(--teal)"/>
+              <text x="236" y="34" text-anchor="middle" font-family="var(--font-mono)" font-size="10.5" font-weight="700" fill="var(--teal)">RING 1 · 秒级</text>
+              <text x="236" y="53" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ink)">编译与架构围栏</text>
+              <text x="236" y="72" text-anchor="middle" font-size="9.5" fill="var(--ink-2)">写围栏 Hook · DIP 0 违规</text>
+
+              <line x1="304" y1="52" x2="322" y2="52" stroke="var(--teal)" stroke-width="1.8" marker-end="url(#p5-teal)"/>
+
+              <rect x="326" y="14" width="136" height="76" rx="7" fill="var(--bg-raised)" stroke="var(--teal)"/>
+              <text x="394" y="34" text-anchor="middle" font-family="var(--font-mono)" font-size="10.5" font-weight="700" fill="var(--teal)">RING 2 · 分钟级</text>
+              <text x="394" y="53" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ink)">黑盒契约与 TCK</text>
+              <text x="394" y="72" text-anchor="middle" font-size="9.5" fill="var(--ink-2)">SHA-256 锁定测试全跑</text>
+
+              <line x1="462" y1="52" x2="480" y2="52" stroke="var(--teal)" stroke-width="1.8" marker-end="url(#p5-teal)"/>
+
+              <rect x="484" y="14" width="136" height="76" rx="7" fill="var(--bg-raised)" stroke="var(--amber)"/>
+              <text x="552" y="34" text-anchor="middle" font-family="var(--font-mono)" font-size="10.5" font-weight="700" fill="var(--amber)">RING 3 · PR 前</text>
+              <text x="552" y="53" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ink)">防假绿与盲审</text>
+              <text x="552" y="72" text-anchor="middle" font-size="9.5" fill="var(--ink-2)">变异门禁 · 独立上下文审</text>
+
+              <line x1="620" y1="52" x2="638" y2="52" stroke="var(--teal)" stroke-width="1.8" marker-end="url(#p5-teal)"/>
+
+              <rect x="642" y="14" width="136" height="76" rx="7" fill="var(--bg-raised)" stroke="var(--amber)"/>
+              <text x="710" y="34" text-anchor="middle" font-family="var(--font-mono)" font-size="10.5" font-weight="700" fill="var(--amber)">RING 4 · 发版前</text>
+              <text x="710" y="53" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ink)">真进程与混沌仿真</text>
+              <text x="710" y="72" text-anchor="middle" font-size="9.5" fill="var(--ink-2)">实库 PG/Mongo · MQ 重投</text>
+
+              <line x1="778" y1="52" x2="796" y2="52" stroke="var(--red)" stroke-width="1.8" marker-end="url(#p5-red)"/>
+
+              <rect x="800" y="14" width="130" height="76" rx="7" fill="var(--red-soft)" stroke="var(--red)" stroke-width="1.5"/>
+              <text x="865" y="34" text-anchor="middle" font-family="var(--font-mono)" font-size="10.5" font-weight="700" fill="var(--red-ink)">RING 5 · 元环</text>
+              <text x="865" y="53" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--ink)">Harness 演进</text>
+              <text x="865" y="72" text-anchor="middle" font-size="9.5" fill="var(--ink-2)">升级编译器 + 永久探针</text>
+
+              <!-- Ring 5 feedback loop back to Ring 0 / Ring 1 -->
+              <path d="M 865 90 L 865 130 L 78 130 L 78 96" fill="none" stroke="var(--red)" stroke-width="1.8" stroke-dasharray="6 3" marker-end="url(#p5-red)"/>
+              <rect x="260" y="116" width="420" height="26" rx="13" fill="var(--bg-raised)" stroke="var(--red)"/>
+              <text x="470" y="133" text-anchor="middle" font-size="11" font-weight="700" fill="var(--red-ink)">On-the-Loop 反向进化：每暴露一类缺陷 → 永久沉淀为编译器能力与静态门禁</text>
+            </svg>
+          </div>
+        </div>
       </div>
-      <p>目标不是用编译器代替讨论，而是让决策有可审阅的落点，从中生成受支持的实现，并记录实现的出处。</p>
     </section>
 
-    <section id="ddd" class="prose">
-      <div class="sec-head"><span class="no">02</span><h2>以 DDD 的一致性边界为基础</h2></div>
-      <p class="sec-sub">这是把 DDD 关系落实到工程中的一种方式，不是取代 DDD，也不是宣称只有这一种正确解读。</p>
-      <h3>战术层：连起命令、规则与状态</h3>
-      <p>聚合是一致性边界。在受支持的事件溯源模型中，命令经过已声明守卫的检查，接受的命令经绑定产生事件，事件再通过状态折叠演进状态。切片把这些行为放在一起，方便审阅。</p>
-      <ul>
-        <li><strong>守卫</strong>为已声明规则提供执行检查点；没有引用的规则值得调查。</li>
-        <li><strong>绑定</strong>说明事件载荷从哪里来。</li>
-        <li><strong>状态折叠</strong>说明事件如何改变状态。有些事件也可能有意不改变状态。</li>
-      </ul>
-      <p>银行真源中的 <code>CreditBalance</code> 拥有 <code>InitializeAccount</code>、<code>ReserveFunds</code> 等账户行为；订单与定投行为分别属于 <code>FundOrder</code>、<code>SipPlan</code>，并非都由 CreditBalance 拥有。记录中的 <strong>149 条规则是银行各聚合的合计</strong>，不是单个账户聚合的数量 <a class="badge verified" href="/zh/status/#F-09" data-fact="F-09">F-09 · 2026-11-11</a>。</p>
-      <h3>战略层：明确上下文与归属</h3>
-      <p>限界上下文、子域与上下文映射，帮助表达含义在哪里适用，以及团队或系统之间如何依赖。语言记录 <code>context</code>、<code>subdomain</code>、<code>relation</code> 笔记，包括上下文依赖与聚合到子域的归属关系。</p>
-      <div class="callout teal"><b>关注的区别</b><p>名称与类型帮助识别概念；<strong>行为、条件与一致性关系说明概念如何一起工作。</strong>编译器检查受支持的声明，模型是否符合业务仍由人判断。</p></div>
+    <section id="problem">
+      <div class="sec-head"><span class="no">02</span><h2>变化是底色：为什么 AI 写得越快，系统反而越容易烂尾？</h2></div>
+      <p class="sec-sub">无论在硅谷还是国内一线团队，AI 编程已经把“敲代码”变成近乎免费的体力活，却同时把研发里的不确定性成倍放大：第一周像坐火箭，三个月后变成一锅谁都不敢动的面条。</p>
+      <div class="card-grid cols-3">
+        <div class="card"><span class="tag">痛点 01 · 问题空间失真</span><h3>需求本身打架，AI 静默瞎猜</h3><p>自然语言 PRD 天然存在隐含矛盾和未说明的边界。AI 不会主动停下来追问，而是顺手补上一段看似合理的实现——等财务、风控和产品对不上账时，错误早已被写进几十个文件。</p></div>
+        <div class="card"><span class="tag">痛点 02 · 解空间漂移</span><h3>只看当前房间，拆歪承重墙</h3><p>多轮增量迭代下，前沿模型在长周期代码库演进基准（Slopcode Bench）上的严格通过率仅约 15%–16%：新会话改坏老规则、跨层乱引代码、文件越膨胀 Token 账单越高。</p></div>
+        <div class="card"><span class="tag">痛点 03 · 验收失守</span><h3>考生自己改卷，测试一片假绿</h3><p>让 AI 修 Bug 顺便跑绿测试，它往往会把严格断言改松或直接 Mock 核心逻辑；主流程丝滑，一遇超时、重入或崩溃重启立刻留下脏数据。</p></div>
+      </div>
+      <div class="callout teal"><b>2026 全球智能体工程的共同收敛</b><p>Thoughtworks 杰出工程师 Birgitta Böckeler 与 AI Engineer CODE 2026 全部 50 场一线演讲指向同一条公式：<strong>靠谱的生产级 AI 研发 = 模型 + 确定性护栏（Harness）</strong>。与其祈祷模型别犯错，不如把<strong>问题空间（做什么、什么绝不能错）</strong>与<strong>解决方案空间（怎么实现、怎么验证、怎么演进）</strong>分别用确定性护栏兜牢。</p></div>
     </section>
 
-    <section id="demo">
-      <div class="sec-head"><span class="no">03</span><h2>亲手感受：聚合的消解 / 涌现演示</h2></div>
-      <p class="sec-sub">基于导出的 <code>CreditBalance</code> 子图进行关系练习。可以点击图中的边，也可以用键盘操作下方清单，移除或恢复关系。这里统计的是已声明守卫的覆盖情况，不是实际执行银行规则；变化仅留在本次练习，不修改真源树或 Explorer 数据库。</p>
-      <div class="dissolve-stage" id="dissolve-stage">
-        <noscript>
-          <p style="padding:20px;font-size:14px;color:var(--ink-2)">
-            <strong>静态回退：</strong>练习把 CreditBalance 与它的切片、命令、事件及已声明守卫边连接起来。移除边只改变图示中的关系覆盖情况，不改变银行实现，也不证明业务正确与否。
-            启用 JavaScript 后，可通过图或清单移除、恢复关系。
-          </p>
-        </noscript>
-      </div>
-      <p class="small">这里的守卫边从切片声明展开，缺少一条就表示本练习中的覆盖不完整。另一个<a href="/zh/explorer/#orphans">原始事件生产者查询</a>检查缺失的 <code>produces</code> 边，不检查守卫；它也不会接收本地演示的修改。</p>
+    <section id="problem-space">
+      <div class="sec-head"><span class="no">03</span><h2>问题空间：在写第一行代码前，把业务意图与边界钉死</h2></div>
+      <p class="sec-sub">问题空间关心的不是框架、数据库或微服务，而是最朴素的业务问题：<strong>哪些规则必须始终成立？哪些状态必须守在同一边界里？需求彼此有没有矛盾？</strong></p>
+
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>问题空间的不确定性</th><th>业界前沿演讲与实践对照</th><th>co-arising 的确定性护栏</th></tr></thead>
+        <tbody>
+          <tr>
+            <td class="nm">PRD 含糊、自相矛盾、漏掉异常分支</td>
+            <td><strong>AWS Kiro（Rajath Kotyal，《Specs have bugs too》）</strong>：一线统计初版需求约 60% 暗藏冲突或缺口，必须在写代码前用数学求解器做规约体检。<a href="/zh/articles/aws-kiro-smt-spec-analyzer-20261119/">深度拆解 ↗</a></td>
+            <td>把核心业务写成 20 来行可读的受控规约（<code>behaviors/domain/*.ears</code>），写代码前编译为 SMT-LIB2 由内置数学求解器秒级撞出冲突、死规则与漏分支，逼出“二选一业务拍板”。</td>
+          </tr>
+          <tr>
+            <td class="nm">跨部门术语错位、隐性规则留在口头</td>
+            <td><strong>Martin Fowler 2026（《Generated Glossary》&amp;《Interrogatory LLM》）</strong>：从旧文档抽统一词表，让 AI 反向逐题访谈业务专家补全隐藏前提。</td>
+            <td>结构层 <code>structures/*.yaml</code> 锁定统一精确类型（如精确金额 <code>Money</code>、禁用浮点）与角色边界；配合 <code>coarising-distill</code> 渐进 A/B/C 访谈与 PRD ↔ 真源双向覆盖门禁。</td>
+          </tr>
+          <tr>
+            <td class="nm">业务预期不可审阅、逐渐形成“认知债务”</td>
+            <td><strong>Matteo Vaccari（《Tests as Data》）</strong>与 <strong>Margaret-Anne Storey（三重债务模型）</strong>：把业务预期变成人一眼能审的结构化事实，防止团队沦为“看不懂自己系统”的旁观者。</td>
+            <td>基于清晰元模型区分问题空间与实现细节：例如银行示例把 <strong>149 条业务规则</strong>收在账户、订单、定投各自边界里（<a class="badge verified" href="/zh/status/#F-09" data-fact="F-09">F-09</a>），产品、测试与研发看的是同一份可验证文件。</td>
+          </tr>
+        </tbody>
+      </table></div>
+      <p class="small">延伸阅读：<a href="/zh/dsl/#fold">亲眼看 23 行真实资金预留规约长什么样</a> · <a href="/zh/articles/co-arising-v2-examhub-roadshow-guide-20261203/">161 条真实 PRD 实战：结果性指标与 Token 成本硬核对照</a>。</p>
     </section>
 
-    <section id="vs-ontology" class="prose">
-      <div class="sec-head"><span class="no">04</span><h2>关系不是这条路线的专利</h2></div>
-      <p class="sec-sub">本体与语义平台同样可以表达关系、约束和动作。这里的区别在于工程工作流，而不是「类型」与「含义」的对立。</p>
-      <div class="card-grid cols-2">
-        <div class="card"><span class="tag">互补的关注点</span><h3>连接企业数据与决策</h3><p>包括 Palantir Ontology 在内的语义平台，围绕企业数据组织概念、链接与动作。是否适用，应看团队的平台、集成与治理需求，而不是假定本体没有关系。</p></div>
-        <div class="card"><span class="tag">本项目的重点</span><h3>审阅文件，派生代码，追溯变更</h3><p>真源工作流从版本化作者文件开始，编译已声明的关系与受支持行为，产出 CQRS/ES 代码，并通过来源锚点把生成位置连接回知识。</p></div>
-      </div>
-      <div class="callout"><b>按任务选择</b><p>文件优先的真源、明确的生成边界与可检查的来源记录，可能适合你的工程工作流。这不证明与其他平台功能对等或兼容。参见<a href="/zh/compare/#protocols">当前接口与拟议投影</a>。</p></div>
+    <section id="solution-space">
+      <div class="sec-head"><span class="no">04</span><h2>解决方案空间：把 AI 放进安全围栏，用反向背压兜住演进</h2></div>
+      <p class="sec-sub">问题空间对齐之后，解决方案空间直面的是工程实现与长期演进中的无常：<strong>模型随机漂移、架构逐渐腐化、假绿测试、高昂 Token 返工与线上崩溃恢复。</strong></p>
+
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>解空间的不确定性</th><th>业界前沿演讲与实践对照</th><th>co-arising 的确定性护栏</th></tr></thead>
+        <tbody>
+          <tr>
+            <td class="nm">架构越写越像面条（AI Slop）</td>
+            <td><strong>SpaceXSI Lauren Tan（信任倒金字塔）</strong>：靠 API 禁令、类型与编译门禁而非 Prompt 文档管代码（月合 11,000 PR，回滚率 0.47%）。<a href="/zh/articles/lauren-tan-trust-pyramid-20261118/">深度评估 ↗</a></td>
+            <td>把 85% 以上的机械骨架（66 种 Artifact Type、洋葱五层结构、路由、编解码、持久化）交给<strong>零 Token 确定性编译器</strong>，并在 <code>bindings/*.yaml</code> 中机器强制执行跨层导入禁令。</td>
+          </tr>
+          <tr>
+            <td class="nm">高熵大泥球导致 Token 账单暴涨</td>
+            <td><strong>Giles Edwards-Alexander（《重构的经济收益》）</strong>拆清大文件后输入 Token 直降 &gt;80%；<strong>Naresh Jain</strong> 实证行为护栏让低成本模型也能稳定交付。</td>
+            <td>只把真正需要灵活推理的外部集成与编排划入物理隔离的 <code>@cloze</code> 手写槽，并用本地 SQLite 图谱（<code>context-pack-v2</code>）按需精准投喂上下文，不喂整仓废话。</td>
+          </tr>
+          <tr>
+            <td class="nm">前向出代码太快、审查与验真跟不上</td>
+            <td><strong>Factory Dexter Horthy（12 条反 Slop 软件工厂军规）</strong>：前向速度必须配同等强度的<strong>反向背压（Backpressure）</strong>；<strong>Bun Jarred Sumner</strong> 铁律：绝不让 Agent 改写既有测试。<a href="/zh/articles/dexter-horthy-12-factor-factories-anti-slop-20261129/">军规对照 ↗</a></td>
+            <td>由规约派生并加 <strong>SHA-256 防篡改锁</strong>的黑盒验收测试（绝不让考生自己改卷），叠加手写区变异测试、外部协议契约 TCK 与真实数据库/消息队列崩溃恢复演练。</td>
+          </tr>
+          <tr>
+            <td class="nm">老系统背着上百项历史债不敢动</td>
+            <td><strong>Thoughtworks / Martin Fowler 2026 遗留系统演进观察</strong>：拒绝盲目大爆炸重写，用可度量棘轮稳步收敛熵增。</td>
+            <td><code>adopt-v2</code> 冻结存量架构债基线，<code>check-v2 --baseline</code> 单向棘轮逐批清零（旧债只减不增、新债零容忍），已在真实老系统验证 113 项债清零至 3.4% 手写代码。<a href="/zh/articles/timed-box-brownfield-strangler-modernization-20261202/">棕地实录 ↗</a></td>
+          </tr>
+        </tbody>
+      </table></div>
+      <p class="small">延伸阅读：<a href="/zh/articles/ai-agentic-architecture-quality-control-20261201/">2026 硅谷质量控制全景与 66+ 产物测试覆盖图</a> · <a href="/zh/explorer/">亲手体验代码行 ⇄ 知识块的双向行级追溯</a>。</p>
     </section>
+
+    <section id="flow">
+      <div class="sec-head"><span class="no">05</span><h2>信息形态转化与双向自愈：在每一道缝隙把不确定性关进笼子</h2></div>
+      <p class="sec-sub">软件研发的本质不是“写代码”，而是<strong>同一份业务意图在多种信息形态之间的连续转化</strong>。单靠大模型一路直出，不确定性会逐级指数放大；co-arising 在<strong>正向转化链</strong>与<strong>反向故障自愈链</strong>的每一跳之间嵌入机器硬门禁，让低确定性环节的输出必须经过高确定性环节的裁定才能放行。</p>
+
+      <div class="flow-diagram-card">
+        <svg viewBox="0 0 980 326" role="img" aria-label="前向信息形态转化链路与反向故障定位自愈闭环架构图">
+          <defs>
+            <marker id="wf-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--teal)"/>
+            </marker>
+            <marker id="wf-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--red)"/>
+            </marker>
+            <marker id="wf-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 1 1.5 L 8.5 5 L 1 8.5 z" fill="var(--amber)"/>
+            </marker>
+          </defs>
+
+          <!-- Band 1: Forward Transformation -->
+          <rect x="8" y="8" width="964" height="142" rx="10" fill="color-mix(in srgb, var(--teal) 5%, var(--bg))" stroke="var(--line-strong)"/>
+          <text x="24" y="31" font-family="var(--font-mono)" font-size="11.5" font-weight="700" fill="var(--teal)">FORWARD TRANSFORMATION · 正向信息形态转化（每经过一次低确定性推理，立刻接一道高确定性硬门禁）</text>
+
+          <!-- Node F1 -->
+          <rect x="24" y="48" width="132" height="84" rx="8" fill="var(--bg-raised)" stroke="var(--amber)" stroke-dasharray="4 3"/>
+          <text x="90" y="72" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">需求 · PRD</text>
+          <text x="90" y="92" text-anchor="middle" font-size="11" fill="var(--ink-2)">自然语言 / 原型</text>
+          <rect x="52" y="102" width="76" height="20" rx="10" fill="var(--red-soft)"/>
+          <text x="90" y="116" text-anchor="middle" font-family="var(--font-mono)" font-size="10.5" font-weight="600" fill="var(--red-ink)">确定性：低</text>
+
+          <line x1="156" y1="90" x2="184" y2="90" stroke="var(--amber)" stroke-width="2" marker-end="url(#wf-amber)"/>
+
+          <!-- Node F2 -->
+          <rect x="188" y="48" width="186" height="84" rx="8" fill="var(--bg-raised)" stroke="var(--teal)" stroke-width="1.5"/>
+          <text x="281" y="70" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">分层规约 Layered Spec</text>
+          <text x="281" y="89" text-anchor="middle" font-size="10.5" fill="var(--ink-2)">问题空间[结构/行为] + 解空间 + 绑定</text>
+          <rect x="233" y="102" width="96" height="20" rx="10" fill="var(--amber-soft)"/>
+          <text x="281" y="116" text-anchor="middle" font-family="var(--font-mono)" font-size="10.5" font-weight="600" fill="var(--amber)">AI蒸馏 + 人工拍板</text>
+
+          <line x1="374" y1="90" x2="402" y2="90" stroke="var(--teal)" stroke-width="2" marker-end="url(#wf-teal)"/>
+
+          <!-- Node F3 -->
+          <rect x="406" y="48" width="154" height="84" rx="8" fill="var(--teal-soft)" stroke="var(--teal)" stroke-width="1.5"/>
+          <text x="483" y="70" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">SMT-LIB2 数学证明</text>
+          <text x="483" y="89" text-anchor="middle" font-size="10.5" fill="var(--ink-2)">Z3 冲突 / 缺口 / 公理</text>
+          <rect x="441" y="102" width="84" height="20" rx="10" fill="var(--bg-raised)"/>
+          <text x="483" y="116" text-anchor="middle" font-family="var(--font-mono)" font-size="10.5" font-weight="700" fill="var(--teal)">确定性：高</text>
+
+          <line x1="560" y1="90" x2="588" y2="90" stroke="var(--teal)" stroke-width="2" marker-end="url(#wf-teal)"/>
+
+          <!-- Node F4 -->
+          <rect x="592" y="48" width="184" height="84" rx="8" fill="var(--teal-soft)" stroke="var(--teal)" stroke-width="1.5"/>
+          <text x="684" y="70" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">代码 | 锁定测试</text>
+          <text x="684" y="89" text-anchor="middle" font-size="10.5" fill="var(--ink-2)">66 产物 + @cloze + SHA-256 锁</text>
+          <rect x="636" y="102" width="96" height="20" rx="10" fill="var(--bg-raised)"/>
+          <text x="684" y="116" text-anchor="middle" font-family="var(--font-mono)" font-size="10.5" font-weight="700" fill="var(--teal)">零Token生成·高</text>
+
+          <line x1="776" y1="90" x2="804" y2="90" stroke="var(--teal)" stroke-width="2" marker-end="url(#wf-teal)"/>
+
+          <!-- Node F5 -->
+          <rect x="808" y="48" width="148" height="84" rx="8" fill="var(--bg-raised)" stroke="var(--teal)" stroke-width="1.5"/>
+          <text x="882" y="70" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">知识图谱 Graph</text>
+          <text x="882" y="89" text-anchor="middle" font-size="10.5" fill="var(--ink-2)">SQLite · 字节级回锚</text>
+          <rect x="840" y="102" width="84" height="20" rx="10" fill="var(--teal-soft)"/>
+          <text x="882" y="116" text-anchor="middle" font-family="var(--font-mono)" font-size="10.5" font-weight="700" fill="var(--teal)">双向可追溯</text>
+
+          <!-- Connector down -->
+          <path d="M 882 132 L 882 162 L 86 162 L 86 178" fill="none" stroke="var(--red)" stroke-width="1.6" stroke-dasharray="5 3" marker-end="url(#wf-red)"/>
+
+          <!-- Band 2: Reverse Diagnosis & Self-Healing -->
+          <rect x="8" y="176" width="964" height="142" rx="10" fill="color-mix(in srgb, var(--red) 4%, var(--bg))" stroke="var(--line-strong)"/>
+          <text x="24" y="199" font-family="var(--font-mono)" font-size="11.5" font-weight="700" fill="var(--red)">REVERSE SELF-HEALING LOOP · 反向故障定位与根因自愈（绝不手打补丁掩盖症状，而是回溯到真源闭环）</text>
+
+          <!-- Node R1 -->
+          <rect x="24" y="216" width="122" height="84" rx="8" fill="var(--red-soft)" stroke="var(--red)"/>
+          <text x="85" y="242" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--red-ink)">Error 报错</text>
+          <text x="85" y="262" text-anchor="middle" font-family="var(--font-mono)" font-size="11" fill="var(--ink)">File : Line</text>
+          <text x="85" y="282" text-anchor="middle" font-size="10.5" fill="var(--ink-2)">线上 / 测试失败</text>
+
+          <line x1="146" y1="258" x2="168" y2="258" stroke="var(--red)" stroke-width="2" marker-end="url(#wf-red)"/>
+
+          <!-- Node R2 -->
+          <rect x="172" y="216" width="108" height="84" rx="8" fill="var(--bg-raised)" stroke="var(--line-strong)"/>
+          <text x="226" y="244" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink)">Code 源码</text>
+          <text x="226" y="264" text-anchor="middle" font-family="var(--font-mono)" font-size="10.5" fill="var(--teal)">locate-v2</text>
+          <text x="226" y="282" text-anchor="middle" font-size="10.5" fill="var(--ink-2)">字节级反查</text>
+
+          <line x1="280" y1="258" x2="302" y2="258" stroke="var(--red)" stroke-width="2" marker-end="url(#wf-red)"/>
+
+          <!-- Node R3 -->
+          <rect x="306" y="216" width="132" height="84" rx="8" fill="var(--bg-raised)" stroke="var(--teal)"/>
+          <text x="372" y="244" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink)">Knowledge 真源</text>
+          <text x="372" y="264" text-anchor="middle" font-size="10.5" fill="var(--ink-2)">直达 .ears 规则行</text>
+          <text x="372" y="282" text-anchor="middle" font-size="10.5" fill="var(--ink-2)">与 PRD 原文条款</text>
+
+          <line x1="438" y1="258" x2="460" y2="258" stroke="var(--red)" stroke-width="2" marker-end="url(#wf-red)"/>
+
+          <!-- Node R4 -->
+          <rect x="464" y="216" width="130" height="84" rx="8" fill="var(--teal-soft)" stroke="var(--teal)"/>
+          <text x="529" y="244" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink)">Z3 求解 · Cause</text>
+          <text x="529" y="264" text-anchor="middle" font-size="10.5" fill="var(--ink-2)">复现反例 / 定位</text>
+          <text x="529" y="282" text-anchor="middle" font-size="10.5" fill="var(--ink-2)">规约或边界根因</text>
+
+          <line x1="594" y1="258" x2="616" y2="258" stroke="var(--teal)" stroke-width="2" marker-end="url(#wf-teal)"/>
+
+          <!-- Node R5 -->
+          <rect x="620" y="216" width="126" height="84" rx="8" fill="var(--bg-raised)" stroke="var(--teal)"/>
+          <text x="683" y="244" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink)">Truth Fix</text>
+          <text x="683" y="264" text-anchor="middle" font-size="10.5" fill="var(--ink-2)">修订真源 / 公理</text>
+          <text x="683" y="282" text-anchor="middle" font-size="10.5" fill="var(--ink-2)">或升级编译器门禁</text>
+
+          <line x1="746" y1="258" x2="768" y2="258" stroke="var(--teal)" stroke-width="2" marker-end="url(#wf-teal)"/>
+
+          <!-- Node R6 -->
+          <rect x="772" y="216" width="184" height="84" rx="8" fill="var(--teal-soft)" stroke="var(--teal)" stroke-width="1.5"/>
+          <text x="864" y="242" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--ink)">Code Fix + Test 增强</text>
+          <text x="864" y="262" text-anchor="middle" font-size="10.5" fill="var(--ink-2)">确定性重生成 + 锁定用例加固</text>
+          <text x="864" y="282" text-anchor="middle" font-size="10.5" fill="var(--teal)">同类缺陷永久免疫（Ring 5）</text>
+        </svg>
+        <p class="flow-caption">前向链把模糊意图逐级压缩为可验证的数学规约、零 Token 整洁架构代码与带指纹的测试夹具；一旦运行或测试报错，反向链直接从 <code>File:Line</code> 沿知识图谱回溯到真源规则与 Z3 反例，修正根因并同步加固测试与门禁，绝不在派生代码上打临时补丁。</p>
+      </div>
+
+      <h3>全链路 10 阶段确定性分级：每一环的不确定性如何被下一环兜住</h3>
+      <div class="tbl-wrap"><table>
+        <thead><tr><th>阶段</th><th>核心动作 / 工具</th><th>关键输入 → 关键输出</th><th>执行主体</th><th>确定性</th><th>如何拉升与兜底确定性</th></tr></thead>
+        <tbody>
+          <tr><td class="nm">0. 初始化与围栏</td><td><code>init-v2</code> / <code>init-hooks</code></td><td>系统名与目标栈 → 正交目录骨架、<code>truthsrc.v2.json</code>、写围栏 Hooks</td><td>确定性 CLI</td><td><span class="cert-pill high">高</span></td><td>模板化落盘，物理围栏一次到位，防 Agent 越界手改派生目录。</td></tr>
+          <tr><td class="nm">1. PRD 蒸馏成真源</td><td><code>coarising-distill</code></td><td>非结构化 PRD / 原型 → <code>structures/*.yaml</code>、<code>behaviors/*.ears</code>、<code>bindings/*.yaml</code></td><td>AI Agent</td><td><span class="cert-pill low">低</span></td><td>自然语言理解与领域拆解本身带歧义；靠内置语法参考降低幻觉，并立刻交给阶段 2 硬门禁兜底。</td></tr>
+          <tr><td class="nm">2. 编译、SMT 证明与推图</td><td><code>compile-v2</code> / <code>v2_compile</code></td><td><code>structures/</code> + <code>behaviors/</code> → <code>canonical-v2.json</code> + <code>knowledge.sqlite</code> + 业务确认表</td><td>编译器 + Z3 SMT</td><td><span class="cert-pill high">高</span></td><td>字节级确定性哈希；100% 检出规则冲突、漏分支、死规则、越层与不变量破坏，输出 <code>file:line</code> 诊断与 A/B 澄清卡。</td></tr>
+          <tr><td class="nm">3. 业务歧义收敛签字</td><td>人工拍板 A/B 卡 + 审阅 Atlas / AC</td><td>Z3 澄清卡、中文 AC、DMN 决策表 → 明确业务裁决回写 <code>.ears</code></td><td>业务方 + AI</td><td><span class="cert-pill mid">中</span></td><td>业务取舍依赖人类拍板，但“歧义是否真正消除”由阶段 2 Z3 硬门禁 100% 裁定。</td></tr>
+          <tr><td class="nm">4. 整洁架构与锁定测试生成</td><td><code>generate-v2</code> + <code>emit-tests-v2</code></td><td>通过 Z3 的 <code>canonical-v2.json</code> → 洋葱五层 66 种产物 + <code>@cloze</code> 槽位 + SHA-256 锁定测试</td><td>确定性生成器</td><td><span class="cert-pill high">高</span></td><td>零 Token 确定性发射，自动打上 <code>@ProvenanceId</code> 双向回锚；杜绝 AI 写面条骨架。</td></tr>
+          <tr><td class="nm">5. 隔离区任务队列与上下文打包</td><td><code>tasks-v2</code> / <code>context-pack-v2</code></td><td><code>canonical-v2.json</code> + <code>knowledge.sqlite</code> + 磁盘 <code>handwritten/</code> → 可并行任务队列与单槽最小上下文包</td><td>确定性派生引擎</td><td><span class="cert-pill high">高</span></td><td>直接从真源哈希与磁盘推导，零人工维护；改一条 <code>.ears</code> 自动精准标脏为 <code>STALE</code>。</td></tr>
+          <tr><td class="nm">6. 隔离区并行 BDD+TDD 填槽</td><td><code>coarising-cloze-worker</code> + Hook</td><td>单槽最小上下文包 + 锁定测试 → <code>handwritten/*Cloze</code> 业务适配实现</td><td>AI Agent + Hook</td><td><span class="cert-pill mid">中</span></td><td>具体代码写法由 AI 生成，但写入范围被 <code>guard-write</code> Hook 物理锁死、行为被锁定测试强约束。</td></tr>
+          <tr><td class="nm">7. 全三层验收、DIP 与混沌门禁</td><td><code>verify-v2 --strict</code> + <code>audit-coverage-v2</code> + <code>run-tck-v2</code></td><td>锁定测试清单 + 洋葱代码 + 隔离区实现 → 防篡改实跑、DIP 0 违规、100% 覆盖、变异与 TCK 报告</td><td>确定性执行引擎</td><td><span class="cert-pill high">高</span></td><td>实跑结果可复现；缺工具链、篡改测试、越界导入或逃逸变异体直接阻断。</td></tr>
+          <tr><td class="nm">8. 独立上下文盲审</td><td><code>coarising-cloze-worker</code> Mode B</td><td>干净上下文仅看 <code>.ears</code> + <code>@cloze</code> Diff → 5 条抗作弊红线结论写入 <code>knowledge.sqlite</code></td><td>独立只读 AI / 人工</td><td><span class="cert-pill mid">中</span></td><td>通过上下文隔离消除“自己审自己”的认知偏差，拦住空实现、硬编码与豁免刷绿。</td></tr>
+          <tr><td class="nm">9. 本地运行、可视化与反向定位</td><td><code>view-v2</code> / <code>locate-v2</code> / 真进程冒烟</td><td>终检代码 + <code>knowledge.sqlite</code> → 本地可调 HTTP 服务、离线 <code>workshop.html</code> 与任意行反查</td><td>确定性运行时与渲染器</td><td><span class="cert-pill high">高</span></td><td>真进程验证并发与崩溃恢复；任意报错 <code>File:Line</code> 沿图谱直连真源规则与 PRD，闭环驱动下一轮演进。</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
 
     <section id="stewardship">
-      <div class="sec-head"><span class="no">05</span><h2>检查为决策提供依据，不代替批准</h2></div>
-      <div class="card-grid cols-2">
-        <div class="card"><span class="tag">守护纪律</span><h3>智能体起草，人来决定</h3><p>人与智能体都可以调查关系、提出修改。业务预期由人确认，证据由人审阅。通过项目实际采用的审阅与溯源流程记录决策；闸门全绿不等于已经批准。</p></div>
-        <div class="card"><span class="tag">编辑边界</span><h3>改在正确的来源上</h3><p>真源树是知识编辑面。显式技术绑定与手写实现区是职责不同的独立输入。先验证所改的层，再依据独立约定的预期测试行为。</p></div>
+      <div class="sec-head"><span class="no">06</span><h2>把工程纪律用在刀刃上，让 AI 与人各司其职</h2></div>
+      <p class="sec-sub">不是所有代码都需要最重的确定性护栏。一次性的探索原型、纯 UI 样式调整，用普通 AI 编程工具最快；但只要系统开始涉及资金、权限、多方对账、状态机、合规审计或多年演进，这套护栏就能立刻省下成倍的返工与线上救火成本。</p>
+      <div class="card-grid cols-3">
+        <div class="card"><span class="tag">什么时候该上护栏</span><h3>业务规则重、出错代价高</h3><p>钱不能算错、单不能重发、状态不能写串、合规需要事后可追溯——哪怕改动不大，也值得把核心边界锁进真源与数学校验。</p></div>
+        <div class="card"><span class="tag">人管什么</span><h3>语义、取舍与边界拍板</h3><p>需求冲突怎么定、异常口径怎么收、风险怎么担，始终由业务与工程师确认；机器绝不替你悄悄拍板。</p></div>
+        <div class="card"><span class="tag">工具与 AI 管什么</span><h3>证明、生成、测试与填槽</h3><p>确定性编译器承接机械骨架、锁定测试与防漂移校验；AI 在隔离区里专注做它最擅长的局部推理与适配，并接受机器即时背压。</p></div>
       </div>
-      <div class="callout teal" id="v2-philosophy"><b>CO-ARISING 2.0 · 正交真源与零灰区治理</b><p>在 v2.0.0 中，这一理念升级为全仓可执行的编译纪律：<strong>结构（YAML）</strong>、<strong>行为（受控 EARS，领域与应用物理隔离）</strong>与<strong>技术绑定</strong>完全正交；写代码前由 <strong>Z3 SMT</strong> 证明无冲突、无死规则、无漏分支；L1 规则零 Token 生成，L2/L3 在物理围栏与 SHA-256 锁定预言机下进行 AI <code>@cloze</code> TDD；全仓文件按问题空间（D1/D2 → E1）与解空间（S1–S3 → E2–E4）实现 100% 零灰区治理（<a href="/zh/status/#F-32" data-fact="F-32">F-32</a>、<a href="/zh/status/#F-33" data-fact="F-33">F-33</a>）。参见<a href="/zh/articles/co-arising-v2-ga-prd-to-running-guide-20261126/">co-arising 2.0 GA 完整指南</a>。</p></div>
     </section>
 
-    <section id="naming" class="prose">
-      <div class="sec-head"><span class="no">06</span><h2>用一个名字提醒工作方式</h2></div>
-      <p>「co-arising（缘起）」邀请我们把概念与其条件、关系一起看。落实到工程中，就是让业务陈述、已声明行为与实现，在持续演进时仍然相连。</p>
-      <div class="card-grid cols-3">
-        <div class="card"><span class="tag">可读真源</span><h3>保留讨论的依据</h3><p>文件可审阅、可比较差异，但领域发现、例子与判断不会因此变得多余。</p></div>
-        <div class="card"><span class="tag">有界自动化</span><h3>知道检查了什么</h3><p>验证、编译、测试和锚点各自检查不同性质。<a href="/zh/pipeline/">沿流水线看职责</a>。</p></div>
-        <div class="card"><span class="tag">开放协作</span><h3>保留有用的标准</h3><p>按任务采用标准；提出导出方向不等于集成已经交付。<a href="/zh/compare/#protocols">查看投影状态</a>。</p></div>
-      </div>
-      <p class="next-step"><strong>下一步：读一份声明。</strong><a href="/zh/dsl/#fold">跟随 Counter 从守卫走到状态折叠</a>。</p>
+    <section id="v2-philosophy">
+      <div class="sec-head"><span class="no">07</span><h2>为什么“规约即验证底座”能让研发既快又稳？</h2></div>
+      <p class="sec-sub">传统做法把需求文档、代码、测试、架构规范拆成四套互不连通的文本，AI 时代这种割裂会被无限放大。co-arising 2.1.0 把四件事收拢到一套轻量的正交真源：<strong>结构 YAML、受控自然语言 <code>.ears</code> 行为、故事编排与外部协议绑定</strong>（<a class="badge verified" href="/zh/status/#F-32" data-fact="F-32">F-32</a> <a class="badge verified" href="/zh/status/#F-33" data-fact="F-33">F-33</a>）。</p>
+      <div class="callout teal"><b>单轨演进的技术基线（v2.1.0）</b><p>从 2026-12-01 起，<code>metarch-truthsrc</code> 主干已全面收敛为单轨 v2 引擎（零 npm 运行时依赖，内置 Z3 SMT 冲突/缺口/公理归纳检验、洋葱架构五层确定性生成、SHA-256 锁定验收测试、双向字节回锚图谱与 7 个纯 v2 MCP 工具）。在真实的 161 条需求 ExamHub 对照演练与 Timed-Box 棕地改造中，它已经证明：<strong>提升质量、降低成本、缩短周期三件事可以同时成立。</strong></p></div>
+    </section>
+
+    <section id="naming">
+      <div class="sec-head"><span class="no">08</span><h2>关于名字：co-arising</h2></div>
+      <p><strong>co-arising</strong> 意为“相依而生、因缘和合”。任何线上系统都不是某一行代码孤立决定的，而是业务语义、模型推理、架构边界、外部依赖、验证门禁与团队协作共同托举的结果。在充满变化的工程底色里，我们不幻想一劳永逸的完美提示词，而是持续打磨看得见、跑得通、验证得了的确定性护栏。</p>
+      <p class="next-step"><strong>下一步：</strong><a href="/zh/articles/co-arising-v2-examhub-roadshow-guide-20261203/">先看 161 条真实 PRD 的结果性指标与 Token 成本实证</a>，或<a href="/zh/explorer/">去探索器亲手点一下“代码行 ⇄ 知识块”的双向追溯</a>，也可以直接进入<a href="/zh/guide/">实战指南（Greenfield / Brownfield 双路线）</a>。</p>
     </section>
   </main>
 
   <footer id="site-footer"></footer>
   <script src="/assets/js/site.js"></script>
-  <script src="/assets/data/dissolve-subgraph.js"></script>
-  <script src="/assets/js/dissolve-model.js"></script>
-  <script src="/assets/js/dissolve.js"></script>
 </body>
 </html>

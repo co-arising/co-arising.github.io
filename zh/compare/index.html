@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>全景：同类、互补与协议投影 — co-arising</title>
-  <meta name="description" content="按工作任务选择：领域发现、目录、DDD 建模、运行时与追溯。理解互补工具、当前接口及尚在提案中的标准投影。" />
+  <title>全景：AI 编码智能体、规约工具与协议投影 — co-arising</title>
+  <meta name="description" content="按真实工作任务选择：AI 编码智能体、写前规约验证、建模画布、运行时与变更追溯。看清互补工具、当前接口与拟议标准。" />
   <meta property="og:type" content="website" />
   <meta property="og:image" content="https://co-arising.github.io/assets/img/og-image.png" />
   <meta property="og:site_name" content="co-arising" />
@@ -29,7 +29,7 @@
     <header class="page-hero">
       <p class="over">选择适配，而非比拼功能表</p>
       <h1>它适合放在你的<span class="accent">哪一段工作流中？</span></h1>
-      <p class="thesis">保留能帮助团队发现、描述和运行领域的工具。当你还需要把已声明行为与生成实现可审阅地连起来、再追溯回去时，可以考虑真源工作流。这是一项具体职责，不是替换所有建模或数据平台。</p>
+      <p class="thesis">保留你团队已经顺手的 AI 编码智能体与工程工具。当你还需要写代码前的数学体检、零 Token 骨架编译、改不动的黑盒验收和精准源码追溯时，可以把 co-arising 接进来当确定性护栏层——它只做这一段专精职责，不替代你的 IDE、Agent 或企业数据平台。</p>
       <p class="page-outline"><a href="#peers">按任务选择</a> · <a href="#protocols">核对当前能力</a> · <a href="#licenses">查看许可</a></p>
     </header>
 
@@ -39,6 +39,8 @@
       <div class="tbl-wrap"><table>
         <thead><tr><th>你的任务</th><th>可以从哪里开始</th><th>真源如何配合</th><th>需要核对的边界</th></tr></thead>
         <tbody>
+          <tr><td class="nm">用 AI 高速编写和迭代代码</td><td>Cursor / Claude Code / Codex / Antigravity</td><td>继续让智能体做高速起草与施工队。通过 CLI、MCP 和 Skills 接入 <code>truthsrc</code>，给它配上写前自动逻辑体检、零 Token 脚手架与锁定验收测试，防止跨会话漂移。</td><td>业务取舍仍需要人拍板；确定性护栏负责约束漂移与假绿，不替代人的判断。</td></tr>
+          <tr><td class="nm">把模糊 PRD 整理成清晰规约</td><td>AWS Kiro / Spec-Kit 等规约工作流</td><td>都在写代码前把需求歧义找出来；co-arising 进一步把可执行规约直接接入确定性编译、本地 SQLite 血缘图谱、隔离 <code>@cloze</code> 槽位与变异测试闭环。</td><td>各工具拥有独立的规约文法与 IDE 体验，这里不宣称与第三方规约格式自动双向同步。</td></tr>
           <tr><td class="nm">发现共同的业务语言</td><td>EventStorming / Domain Storytelling</td><td>保留讨论与例子，将决策整理成可审阅草稿，再明确已接受的规则与关系。</td><td>文件格式不会取代工作坊方法；从草稿晋升仍是人的决策。</td></tr>
           <tr><td class="nm">协作建立模型</td><td>Qlerify 等建模画布</td><td>用画布支持讨论；把导入视为权威之前，先逐项审阅导出字段如何映射到声明。</td><td>本站路线尚未交付画布双向集成，延期项见 <a href="/zh/status/#DEF-02">DEF-02</a>；不宣称整个产品的覆盖率分数。</td></tr>
           <tr><td class="nm">发布架构目录</td><td>EventCatalog</td><td>目录帮助人浏览领域、服务与事件；真源工作流补充自己的已声明行为生成与来源锚点检查。</td><td>职责互补不等于已有自动目录导出器或同步契约。</td></tr>
@@ -67,7 +69,7 @@
             <tr><td class="nm">HTTP 契约</td><td>OpenAPI</td><td>命令与查询 → 操作和 schema</td><td>拟议投影，不在此宣称已有导出器。</td></tr>
             <tr><td class="nm">架构视图</td><td>C4 / Structurizr DSL</td><td>显式架构声明 → 系统与容器视图</td><td>拟议投影；仅有领域关系不足以指定部署拓扑。</td></tr>
             <tr><td class="nm">服务目录</td><td>Backstage catalog</td><td>上下文与已声明依赖 → 目录实体</td><td>拟议投影，不是同步集成。</td></tr>
-            <tr><td class="nm">DDD 建模</td><td>ContextMapper CML</td><td>限界上下文与上下文映射 → CML 声明</td><td>拟议投影，不是双向适配器。</td></tr>
+            <tr><td class="nm">上下文与边界映射</td><td>ContextMapper CML</td><td>限界上下文与上下文映射 → CML 声明</td><td>拟议投影，不是双向适配器。</td></tr>
           </tbody>
         </table></div>
       </details>

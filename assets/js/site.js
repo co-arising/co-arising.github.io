@@ -25,13 +25,13 @@ const SITE = {
         { href: "/bank-demo/", label: "Bank example", labelZh: "银行示例" },
         { href: "/explorer/", label: "Explorer", labelZh: "探索器" },
         { href: "/guide/", label: "Get started", labelZh: "开始使用" },
+        { href: "/articles/", label: "Insights", labelZh: "技术观察" },
       ],
     },
     {
       group: "Reference & evidence",
       groupZh: "参考与证据",
       items: [
-        { href: "/articles/", label: "Insights", labelZh: "技术观察" },
         { href: "/pipeline/", label: "Pipeline", labelZh: "生成流程" },
         { href: "/compare/", label: "Landscape", labelZh: "工具对比" },
         { href: "/status/", label: "Status & evidence", labelZh: "状态与证据" },
@@ -39,7 +39,7 @@ const SITE = {
     },
   ],
   audited: "2026-11-11",
-  contentUpdated: "2026-11-26",
+  contentUpdated: "2026-12-03",
 };
 
 const STR = {
@@ -54,12 +54,12 @@ const STR = {
     copyFailed: "copy failed — select the code",
     skip: "Skip to content",
     footerTagline:
-      "Shared domain knowledge, verifiable implementations and traceable changes. Open tooling for people and agents working with DDD and event-sourced systems.",
+      "Growing engineering certainty out of AI-era complexity. Open deterministic harnesses for builders and agents — higher quality, lower cost, shorter cycles.",
     siteOnGitHub: "This site on GitHub",
     joinDiscord: "Join the Discord community",
     communityKicker: "Co-arising Discord Community",
-    communityHeading: "Discuss DDD, EARS specs, SMT verification &amp; real-world architecture",
-    communityDesc: "Landed here from an article or shared link? Ask questions, share experiments, or follow v2 development with the maintainers.",
+    communityHeading: "Talk deterministic AI engineering, spec proofs &amp; real-world harnesses",
+    communityDesc: "Bring a messy PRD, a stubborn legacy service, or an agent workflow question — compare notes with maintainers and fellow builders.",
     colRepos: "Repositories",
     colEngines: "Engines",
     colHonesty: "Honesty",
@@ -78,12 +78,12 @@ const STR = {
     copyFailed: "复制失败，请选择代码",
     skip: "跳至正文",
     footerTagline:
-      "让业务知识可共识、实现可验证、变更可追溯。面向人和智能体的开放工具链，以 DDD 与事件溯源约束协作开发。",
+      "在 AI 时代的不确定性里，长出工程确定性。面向人机协作的开放确定性工具链——提升质量、降低成本、缩短周期。",
     siteOnGitHub: "本站在 GitHub 上",
     joinDiscord: "加入 Discord 社区",
     communityKicker: "Co-arising Discord 社区",
-    communityHeading: "一起交流 DDD、EARS 规约、SMT 验证与工程落地",
-    communityDesc: "从文章或分享链接来到这里？欢迎带着问题、实验案例或架构想法进入社区，与作者及同行持续讨论。",
+    communityHeading: "一起交流 AI 确定性工程、规约验证与真实系统落地",
+    communityDesc: "带着一份真实的 PRD、一个改不动的遗留服务，或你在 Agent 研发里踩过的坑进来，与作者和同行一起拆解切磋。",
     colRepos: "仓库",
     colEngines: "引擎",
     colHonesty: "诚实层",
@@ -315,6 +315,79 @@ const STR = {
     });
     pre.appendChild(button);
     pre.appendChild(status);
+  });
+
+  /* Auto-mount the live compact 6-plane 3D Lotus inside the home hero card. */
+  document.querySelectorAll("[data-hero-lotus]").forEach((stage) => {
+    const src = stage.getAttribute("data-hero-lotus");
+    if (!src || stage.querySelector("iframe.hero-lotus-iframe")) return;
+    const iframe = document.createElement("iframe");
+    iframe.className = "hero-lotus-iframe";
+    iframe.src = src;
+    iframe.title = stage.getAttribute("data-hero-lotus-title") || "co-arising Live 3D Six-Plane Map";
+    iframe.addEventListener("load", () => { stage.classList.add("is-live"); });
+    stage.appendChild(iframe);
+
+    const card = stage.closest(".hero-lotus-card");
+    if (!card) return;
+    let lockedPlane = null;
+    const buttons = card.querySelectorAll("[data-hero-plane]");
+    const syncPlane = (plane) => {
+      buttons.forEach((b) => {
+        const active = !!plane && b.getAttribute("data-hero-plane") === plane;
+        b.classList.toggle("active", active);
+        b.setAttribute("aria-pressed", active ? "true" : "false");
+      });
+      if (iframe.contentWindow) {
+        iframe.contentWindow.postMessage({ type: "hero-focus-plane", plane: plane || null }, location.origin);
+      }
+    };
+    buttons.forEach((b) => {
+      const plane = b.getAttribute("data-hero-plane");
+      b.addEventListener("mouseenter", () => { if (!lockedPlane) syncPlane(plane); });
+      b.addEventListener("mouseleave", () => { if (!lockedPlane) syncPlane(null); });
+      b.addEventListener("click", () => {
+        lockedPlane = lockedPlane === plane ? null : plane;
+        syncPlane(lockedPlane);
+      });
+    });
+  });
+
+  /* Accessible Greenfield / Brownfield track tabs on Guide pages. */
+  document.querySelectorAll("[data-guide-tabs]").forEach((group) => {
+    const tabs = [...group.querySelectorAll('[role="tab"]')];
+    const panels = [...group.querySelectorAll('[role="tabpanel"]')];
+    if (!tabs.length || !panels.length) return;
+    const activate = (id, moveFocus = false) => {
+      tabs.forEach((tab) => {
+        const selected = tab.getAttribute("aria-controls") === id;
+        tab.setAttribute("aria-selected", String(selected));
+        tab.setAttribute("tabindex", selected ? "0" : "-1");
+        if (selected && moveFocus) tab.focus();
+      });
+      panels.forEach((panel) => {
+        panel.hidden = panel.id !== id;
+      });
+    };
+    tabs.forEach((tab, idx) => {
+      tab.addEventListener("click", () => {
+        activate(tab.getAttribute("aria-controls"), false);
+      });
+      tab.addEventListener("keydown", (event) => {
+        const next = {
+          ArrowRight: (idx + 1) % tabs.length,
+          ArrowLeft: (idx - 1 + tabs.length) % tabs.length,
+          Home: 0,
+          End: tabs.length - 1,
+        }[event.key];
+        if (next === undefined) return;
+        event.preventDefault();
+        activate(tabs[next].getAttribute("aria-controls"), true);
+      });
+    });
+    const hashId = (location.hash || "").slice(1);
+    const matchingPanel = hashId && panels.find((panel) => panel.id === hashId || (typeof CSS !== "undefined" && CSS.escape && panel.querySelector("#" + CSS.escape(hashId))));
+    activate(matchingPanel ? matchingPanel.id : tabs[0].getAttribute("aria-controls"), false);
   });
 
   /* Lazy-mount the standalone 3D neural lotus iframe only when explicitly requested. */
