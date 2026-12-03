@@ -65,6 +65,8 @@ HASHES = {
     "ai-agentic-architecture-quality-control-20261201.en.md": "3398b95c0248d528edc22d7985ff0b646d24ef75f97e0c436ca81ddf75a69093",
     "timed-box-brownfield-strangler-modernization-20261202.md": "e7efcff3b4cb130aa49fa49c3e480f556c75e9a1938dca3527426e533a0e173f",
     "timed-box-brownfield-strangler-modernization-20261202.en.md": "cf11079cc8755d84bad2f5e7bdb0203580e30adfabafd3725b002be487305ef2",
+    "co-arising-v2-examhub-roadshow-guide-20261203.md": "f15a185c0ec40b0f3b3aa4ded423a97a5b71b703b04e6a777482694391cdd1b6",
+    "co-arising-v2-examhub-roadshow-guide-20261203.en.md": "1c16e198397ad78bc2fffd3376a437d16ab7908ef21f140b44321e83c1aa667d",
 }
 
 

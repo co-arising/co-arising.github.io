@@ -52,6 +52,7 @@ ANTI_SLOP_SLUG = "dexter-horthy-12-factor-factories-anti-slop-20261129"
 EXEC_QUALITY_SLUG = "executive-software-quality-control-20261201"
 ARCH_QUALITY_SURVEY_SLUG = "ai-agentic-architecture-quality-control-20261201"
 BROWNFIELD_PILOT_SLUG = "timed-box-brownfield-strangler-modernization-20261202"
+EXAMHUB_ROADSHOW_SLUG = "co-arising-v2-examhub-roadshow-guide-20261203"
 NESTED_TOC_SLUGS = frozenset({PLAY_CQRS_MAP_SLUG})
 # Initial publication fixture; future valid manifest slugs stay in /zh/articles/.
 OWNED_OUTPUTS = (
@@ -93,6 +94,8 @@ OWNED_OUTPUTS = (
     f"articles/{ARCH_QUALITY_SURVEY_SLUG}/index.html",
     f"zh/articles/{BROWNFIELD_PILOT_SLUG}/index.html",
     f"articles/{BROWNFIELD_PILOT_SLUG}/index.html",
+    f"zh/articles/{EXAMHUB_ROADSHOW_SLUG}/index.html",
+    f"articles/{EXAMHUB_ROADSHOW_SLUG}/index.html",
 )
 EDITORIAL = "本文整理自公开分享对话，保留原文观点、引文与来源链接。所引外部数据和结论未在本次发布中独立核验，宜结合原始来源阅读。"
 STRATEGY_NOTE = "本文是战略思考与工程路线建议，不是 co-arising 已交付能力清单；文中比例、竞争定位及拟议工具接口不构成实测或可用性承诺。"
@@ -133,6 +136,8 @@ ARCH_QUALITY_SURVEY_NOTE = "本文为行业综述与架构调研文章（截至 
 ARCH_QUALITY_SURVEY_NOTE_EN = "This industry survey and architectural assessment (as of 2026-12-01) synthesizes Martin Fowler's 2026 essays, classic microservice testing strategies, and all 50 AI Engineer CODE 2026 talks against live baselines appssv-v2@ce44a31 and metarch-truthsrc@40964ea; open gaps G1–G10 and the 30/60/90-day roadmap represent proposed engineering directions rather than shipped delivery commitments."
 BROWNFIELD_PILOT_NOTE = "本文为真实棕地试点工程复盘文章（截至 2026-12-02），全部指标、代码行数、测试统计与实库联调日志均来自 timed-box-backend@feat/brownfield-pilot（068bf72 → 7e96e8c）与 metarch-truthsrc@0d2f7bf 的实际运行结果；其中跨服务事件中继（TodoToExecutionRelayBootstrap）实现在 todo-service-v2 手写隔离区，并配有真实 MongoDB 6 + PostgreSQL 16 四微服务并发联调脚本。"
 BROWNFIELD_PILOT_NOTE_EN = "This is an empirical brownfield modernization field report (as of 2026-12-02). Every metric, line count, test tally, and real-DB E2E log comes directly from timed-box-backend@feat/brownfield-pilot (068bf72 → 7e96e8c) and metarch-truthsrc@0d2f7bf; the cross-service event relay (TodoToExecutionRelayBootstrap) lives inside todo-service-v2's handwritten isolation zone and is verified by a live 4-JVM MongoDB 6 + PostgreSQL 16 E2E harness."
+EXAMHUB_ROADSHOW_NOTE = "本文为匿名化真实端到端路演复盘与实战体验指引（截至 2026-12-03）：真实项目名、厂商名、仓库路径与环境标识已做脱敏处理，文中全部工程指标、A/B 对照代码行数、测试/变异/覆盖率与 PostgreSQL 16 + RocketMQ 5.3.2 实测证据均为真值；文中所述 ExternOutcome[T]（990c3dc）、SPEC-S19 修复（f4155ad）与 writeAuthority=postgres-outbox 加固版（4ac855b9）均已合入 metarch-truthsrc main 并通过本地六级反馈环验证，下一阶段 P0–P2 为拟议演进清单。"
+EXAMHUB_ROADSHOW_NOTE_EN = "This is an anonymized empirical roadshow field report and hands-on guide (as of 2026-12-03). Real project names, vendors, paths, and environments are redacted while all engineering metrics, A/B line counts, test/mutation/coverage tallies, and PostgreSQL 16 + RocketMQ 5.3.2 proofs reflect actual runs; ExternOutcome[T] (990c3dc), the SPEC-S19 fix (f4155ad), and hardened writeAuthority=postgres-outbox (4ac855b9) are merged on metarch-truthsrc main and verified locally, while the P0–P2 backlog describes proposed next-stage evolution."
 NAV = (
     ("/", "Home", "首页"),
     ("/why-co-arising/", "Why co-arising", "为何 co-arising"),
@@ -608,6 +613,8 @@ def detail_page(item, related, source, locale="zh"):
         note += f"<p>{ARCH_QUALITY_SURVEY_NOTE if zh else ARCH_QUALITY_SURVEY_NOTE_EN}</p>"
     if item["slug"] == BROWNFIELD_PILOT_SLUG:
         note += f"<p>{BROWNFIELD_PILOT_NOTE if zh else BROWNFIELD_PILOT_NOTE_EN}</p>"
+    if item["slug"] == EXAMHUB_ROADSHOW_SLUG:
+        note += f"<p>{EXAMHUB_ROADSHOW_NOTE if zh else EXAMHUB_ROADSHOW_NOTE_EN}</p>"
     category = item["category"] if zh else CATEGORY_EN[item["category"]]
     counterpart_route = detail_route(item["slug"], "en" if zh else "zh")
     switch_label = "Read in English" if zh else "中文原文"

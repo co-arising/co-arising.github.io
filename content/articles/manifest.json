@@ -215,6 +215,18 @@
       "title_en": "From 113 Debt Items to 3.4% Handwritten Code: Strangling a Real Play/Akka CQRS Legacy System with a Z3 Deterministic Compiler",
       "deck_en": "An end-to-end field report on modernizing a real Play 2.8 / Akka 2.6 CQRS+ES legacy backend with co-arising 2.0: ratcheting 113 architecture debt items to 0, exposing 7 latent security and concurrency bugs via Z3 proofs, lifting 100% of the domain into 4 full-stack microservices (~3.8% handwritten code, 609 passing tests), and verifying live 4-JVM MongoDB 6 + PostgreSQL 16 async choreography and cold-restart recovery.",
       "source_en": "timed-box-brownfield-strangler-modernization-20261202.en.md"
+    },
+    {
+      "slug": "co-arising-v2-examhub-roadshow-guide-20261203",
+      "title": "从一份 161 条需求的真实 PRD 到全绿活服务：co-arising 2.0 实战路演复盘、体验指引与迭代路线图",
+      "deck": "匿名复盘一份 15 文档、161 条需求的真实生产级 PRD 同题路演：与 3.8 万行成熟手写 Go 版背靠背硬核审计，精准抓出 2 个 P0 级分布式一致性缺口；以 13.90% 纯生产手写代码达成 867/867 全绿、16/16 Z3 公理、100% 变异击杀与 PostgreSQL 16 + RocketMQ 5.3.2 实测闭环；沉淀 PRD 到活服务实战避坑指引，并记录 ExternOutcome[T] 与 writeAuthority=postgres-outbox 正式加固合入官方主干（4ac855b9）的全过程。",
+      "category": "工程实践",
+      "date": "2026-12-03",
+      "source": "co-arising-v2-examhub-roadshow-guide-20261203.md",
+      "related": "timed-box-brownfield-strangler-modernization-20261202",
+      "title_en": "From a 161-Requirement Production PRD to a Green Live Service: co-arising 2.0 Roadshow Field Report, Hands-On Guide & Roadmap",
+      "deck_en": "An anonymized head-to-head field report on a real 15-document, 161-requirement production PRD: auditing co-arising 2.0 (13.90% handwritten production Scala, 867/867 tests, 16/16 Z3 axioms, 100% mutation kill, live PostgreSQL 16 + RocketMQ 5.3.2 proofs) against a battle-tested 38k-LOC Go baseline, catching 2 real P0 distributed-consistency gaps, sharing a 5-step PRD-to-Live-Service playbook, and tracking the hardened upstream merge of ExternOutcome[T] and writeAuthority=postgres-outbox (4ac855b9).",
+      "source_en": "co-arising-v2-examhub-roadshow-guide-20261203.en.md"
     }
   ]
 }
